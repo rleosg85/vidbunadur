@@ -13,8 +13,9 @@ Opni vefurinn (upplýsingar, HTML-listar og A4) er í smíðum hjá ChatGPT og v
 ## Útgáfur
 
 - **Slóð appsins:** https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY. Lénið viðbúnaður.is vísar þangað.
-- **Merkið `app-v0.12`:** kóðinn sem smíðar birtingu `1796511636-f266`. sha256 birtu skránna stendur í `skil/`.
-- **Merkið `efni-2026-12-05.1`:** efnisútgáfan sem listauppskriftirnar, bókin og appið bera.
+- **Útgáfa 0.12:** commit `6c50f2f` á `main` smíðar birtingu `1796511636-f266`. sha256 birtu skránna stendur í `skil/`.
+- **Efnisútgáfa `2026-12-05.1`:** sú sem listauppskriftirnar, bókin og appið bera.
+- **Merki:** `app-v0.12` og `efni-2026-12-05.1` eiga að fara á commit `6c50f2f` en hafa ekki verið sett á GitHub.
 
 ## Reglur
 
