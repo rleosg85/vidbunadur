@@ -1,0 +1,3814 @@
+{
+"cats": {
+"1": [
+"cat-01",
+"water"
+],
+"10": [
+"cat-10",
+"tools"
+],
+"11": [
+"cat-11",
+"fire"
+],
+"12": [
+"cat-12",
+"documents"
+],
+"13": [
+"cat-13",
+"households"
+],
+"14": [
+"cat-14",
+"fish"
+],
+"15": [
+"cat-15",
+"safety"
+],
+"2": [
+"cat-02",
+"food"
+],
+"3": [
+"cat-03",
+"shelter"
+],
+"4": [
+"cat-04",
+"power"
+],
+"5": [
+"cat-05",
+"health"
+],
+"6": [
+"cat-06",
+"hygiene"
+],
+"7": [
+"cat-07",
+"radio"
+],
+"8": [
+"cat-08",
+"transport"
+],
+"9": [
+"cat-09",
+"care"
+]
+},
+"groups": {
+"01:bol": "sub-01-bol",
+"01:eim": "sub-01-eim",
+"01:geym": "sub-01-geym",
+"01:mael": "sub-01-mael",
+"01:rek": "sub-01-rek",
+"01:sia": "sub-01-sia",
+"01:sott": "sub-01-sott",
+"02:aaetl": "sub-02-aaetl",
+"02:bufe": "sub-02-bufe",
+"02:eld": "sub-02-eld",
+"02:frae": "sub-02-frae",
+"02:geym": "sub-02-geym",
+"02:naer": "sub-02-naer",
+"02:raekt": "sub-02-raekt",
+"02:vard": "sub-02-vard",
+"02:villt": "sub-02-villt",
+"03:aaetl": "sub-03-aaetl",
+"03:fot": "sub-03-fot",
+"03:hiti": "sub-03-hiti",
+"03:hus": "sub-03-hus",
+"03:skjol": "sub-03-skjol",
+"03:svefn": "sub-03-svefn",
+"03:ull": "sub-03-ull",
+"04:alag": "sub-04-alag",
+"04:fram": "sub-04-fram",
+"04:kerfi": "sub-04-kerfi",
+"04:ljos": "sub-04-ljos",
+"04:rafhl": "sub-04-rafhl",
+"04:rafst": "sub-04-rafst",
+"04:vidh": "sub-04-vidh",
+"05:ged": "sub-05-ged",
+"05:kven": "sub-05-kven",
+"05:lyf": "sub-05-lyf",
+"05:sar": "sub-05-sar",
+"05:smit": "sub-05-smit",
+"05:taeki": "sub-05-taeki",
+"05:tann": "sub-05-tann",
+"05:thekk": "sub-05-thekk",
+"05:umonn": "sub-05-umonn",
+"06:efni": "sub-06-efni",
+"06:hend": "sub-06-hend",
+"06:rek": "sub-06-rek",
+"06:sal": "sub-06-sal",
+"06:thv": "sub-06-thv",
+"06:urg": "sub-06-urg",
+"07:aaetl": "sub-07-aaetl",
+"07:gogn": "sub-07-gogn",
+"07:lang": "sub-07-lang",
+"07:mott": "sub-07-mott",
+"07:papp": "sub-07-papp",
+"07:talst": "sub-07-talst",
+"07:thekk": "sub-07-thekk",
+"08:annad": "sub-08-annad",
+"08:bill": "sub-08-bill",
+"08:eldsn": "sub-08-eldsn",
+"08:farm": "sub-08-farm",
+"08:leid": "sub-08-leid",
+"08:toskur": "sub-08-toskur",
+"08:vetur": "sub-08-vetur",
+"09:bleyj": "sub-09-bleyj",
+"09:fot": "sub-09-fot",
+"09:heilsa": "sub-09-heilsa",
+"09:leikur": "sub-09-leikur",
+"09:matur": "sub-09-matur",
+"09:oryggi": "sub-09-oryggi",
+"09:umonn": "sub-09-umonn",
+"10:bryn": "sub-10-bryn",
+"10:efni": "sub-10-efni",
+"10:faerni": "sub-10-faerni",
+"10:hand": "sub-10-hand",
+"10:hlif": "sub-10-hlif",
+"10:jard": "sub-10-jard",
+"10:lagnir": "sub-10-lagnir",
+"10:malm": "sub-10-malm",
+"10:raf": "sub-10-raf",
+"10:tre": "sub-10-tre",
+"10:vel": "sub-10-vel",
+"11:aef": "sub-11-aef",
+"11:eldur": "sub-11-eldur",
+"11:gas": "sub-11-gas",
+"11:natt": "sub-11-natt",
+"11:slys": "sub-11-slys",
+"12:fe": "sub-12-fe",
+"12:heim": "sub-12-heim",
+"12:skjol": "sub-12-skjol",
+"12:verdm": "sub-12-verdm",
+"13:hop": "sub-13-hop",
+"13:nagr": "sub-13-nagr",
+"13:regl": "sub-13-regl",
+"13:sam": "sub-13-sam",
+"13:skipti": "sub-13-skipti",
+"13:upp": "sub-13-upp",
+"14:faerni": "sub-14-faerni",
+"14:hlunn": "sub-14-hlunn",
+"14:leyfi": "sub-14-leyfi",
+"14:net": "sub-14-net",
+"14:sjor": "sub-14-sjor",
+"14:skot": "sub-14-skot",
+"14:stong": "sub-14-stong",
+"14:verkun": "sub-14-verkun",
+"14:vidh": "sub-14-vidh",
+"15:born": "sub-15-born",
+"15:bun": "sub-15-bun",
+"15:hop": "sub-15-hop",
+"15:hus": "sub-15-hus",
+"15:leynd": "sub-15-leynd",
+"15:log": "sub-15-log",
+"15:thjalf": "sub-15-thjalf",
+"15:undan": "sub-15-undan",
+"15:vakt": "sub-15-vakt"
+},
+"icons": {
+"V01-1-01": [
+"obj-can-water",
+"water"
+],
+"V01-1-02": [
+"obj-can-water",
+"water"
+],
+"V01-2-01": [
+"sub-01-geym",
+""
+],
+"V01-2-02": [
+"obj-cooking-pot",
+""
+],
+"V01-2-03": [
+"sub-01-sia",
+""
+],
+"V01-3-01": [
+"obj-can-water",
+""
+],
+"V01-3-02": [
+"obj-cog",
+""
+],
+"V01-3-03": [
+"obj-gauge",
+""
+],
+"V01-4-01": [
+"obj-snowflake",
+""
+],
+"V01-4-02": [
+"sub-01-rek",
+""
+],
+"V01-4-03": [
+"obj-users-round",
+""
+],
+"V02-1-01": [
+"obj-utensils",
+""
+],
+"V02-1-02": [
+"obj-tin-can",
+""
+],
+"V02-1-03": [
+"obj-refrigerator",
+""
+],
+"V02-2-01": [
+"sub-02-aaetl",
+""
+],
+"V02-2-02": [
+"sub-02-eld",
+""
+],
+"V02-2-03": [
+"obj-thermometer",
+"thermometer"
+],
+"V02-3-01": [
+"obj-warehouse",
+""
+],
+"V02-3-02": [
+"obj-scale",
+""
+],
+"V02-3-03": [
+"sub-02-frae",
+""
+],
+"V02-3-04": [
+"obj-wheat",
+""
+],
+"V02-4-01": [
+"obj-calendar-days",
+""
+],
+"V02-4-02": [
+"obj-repeat2",
+""
+],
+"V02-4-03": [
+"obj-calendar-days",
+""
+],
+"V02-4-04": [
+"obj-users-round",
+""
+],
+"V03-1-01": [
+"obj-blanket",
+""
+],
+"V03-1-02": [
+"obj-thermometer",
+""
+],
+"V03-2-01": [
+"obj-refuge",
+""
+],
+"V03-2-02": [
+"sub-03-fot",
+""
+],
+"V03-3-01": [
+"obj-warm-house",
+""
+],
+"V03-3-02": [
+"obj-snowflake",
+""
+],
+"V03-3-03": [
+"obj-bed-double",
+""
+],
+"V03-4-01": [
+"obj-warm-house",
+""
+],
+"V03-4-02": [
+"obj-wrench",
+""
+],
+"V03-4-03": [
+"obj-wrench",
+""
+],
+"V04-1-01": [
+"obj-head-lamp",
+"headlamp"
+],
+"V04-1-02": [
+"obj-powerbank",
+"powerbank"
+],
+"V04-1-03": [
+"obj-clipboard-list",
+""
+],
+"V04-2-01": [
+"obj-battery-full",
+""
+],
+"V04-2-02": [
+"sub-04-rafst",
+"generator"
+],
+"V04-3-01": [
+"obj-list-ordered",
+""
+],
+"V04-3-02": [
+"obj-cog",
+""
+],
+"V04-3-03": [
+"obj-fuel",
+""
+],
+"V04-3-04": [
+"obj-homes-exchange",
+""
+],
+"V04-4-01": [
+"obj-sun-snow",
+""
+],
+"V04-4-02": [
+"obj-wrench",
+""
+],
+"V04-4-03": [
+"obj-calendar-days",
+""
+],
+"V05-1-01": [
+"sub-05-lyf",
+""
+],
+"V05-1-02": [
+"obj-medcase",
+"health"
+],
+"V05-2-01": [
+"obj-calendar-clock",
+""
+],
+"V05-2-02": [
+"obj-medcase",
+""
+],
+"V05-3-01": [
+"sub-05-umonn",
+""
+],
+"V05-3-02": [
+"obj-accessibility",
+""
+],
+"V05-3-03": [
+"obj-clipboard-list",
+""
+],
+"V05-4-01": [
+"obj-pill",
+""
+],
+"V05-4-02": [
+"obj-users-round",
+""
+],
+"V05-4-03": [
+"obj-heart-pulse",
+""
+],
+"V06-1-01": [
+"obj-soap-bar",
+""
+],
+"V06-1-02": [
+"sub-06-sal",
+""
+],
+"V06-2-01": [
+"obj-trash2",
+""
+],
+"V06-2-02": [
+"obj-shirt",
+""
+],
+"V06-3-01": [
+"obj-trash2",
+""
+],
+"V06-3-02": [
+"obj-package",
+""
+],
+"V06-4-01": [
+"obj-waves",
+""
+],
+"V06-4-02": [
+"obj-clipboard-list",
+""
+],
+"V06-4-03": [
+"obj-list-checks",
+""
+],
+"V07-1-01": [
+"obj-field-radio",
+"radio"
+],
+"V07-1-02": [
+"obj-contact-round",
+""
+],
+"V07-1-03": [
+"obj-file-text",
+""
+],
+"V07-2-01": [
+"obj-messages-square",
+""
+],
+"V07-2-02": [
+"obj-copy",
+""
+],
+"V07-3-01": [
+"obj-battery-charging",
+""
+],
+"V07-3-02": [
+"obj-receipt",
+""
+],
+"V07-4-01": [
+"obj-homes-exchange",
+""
+],
+"V07-4-02": [
+"obj-archive-restore",
+""
+],
+"V08-1-01": [
+"sub-08-toskur",
+"car-seat"
+],
+"V08-1-02": [
+"sub-08-leid",
+""
+],
+"V08-1-03": [
+"obj-wagon",
+""
+],
+"V08-1-04": [
+"sub-08-toskur",
+"backpack"
+],
+"V08-2-01": [
+"obj-refuge",
+""
+],
+"V08-2-02": [
+"obj-backpack",
+""
+],
+"V08-2-03": [
+"obj-wagon",
+""
+],
+"V08-3-01": [
+"sub-08-farm",
+""
+],
+"V08-3-02": [
+"sub-08-farm",
+""
+],
+"V08-3-03": [
+"obj-package-plus",
+""
+],
+"V08-4-01": [
+"obj-homes-exchange",
+""
+],
+"V08-4-02": [
+"obj-wrench",
+""
+],
+"V08-4-03": [
+"obj-archive",
+""
+],
+"V09-1-01": [
+"sub-09-bleyj",
+""
+],
+"V09-1-02": [
+"obj-utensils",
+""
+],
+"V09-1-03": [
+"obj-backpack",
+""
+],
+"V09-2-01": [
+"obj-hand-heart",
+""
+],
+"V09-2-02": [
+"obj-package",
+""
+],
+"V09-2-03": [
+"obj-flag",
+""
+],
+"V09-3-01": [
+"obj-ruler",
+""
+],
+"V09-3-02": [
+"obj-sleeping-bag",
+""
+],
+"V09-4-01": [
+"obj-baby",
+""
+],
+"V09-4-02": [
+"obj-bed-single",
+""
+],
+"V10-1-01": [
+"obj-tool-chest",
+""
+],
+"V10-1-02": [
+"obj-toggle-left",
+""
+],
+"V10-2-01": [
+"sub-10-vel",
+""
+],
+"V10-3-01": [
+"sub-10-faerni",
+""
+],
+"V10-3-02": [
+"sub-10-vel",
+""
+],
+"V10-3-03": [
+"obj-list-ordered",
+""
+],
+"V10-4-01": [
+"obj-book-open",
+""
+],
+"V10-4-02": [
+"obj-tool-chest",
+""
+],
+"V10-4-03": [
+"obj-graduation-cap",
+""
+],
+"V11-1-01": [
+"obj-alarm-smoke",
+""
+],
+"V11-1-02": [
+"obj-door-open",
+""
+],
+"V11-2-01": [
+"sub-11-gas",
+""
+],
+"V11-2-02": [
+"obj-warehouse",
+""
+],
+"V11-2-03": [
+"sub-11-aef",
+""
+],
+"V11-3-01": [
+"obj-boot",
+""
+],
+"V11-3-02": [
+"obj-refuge",
+""
+],
+"V11-4-01": [
+"obj-calendar-check",
+""
+],
+"V11-4-02": [
+"obj-refresh-cw",
+""
+],
+"V12-1-01": [
+"obj-documents-wallet",
+""
+],
+"V12-1-02": [
+"sub-12-skjol",
+""
+],
+"V12-2-01": [
+"obj-calculator",
+""
+],
+"V12-3-01": [
+"obj-files",
+""
+],
+"V12-3-02": [
+"obj-file-lock",
+""
+],
+"V12-3-03": [
+"obj-file-check",
+""
+],
+"V12-4-01": [
+"sub-12-fe",
+""
+],
+"V12-4-02": [
+"obj-receipt",
+""
+],
+"V13-1-01": [
+"sub-13-nagr",
+""
+],
+"V13-2-01": [
+"obj-hand-coins",
+""
+],
+"V13-2-02": [
+"obj-clipboard-check",
+""
+],
+"V13-3-01": [
+"obj-calendar-clock",
+""
+],
+"V13-3-02": [
+"obj-receipt",
+""
+],
+"V13-3-03": [
+"obj-file-signature",
+""
+],
+"V13-4-01": [
+"obj-repeat2",
+""
+],
+"V13-4-02": [
+"sub-13-skipti",
+""
+],
+"V13-4-03": [
+"obj-user-minus",
+""
+],
+"V13-4-04": [
+"obj-sprout",
+""
+],
+"V13-4-05": [
+"obj-building2",
+""
+],
+"X01-1-01": [
+"sub-01-sia",
+"filter"
+],
+"X01-1-02": [
+"obj-cooking-pot",
+"pot"
+],
+"X01-1-03": [
+"obj-pill",
+""
+],
+"X01-2-01": [
+"obj-map",
+""
+],
+"X01-2-02": [
+"obj-funnel",
+""
+],
+"X01-2-03": [
+"obj-split",
+""
+],
+"X01-2-04": [
+"obj-file-text",
+""
+],
+"X01-2-05": [
+"obj-cloud-fog",
+""
+],
+"X01-2-06": [
+"obj-test-tube",
+""
+],
+"X01-2-07": [
+"obj-cylinder",
+""
+],
+"X01-2-08": [
+"obj-contrast",
+""
+],
+"X01-2-09": [
+"obj-gauge",
+""
+],
+"X01-3-01": [
+"obj-test-tube",
+""
+],
+"X01-3-02": [
+"sub-01-bol",
+""
+],
+"X01-3-03": [
+"obj-cloud-rain",
+""
+],
+"X01-3-04": [
+"sub-01-sia",
+""
+],
+"X01-3-05": [
+"obj-pipette",
+""
+],
+"X01-3-06": [
+"obj-lightbulb",
+""
+],
+"X01-3-07": [
+"sub-01-eim",
+""
+],
+"X01-3-08": [
+"obj-route",
+""
+],
+"X01-3-09": [
+"obj-microscope",
+""
+],
+"X01-3-10": [
+"obj-gauge",
+""
+],
+"X01-3-11": [
+"obj-notebook-pen",
+""
+],
+"X01-3-12": [
+"sub-01-geym",
+""
+],
+"X01-3-13": [
+"obj-hand-truck",
+""
+],
+"X01-3-14": [
+"obj-calendar-days",
+""
+],
+"X01-4-01": [
+"obj-water-pump",
+""
+],
+"X01-4-02": [
+"obj-cylinder",
+""
+],
+"X01-4-03": [
+"obj-layers",
+""
+],
+"X01-4-04": [
+"obj-flask-conical",
+""
+],
+"X01-4-05": [
+"obj-split",
+""
+],
+"X01-4-06": [
+"obj-test-tube",
+""
+],
+"X01-4-07": [
+"obj-snowflake",
+""
+],
+"X01-4-08": [
+"obj-sprout",
+""
+],
+"X01-afkastailat": [
+"obj-gauge",
+""
+],
+"X01-daeluafl": [
+"obj-water-pump",
+""
+],
+"X01-hreinends": [
+"obj-droplet",
+""
+],
+"X01-kvaralausn": [
+"obj-flask-conical",
+""
+],
+"X01-synaglos": [
+"obj-test-tube",
+""
+],
+"X02-1-01": [
+"sub-02-eld",
+""
+],
+"X02-1-02": [
+"obj-paw-print",
+""
+],
+"X02-aburdur": [
+"obj-leaf",
+""
+],
+"X02-alpappir": [
+"obj-scroll",
+""
+],
+"X02-aukalok": [
+"obj-circle",
+""
+],
+"X02-avextir": [
+"obj-cherry",
+""
+],
+"X02-bakstur": [
+"obj-sandwich",
+""
+],
+"X02-baunir": [
+"obj-bean",
+""
+],
+"X02-ber": [
+"sub-02-villt",
+""
+],
+"X02-berjarunnar": [
+"obj-cherry",
+""
+],
+"X02-cvitamin": [
+"obj-pill",
+""
+],
+"X02-dosafiskur": [
+"sub-02-geym",
+""
+],
+"X02-dosagraenmeti": [
+"sub-02-geym",
+""
+],
+"X02-dosakjot": [
+"sub-02-geym",
+""
+],
+"X02-dukur": [
+"obj-flower2",
+""
+],
+"X02-dvitamin": [
+"obj-pill",
+""
+],
+"X02-dyraheilsa": [
+"obj-stethoscope",
+""
+],
+"X02-edik": [
+"obj-oil-bottle",
+""
+],
+"X02-eldavel": [
+"obj-heater",
+""
+],
+"X02-eldfaeri": [
+"obj-flame",
+""
+],
+"X02-eldhusahold": [
+"obj-utensils",
+""
+],
+"X02-fiskeldi": [
+"obj-river-fish",
+""
+],
+"X02-fita": [
+"obj-milk",
+""
+],
+"X02-fjolaerar": [
+"sub-02-raekt",
+""
+],
+"X02-fjolvitamin": [
+"obj-pill",
+""
+],
+"X02-forraektun": [
+"sub-02-raekt",
+""
+],
+"X02-fraegeymsla": [
+"obj-sprout",
+""
+],
+"X02-fraesafn": [
+"sub-02-frae",
+"seeds"
+],
+"X02-fraetaka": [
+"obj-sprout",
+""
+],
+"X02-frystir": [
+"obj-refrigerator",
+""
+],
+"X02-gardur": [
+"obj-fence",
+""
+],
+"X02-gardverkfaeri": [
+"obj-shovel",
+""
+],
+"X02-gas": [
+"obj-fuel",
+""
+],
+"X02-girding": [
+"obj-fence",
+""
+],
+"X02-greiningarbaekur": [
+"obj-book-open",
+""
+],
+"X02-grodurhus": [
+"obj-house",
+""
+],
+"X02-grofsalt": [
+"obj-cylinder",
+""
+],
+"X02-haensnafodur": [
+"obj-wheat",
+""
+],
+"X02-haenur": [
+"obj-egg",
+""
+],
+"X02-hafrar": [
+"obj-wheat",
+""
+],
+"X02-hakkavel": [
+"obj-cog",
+""
+],
+"X02-hardfiskur": [
+"obj-river-fish",
+""
+],
+"X02-heyskapur": [
+"obj-wheat",
+""
+],
+"X02-hjallur": [
+"obj-grid2-x2",
+""
+],
+"X02-hnetur": [
+"obj-hazelnut",
+""
+],
+"X02-hrisgrjon": [
+"obj-rice-bowl",
+"rice"
+],
+"X02-hveiti": [
+"obj-grain-bag",
+"food"
+],
+"X02-hveitikorn": [
+"obj-wheat",
+""
+],
+"X02-jardhysi": [
+"obj-warehouse",
+""
+],
+"X02-kaffi": [
+"obj-coffee",
+""
+],
+"X02-kal": [
+"obj-leaf",
+""
+],
+"X02-kalk": [
+"obj-shell",
+""
+],
+"X02-kartofluduft": [
+"obj-carrot",
+""
+],
+"X02-kartoflur": [
+"obj-leaf",
+""
+],
+"X02-ketill": [
+"obj-kettle",
+""
+],
+"X02-korn": [
+"obj-wheat",
+""
+],
+"X02-kornmylla": [
+"obj-wheat",
+""
+],
+"X02-kraftur": [
+"obj-soup",
+""
+],
+"X02-krukkur": [
+"sub-02-vard",
+"jam"
+],
+"X02-krydd": [
+"obj-cooking-pot",
+""
+],
+"X02-kuldi": [
+"obj-snowflake",
+""
+],
+"X02-lotumidar": [
+"obj-file-text",
+""
+],
+"X02-lyftiefni": [
+"obj-wheat",
+""
+],
+"X02-matarfotur": [
+"obj-barrel",
+""
+],
+"X02-matargeymsla": [
+"obj-warehouse",
+""
+],
+"X02-matarilat": [
+"obj-package",
+""
+],
+"X02-matvigt": [
+"obj-scale",
+""
+],
+"X02-mjolkurduft": [
+"obj-milk",
+""
+],
+"X02-mjolkurdyr": [
+"obj-milk",
+""
+],
+"X02-mjolkurvinnsla": [
+"obj-milk",
+""
+],
+"X02-molta": [
+"obj-recycle",
+""
+],
+"X02-musavarnir": [
+"obj-warehouse",
+""
+],
+"X02-neydarskammtar": [
+"obj-ration",
+""
+],
+"X02-nidurpakkning": [
+"obj-cog",
+""
+],
+"X02-nidursuda": [
+"sub-02-vard",
+""
+],
+"X02-olia": [
+"obj-oil-bottle",
+""
+],
+"X02-orkuthorf": [
+"obj-calculator",
+""
+],
+"X02-pasta": [
+"obj-utensils",
+""
+],
+"X02-plontuvarnir": [
+"obj-grid2-x2",
+""
+],
+"X02-protein": [
+"obj-scale",
+""
+],
+"X02-raektunardagbok": [
+"obj-notebook-pen",
+""
+],
+"X02-reyking": [
+"obj-heater",
+""
+],
+"X02-reykofn": [
+"obj-heater",
+""
+],
+"X02-rotargraenmeti": [
+"obj-carrot",
+""
+],
+"X02-sadmold": [
+"obj-flower2",
+""
+],
+"X02-saelgaeti": [
+"obj-cookie",
+""
+],
+"X02-salt": [
+"obj-cylinder",
+""
+],
+"X02-saudfe": [
+"sub-02-bufe",
+""
+],
+"X02-serfaedi": [
+"obj-utensils",
+""
+],
+"X02-slatrun": [
+"obj-book-open",
+""
+],
+"X02-sol": [
+"obj-waves",
+""
+],
+"X02-soltun": [
+"obj-river-fish",
+""
+],
+"X02-spirur": [
+"sub-02-raekt",
+""
+],
+"X02-steypujarn": [
+"sub-02-eld",
+"pot"
+],
+"X02-sudukassi": [
+"obj-box",
+""
+],
+"X02-sultur": [
+"obj-cherry",
+"jam"
+],
+"X02-surdeig": [
+"obj-sprout",
+""
+],
+"X02-surmatur": [
+"sub-02-vard",
+""
+],
+"X02-sveppir": [
+"obj-flower2",
+""
+],
+"X02-sykur": [
+"obj-lidded-jar",
+""
+],
+"X02-syrustig": [
+"obj-test-tube",
+""
+],
+"X02-thrystipottur": [
+"sub-02-eld",
+""
+],
+"X02-thrystisuda": [
+"obj-cooking-pot",
+""
+],
+"X02-thurrkgrindur": [
+"obj-grid2-x2",
+""
+],
+"X02-tunnur": [
+"obj-barrel",
+""
+],
+"X02-undaneldi": [
+"obj-users-round",
+""
+],
+"X02-upphitad": [
+"obj-house-plug",
+""
+],
+"X02-utsadiskassar": [
+"obj-boxes",
+""
+],
+"X02-utsaedi": [
+"obj-sprout",
+""
+],
+"X02-velta": [
+"obj-rotate-cw",
+""
+],
+"X02-vikunotkun": [
+"obj-notebook-pen",
+""
+],
+"X02-villijurtir": [
+"obj-leaf",
+""
+],
+"X02-vokvun": [
+"obj-droplets",
+""
+],
+"X03-alteppi": [
+"obj-blanket",
+""
+],
+"X03-byggingarplast": [
+"obj-square",
+""
+],
+"X03-dyna": [
+"obj-bed-single",
+""
+],
+"X03-eittrymi": [
+"obj-warm-house",
+""
+],
+"X03-eldividur": [
+"obj-tree-pine",
+""
+],
+"X03-fataefni": [
+"obj-layers",
+""
+],
+"X03-flugnanet": [
+"obj-grid2-x2",
+""
+],
+"X03-frostvorn": [
+"obj-snowflake",
+""
+],
+"X03-garn": [
+"obj-spool",
+""
+],
+"X03-gasfordi": [
+"obj-fuel",
+""
+],
+"X03-gasofn": [
+"sub-03-hiti",
+""
+],
+"X03-gluggaplotur": [
+"obj-panels-top-left",
+""
+],
+"X03-gonguskor": [
+"obj-boot",
+""
+],
+"X03-heittvatn": [
+"obj-kettle",
+""
+],
+"X03-hitaferill": [
+"obj-thermometer",
+""
+],
+"X03-hitaflaska": [
+"obj-droplet",
+""
+],
+"X03-hitakerfi": [
+"obj-warm-house",
+""
+],
+"X03-hlerar": [
+"obj-panels-top-left",
+""
+],
+"X03-hlifdargleraugu": [
+"obj-glasses",
+""
+],
+"X03-hofudfot": [
+"obj-beanie",
+""
+],
+"X03-hringrasardaela": [
+"obj-water-pump",
+""
+],
+"X03-innitjald": [
+"obj-tent",
+""
+],
+"X03-innlenteldsneyti": [
+"obj-tree-pine",
+""
+],
+"X03-jardhiti": [
+"obj-waves",
+""
+],
+"X03-kamina": [
+"sub-03-hiti",
+""
+],
+"X03-kuldaskor": [
+"obj-boot",
+""
+],
+"X03-mannbroddar": [
+"obj-boot",
+""
+],
+"X03-millilag": [
+"sub-03-fot",
+""
+],
+"X03-naerfot": [
+"sub-03-fot",
+""
+],
+"X03-neydarskyli": [
+"sub-03-skjol",
+""
+],
+"X03-prjon": [
+"sub-03-ull",
+""
+],
+"X03-rakavorn": [
+"obj-wind",
+""
+],
+"X03-saumadot": [
+"sub-03-ull",
+""
+],
+"X03-saumavel": [
+"obj-cog",
+""
+],
+"X03-skel": [
+"obj-cloud-rain",
+""
+],
+"X03-skinnaverkun": [
+"obj-layers",
+""
+],
+"X03-skovidgerdir": [
+"obj-boot",
+""
+],
+"X03-snjomokstur": [
+"obj-shovel",
+""
+],
+"X03-snjoskyli": [
+"obj-mountain-snow",
+""
+],
+"X03-sotun": [
+"obj-brush",
+""
+],
+"X03-steinoliuofn": [
+"sub-03-hiti",
+""
+],
+"X03-stigvel": [
+"obj-boot",
+""
+],
+"X03-svefnpoki": [
+"sub-03-svefn",
+"sleeping-bag"
+],
+"X03-thakvidgerdir": [
+"sub-03-hus",
+""
+],
+"X03-thettilistar": [
+"obj-cable",
+""
+],
+"X03-tjald": [
+"sub-03-skjol",
+""
+],
+"X03-tjaldhitun": [
+"sub-03-skjol",
+""
+],
+"X03-ullarnaerfot": [
+"sub-03-fot",
+""
+],
+"X03-ullarsokkar": [
+"obj-footprints",
+""
+],
+"X03-ullarteppi": [
+"obj-blanket",
+"blanket"
+],
+"X03-ullarvinnsla": [
+"obj-scissors",
+""
+],
+"X03-ulpa": [
+"obj-snowflake",
+""
+],
+"X03-uppkveikja": [
+"obj-flame",
+""
+],
+"X03-varahitunarprof": [
+"obj-warm-house",
+""
+],
+"X03-vettlingar": [
+"obj-mittens",
+""
+],
+"X03-vidarskyli": [
+"obj-warehouse",
+""
+],
+"X03-vinnugalli": [
+"sub-03-fot",
+""
+],
+"X03-yfirbreidslur": [
+"obj-square-dashed",
+""
+],
+"X04-1-01": [
+"obj-candle",
+"candle"
+],
+"X04-aflstod": [
+"obj-battery-charging",
+""
+],
+"X04-alagslisti": [
+"sub-04-alag",
+""
+],
+"X04-bilhledsla": [
+"obj-usb",
+""
+],
+"X04-daelur": [
+"obj-water-pump",
+""
+],
+"X04-einnota": [
+"obj-battery",
+""
+],
+"X04-eldsneyti": [
+"obj-fuel",
+""
+],
+"X04-endurskin": [
+"obj-sun",
+""
+],
+"X04-faerni12v": [
+"obj-graduation-cap",
+""
+],
+"X04-frystir": [
+"obj-refrigerator",
+""
+],
+"X04-gasrafstod": [
+"sub-04-rafst",
+""
+],
+"X04-handafl": [
+"obj-rotate-cw",
+""
+],
+"X04-hladanlegar": [
+"sub-04-rafhl",
+""
+],
+"X04-hledslustyring": [
+"obj-sliders-horizontal",
+""
+],
+"X04-hledslutaeki": [
+"sub-04-rafhl",
+""
+],
+"X04-hljodogljos": [
+"obj-volume2",
+""
+],
+"X04-hnapparafhlodur": [
+"obj-circle",
+""
+],
+"X04-hofudljos": [
+"obj-head-lamp",
+"headlamp"
+],
+"X04-inverter": [
+"obj-waves",
+""
+],
+"X04-jafnstraumstaeki": [
+"obj-usb",
+""
+],
+"X04-kaelibox": [
+"obj-refrigerator",
+""
+],
+"X04-kaplar": [
+"obj-cable",
+""
+],
+"X04-kertabirgdir": [
+"obj-candle",
+"candle"
+],
+"X04-keyrsluaaetlun": [
+"obj-calendar-clock",
+""
+],
+"X04-laekningataeki": [
+"obj-stethoscope",
+""
+],
+"X04-ljosstautar": [
+"obj-lightbulb",
+""
+],
+"X04-lodbolti": [
+"obj-wrench",
+""
+],
+"X04-luktir": [
+"obj-lantern",
+"power"
+],
+"X04-maelar": [
+"obj-gauge",
+""
+],
+"X04-malmkassi": [
+"obj-archive",
+""
+],
+"X04-oliulampi": [
+"obj-lantern",
+""
+],
+"X04-orvirkjun": [
+"obj-waves",
+""
+],
+"X04-rafgeymar": [
+"obj-battery-full",
+""
+],
+"X04-skiptirofi": [
+"obj-plug-zap",
+""
+],
+"X04-snurur": [
+"obj-cable",
+""
+],
+"X04-solarkerfi": [
+"sub-04-fram",
+"solar"
+],
+"X04-solarljos": [
+"obj-solar-panel",
+""
+],
+"X04-solarsella": [
+"obj-solar-panel",
+"solar"
+],
+"X04-teikningar": [
+"obj-book-open",
+""
+],
+"X04-utikaplar": [
+"obj-cable",
+""
+],
+"X04-varahlutir": [
+"obj-plug",
+""
+],
+"X04-vasaljos": [
+"sub-04-ljos",
+"flashlight"
+],
+"X04-vindrafstod": [
+"obj-wind",
+""
+],
+"X05-adrenalin": [
+"obj-syringe",
+""
+],
+"X05-afthreying": [
+"obj-blocks",
+""
+],
+"X05-andlat": [
+"obj-file-text",
+""
+],
+"X05-augndropar": [
+"obj-eye",
+""
+],
+"X05-barnalyf": [
+"obj-thermometer",
+""
+],
+"X05-blaedingaaefing": [
+"obj-bandage",
+""
+],
+"X05-blastursmaski": [
+"obj-wind",
+""
+],
+"X05-blodstodvandi": [
+"sub-05-sar",
+""
+],
+"X05-blodsykur": [
+"obj-droplet",
+""
+],
+"X05-blodthrystingur": [
+"obj-gauge",
+""
+],
+"X05-bolusetningar": [
+"obj-syringe",
+""
+],
+"X05-brjostholsplastur": [
+"sub-05-sar",
+""
+],
+"X05-brunaumbudir": [
+"sub-05-sar",
+""
+],
+"X05-dagskipulag": [
+"obj-calendar-days",
+""
+],
+"X05-einangrun": [
+"obj-door-closed",
+""
+],
+"X05-faeding": [
+"sub-05-kven",
+""
+],
+"X05-fagfolk": [
+"obj-stethoscope",
+""
+],
+"X05-fravorf": [
+"obj-clipboard-list",
+""
+],
+"X05-fylgisedlar": [
+"obj-book-open",
+""
+],
+"X05-geislava": [
+"obj-file-text",
+""
+],
+"X05-getnadarvarnir": [
+"obj-pill",
+""
+],
+"X05-grimur": [
+"sub-05-smit",
+""
+],
+"X05-handbaekur": [
+"sub-05-thekk",
+""
+],
+"X05-hanskar": [
+"obj-hand",
+""
+],
+"X05-heilsublad": [
+"obj-file-heart",
+""
+],
+"X05-heyrnartaeki": [
+"obj-battery",
+""
+],
+"X05-hjartastudtaeki": [
+"obj-heart-pulse",
+""
+],
+"X05-hlifar": [
+"obj-glasses",
+""
+],
+"X05-hlustpipa": [
+"sub-05-taeki",
+""
+],
+"X05-hudkrem": [
+"obj-soap-dispenser-droplet",
+""
+],
+"X05-hvild": [
+"obj-bed-single",
+""
+],
+"X05-kaelipokar": [
+"obj-thermometer",
+""
+],
+"X05-kveflyf": [
+"sub-05-lyf",
+""
+],
+"X05-laekningajurtir": [
+"obj-leaf",
+""
+],
+"X05-lus": [
+"sub-05-lyf",
+""
+],
+"X05-lyfjageymsla": [
+"obj-archive",
+""
+],
+"X05-lyfjakaelimaelir": [
+"obj-thermometer",
+""
+],
+"X05-magalyf": [
+"sub-05-lyf",
+""
+],
+"X05-magapest": [
+"obj-clipboard-list",
+""
+],
+"X05-meltingarlyf": [
+"sub-05-lyf",
+""
+],
+"X05-mettunarmaelir": [
+"obj-heart-pulse",
+""
+],
+"X05-neydarlyf": [
+"obj-file-text",
+""
+],
+"X05-ofkaeling": [
+"obj-snowflake",
+""
+],
+"X05-ofnaemislyf": [
+"sub-05-lyf",
+""
+],
+"X05-ors": [
+"obj-droplets",
+""
+],
+"X05-plastrar": [
+"sub-05-sar",
+""
+],
+"X05-prof": [
+"obj-test-tube",
+""
+],
+"X05-salraenhjalp": [
+"obj-heart-handshake",
+""
+],
+"X05-saralokun": [
+"sub-05-sar",
+""
+],
+"X05-saraskol": [
+"obj-syringe",
+""
+],
+"X05-sarastrimlar": [
+"sub-05-sar",
+""
+],
+"X05-sjukraborur": [
+"obj-bed-single",
+""
+],
+"X05-sjukraskaeri": [
+"obj-scissors",
+""
+],
+"X05-sjukratoskur": [
+"obj-medcase",
+"health"
+],
+"X05-snarvondull": [
+"obj-medcase",
+""
+],
+"X05-sotthreinsandi": [
+"obj-droplets",
+""
+],
+"X05-spelkur": [
+"sub-05-sar",
+""
+],
+"X05-sprautur": [
+"obj-syringe",
+""
+],
+"X05-tannhirda": [
+"obj-brush",
+""
+],
+"X05-tannneyd": [
+"obj-medcase",
+""
+],
+"X05-tannvidgerdir": [
+"obj-calendar-check",
+""
+],
+"X05-thrystiumbudir": [
+"sub-05-sar",
+""
+],
+"X05-tidavorur": [
+"obj-package",
+""
+],
+"X05-varagleraugu": [
+"sub-05-tann",
+""
+],
+"X05-verkjalyf": [
+"sub-05-lyf",
+""
+],
+"X05-vettvangshjalp": [
+"obj-compass",
+""
+],
+"X05-yfirbord": [
+"obj-spray-can",
+""
+],
+"X06-bad": [
+"obj-bath",
+""
+],
+"X06-blautthurrkur": [
+"obj-layers",
+""
+],
+"X06-brennsla": [
+"obj-trash2",
+""
+],
+"X06-edik": [
+"obj-flask-conical",
+""
+],
+"X06-flokkun": [
+"obj-recycle",
+""
+],
+"X06-flugnavarnir": [
+"obj-grid2-x2",
+""
+],
+"X06-fotusalerni": [
+"sub-06-sal",
+""
+],
+"X06-gildrur": [
+"obj-shield",
+""
+],
+"X06-gravatn": [
+"obj-droplets",
+""
+],
+"X06-handklaedi": [
+"obj-blanket",
+""
+],
+"X06-handspritt": [
+"sub-06-hend",
+""
+],
+"X06-handthvottastod": [
+"obj-droplets",
+""
+],
+"X06-handvinda": [
+"obj-rotate-cw",
+""
+],
+"X06-hrae": [
+"sub-06-urg",
+""
+],
+"X06-kamar": [
+"obj-house",
+""
+],
+"X06-klor": [
+"obj-flask-conical",
+""
+],
+"X06-losunarstadur": [
+"obj-map-pin",
+""
+],
+"X06-margnotaklutar": [
+"obj-layers",
+""
+],
+"X06-moltusalerni": [
+"obj-recycle",
+""
+],
+"X06-naeturgagn": [
+"obj-baby",
+""
+],
+"X06-nidurfoll": [
+"obj-circle-dot",
+""
+],
+"X06-oskulutur": [
+"obj-flask-conical",
+""
+],
+"X06-rakstur": [
+"obj-scissors",
+""
+],
+"X06-rotthro": [
+"obj-recycle",
+""
+],
+"X06-ruslapokar": [
+"sub-06-urg",
+""
+],
+"X06-salernispappir": [
+"obj-scroll",
+""
+],
+"X06-salernispokar": [
+"obj-shopping-bag",
+""
+],
+"X06-sapa": [
+"obj-soap-bar",
+"hygiene"
+],
+"X06-sapugerd": [
+"obj-soap-bar",
+""
+],
+"X06-sjampo": [
+"sub-06-hend",
+""
+],
+"X06-skarpilat": [
+"obj-box",
+""
+],
+"X06-solarvorn": [
+"obj-sun",
+""
+],
+"X06-spilliefni": [
+"obj-triangle-alert",
+""
+],
+"X06-thekjuefni": [
+"obj-layers",
+""
+],
+"X06-thrifasett": [
+"obj-hand",
+""
+],
+"X06-thvottabali": [
+"sub-06-thv",
+""
+],
+"X06-thvottaefni": [
+"obj-washing-machine",
+""
+],
+"X06-thvottasnurur": [
+"obj-shirt",
+""
+],
+"X06-uppthvottalogur": [
+"obj-soap-bar",
+""
+],
+"X06-uppvask": [
+"obj-droplets",
+""
+],
+"X06-urgangsilat": [
+"sub-06-urg",
+""
+],
+"X06-vitissodi": [
+"obj-shield-plus",
+""
+],
+"X07-amatorleyfi": [
+"obj-file-check",
+""
+],
+"X07-attaviti": [
+"obj-compass",
+"compass"
+],
+"X07-atvikadagbok": [
+"obj-notebook-pen",
+""
+],
+"X07-batastod": [
+"obj-sailboat",
+""
+],
+"X07-bilastod": [
+"sub-07-talst",
+""
+],
+"X07-draegniprof": [
+"obj-antenna",
+""
+],
+"X07-fartolva": [
+"obj-laptop",
+""
+],
+"X07-flokkabaekur": [
+"obj-book-open",
+""
+],
+"X07-gagnaadgangur": [
+"obj-file-lock",
+""
+],
+"X07-gagnasafn": [
+"obj-database",
+""
+],
+"X07-gervihnottur": [
+"obj-satellite",
+""
+],
+"X07-hfstod": [
+"obj-radio",
+""
+],
+"X07-husateikningar": [
+"obj-book-open",
+""
+],
+"X07-husmerki": [
+"obj-flag",
+""
+],
+"X07-klukkur": [
+"obj-clock",
+""
+],
+"X07-kort": [
+"obj-map",
+""
+],
+"X07-loftnet": [
+"obj-antenna",
+""
+],
+"X07-lora": [
+"obj-messages-square",
+""
+],
+"X07-merkjataeki": [
+"obj-flag",
+""
+],
+"X07-minnisbaekur": [
+"sub-07-papp",
+""
+],
+"X07-minnislyklar": [
+"obj-usb",
+""
+],
+"X07-neydarutgafa": [
+"obj-file-down",
+""
+],
+"X07-pmr": [
+"obj-device-radio",
+"handheld"
+],
+"X07-prentun": [
+"obj-printer",
+""
+],
+"X07-rasaplan": [
+"obj-list-ordered",
+""
+],
+"X07-rotun": [
+"obj-compass",
+""
+],
+"X07-sambandsskra": [
+"obj-notebook-pen",
+""
+],
+"X07-sannprofun": [
+"obj-badge-check",
+""
+],
+"X07-sendibodi": [
+"obj-footprints",
+""
+],
+"X07-sendingablad": [
+"obj-file-check",
+""
+],
+"X07-simakort": [
+"obj-map",
+""
+],
+"X07-stadarnet": [
+"obj-network",
+""
+],
+"X07-stuttbylgja": [
+"sub-07-mott",
+""
+],
+"X07-talstodvahledsla": [
+"obj-battery-charging",
+""
+],
+"X07-tidnitafla": [
+"obj-file-text",
+""
+],
+"X07-tilkynningatafla": [
+"obj-clipboard-list",
+""
+],
+"X07-vedurathugun": [
+"obj-cloud-sun",
+""
+],
+"X07-vedurtaeki": [
+"obj-gauge",
+""
+],
+"X07-verkhaettir": [
+"obj-library-big",
+""
+],
+"X07-vhfstod": [
+"sub-07-lang",
+""
+],
+"X07-vidvaranir": [
+"obj-smartphone",
+""
+],
+"X08-adblue": [
+"obj-droplet",
+""
+],
+"X08-afangastadir": [
+"obj-map-pin",
+""
+],
+"X08-aukalyklar": [
+"obj-key-round",
+""
+],
+"X08-bakpoki": [
+"sub-08-toskur",
+"backpack"
+],
+"X08-barnataska": [
+"sub-08-toskur",
+""
+],
+"X08-batur": [
+"obj-sailboat",
+""
+],
+"X08-bilneydarbunadur": [
+"obj-medcase",
+""
+],
+"X08-bilskofla": [
+"obj-shovel",
+""
+],
+"X08-bilthjonusta": [
+"obj-wagon",
+""
+],
+"X08-bilvarahlutir": [
+"obj-cog",
+""
+],
+"X08-bilverkfaeri": [
+"obj-tool-chest",
+""
+],
+"X08-brusar": [
+"sub-08-eldsn",
+""
+],
+"X08-burdargeta": [
+"obj-scale",
+""
+],
+"X08-dekkjavidgerd": [
+"obj-circle-dot",
+""
+],
+"X08-drattartog": [
+"obj-link",
+""
+],
+"X08-eldsneytisthurrd": [
+"obj-route",
+""
+],
+"X08-eldsneytisvelta": [
+"obj-rotate-cw",
+""
+],
+"X08-farmforgangur": [
+"obj-list-ordered",
+""
+],
+"X08-farmmidar": [
+"obj-package",
+""
+],
+"X08-farmvog": [
+"obj-scale",
+""
+],
+"X08-ferdafordi": [
+"sub-08-eldsn",
+""
+],
+"X08-floskuhalsar": [
+"obj-triangle-alert",
+""
+],
+"X08-fyrirfram": [
+"obj-warehouse",
+""
+],
+"X08-gonguhradi": [
+"obj-footprints",
+""
+],
+"X08-gonguskidi": [
+"obj-footprints",
+""
+],
+"X08-handdaela": [
+"obj-water-pump",
+""
+],
+"X08-handvagn": [
+"obj-hand-truck",
+""
+],
+"X08-hestar": [
+"obj-footprints",
+""
+],
+"X08-hjolavidgerdir": [
+"obj-wrench",
+""
+],
+"X08-innihaldslisti": [
+"obj-clipboard-list",
+""
+],
+"X08-kassar": [
+"obj-boxes",
+""
+],
+"X08-kveikjur": [
+"obj-door-open",
+""
+],
+"X08-rafbill": [
+"obj-plug-zap",
+""
+],
+"X08-reidhjol": [
+"sub-08-annad",
+""
+],
+"X08-rymingaraaetlun": [
+"obj-map",
+""
+],
+"X08-snjoflodabunadur": [
+"obj-radio",
+""
+],
+"X08-spil": [
+"obj-cog",
+""
+],
+"X08-startbanki": [
+"obj-cable",
+""
+],
+"X08-tengivagn": [
+"sub-08-farm",
+""
+],
+"X08-thrjarleidir": [
+"sub-08-leid",
+""
+],
+"X08-torfaerukerra": [
+"obj-hand-truck",
+""
+],
+"X08-urhleyping": [
+"obj-gauge",
+""
+],
+"X08-varadekk": [
+"obj-circle-dot",
+""
+],
+"X08-vatnsheldirpokar": [
+"obj-shopping-bag",
+""
+],
+"X08-vedurmork": [
+"obj-cloud-snow",
+""
+],
+"X08-veghaed": [
+"obj-wagon",
+""
+],
+"X08-velsledi": [
+"obj-truck",
+""
+],
+"X08-vetrardekk": [
+"sub-08-vetur",
+""
+],
+"X08-vidgerdarbok": [
+"obj-book-open",
+""
+],
+"X08-vokvar": [
+"obj-oil-bottle",
+""
+],
+"X09-afhending": [
+"obj-hand-heart",
+""
+],
+"X09-aldradir": [
+"sub-09-umonn",
+""
+],
+"X09-arvatn": [
+"obj-waves",
+""
+],
+"X09-barnabjorgunarvesti": [
+"obj-life-buoy",
+""
+],
+"X09-barnakerra": [
+"obj-hand-truck",
+""
+],
+"X09-barnamatur": [
+"obj-soup",
+""
+],
+"X09-barnamyndir": [
+"obj-image",
+""
+],
+"X09-barnaskor": [
+"obj-boot",
+""
+],
+"X09-barnasvefnpoki": [
+"obj-sleeping-bag",
+""
+],
+"X09-barnatannhirda": [
+"obj-brush",
+""
+],
+"X09-barnathurrkur": [
+"obj-layers",
+""
+],
+"X09-barnaverk": [
+"obj-music",
+""
+],
+"X09-bleyjufata": [
+"obj-trash2",
+""
+],
+"X09-bossakrem": [
+"obj-soap-dispenser-droplet",
+""
+],
+"X09-drykkjarilat": [
+"obj-cup-soda",
+""
+],
+"X09-dvitamindropar": [
+"obj-pipette",
+""
+],
+"X09-einnotableyjur": [
+"sub-09-bleyj",
+""
+],
+"X09-endurskinsvesti": [
+"sub-09-fot",
+""
+],
+"X09-haettumerki": [
+"obj-stethoscope",
+""
+],
+"X09-hjalpartaeki": [
+"obj-accessibility",
+""
+],
+"X09-hreyfihamladir": [
+"obj-accessibility",
+""
+],
+"X09-koppur": [
+"obj-toilet",
+""
+],
+"X09-leikaefing": [
+"obj-blocks",
+""
+],
+"X09-leikfong": [
+"sub-09-leikur",
+""
+],
+"X09-lykilord": [
+"obj-key-round",
+""
+],
+"X09-naestustaerdir": [
+"sub-09-fot",
+""
+],
+"X09-nafnmidi": [
+"obj-contact-round",
+""
+],
+"X09-namsefni": [
+"obj-book-open",
+""
+],
+"X09-nyrstadur": [
+"obj-home-shield",
+""
+],
+"X09-ofnhlif": [
+"obj-fence",
+""
+],
+"X09-pelar": [
+"sub-09-matur",
+"baby-bottle"
+],
+"X09-skammtasprautur": [
+"sub-09-heilsa",
+""
+],
+"X09-taubleyjur": [
+"sub-09-bleyj",
+"diaper"
+],
+"X09-tonlist": [
+"obj-music",
+""
+],
+"X09-ungbarnablanda": [
+"sub-09-matur",
+""
+],
+"X09-ungbarnavernd": [
+"obj-syringe",
+""
+],
+"X09-utileikfong": [
+"obj-circle",
+""
+],
+"X10-aukaskoft": [
+"obj-hammer",
+""
+],
+"X10-axir": [
+"obj-axe",
+""
+],
+"X10-benslabond": [
+"obj-cable",
+""
+],
+"X10-blikkklippur": [
+"obj-scissors",
+""
+],
+"X10-boltar": [
+"sub-10-efni",
+""
+],
+"X10-bryni": [
+"sub-10-bryn",
+""
+],
+"X10-brynsla": [
+"sub-10-bryn",
+""
+],
+"X10-dekkjaefni": [
+"obj-circle-dot",
+""
+],
+"X10-eldsmidi": [
+"sub-10-malm",
+""
+],
+"X10-fallvorn": [
+"obj-link",
+""
+],
+"X10-ferdaverkfaeri": [
+"obj-tool-chest",
+"tools"
+],
+"X10-gasbrennari": [
+"obj-flame",
+""
+],
+"X10-girdingatol": [
+"obj-fence",
+""
+],
+"X10-gler": [
+"obj-panels-top-left",
+""
+],
+"X10-hamrar": [
+"sub-10-hand",
+""
+],
+"X10-handbor": [
+"obj-drill",
+""
+],
+"X10-heftibyssa": [
+"obj-wrench",
+""
+],
+"X10-heyrnarhlifar": [
+"obj-headphones",
+""
+],
+"X10-hitakerfishlutir": [
+"obj-cog",
+""
+],
+"X10-hjalmur": [
+"sub-10-hlif",
+""
+],
+"X10-hjolborur": [
+"obj-hand-truck",
+""
+],
+"X10-hnehlifar": [
+"obj-shield",
+""
+],
+"X10-hnifar": [
+"obj-scissors",
+""
+],
+"X10-kedjusog": [
+"sub-10-tre",
+""
+],
+"X10-kubein": [
+"sub-10-hand",
+""
+],
+"X10-lagnaefni": [
+"sub-10-lagnir",
+""
+],
+"X10-ledur": [
+"obj-layers",
+""
+],
+"X10-lim": [
+"obj-pipette",
+""
+],
+"X10-limband": [
+"obj-circle",
+""
+],
+"X10-lyftibunadur": [
+"sub-10-vel",
+""
+],
+"X10-lyklar": [
+"obj-wrench",
+""
+],
+"X10-maeliblad": [
+"obj-clipboard-list",
+""
+],
+"X10-maelitaeki": [
+"obj-ruler",
+""
+],
+"X10-malmlager": [
+"sub-10-malm",
+""
+],
+"X10-malning": [
+"obj-paintbrush",
+""
+],
+"X10-naglar": [
+"obj-hammer",
+""
+],
+"X10-oryggi": [
+"obj-plug",
+""
+],
+"X10-oryggisgleraugu": [
+"obj-glasses",
+""
+],
+"X10-oryggisskor": [
+"obj-boot",
+""
+],
+"X10-perur": [
+"obj-lightbulb",
+""
+],
+"X10-rafborvel": [
+"obj-drill",
+""
+],
+"X10-rafefni": [
+"obj-cable",
+""
+],
+"X10-rafgeymahledsla": [
+"obj-battery-charging",
+""
+],
+"X10-rafsuda": [
+"obj-zap",
+""
+],
+"X10-raftangir": [
+"obj-wrench",
+""
+],
+"X10-reipi": [
+"obj-spool",
+""
+],
+"X10-rortangir": [
+"obj-wrench",
+""
+],
+"X10-rorvidgerdir": [
+"obj-wrench",
+""
+],
+"X10-rydvorn": [
+"obj-tool-chest",
+""
+],
+"X10-sagarhlifar": [
+"obj-hard-hat",
+""
+],
+"X10-sagir": [
+"obj-handsaw",
+""
+],
+"X10-sexkantar": [
+"obj-wrench",
+""
+],
+"X10-skoflur": [
+"sub-10-jard",
+""
+],
+"X10-skrufjarn": [
+"obj-screwdriver",
+""
+],
+"X10-skrufur": [
+"obj-wrench",
+""
+],
+"X10-slipirokkur": [
+"obj-disc",
+""
+],
+"X10-slongur": [
+"obj-cable",
+""
+],
+"X10-smavelar": [
+"obj-wrench",
+""
+],
+"X10-smurefni": [
+"obj-oil-bottle",
+""
+],
+"X10-snittasett": [
+"obj-drill",
+""
+],
+"X10-sogunarbukki": [
+"sub-10-tre",
+""
+],
+"X10-sporjarn": [
+"sub-10-hand",
+""
+],
+"X10-steypa": [
+"obj-brick-wall",
+""
+],
+"X10-stigi": [
+"obj-step-ladder",
+""
+],
+"X10-strekkibond": [
+"obj-link",
+""
+],
+"X10-tangir": [
+"obj-pliers",
+""
+],
+"X10-thettingar": [
+"obj-circle",
+""
+],
+"X10-thjalir": [
+"obj-wrench",
+""
+],
+"X10-thvingur": [
+"obj-wrench",
+""
+],
+"X10-timbur": [
+"obj-layers",
+""
+],
+"X10-torfoggrjot": [
+"obj-brick-wall",
+""
+],
+"X10-tresmidi": [
+"obj-hammer",
+""
+],
+"X10-varahlutaskra": [
+"obj-notebook-pen",
+""
+],
+"X10-vatnsdaela": [
+"obj-water-pump",
+""
+],
+"X10-verkfaeraskra": [
+"obj-clipboard-list",
+""
+],
+"X10-verkstaedi": [
+"obj-hammer",
+""
+],
+"X10-vinnuhanskar": [
+"obj-mittens",
+""
+],
+"X10-vir": [
+"obj-spool",
+""
+],
+"X10-virnet": [
+"obj-grid2-x2",
+""
+],
+"X11-aldreieinn": [
+"obj-users-round",
+""
+],
+"X11-eiturefni": [
+"obj-lock-keyhole",
+""
+],
+"X11-eldgos": [
+"obj-mountain",
+""
+],
+"X11-flod": [
+"obj-waves",
+""
+],
+"X11-flottastigi": [
+"obj-step-ladder",
+""
+],
+"X11-gaskutar": [
+"obj-fuel",
+""
+],
+"X11-gasskynjari": [
+"sub-11-gas",
+""
+],
+"X11-grodureldar": [
+"obj-tree-pine",
+""
+],
+"X11-haettumat": [
+"obj-clipboard-list",
+""
+],
+"X11-isoryggi": [
+"obj-snowflake",
+""
+],
+"X11-jardskjalfti": [
+"obj-activity",
+""
+],
+"X11-lekaprof": [
+"obj-gauge",
+""
+],
+"X11-loftun": [
+"obj-wind",
+""
+],
+"X11-opinneldur": [
+"obj-flame",
+""
+],
+"X11-oskufata": [
+"obj-trash2",
+""
+],
+"X11-ovedur": [
+"obj-cloud-lightning",
+""
+],
+"X11-rafmagnsbruni": [
+"obj-plug-zap",
+""
+],
+"X11-skridur": [
+"sub-11-natt",
+""
+],
+"X11-skynjararafhlodur": [
+"obj-battery",
+""
+],
+"X11-slokkvitaeki": [
+"obj-extinguisher-kit",
+"fire"
+],
+"X11-slokkvivatn": [
+"obj-droplets",
+""
+],
+"X11-utilysing": [
+"obj-lantern",
+""
+],
+"X11-vatnsbjorgun": [
+"obj-life-buoy",
+""
+],
+"X12-dvolab": [
+"obj-file-signature",
+""
+],
+"X12-edalmalmar": [
+"sub-12-verdm",
+""
+],
+"X12-eignamyndir": [
+"obj-camera",
+""
+],
+"X12-erfdamal": [
+"obj-scroll-text",
+""
+],
+"X12-faernisala": [
+"obj-graduation-cap",
+""
+],
+"X12-gjaldeyrir": [
+"obj-coins",
+""
+],
+"X12-hirsla": [
+"obj-archive",
+""
+],
+"X12-kvittanahefti": [
+"obj-receipt",
+""
+],
+"X12-landsnot": [
+"obj-key-round",
+""
+],
+"X12-lyklaskra": [
+"obj-key-round",
+""
+],
+"X12-pappirsleid": [
+"obj-fingerprint",
+""
+],
+"X12-skilriki": [
+"obj-contact-round",
+""
+],
+"X12-skiptilager": [
+"obj-arrow-left-right",
+""
+],
+"X12-skiptireglur": [
+"obj-scroll-text",
+""
+],
+"X12-skuldbindingar": [
+"obj-receipt",
+""
+],
+"X12-smasedlar": [
+"obj-banknote",
+""
+],
+"X12-tryggingar": [
+"obj-shield-check",
+""
+],
+"X12-tvokort": [
+"obj-credit-card",
+""
+],
+"X12-umbod": [
+"obj-file-signature",
+""
+],
+"X13-adkomufolk": [
+"obj-refuge",
+""
+],
+"X13-adstodarstefna": [
+"obj-hand-heart",
+""
+],
+"X13-aefingahelgi": [
+"obj-calendar-days",
+""
+],
+"X13-agreiningur": [
+"obj-handshake",
+""
+],
+"X13-akvardanir": [
+"obj-messages-square",
+""
+],
+"X13-baendur": [
+"obj-tractor",
+""
+],
+"X13-birgdavordur": [
+"obj-warehouse",
+""
+],
+"X13-eignarhald": [
+"obj-key-round",
+""
+],
+"X13-faernibanki": [
+"obj-graduation-cap",
+""
+],
+"X13-faernigot": [
+"obj-circle-help",
+""
+],
+"X13-framlagsblad": [
+"obj-handshake",
+""
+],
+"X13-heilsugaesla": [
+"obj-stethoscope",
+""
+],
+"X13-inntaka": [
+"obj-user-plus",
+""
+],
+"X13-laerdomur": [
+"obj-notebook-pen",
+""
+],
+"X13-magnkaup": [
+"obj-shopping-basket",
+""
+],
+"X13-nagrannar": [
+"obj-map-pin",
+""
+],
+"X13-opinaefing": [
+"obj-users-round",
+""
+],
+"X13-regla": [
+"obj-shield-check",
+""
+],
+"X13-sameldhus": [
+"obj-cooking-pot",
+""
+],
+"X13-samtaeki": [
+"obj-tool-chest",
+""
+],
+"X13-skilgreining": [
+"sub-13-hop",
+""
+],
+"X13-skiptistadur": [
+"obj-map-pin",
+""
+],
+"X13-skoli": [
+"obj-graduation-cap",
+""
+],
+"X13-skommtun": [
+"obj-scale",
+""
+],
+"X13-smidja": [
+"obj-hammer",
+""
+],
+"X13-stodufundur": [
+"obj-messages-square",
+""
+],
+"X13-thagmaelska": [
+"obj-lock-keyhole",
+""
+],
+"X13-undaneldisskipti": [
+"obj-bean",
+""
+],
+"X13-uthald": [
+"obj-clock",
+""
+],
+"X13-uttektir": [
+"obj-package-minus",
+""
+],
+"X13-vaktatafla": [
+"obj-calendar-clock",
+""
+],
+"X13-verdvidmid": [
+"obj-scale",
+""
+],
+"X13-vidbragdsadilar": [
+"obj-building2",
+""
+],
+"X14-adrattur": [
+"sub-14-net",
+""
+],
+"X14-aflakassi": [
+"obj-refrigerator",
+""
+],
+"X14-aflaskra": [
+"obj-notebook-pen",
+""
+],
+"X14-bannadaradferdir": [
+"sub-14-leyfi",
+""
+],
+"X14-batabunadur": [
+"obj-anchor",
+""
+],
+"X14-batur": [
+"sub-14-sjor",
+""
+],
+"X14-beita": [
+"obj-fish-symbol",
+""
+],
+"X14-bjargsig": [
+"obj-mountain",
+""
+],
+"X14-bjorgunarvesti": [
+"obj-life-buoy",
+""
+],
+"X14-blodgun": [
+"obj-snowflake",
+""
+],
+"X14-bradarburdur": [
+"obj-hand-truck",
+""
+],
+"X14-byssuskapur": [
+"sub-14-skot",
+""
+],
+"X14-byssutaska": [
+"obj-backpack",
+""
+],
+"X14-dorg": [
+"obj-snowflake",
+""
+],
+"X14-dunn": [
+"obj-feather",
+""
+],
+"X14-eggjataka": [
+"obj-egg",
+""
+],
+"X14-fiskigildrur": [
+"obj-box",
+""
+],
+"X14-fjorunytjar": [
+"obj-waves",
+""
+],
+"X14-flaning": [
+"obj-book-open",
+""
+],
+"X14-flokunarhnifar": [
+"sub-14-verkun",
+""
+],
+"X14-flugugerd": [
+"obj-needle-thread",
+""
+],
+"X14-fuglagreining": [
+"obj-bird",
+""
+],
+"X14-fullnyting": [
+"sub-14-verkun",
+""
+],
+"X14-goggur": [
+"obj-tool-chest",
+""
+],
+"X14-hafur": [
+"obj-grid2-x2",
+""
+],
+"X14-haglabyssa": [
+"sub-14-skot",
+""
+],
+"X14-haglaskot": [
+"sub-14-skot",
+""
+],
+"X14-hengiadstada": [
+"obj-snowflake",
+""
+],
+"X14-hnutar": [
+"obj-link",
+""
+],
+"X14-hreindyr": [
+"sub-14-skot",
+""
+],
+"X14-hreinsisett": [
+"sub-14-skot",
+""
+],
+"X14-kjotahold": [
+"obj-tool-chest",
+""
+],
+"X14-kraeklingur": [
+"obj-shell",
+""
+],
+"X14-landeigendaleyfi": [
+"sub-14-leyfi",
+""
+],
+"X14-lina": [
+"obj-spool",
+""
+],
+"X14-linur": [
+"obj-spool",
+""
+],
+"X14-lundahafur": [
+"obj-bird",
+""
+],
+"X14-minkagildrur": [
+"sub-14-skot",
+""
+],
+"X14-motorvarahlutir": [
+"obj-cog",
+""
+],
+"X14-netabunadur": [
+"obj-anchor",
+""
+],
+"X14-netavidgerdir": [
+"obj-needle-thread",
+""
+],
+"X14-onglar": [
+"obj-fishing-hook",
+""
+],
+"X14-refur": [
+"sub-14-skot",
+""
+],
+"X14-riffill22": [
+"sub-14-skot",
+""
+],
+"X14-riffilskot": [
+"sub-14-skot",
+""
+],
+"X14-selrettur": [
+"obj-file-text",
+""
+],
+"X14-silunganet": [
+"sub-14-net",
+""
+],
+"X14-sjalfbaerni": [
+"obj-leaf",
+""
+],
+"X14-sjolag": [
+"obj-cloud-sun",
+""
+],
+"X14-sjonauki": [
+"sub-14-skot",
+""
+],
+"X14-sjoreglur": [
+"sub-14-leyfi",
+""
+],
+"X14-sjostangir": [
+"obj-fishing-rod",
+""
+],
+"X14-skotaefingar": [
+"sub-14-faerni",
+""
+],
+"X14-skothlifar": [
+"obj-headphones",
+""
+],
+"X14-skotvopnaleyfi": [
+"sub-14-leyfi",
+""
+],
+"X14-slodar": [
+"obj-fishing-hook",
+""
+],
+"X14-talfuglar": [
+"sub-14-skot",
+""
+],
+"X14-veidarfaeralager": [
+"obj-tool-chest",
+""
+],
+"X14-veidihnifur": [
+"sub-14-skot",
+""
+],
+"X14-veidikort": [
+"sub-14-leyfi",
+""
+],
+"X14-veidirettur": [
+"sub-14-leyfi",
+""
+],
+"X14-veidiriffill": [
+"sub-14-skot",
+""
+],
+"X14-veidistadir": [
+"obj-map",
+""
+],
+"X14-veidistangir": [
+"sub-14-stong",
+""
+],
+"X14-veiditimar": [
+"obj-calendar-days",
+""
+],
+"X14-verkunarbunadur": [
+"obj-barrel",
+""
+],
+"X14-vodlur": [
+"obj-boot",
+""
+],
+"X14-vopnaoryggi": [
+"sub-14-faerni",
+""
+],
+"X15-adkomuleidir": [
+"obj-map",
+""
+],
+"X15-afstyring": [
+"obj-messages-square",
+""
+],
+"X15-alagsaefing": [
+"sub-15-thjalf",
+""
+],
+"X15-arvekni": [
+"sub-15-thjalf",
+""
+],
+"X15-asynd": [
+"sub-15-leynd",
+""
+],
+"X15-barnaaetlun": [
+"obj-refuge",
+""
+],
+"X15-blaedingasett": [
+"obj-medcase",
+""
+],
+"X15-blaedingastodvun": [
+"obj-medcase",
+""
+],
+"X15-brottfarartilbuin": [
+"obj-backpack",
+""
+],
+"X15-brottfor": [
+"obj-route",
+""
+],
+"X15-dreifing": [
+"sub-15-hus",
+""
+],
+"X15-eftiratvik": [
+"obj-medcase",
+""
+],
+"X15-endurfundakort": [
+"obj-contact-round",
+""
+],
+"X15-endurkoma": [
+"obj-undo2",
+""
+],
+"X15-flottaleidir": [
+"sub-15-undan",
+""
+],
+"X15-fylgd": [
+"sub-15-born",
+""
+],
+"X15-girding": [
+"obj-fence",
+""
+],
+"X15-gluggar": [
+"obj-panels-top-left",
+""
+],
+"X15-hjalparbeidnir": [
+"obj-hand-heart",
+""
+],
+"X15-hlifdarbunadur": [
+"obj-hard-hat",
+""
+],
+"X15-hljodoglykt": [
+"sub-15-leynd",
+""
+],
+"X15-hreyfiskynjarar": [
+"obj-alarm-smoke",
+""
+],
+"X15-hundur": [
+"obj-paw-print",
+""
+],
+"X15-hurdir": [
+"obj-door-closed",
+""
+],
+"X15-ikveikjuvorn": [
+"obj-extinguisher-kit",
+""
+],
+"X15-innkaup": [
+"sub-15-leynd",
+""
+],
+"X15-laestfraobornum": [
+"obj-lock-keyhole",
+""
+],
+"X15-laestgeymsla": [
+"obj-archive",
+""
+],
+"X15-lasar": [
+"obj-key-round",
+""
+],
+"X15-leyfi": [
+"obj-file-check",
+""
+],
+"X15-logregla": [
+"sub-15-log",
+""
+],
+"X15-mork": [
+"sub-15-log",
+""
+],
+"X15-motsstadur": [
+"obj-flag",
+""
+],
+"X15-myndavelar": [
+"obj-camera",
+""
+],
+"X15-myrkuraefing": [
+"sub-15-thjalf",
+""
+],
+"X15-myrkvun": [
+"sub-15-leynd",
+""
+],
+"X15-naetursjon": [
+"sub-15-vakt",
+""
+],
+"X15-nagrannavarsla": [
+"obj-homes-exchange",
+""
+],
+"X15-nattljos": [
+"obj-flashlight",
+"flashlight"
+],
+"X15-neydarvorn": [
+"sub-15-log",
+""
+],
+"X15-ognarhlutverk": [
+"obj-users-round",
+""
+],
+"X15-okunnugir": [
+"obj-messages-square",
+""
+],
+"X15-oryggisrymi": [
+"obj-refuge",
+""
+],
+"X15-personuvidvorun": [
+"obj-bell-ring",
+""
+],
+"X15-samtalvidborn": [
+"obj-messages-square",
+""
+],
+"X15-sjalfsvorn": [
+"sub-15-thjalf",
+""
+],
+"X15-sjonauki": [
+"obj-binoculars",
+""
+],
+"X15-skapalyklar": [
+"obj-lock-keyhole",
+""
+],
+"X15-skiptiutan": [
+"sub-15-leynd",
+""
+],
+"X15-skotthjalfun": [
+"sub-15-thjalf",
+""
+],
+"X15-skotvesti": [
+"sub-15-log",
+""
+],
+"X15-sorp": [
+"sub-15-leynd",
+""
+],
+"X15-svaedissamstarf": [
+"obj-homes-exchange",
+""
+],
+"X15-thogn": [
+"sub-15-leynd",
+""
+],
+"X15-utiljos": [
+"obj-lightbulb",
+""
+],
+"X15-vaktaskra": [
+"obj-calendar-clock",
+""
+],
+"X15-vakttalstodvar": [
+"obj-field-radio",
+""
+],
+"X15-valdbeiting": [
+"sub-15-hop",
+""
+],
+"X15-veidivopn": [
+"sub-15-bun",
+""
+],
+"X15-vidvorunarflautur": [
+"sub-15-vakt",
+""
+],
+"X15-vidvorunarstig": [
+"sub-15-vakt",
+""
+],
+"X15-vopnalog": [
+"sub-15-log",
+""
+]
+}
+}

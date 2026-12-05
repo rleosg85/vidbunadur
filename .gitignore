@@ -1,0 +1,14 @@
+# Smíðað úr kóðanum: ekki geymt hér
+app/dist/
+app/test/out/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+
+# Einkagögn eiga aldrei heima í þessari geymslu, sem er opin öllum
+handoff/
+inbox*/
+private/
+personulag/
+*.private.*

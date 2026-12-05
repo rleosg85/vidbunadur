@@ -1,0 +1,2034 @@
+{
+"action-add": [
+"Lucide 1.8.0",
+"Plus"
+],
+"action-back": [
+"Lucide 1.8.0",
+"ArrowLeft"
+],
+"action-backup": [
+"Lucide 1.8.0",
+"HardDriveDownload"
+],
+"action-calendar": [
+"Lucide 1.8.0",
+"CalendarDays"
+],
+"action-cancel": [
+"Lucide 1.8.0",
+"X"
+],
+"action-collapse": [
+"Lucide 1.8.0",
+"ChevronUp"
+],
+"action-connect": [
+"Lucide 1.8.0",
+"Wifi"
+],
+"action-csv": [
+"Lucide 1.8.0",
+"FileSpreadsheet"
+],
+"action-delete": [
+"Lucide 1.8.0",
+"Trash2"
+],
+"action-edit": [
+"Lucide 1.8.0",
+"Pencil"
+],
+"action-emergency": [
+"Lucide 1.8.0",
+"FileDown"
+],
+"action-encrypt": [
+"Lucide 1.8.0",
+"FileLock"
+],
+"action-expand": [
+"Lucide 1.8.0",
+"ChevronDown"
+],
+"action-export": [
+"Lucide 1.8.0",
+"FileOutput"
+],
+"action-filter": [
+"Lucide 1.8.0",
+"ListFilter"
+],
+"action-import": [
+"Lucide 1.8.0",
+"FileInput"
+],
+"action-info": [
+"Lucide 1.8.0",
+"Info"
+],
+"action-local": [
+"Lucide 1.8.0",
+"HardDrive"
+],
+"action-location": [
+"Lucide 1.8.0",
+"MapPin"
+],
+"action-next": [
+"Lucide 1.8.0",
+"ArrowRight"
+],
+"action-offline": [
+"Lucide 1.8.0",
+"WifiOff"
+],
+"action-print": [
+"Lucide 1.8.0",
+"Printer"
+],
+"action-restore": [
+"Lucide 1.8.0",
+"ArchiveRestore"
+],
+"action-save": [
+"Lucide 1.8.0",
+"Save"
+],
+"action-search": [
+"Lucide 1.8.0",
+"Search"
+],
+"action-select": [
+"Lucide 1.8.0",
+"Check"
+],
+"action-shopping": [
+"Lucide 1.8.0",
+"ShoppingBasket"
+],
+"action-sort": [
+"Lucide 1.8.0",
+"ArrowDownUp"
+],
+"action-sources": [
+"Lucide 1.8.0",
+"LibraryBig"
+],
+"action-tasks": [
+"Lucide 1.8.0",
+"ListTodo"
+],
+"cat-01": [
+"verkefnisteikning",
+"CanWater"
+],
+"cat-02": [
+"verkefnisteikning",
+"GrainBag"
+],
+"cat-03": [
+"verkefnisteikning",
+"WarmHouse"
+],
+"cat-04": [
+"verkefnisteikning",
+"Lantern"
+],
+"cat-05": [
+"verkefnisteikning",
+"Medcase"
+],
+"cat-06": [
+"verkefnisteikning",
+"SoapBar"
+],
+"cat-07": [
+"verkefnisteikning",
+"FieldRadio"
+],
+"cat-08": [
+"verkefnisteikning",
+"Wagon"
+],
+"cat-09": [
+"verkefnisteikning",
+"Teddy"
+],
+"cat-10": [
+"verkefnisteikning",
+"ToolChest"
+],
+"cat-11": [
+"verkefnisteikning",
+"ExtinguisherKit"
+],
+"cat-12": [
+"verkefnisteikning",
+"DocumentsWallet"
+],
+"cat-13": [
+"verkefnisteikning",
+"HomesExchange"
+],
+"cat-14": [
+"verkefnisteikning",
+"RiverFish"
+],
+"cat-15": [
+"verkefnisteikning",
+"HomeShield"
+],
+"event-adult": [
+"Lucide 1.8.0",
+"Baby"
+],
+"event-drill": [
+"Lucide 1.8.0",
+"ClipboardList"
+],
+"event-finish": [
+"Lucide 1.8.0",
+"CircleStop"
+],
+"event-homes": [
+"verkefnisteikning",
+"HomesExchange"
+],
+"event-leave": [
+"Lucide 1.8.0",
+"DoorOpen"
+],
+"event-log": [
+"Lucide 1.8.0",
+"NotebookPen"
+],
+"event-reassess": [
+"Lucide 1.8.0",
+"RotateCcw"
+],
+"event-scenario": [
+"Lucide 1.8.0",
+"Layers"
+],
+"event-shelter": [
+"verkefnisteikning",
+"Refuge"
+],
+"event-start": [
+"Lucide 1.8.0",
+"CirclePlay"
+],
+"event-time": [
+"Lucide 1.8.0",
+"Clock"
+],
+"event-two": [
+"Lucide 1.8.0",
+"Users2"
+],
+"flow-damaged": [
+"Lucide 1.8.0",
+"PackageX"
+],
+"flow-dispatch": [
+"Lucide 1.8.0",
+"PackageOpen"
+],
+"flow-pack": [
+"Lucide 1.8.0",
+"PackageCheck"
+],
+"flow-receive": [
+"Lucide 1.8.0",
+"PackagePlus"
+],
+"flow-return": [
+"Lucide 1.8.0",
+"Undo2"
+],
+"flow-transit": [
+"verkefnisteikning",
+"HandTruck"
+],
+"future-bluetooth": [
+"Lucide 1.8.0",
+"Bluetooth"
+],
+"future-compare": [
+"Lucide 1.8.0",
+"CopyCheck"
+],
+"future-cooperate": [
+"verkefnisteikning",
+"DoubleRoof"
+],
+"future-device": [
+"Lucide 1.8.0",
+"Smartphone"
+],
+"future-exchange": [
+"Lucide 1.8.0",
+"ArrowLeftRight"
+],
+"future-independent": [
+"Lucide 1.8.0",
+"Home"
+],
+"future-lan": [
+"Lucide 1.8.0",
+"Network"
+],
+"future-sync": [
+"Lucide 1.8.0",
+"RefreshCw"
+],
+"infra-drain": [
+"Lucide 1.8.0",
+"Waves"
+],
+"infra-freight": [
+"Lucide 1.8.0",
+"Ship"
+],
+"infra-fuel": [
+"Lucide 1.8.0",
+"Fuel"
+],
+"infra-health": [
+"Lucide 1.8.0",
+"Hospital"
+],
+"infra-heat": [
+"Lucide 1.8.0",
+"Heater"
+],
+"infra-internet": [
+"Lucide 1.8.0",
+"Wifi"
+],
+"infra-payment": [
+"Lucide 1.8.0",
+"CreditCard"
+],
+"infra-phone": [
+"Lucide 1.8.0",
+"Phone"
+],
+"infra-power": [
+"Lucide 1.8.0",
+"PlugZap"
+],
+"infra-road": [
+"Lucide 1.8.0",
+"Route"
+],
+"infra-supply": [
+"Lucide 1.8.0",
+"Store"
+],
+"infra-water": [
+"Lucide 1.8.0",
+"Droplet"
+],
+"level-14d": [
+"Lucide 1.8.0",
+"CalendarDays"
+],
+"level-1y": [
+"Lucide 1.8.0",
+"Orbit"
+],
+"level-72h": [
+"Lucide 1.8.0",
+"Clock3"
+],
+"level-90d": [
+"Lucide 1.8.0",
+"CalendarRange"
+],
+"mark-access": [
+"Lucide 1.8.0",
+"HandCoins"
+],
+"mark-attention": [
+"Lucide 1.8.0",
+"BellDot"
+],
+"mark-count": [
+"verkefnisteikning",
+"Tally"
+],
+"mark-days": [
+"Lucide 1.8.0",
+"CalendarRange"
+],
+"mark-evidence": [
+"Lucide 1.8.0",
+"FileCheck"
+],
+"mark-expiry": [
+"Lucide 1.8.0",
+"CalendarClock"
+],
+"mark-first-gap": [
+"Lucide 1.8.0",
+"AlertCircle"
+],
+"mark-goal": [
+"Lucide 1.8.0",
+"Target"
+],
+"mark-mark": [
+"Lucide 1.8.0",
+"ListChecks"
+],
+"mark-owned": [
+"Lucide 1.8.0",
+"KeyRound"
+],
+"mark-test": [
+"Lucide 1.8.0",
+"ClipboardCheck"
+],
+"mark-zero": [
+"verkefnisteikning",
+"EmptyCount"
+],
+"nav-list": [
+"Lucide 1.8.0",
+"ListTree"
+],
+"nav-more": [
+"Lucide 1.8.0",
+"Ellipsis"
+],
+"nav-network": [
+"verkefnisteikning",
+"HomesExchange"
+],
+"nav-outage": [
+"Lucide 1.8.0",
+"Unplug"
+],
+"nav-overview": [
+"Lucide 1.8.0",
+"LayoutDashboard"
+],
+"nav-stock": [
+"Lucide 1.8.0",
+"Archive"
+],
+"nav-winter": [
+"Lucide 1.8.0",
+"Snowflake"
+],
+"obj-accessibility": [
+"Lucide 1.8.0",
+"Accessibility"
+],
+"obj-activity": [
+"Lucide 1.8.0",
+"Activity"
+],
+"obj-alarm-smoke": [
+"Lucide 1.8.0",
+"AlarmSmoke"
+],
+"obj-anchor": [
+"Lucide 1.8.0",
+"Anchor"
+],
+"obj-antenna": [
+"Lucide 1.8.0",
+"Antenna"
+],
+"obj-archive": [
+"Lucide 1.8.0",
+"Archive"
+],
+"obj-archive-restore": [
+"Lucide 1.8.0",
+"ArchiveRestore"
+],
+"obj-arrow-left-right": [
+"Lucide 1.8.0",
+"ArrowLeftRight"
+],
+"obj-axe": [
+"Lucide 1.8.0",
+"Axe"
+],
+"obj-baby": [
+"Lucide 1.8.0",
+"Baby"
+],
+"obj-backpack": [
+"Lucide 1.8.0",
+"Backpack"
+],
+"obj-badge-check": [
+"Lucide 1.8.0",
+"BadgeCheck"
+],
+"obj-bandage": [
+"Lucide 1.8.0",
+"Bandage"
+],
+"obj-banknote": [
+"Lucide 1.8.0",
+"Banknote"
+],
+"obj-barrel": [
+"Lucide 1.8.0",
+"Barrel"
+],
+"obj-bath": [
+"Lucide 1.8.0",
+"Bath"
+],
+"obj-battery": [
+"Lucide 1.8.0",
+"Battery"
+],
+"obj-battery-charging": [
+"Lucide 1.8.0",
+"BatteryCharging"
+],
+"obj-battery-full": [
+"Lucide 1.8.0",
+"BatteryFull"
+],
+"obj-bean": [
+"Lucide 1.8.0",
+"Bean"
+],
+"obj-beanie": [
+"verkefnisteikning",
+"Beanie"
+],
+"obj-bed-double": [
+"Lucide 1.8.0",
+"BedDouble"
+],
+"obj-bed-single": [
+"Lucide 1.8.0",
+"BedSingle"
+],
+"obj-bell-ring": [
+"Lucide 1.8.0",
+"BellRing"
+],
+"obj-binoculars": [
+"Lucide 1.8.0",
+"Binoculars"
+],
+"obj-bird": [
+"Lucide 1.8.0",
+"Bird"
+],
+"obj-blanket": [
+"verkefnisteikning",
+"Blanket"
+],
+"obj-blocks": [
+"Lucide 1.8.0",
+"Blocks"
+],
+"obj-book-open": [
+"Lucide 1.8.0",
+"BookOpen"
+],
+"obj-boot": [
+"verkefnisteikning",
+"Boot"
+],
+"obj-box": [
+"Lucide 1.8.0",
+"Box"
+],
+"obj-boxes": [
+"Lucide 1.8.0",
+"Boxes"
+],
+"obj-brick-wall": [
+"Lucide 1.8.0",
+"BrickWall"
+],
+"obj-brush": [
+"Lucide 1.8.0",
+"Brush"
+],
+"obj-building2": [
+"Lucide 1.8.0",
+"Building2"
+],
+"obj-cable": [
+"Lucide 1.8.0",
+"Cable"
+],
+"obj-calculator": [
+"Lucide 1.8.0",
+"Calculator"
+],
+"obj-calendar-check": [
+"Lucide 1.8.0",
+"CalendarCheck"
+],
+"obj-calendar-clock": [
+"Lucide 1.8.0",
+"CalendarClock"
+],
+"obj-calendar-days": [
+"Lucide 1.8.0",
+"CalendarDays"
+],
+"obj-camera": [
+"Lucide 1.8.0",
+"Camera"
+],
+"obj-can-water": [
+"verkefnisteikning",
+"CanWater"
+],
+"obj-candle": [
+"verkefnisteikning",
+"Candle"
+],
+"obj-carrot": [
+"Lucide 1.8.0",
+"Carrot"
+],
+"obj-cherry": [
+"Lucide 1.8.0",
+"Cherry"
+],
+"obj-circle": [
+"Lucide 1.8.0",
+"Circle"
+],
+"obj-circle-dot": [
+"Lucide 1.8.0",
+"CircleDot"
+],
+"obj-circle-help": [
+"Lucide 1.8.0",
+"CircleHelp"
+],
+"obj-clipboard-check": [
+"Lucide 1.8.0",
+"ClipboardCheck"
+],
+"obj-clipboard-list": [
+"Lucide 1.8.0",
+"ClipboardList"
+],
+"obj-clock": [
+"Lucide 1.8.0",
+"Clock"
+],
+"obj-cloud-fog": [
+"Lucide 1.8.0",
+"CloudFog"
+],
+"obj-cloud-lightning": [
+"Lucide 1.8.0",
+"CloudLightning"
+],
+"obj-cloud-rain": [
+"Lucide 1.8.0",
+"CloudRain"
+],
+"obj-cloud-snow": [
+"Lucide 1.8.0",
+"CloudSnow"
+],
+"obj-cloud-sun": [
+"Lucide 1.8.0",
+"CloudSun"
+],
+"obj-coffee": [
+"Lucide 1.8.0",
+"Coffee"
+],
+"obj-cog": [
+"Lucide 1.8.0",
+"Cog"
+],
+"obj-coins": [
+"Lucide 1.8.0",
+"Coins"
+],
+"obj-compass": [
+"Lucide 1.8.0",
+"Compass"
+],
+"obj-contact-round": [
+"Lucide 1.8.0",
+"Contact2"
+],
+"obj-contrast": [
+"Lucide 1.8.0",
+"Contrast"
+],
+"obj-cookie": [
+"Lucide 1.8.0",
+"Cookie"
+],
+"obj-cooking-pot": [
+"Lucide 1.8.0",
+"CookingPot"
+],
+"obj-copy": [
+"Lucide 1.8.0",
+"Copy"
+],
+"obj-credit-card": [
+"Lucide 1.8.0",
+"CreditCard"
+],
+"obj-cup-soda": [
+"Lucide 1.8.0",
+"CupSoda"
+],
+"obj-cylinder": [
+"Lucide 1.8.0",
+"Cylinder"
+],
+"obj-database": [
+"Lucide 1.8.0",
+"Database"
+],
+"obj-device-radio": [
+"verkefnisteikning",
+"DeviceRadio"
+],
+"obj-disc": [
+"Lucide 1.8.0",
+"Disc"
+],
+"obj-documents-wallet": [
+"verkefnisteikning",
+"DocumentsWallet"
+],
+"obj-door-closed": [
+"Lucide 1.8.0",
+"DoorClosed"
+],
+"obj-door-open": [
+"Lucide 1.8.0",
+"DoorOpen"
+],
+"obj-drill": [
+"Lucide 1.8.0",
+"Drill"
+],
+"obj-droplet": [
+"Lucide 1.8.0",
+"Droplet"
+],
+"obj-droplets": [
+"Lucide 1.8.0",
+"Droplets"
+],
+"obj-egg": [
+"Lucide 1.8.0",
+"Egg"
+],
+"obj-extinguisher-kit": [
+"verkefnisteikning",
+"ExtinguisherKit"
+],
+"obj-eye": [
+"Lucide 1.8.0",
+"Eye"
+],
+"obj-feather": [
+"Lucide 1.8.0",
+"Feather"
+],
+"obj-fence": [
+"Lucide 1.8.0",
+"Fence"
+],
+"obj-field-radio": [
+"verkefnisteikning",
+"FieldRadio"
+],
+"obj-file-check": [
+"Lucide 1.8.0",
+"FileCheck"
+],
+"obj-file-down": [
+"Lucide 1.8.0",
+"FileDown"
+],
+"obj-file-heart": [
+"Lucide 1.8.0",
+"FileHeart"
+],
+"obj-file-lock": [
+"Lucide 1.8.0",
+"FileLock"
+],
+"obj-file-signature": [
+"Lucide 1.8.0",
+"FilePenLine"
+],
+"obj-file-text": [
+"Lucide 1.8.0",
+"FileText"
+],
+"obj-files": [
+"Lucide 1.8.0",
+"Files"
+],
+"obj-fingerprint": [
+"Lucide 1.8.0",
+"Fingerprint"
+],
+"obj-fish-symbol": [
+"Lucide 1.8.0",
+"FishSymbol"
+],
+"obj-fishing-hook": [
+"Lucide 1.8.0",
+"FishingHook"
+],
+"obj-fishing-rod": [
+"Lucide 1.8.0",
+"FishingRod"
+],
+"obj-flag": [
+"Lucide 1.8.0",
+"Flag"
+],
+"obj-flame": [
+"Lucide 1.8.0",
+"Flame"
+],
+"obj-flashlight": [
+"Lucide 1.8.0",
+"Flashlight"
+],
+"obj-flask-conical": [
+"Lucide 1.8.0",
+"FlaskConical"
+],
+"obj-flower2": [
+"Lucide 1.8.0",
+"Flower2"
+],
+"obj-footprints": [
+"Lucide 1.8.0",
+"Footprints"
+],
+"obj-fuel": [
+"Lucide 1.8.0",
+"Fuel"
+],
+"obj-funnel": [
+"Lucide 1.8.0",
+"Filter"
+],
+"obj-gauge": [
+"Lucide 1.8.0",
+"Gauge"
+],
+"obj-glasses": [
+"Lucide 1.8.0",
+"Glasses"
+],
+"obj-graduation-cap": [
+"Lucide 1.8.0",
+"GraduationCap"
+],
+"obj-grain-bag": [
+"verkefnisteikning",
+"GrainBag"
+],
+"obj-grid2-x2": [
+"Lucide 1.8.0",
+"Grid2X2"
+],
+"obj-hammer": [
+"Lucide 1.8.0",
+"Hammer"
+],
+"obj-hand": [
+"Lucide 1.8.0",
+"Hand"
+],
+"obj-hand-coins": [
+"Lucide 1.8.0",
+"HandCoins"
+],
+"obj-hand-heart": [
+"Lucide 1.8.0",
+"HandHeart"
+],
+"obj-hand-truck": [
+"verkefnisteikning",
+"HandTruck"
+],
+"obj-handsaw": [
+"verkefnisteikning",
+"Handsaw"
+],
+"obj-handshake": [
+"Lucide 1.8.0",
+"Handshake"
+],
+"obj-hard-hat": [
+"Lucide 1.8.0",
+"HardHat"
+],
+"obj-hazelnut": [
+"verkefnisteikning",
+"Hazelnut"
+],
+"obj-head-lamp": [
+"verkefnisteikning",
+"HeadLamp"
+],
+"obj-headphones": [
+"Lucide 1.8.0",
+"Headphones"
+],
+"obj-heart-handshake": [
+"Lucide 1.8.0",
+"HeartHandshake"
+],
+"obj-heart-pulse": [
+"Lucide 1.8.0",
+"HeartPulse"
+],
+"obj-heater": [
+"Lucide 1.8.0",
+"Heater"
+],
+"obj-home-shield": [
+"verkefnisteikning",
+"HomeShield"
+],
+"obj-homes-exchange": [
+"verkefnisteikning",
+"HomesExchange"
+],
+"obj-house": [
+"Lucide 1.8.0",
+"Home"
+],
+"obj-house-plug": [
+"Lucide 1.8.0",
+"HousePlug"
+],
+"obj-image": [
+"Lucide 1.8.0",
+"Image"
+],
+"obj-kettle": [
+"verkefnisteikning",
+"Kettle"
+],
+"obj-key-round": [
+"Lucide 1.8.0",
+"KeyRound"
+],
+"obj-lantern": [
+"verkefnisteikning",
+"Lantern"
+],
+"obj-laptop": [
+"Lucide 1.8.0",
+"Laptop"
+],
+"obj-layers": [
+"Lucide 1.8.0",
+"Layers"
+],
+"obj-leaf": [
+"Lucide 1.8.0",
+"Leaf"
+],
+"obj-library-big": [
+"Lucide 1.8.0",
+"LibraryBig"
+],
+"obj-lidded-jar": [
+"verkefnisteikning",
+"LiddedJar"
+],
+"obj-life-buoy": [
+"Lucide 1.8.0",
+"LifeBuoy"
+],
+"obj-lightbulb": [
+"Lucide 1.8.0",
+"Lightbulb"
+],
+"obj-link": [
+"Lucide 1.8.0",
+"Link"
+],
+"obj-list-checks": [
+"Lucide 1.8.0",
+"ListChecks"
+],
+"obj-list-ordered": [
+"Lucide 1.8.0",
+"ListOrdered"
+],
+"obj-lock-keyhole": [
+"Lucide 1.8.0",
+"LockKeyhole"
+],
+"obj-map": [
+"Lucide 1.8.0",
+"Map"
+],
+"obj-map-pin": [
+"Lucide 1.8.0",
+"MapPin"
+],
+"obj-medcase": [
+"verkefnisteikning",
+"Medcase"
+],
+"obj-messages-square": [
+"Lucide 1.8.0",
+"MessagesSquare"
+],
+"obj-microscope": [
+"Lucide 1.8.0",
+"Microscope"
+],
+"obj-milk": [
+"Lucide 1.8.0",
+"Milk"
+],
+"obj-mittens": [
+"verkefnisteikning",
+"Mittens"
+],
+"obj-mountain": [
+"Lucide 1.8.0",
+"Mountain"
+],
+"obj-mountain-snow": [
+"Lucide 1.8.0",
+"MountainSnow"
+],
+"obj-music": [
+"Lucide 1.8.0",
+"Music"
+],
+"obj-needle-thread": [
+"verkefnisteikning",
+"NeedleThread"
+],
+"obj-network": [
+"Lucide 1.8.0",
+"Network"
+],
+"obj-notebook-pen": [
+"Lucide 1.8.0",
+"NotebookPen"
+],
+"obj-nut": [
+"Lucide 1.8.0",
+"Nut"
+],
+"obj-oil-bottle": [
+"verkefnisteikning",
+"OilBottle"
+],
+"obj-package": [
+"Lucide 1.8.0",
+"Package"
+],
+"obj-package-minus": [
+"Lucide 1.8.0",
+"PackageMinus"
+],
+"obj-package-plus": [
+"Lucide 1.8.0",
+"PackagePlus"
+],
+"obj-paintbrush": [
+"Lucide 1.8.0",
+"Paintbrush"
+],
+"obj-panels-top-left": [
+"Lucide 1.8.0",
+"Layout"
+],
+"obj-paw-print": [
+"Lucide 1.8.0",
+"PawPrint"
+],
+"obj-pill": [
+"Lucide 1.8.0",
+"Pill"
+],
+"obj-pipette": [
+"Lucide 1.8.0",
+"Pipette"
+],
+"obj-pliers": [
+"verkefnisteikning",
+"Pliers"
+],
+"obj-plug": [
+"Lucide 1.8.0",
+"Plug"
+],
+"obj-plug-zap": [
+"Lucide 1.8.0",
+"PlugZap"
+],
+"obj-powerbank": [
+"verkefnisteikning",
+"Powerbank"
+],
+"obj-printer": [
+"Lucide 1.8.0",
+"Printer"
+],
+"obj-radio": [
+"Lucide 1.8.0",
+"Radio"
+],
+"obj-ration": [
+"verkefnisteikning",
+"Ration"
+],
+"obj-receipt": [
+"Lucide 1.8.0",
+"Receipt"
+],
+"obj-recycle": [
+"Lucide 1.8.0",
+"Recycle"
+],
+"obj-refresh-cw": [
+"Lucide 1.8.0",
+"RefreshCw"
+],
+"obj-refrigerator": [
+"Lucide 1.8.0",
+"Refrigerator"
+],
+"obj-refuge": [
+"verkefnisteikning",
+"Refuge"
+],
+"obj-repeat2": [
+"Lucide 1.8.0",
+"Repeat2"
+],
+"obj-rice-bowl": [
+"verkefnisteikning",
+"RiceBowl"
+],
+"obj-river-fish": [
+"verkefnisteikning",
+"RiverFish"
+],
+"obj-rotate-cw": [
+"Lucide 1.8.0",
+"RotateCw"
+],
+"obj-route": [
+"Lucide 1.8.0",
+"Route"
+],
+"obj-ruler": [
+"Lucide 1.8.0",
+"Ruler"
+],
+"obj-sailboat": [
+"Lucide 1.8.0",
+"Sailboat"
+],
+"obj-sandwich": [
+"Lucide 1.8.0",
+"Sandwich"
+],
+"obj-satellite": [
+"Lucide 1.8.0",
+"Satellite"
+],
+"obj-scale": [
+"Lucide 1.8.0",
+"Scale"
+],
+"obj-scissors": [
+"Lucide 1.8.0",
+"Scissors"
+],
+"obj-screwdriver": [
+"verkefnisteikning",
+"Screwdriver"
+],
+"obj-scroll": [
+"Lucide 1.8.0",
+"Scroll"
+],
+"obj-scroll-text": [
+"Lucide 1.8.0",
+"ScrollText"
+],
+"obj-shell": [
+"Lucide 1.8.0",
+"Shell"
+],
+"obj-shield": [
+"Lucide 1.8.0",
+"Shield"
+],
+"obj-shield-check": [
+"Lucide 1.8.0",
+"ShieldCheck"
+],
+"obj-shield-plus": [
+"Lucide 1.8.0",
+"ShieldPlus"
+],
+"obj-shirt": [
+"Lucide 1.8.0",
+"Shirt"
+],
+"obj-shopping-bag": [
+"Lucide 1.8.0",
+"ShoppingBag"
+],
+"obj-shopping-basket": [
+"Lucide 1.8.0",
+"ShoppingBasket"
+],
+"obj-shovel": [
+"Lucide 1.8.0",
+"Shovel"
+],
+"obj-sleeping-bag": [
+"verkefnisteikning",
+"SleepingBag"
+],
+"obj-sliders-horizontal": [
+"Lucide 1.8.0",
+"SlidersHorizontal"
+],
+"obj-smartphone": [
+"Lucide 1.8.0",
+"Smartphone"
+],
+"obj-snowflake": [
+"Lucide 1.8.0",
+"Snowflake"
+],
+"obj-soap-bar": [
+"verkefnisteikning",
+"SoapBar"
+],
+"obj-soap-dispenser-droplet": [
+"Lucide 1.8.0",
+"SoapDispenserDroplet"
+],
+"obj-solar-panel": [
+"Lucide 1.8.0",
+"SolarPanel"
+],
+"obj-soup": [
+"Lucide 1.8.0",
+"Soup"
+],
+"obj-split": [
+"Lucide 1.8.0",
+"Split"
+],
+"obj-spool": [
+"Lucide 1.8.0",
+"Spool"
+],
+"obj-spray-can": [
+"Lucide 1.8.0",
+"SprayCan"
+],
+"obj-sprout": [
+"Lucide 1.8.0",
+"Sprout"
+],
+"obj-square": [
+"Lucide 1.8.0",
+"Square"
+],
+"obj-square-dashed": [
+"Lucide 1.8.0",
+"BoxSelect"
+],
+"obj-step-ladder": [
+"verkefnisteikning",
+"StepLadder"
+],
+"obj-stethoscope": [
+"Lucide 1.8.0",
+"Stethoscope"
+],
+"obj-sun": [
+"Lucide 1.8.0",
+"Sun"
+],
+"obj-sun-snow": [
+"Lucide 1.8.0",
+"SunSnow"
+],
+"obj-syringe": [
+"Lucide 1.8.0",
+"Syringe"
+],
+"obj-tent": [
+"Lucide 1.8.0",
+"Tent"
+],
+"obj-test-tube": [
+"Lucide 1.8.0",
+"TestTube"
+],
+"obj-thermometer": [
+"Lucide 1.8.0",
+"Thermometer"
+],
+"obj-tin-can": [
+"verkefnisteikning",
+"TinCan"
+],
+"obj-toggle-left": [
+"Lucide 1.8.0",
+"ToggleLeft"
+],
+"obj-toilet": [
+"Lucide 1.8.0",
+"Toilet"
+],
+"obj-tool-chest": [
+"verkefnisteikning",
+"ToolChest"
+],
+"obj-tractor": [
+"Lucide 1.8.0",
+"Tractor"
+],
+"obj-trash2": [
+"Lucide 1.8.0",
+"Trash2"
+],
+"obj-tree-pine": [
+"Lucide 1.8.0",
+"TreePine"
+],
+"obj-triangle-alert": [
+"Lucide 1.8.0",
+"AlertTriangle"
+],
+"obj-truck": [
+"Lucide 1.8.0",
+"Truck"
+],
+"obj-undo2": [
+"Lucide 1.8.0",
+"Undo2"
+],
+"obj-usb": [
+"Lucide 1.8.0",
+"Usb"
+],
+"obj-user-minus": [
+"Lucide 1.8.0",
+"UserMinus"
+],
+"obj-user-plus": [
+"Lucide 1.8.0",
+"UserPlus"
+],
+"obj-users-round": [
+"Lucide 1.8.0",
+"Users2"
+],
+"obj-utensils": [
+"Lucide 1.8.0",
+"ForkKnife"
+],
+"obj-volume2": [
+"Lucide 1.8.0",
+"Volume2"
+],
+"obj-wagon": [
+"verkefnisteikning",
+"Wagon"
+],
+"obj-warehouse": [
+"Lucide 1.8.0",
+"Warehouse"
+],
+"obj-warm-house": [
+"verkefnisteikning",
+"WarmHouse"
+],
+"obj-washing-machine": [
+"Lucide 1.8.0",
+"WashingMachine"
+],
+"obj-water-pump": [
+"verkefnisteikning",
+"WaterPump"
+],
+"obj-waves": [
+"Lucide 1.8.0",
+"Waves"
+],
+"obj-wheat": [
+"Lucide 1.8.0",
+"Wheat"
+],
+"obj-wind": [
+"Lucide 1.8.0",
+"Wind"
+],
+"obj-wrench": [
+"Lucide 1.8.0",
+"Wrench"
+],
+"obj-zap": [
+"Lucide 1.8.0",
+"Zap"
+],
+"people-adult": [
+"Lucide 1.8.0",
+"User2"
+],
+"people-agree": [
+"Lucide 1.8.0",
+"Handshake"
+],
+"people-channel": [
+"Lucide 1.8.0",
+"MessagesSquare"
+],
+"people-child": [
+"Lucide 1.8.0",
+"Baby"
+],
+"people-need": [
+"Lucide 1.8.0",
+"MessageCircleQuestion"
+],
+"people-offer": [
+"Lucide 1.8.0",
+"HandCoins"
+],
+"people-person": [
+"Lucide 1.8.0",
+"Contact2"
+],
+"people-private": [
+"Lucide 1.8.0",
+"LockKeyhole"
+],
+"people-relief": [
+"Lucide 1.8.0",
+"Repeat2"
+],
+"people-role": [
+"Lucide 1.8.0",
+"Badge"
+],
+"people-shared": [
+"Lucide 1.8.0",
+"Users2"
+],
+"people-withdraw": [
+"Lucide 1.8.0",
+"Undo2"
+],
+"place-a": [
+"Lucide 1.8.0",
+"Home"
+],
+"place-any": [
+"Lucide 1.8.0",
+"MapPinned"
+],
+"place-b": [
+"Lucide 1.8.0",
+"HousePlug"
+],
+"place-bag": [
+"Lucide 1.8.0",
+"Backpack"
+],
+"place-c": [
+"verkefnisteikning",
+"Refuge"
+],
+"place-car": [
+"verkefnisteikning",
+"Wagon"
+],
+"place-custom": [
+"Lucide 1.8.0",
+"MapPinPlus"
+],
+"place-foot": [
+"Lucide 1.8.0",
+"Footprints"
+],
+"place-meeting": [
+"Lucide 1.8.0",
+"Flag"
+],
+"place-other": [
+"Lucide 1.8.0",
+"KeySquare"
+],
+"place-route": [
+"Lucide 1.8.0",
+"Route"
+],
+"place-truck": [
+"Lucide 1.8.0",
+"Truck"
+],
+"place-unknown": [
+"Lucide 1.8.0",
+"MapPinOff"
+],
+"state-missing": [
+"Lucide 1.8.0",
+"CircleMinus"
+],
+"state-na": [
+"Lucide 1.8.0",
+"CircleSlash"
+],
+"state-partial": [
+"verkefnisteikning",
+"HalfDisc"
+],
+"state-present": [
+"Lucide 1.8.0",
+"Package"
+],
+"state-ready": [
+"Lucide 1.8.0",
+"BadgeCheck"
+],
+"state-review": [
+"Lucide 1.8.0",
+"History"
+],
+"state-unknown": [
+"Lucide 1.8.0",
+"CircleHelp"
+],
+"state-unusable": [
+"Lucide 1.8.0",
+"OctagonX"
+],
+"sub-01-bol": [
+"Lucide 1.8.0",
+"Waves"
+],
+"sub-01-eim": [
+"Lucide 1.8.0",
+"FlaskConical"
+],
+"sub-01-geym": [
+"Lucide 1.8.0",
+"Barrel"
+],
+"sub-01-mael": [
+"Lucide 1.8.0",
+"Pipette"
+],
+"sub-01-rek": [
+"verkefnisteikning",
+"WaterPump"
+],
+"sub-01-sia": [
+"verkefnisteikning",
+"WaterFilter"
+],
+"sub-01-sott": [
+"Lucide 1.8.0",
+"Droplets"
+],
+"sub-02-aaetl": [
+"Lucide 1.8.0",
+"NotebookPen"
+],
+"sub-02-bufe": [
+"Lucide 1.8.0",
+"Tractor"
+],
+"sub-02-eld": [
+"Lucide 1.8.0",
+"CookingPot"
+],
+"sub-02-frae": [
+"Lucide 1.8.0",
+"Bean"
+],
+"sub-02-geym": [
+"verkefnisteikning",
+"TinCan"
+],
+"sub-02-naer": [
+"Lucide 1.8.0",
+"Apple"
+],
+"sub-02-raekt": [
+"Lucide 1.8.0",
+"Sprout"
+],
+"sub-02-vard": [
+"verkefnisteikning",
+"LiddedJar"
+],
+"sub-02-villt": [
+"Lucide 1.8.0",
+"Cherry"
+],
+"sub-03-aaetl": [
+"Lucide 1.8.0",
+"HousePlug"
+],
+"sub-03-fot": [
+"Lucide 1.8.0",
+"Shirt"
+],
+"sub-03-hiti": [
+"Lucide 1.8.0",
+"Heater"
+],
+"sub-03-hus": [
+"Lucide 1.8.0",
+"Home"
+],
+"sub-03-skjol": [
+"Lucide 1.8.0",
+"Tent"
+],
+"sub-03-svefn": [
+"verkefnisteikning",
+"SleepingBag"
+],
+"sub-03-ull": [
+"verkefnisteikning",
+"NeedleThread"
+],
+"sub-04-alag": [
+"Lucide 1.8.0",
+"Gauge"
+],
+"sub-04-fram": [
+"Lucide 1.8.0",
+"SolarPanel"
+],
+"sub-04-kerfi": [
+"Lucide 1.8.0",
+"CircuitBoard"
+],
+"sub-04-ljos": [
+"Lucide 1.8.0",
+"Flashlight"
+],
+"sub-04-rafhl": [
+"Lucide 1.8.0",
+"BatteryCharging"
+],
+"sub-04-rafst": [
+"verkefnisteikning",
+"Generator"
+],
+"sub-04-vidh": [
+"Lucide 1.8.0",
+"Cable"
+],
+"sub-05-ged": [
+"Lucide 1.8.0",
+"HeartPulse"
+],
+"sub-05-kven": [
+"Lucide 1.8.0",
+"Baby"
+],
+"sub-05-lyf": [
+"Lucide 1.8.0",
+"Pill"
+],
+"sub-05-sar": [
+"Lucide 1.8.0",
+"Bandage"
+],
+"sub-05-smit": [
+"Lucide 1.8.0",
+"ShieldPlus"
+],
+"sub-05-taeki": [
+"Lucide 1.8.0",
+"Stethoscope"
+],
+"sub-05-tann": [
+"Lucide 1.8.0",
+"Glasses"
+],
+"sub-05-thekk": [
+"Lucide 1.8.0",
+"BookOpen"
+],
+"sub-05-umonn": [
+"Lucide 1.8.0",
+"HandHeart"
+],
+"sub-06-efni": [
+"Lucide 1.8.0",
+"SprayCan"
+],
+"sub-06-hend": [
+"Lucide 1.8.0",
+"SoapDispenserDroplet"
+],
+"sub-06-rek": [
+"Lucide 1.8.0",
+"Pipette"
+],
+"sub-06-sal": [
+"Lucide 1.8.0",
+"Toilet"
+],
+"sub-06-thv": [
+"Lucide 1.8.0",
+"WashingMachine"
+],
+"sub-06-urg": [
+"Lucide 1.8.0",
+"Trash2"
+],
+"sub-07-aaetl": [
+"Lucide 1.8.0",
+"MessageSquareText"
+],
+"sub-07-gogn": [
+"Lucide 1.8.0",
+"HardDrive"
+],
+"sub-07-lang": [
+"Lucide 1.8.0",
+"Antenna"
+],
+"sub-07-mott": [
+"Lucide 1.8.0",
+"Radio"
+],
+"sub-07-papp": [
+"Lucide 1.8.0",
+"Notebook"
+],
+"sub-07-talst": [
+"Lucide 1.8.0",
+"RadioReceiver"
+],
+"sub-07-thekk": [
+"Lucide 1.8.0",
+"BookOpenText"
+],
+"sub-08-annad": [
+"Lucide 1.8.0",
+"Bike"
+],
+"sub-08-bill": [
+"Lucide 1.8.0",
+"CarFront"
+],
+"sub-08-eldsn": [
+"Lucide 1.8.0",
+"Fuel"
+],
+"sub-08-farm": [
+"Lucide 1.8.0",
+"Truck"
+],
+"sub-08-leid": [
+"Lucide 1.8.0",
+"Route"
+],
+"sub-08-toskur": [
+"Lucide 1.8.0",
+"Backpack"
+],
+"sub-08-vetur": [
+"Lucide 1.8.0",
+"Snowflake"
+],
+"sub-09-bleyj": [
+"verkefnisteikning",
+"Diaper"
+],
+"sub-09-fot": [
+"Lucide 1.8.0",
+"Shirt"
+],
+"sub-09-heilsa": [
+"Lucide 1.8.0",
+"Thermometer"
+],
+"sub-09-leikur": [
+"Lucide 1.8.0",
+"Blocks"
+],
+"sub-09-matur": [
+"verkefnisteikning",
+"MilkBottle"
+],
+"sub-09-oryggi": [
+"verkefnisteikning",
+"CarSeat"
+],
+"sub-09-umonn": [
+"Lucide 1.8.0",
+"HandHeart"
+],
+"sub-10-bryn": [
+"Lucide 1.8.0",
+"Diamond"
+],
+"sub-10-efni": [
+"Lucide 1.8.0",
+"Nut"
+],
+"sub-10-faerni": [
+"Lucide 1.8.0",
+"Wrench"
+],
+"sub-10-hand": [
+"Lucide 1.8.0",
+"Hammer"
+],
+"sub-10-hlif": [
+"Lucide 1.8.0",
+"HardHat"
+],
+"sub-10-jard": [
+"Lucide 1.8.0",
+"Shovel"
+],
+"sub-10-lagnir": [
+"Lucide 1.8.0",
+"Pipette"
+],
+"sub-10-malm": [
+"Lucide 1.8.0",
+"Anvil"
+],
+"sub-10-raf": [
+"Lucide 1.8.0",
+"PlugZap"
+],
+"sub-10-tre": [
+"Lucide 1.8.0",
+"TreePine"
+],
+"sub-10-vel": [
+"Lucide 1.8.0",
+"Cog"
+],
+"sub-11-aef": [
+"Lucide 1.8.0",
+"ClipboardCheck"
+],
+"sub-11-eldur": [
+"Lucide 1.8.0",
+"FireExtinguisher"
+],
+"sub-11-gas": [
+"Lucide 1.8.0",
+"AlarmSmoke"
+],
+"sub-11-natt": [
+"Lucide 1.8.0",
+"MountainSnow"
+],
+"sub-11-slys": [
+"Lucide 1.8.0",
+"ShieldCheck"
+],
+"sub-12-fe": [
+"Lucide 1.8.0",
+"Wallet"
+],
+"sub-12-heim": [
+"Lucide 1.8.0",
+"FileKey"
+],
+"sub-12-skjol": [
+"Lucide 1.8.0",
+"Files"
+],
+"sub-12-verdm": [
+"Lucide 1.8.0",
+"Coins"
+],
+"sub-13-hop": [
+"Lucide 1.8.0",
+"Users2"
+],
+"sub-13-nagr": [
+"Lucide 1.8.0",
+"HousePlus"
+],
+"sub-13-regl": [
+"Lucide 1.8.0",
+"ScrollText"
+],
+"sub-13-sam": [
+"Lucide 1.8.0",
+"KeyRound"
+],
+"sub-13-skipti": [
+"Lucide 1.8.0",
+"ArrowLeftRight"
+],
+"sub-13-upp": [
+"Lucide 1.8.0",
+"ChartNoAxesCombined"
+],
+"sub-14-faerni": [
+"Lucide 1.8.0",
+"BookOpenCheck"
+],
+"sub-14-hlunn": [
+"Lucide 1.8.0",
+"Leaf"
+],
+"sub-14-leyfi": [
+"Lucide 1.8.0",
+"BadgeCheck"
+],
+"sub-14-net": [
+"Lucide 1.8.0",
+"Grid2X2"
+],
+"sub-14-sjor": [
+"Lucide 1.8.0",
+"Sailboat"
+],
+"sub-14-skot": [
+"Lucide 1.8.0",
+"Binoculars"
+],
+"sub-14-stong": [
+"Lucide 1.8.0",
+"FishingRod"
+],
+"sub-14-verkun": [
+"Lucide 1.8.0",
+"FishSymbol"
+],
+"sub-14-vidh": [
+"Lucide 1.8.0",
+"Wrench"
+],
+"sub-15-born": [
+"Lucide 1.8.0",
+"Baby"
+],
+"sub-15-bun": [
+"Lucide 1.8.0",
+"Shield"
+],
+"sub-15-hop": [
+"Lucide 1.8.0",
+"Users"
+],
+"sub-15-hus": [
+"verkefnisteikning",
+"HomeShield"
+],
+"sub-15-leynd": [
+"Lucide 1.8.0",
+"LockKeyhole"
+],
+"sub-15-log": [
+"Lucide 1.8.0",
+"Scale"
+],
+"sub-15-thjalf": [
+"Lucide 1.8.0",
+"ClipboardList"
+],
+"sub-15-undan": [
+"Lucide 1.8.0",
+"DoorOpen"
+],
+"sub-15-vakt": [
+"Lucide 1.8.0",
+"BellRing"
+],
+"type-equipment": [
+"verkefnisteikning",
+"ToolChest"
+],
+"type-plan": [
+"Lucide 1.8.0",
+"ClipboardList"
+],
+"type-skill": [
+"Lucide 1.8.0",
+"GraduationCap"
+],
+"type-stock": [
+"Lucide 1.8.0",
+"Boxes"
+],
+"winter-build": [
+"Lucide 1.8.0",
+"Hammer"
+],
+"winter-cycle": [
+"Lucide 1.8.0",
+"RefreshCw"
+],
+"winter-loss": [
+"Lucide 1.8.0",
+"TrendingDown"
+],
+"winter-minimum": [
+"Lucide 1.8.0",
+"Gauge"
+],
+"winter-opening": [
+"Lucide 1.8.0",
+"Warehouse"
+],
+"winter-produced": [
+"Lucide 1.8.0",
+"Sprout"
+],
+"winter-received": [
+"Lucide 1.8.0",
+"PackagePlus"
+],
+"winter-seed": [
+"Lucide 1.8.0",
+"Bean"
+],
+"winter-shortage": [
+"Lucide 1.8.0",
+"ChartNoAxesColumnDecreasing"
+],
+"winter-used": [
+"Lucide 1.8.0",
+"Minus"
+]
+}

@@ -1,0 +1,167 @@
+cat 14 | Veiðar og fiskveiðar | Veiðar | Leyfi og réttindi, stangveiði, net, sjósókn, skotveiði, hlunnindi, aðgerð og verkun afla
+group leyfi | Leyfi, réttindi og reglur | Leyfi
+group stong | Stangveiði í ám og vötnum | Stangveiði
+group net | Net og lagnir í ferskvatni | Net
+group sjor | Sjósókn og fjara | Sjór
+group skot | Skotveiði | Skotveiði
+group hlunn | Egg, fugl og önnur hlunnindi | Hlunnindi
+group verkun | Aðgerð og verkun afla | Verkun
+group faerni | Færni og æfing | Færni
+group vidh | Birgðir og viðhald veiðarfæra | Viðhald
+> leyfi
+skotvopnaleyfi | 2F | Skotvopnaleyfi hjá fullorðnum í hópnum | 2 h leyfi | VOPN | 20 ára aldur, námskeið og leyfi lögreglustjóra.
+veidikort | 2F | Veiðikort, með hæfnisprófi og árlegri veiðiskýrslu | 2 h kort | VEIDI | Skylt við veiðar á villtum fuglum og spendýrum.
+veidirettur | 2A | Veiðiréttur við B staðfestur: hver á réttinn, er veiðifélag, og hvaða veiðarfæri og tími eru leyfð | - | LAX | Veiðiréttur í ám og vötnum fylgir landi.
+landeigendaleyfi | 2A | Skriflegt leyfi landeigenda fyrir fuglaveiði þar sem á að veiða | - | VEIDI | Landeigandi einn má veiða á eigin landi nema hann leyfi öðrum.
+veiditimar | 2A | Veiðitímar og friðanir ársins prentaðar | - | VEIDI | Tímabilin ráðast af reglugerð hvers árs.
+sjoreglur | 2A | Sjóveiði til eigin neyslu: reglurnar þekktar | - | SJOR | Öllum heimil með sjóstöng og handfæri án sjálfvirkni. Aflann má ekki selja.
+bannadaradferdir | 2A | Bannaðar veiðiaðferðir þekktar: eitur, snörur, net á fugla, fótbogar, ljós, hljóðupptökur, vélknúin farartæki og byssur sem taka fleiri en tvö skot | - | VEIDI
+> stong
+veidistangir | 2U | Veiðistangir með hjólum: kaststöng og flugustöng | 2 h stk.
+linur | 2B | Línur og taumaefni til vara | 6 h stk.
+onglar | 2B | Önglar, spúnar, flugur, sökkur og flot | 100 h stk.
+hafur | 2U | Háfur og rotari
+vodlur | 3U | Vöðlur og vaðskór | 1 a pör
+dorg | 3U | Dorgveiði: ísbor, dorgstangir og ísöryggisbúnaður
+beita | 3F | Beita sem fæst á staðnum: maðkur, hrogn og fiskbitar
+> net
+silunganet | 3U | Silunganet í nokkrum möskvastærðum, innan veiðiréttar | 3 h stk.
+netabunadur | 3U | Flot, sökkur, teinar, stjakar og merkibaujur
+netavidgerdir | 3B | Netanálar og netagarn til viðgerða
+adrattur | 4F | Ádráttur og lagnir undir ís, þar sem réttur leyfir
+fiskigildrur | 4U | Fiskigildrur eða kistur, þar sem réttur leyfir
+> sjor
+sjostangir | 3U | Sjóstangir eða handfærarúllur án sjálfvirkni | 2 h stk. | SJOR
+slodar | 3B | Slóðar, pilkar, önglar og sökkur fyrir sjó | 20 h stk.
+batur | 3U | Bátur með árum og mótor, eða aðgangur að báti
+bjorgunarvesti | 3U | Björgunarvesti eða flotgalli | 1 p stk.
+batabunadur | 3U | Akkeri, tóg, austurtrog, neyðarblys, áttaviti og sjókort
+motorvarahlutir | 3B | Varahlutir í utanborðsmótor: kerti, dæluhjól, splitti og olía
+goggur | 3U | Goggur, blóðgunarhnífur og kör
+lina | 4F | Lína lögð úr fjöru eða af báti, ef reglur leyfa
+kraeklingur | 3F | Kræklingur og annar skelfiskur úr fjöru | - | - | Aðeins þegar vitað er að þörungaeitur er ekki í skelinni. Án vöktunar er það ekki vitað.
+fjorunytjar | 3F | Fjörunytjar: söl, þang, kuðungar og reki
+sjolag | 3F | Sjólag, straumar og veður lesið áður en róið er. Enginn rær einn.
+> skot
+haglabyssa | 3U | Haglabyssa nr. 12 | 1 h stk. | VOPN VEIDI | Fyrir gæs, önd, rjúpu og svartfugl. Við veiðar má byssan ekki taka fleiri en tvö skot.
+haglaskot | 3B | Haglaskot í þeim stærðum sem bráðin kallar á | - | - | Settu þitt viðmið innan þess sem leyfi og reglur um geymslu heimila.
+riffill22 | 3U | Riffill .22 LR | 1 h stk. | VOPN
+veidiriffill | 4U | Veiðiriffill af stærra hlaupi, með sjónauka | 1 h stk. | VOPN
+riffilskot | 3B | Riffilskot fyrir hvert hlaup
+byssuskapur | 2U | Viðurkenndur byssuskápur, og skotfæri í sér læstri hirslu | 1 h stk. | VOPN | Lagaskylda.
+hreinsisett | 3B | Hreinsisett, byssuolía og hlauphreinsir
+byssutaska | 3U | Byssupoki eða taska, ól og skotbelti | - | VOPN | Skotvopn eru flutt óhlaðin og í umbúðum.
+skothlifar | 3U | Heyrnarhlífar og skotgleraugu | 1 a stk.
+sjonauki | 3U | Handsjónauki og fjarlægðarmælir
+talfuglar | 3U | Gervigæsir, flautur og felunet
+veidihnifur | 3U | Veiðihnífur og brýni | 1 a stk.
+bradarburdur | 3U | Burðargrind eða púlka til að koma bráð heim
+hreindyr | 4A | Hreindýr: aðeins með leyfi, verklegu skotprófi og leiðsögumanni, á veiðisvæðunum eystra | - | VEIDI
+minkagildrur | 3U | Minkagildrur | 2 h stk. | VEIDI | Minkur er ófriðaður.
+refur | 4A | Refaveiði utan grenjatíma, þar sem friðun hefur verið aflétt | - | VEIDI
+> hlunn
+eggjataka | 3F | Eggjataka þar sem hefð og réttur er fyrir | - | VEIDI | Veiðikort þarf ekki til eggjatöku.
+bjargsig | 4F | Bjargsig og eggjataka í björgum: aðeins með vönu fólki og búnaði
+lundahafur | 4U | Háfur til lundaveiða þar sem hefð og réttur er fyrir | - | VEIDI
+dunn | 4F | Æðardúnn: hirðing og hreinsun þar sem varp er
+> verkun
+flokunarhnifar | 2U | Flökunarhnífar og aðgerðarborð | 2 h stk.
+kjotahold | 3U | Kjötkrókar, kjötsög, úrbeiningarhnífar og hakkavél
+blodgun | 2F | Blóðgun, slæging og kæling á fiski strax við veiði
+flaning | 3F | Fláning, innanúrtaka og upphenging á fugli og stærri bráð
+hengiadstada | 3U | Köld hengiaðstaða, varin flugum og dýrum
+verkunarbunadur | 3U | Salt, tunnur, reykofn og hjallur (sjá Matur, varðveisla)
+fullnyting | 3F | Allt nýtt: lifur, hrogn, hausar, bein í soð, afskurður í fóður og áburð
+> faerni
+skotaefingar | 3F | Skotæfingar á viðurkenndu skotsvæði, reglulega
+vopnaoryggi | 2F | Öryggisreglur með skotvopn kunnar öllum á heimilinu, líka börnum
+fuglagreining | 3F | Fuglagreining á færi: friðaðar tegundir og veiðanlegar
+hnutar | 3F | Hnútar, netabætingar og taumahnýtingar
+veidistadir | 3A | Veiðistaðir kortlagðir: hylir, vötn, fjörur og heiðar. Hvað veiðist hvar og hvenær.
+aflaskra | 3A | Afli skráður: hvað gefur veiðin í kg á mánuði á móti vinnu og eldsneyti
+sjalfbaerni | 4A | Sjálfbær nýting: stofninn við B þolir ekki ofveiði þegar margir treysta á hann
+> vidh
+veidarfaeralager | 4B | Veiðarfæri til nokkurra ára: önglar, línur, netagarn og sökkur
+flugugerd | 4F | Fluguhnýtingar og eigin smíði á veiðarfærum
+
+cat 15 | Öryggi og sjálfsvörn | Öryggi | Lög og mörk, leynd, hús og lóð, viðvörun og vakt, varnarbúnaður, þjálfun, viðbrögð hópsins, börn og undankoma
+group log | Lög, leyfi og mörk | Lög
+group leynd | Leynd og lágstemmd ásýnd | Leynd
+group hus | Hús og lóð | Hús
+group vakt | Viðvörun og vakt | Vakt
+group bun | Varnarbúnaður innan laga | Búnaður
+group thjalf | Þjálfun | Þjálfun
+group hop | Hópurinn: viðbrögð og reglur | Hópurinn
+group born | Börn og þeir sem geta ekki varið sig | Börn
+group undan | Undankoma | Undankoma
+> log
+neydarvorn | 1A | Neyðarvörn: reglan kunn öllum fullorðnum | - | HGL | Verk sem er nauðsynlegt til að verjast ólögmætri árás, sem er hafin eða vofir yfir, er refsilaust ef vörnin er ekki augljóslega hættulegri en árásin gaf tilefni til.
+vopnalog | 1A | Vopnalögin: hvað má eiga og hvað ekki | - | VOPN | Almenningi er bannað að eiga piparúða, táragas, rafmagnsvopn, kylfur sem ekki eru til íþrótta, lásboga og slöngubyssur. Vopnaburður á almannafæri er bannaður.
+leyfi | 2F | Skotvopnaleyfi og veiðikort hjá fullorðnum í hópnum (sjá Veiðar)
+skotvesti | 3A | Skotheld vesti og hjálmar: aðeins með leyfi lögreglustjóra | - | VOPN
+logregla | 1A | Meðan lögregla starfar: 112 fyrst, og atvik skráð og tilkynnt
+mork | 2A | Mörk hópsins skrifuð: hvenær er hörfað, hvenær er varist og hver ræður
+> leynd
+thogn | 1A | Birgðir, búnaður og staðurinn B eru ekki umræðuefni utan hópsins, hvorki í tali né á samfélagsmiðlum
+myrkvun | 2U | Myrkvun: þykk tjöld eða hlerar svo ljós sjáist ekki út | - | - | Upplýst hús í myrkvuðu hverfi sýnir hvar rafmagn og birgðir eru.
+hljodoglykt | 2A | Hljóð og lykt: rafstöð, matarlykt og reykur berast langt
+sorp | 2A | Umbúðir og sorp sýna hvað er til: brennt, grafið eða geymt inni
+innkaup | 2A | Vörur keyptar og fluttar án þess að vekja athygli
+skiptiutan | 3A | Öll skipti og öll aðstoð við ókunnuga fara fram utan heimilis | - | SELCO
+asynd | 2A | Húsið lítur ekki út fyrir að vera betur statt en önnur
+> hus
+hurdir | 2U | Traustar útihurðir: langar skrúfur í lamir og læsingarjárn, og slagbrandar eða þverslár
+lasar | 2U | Vandaðir lásar á útihurðir, glugga, geymslur og skúra
+gluggar | 3U | Gluggar á jarðhæð: öryggisfilma, hlerar eða rimlar sem opnast innan frá | - | - | Flóttaleið við eld má aldrei lokast.
+utiljos | 2U | Útiljós með hreyfiskynjara og sólarrafhlöðu | 4 h stk.
+girding | 3U | Girðing og hlið sem hægja á og sýna hvar komið er inn
+laestgeymsla | 2U | Læst geymsla fyrir birgðir, eldsneyti og verkfæri
+dreifing | 2A | Birgðum dreift á fleiri en einn stað. Felustaðir eru ekki skráðir í kerfið.
+oryggisrymi | 3A | Öruggt rými í húsinu: læsanlegt innan frá, með ljósi, vatni, talstöð og útgönguleið
+ikveikjuvorn | 2A | Varnir gegn íkveikju: slökkvitæki við útganga og vatn tiltækt (sjá Eldvarnir)
+> vakt
+hundur | 3A | Varðhundur: viðvörunarkerfi sem þarf ekki rafmagn
+hreyfiskynjarar | 2U | Þráðlausir hreyfi- og hurðarskynjarar á rafhlöðu | 4 h stk.
+myndavelar | 3U | Myndavélar á rafhlöðu eða sól við aðkomuleiðir
+sjonauki | 2U | Handsjónauki | 1 h stk.
+naetursjon | 4U | Nætursjónauki eða hitamyndavél til vöktunar | - | VEIDI | Aðeins til vöktunar. Rafeindamið til næturskota eru bönnuð við veiðar.
+vidvorunarflautur | 1U | Flautur eða lúðrar sem viðvörunarmerki | 1 p stk.
+vakttalstodvar | 2U | Talstöðvar fyrir vakt (sjá Fjarskipti)
+vaktaskra | 3A | Vaktaskrá allan sólarhringinn og dagbók vakta
+adkomuleidir | 3A | Aðkomuleiðir að A og B þekktar: hvaðan sést, hvað sést ekki og hvar er numið staðar
+vidvorunarstig | 2A | Viðvörunarstig og merki hópsins: hvað þýðir hvert merki og hvað gerir hver
+> bun
+veidivopn | 3A | Skotvopn hópsins eru veiðivopn með leyfi (sjá Veiðar) | - | VOPN HGL | Geymd í viðurkenndum byssuskáp með skotfæri í sér læstri hirslu. Notkun til varnar ræðst af neyðarvarnarreglunni.
+skapalyklar | 2A | Aðgangur að byssuskáp: aðeins leyfishafar, og lyklar aldrei þar sem börn ná til
+nattljos | 1U | Öflugt vasaljós við rúm hvers fullorðins | 1 a stk.
+personuvidvorun | 1U | Persónuviðvörun með hárri sírenu | 1 p stk.
+hlifdarbunadur | 3U | Hlífðarbúnaður: vinnuhjálmur, öryggisgleraugu og sterkir hanskar
+utgangsslokkvitaeki | 2U | Slökkvitæki við hvern útgang
+blaedingasett | 2U | Blæðingasett við höndina: snarvöndull, þrýstiumbúðir og blóðstöðvandi grisja (sjá Heilsa)
+> thjalf
+sjalfsvorn | 2F | Sjálfsvarnarþjálfun hjá viðurkenndu félagi fyrir fullorðna og unglinga
+afstyring | 2F | Að tala niður átök og koma sér burt: æft
+skotthjalfun | 3F | Regluleg skotþjálfun hjá skotfélagi og örugg meðferð vopna
+arvekni | 2F | Árvekni: taka eftir því sem er óvenjulegt og segja frá því
+myrkuraefing | 3F | Hópurinn fer um húsið og lóðina í myrkri án ljóss
+alagsaefing | 3F | Æfing undir álagi: óvænt atvik að nóttu, hver gerir hvað
+blaedingastodvun | 2F | Stöðvun lífshættulegrar blæðingar: allir fullorðnir hafa æft
+> hop
+ognarhlutverk | 2A | Hlutverk við ógn: hver fer til barnanna, hver kallar út og hver mætir gestinum
+okunnugir | 2A | Ókunnugir við dyr: talað í gegnum lokaða hurð eða úr fjarlægð, aldrei einn
+hjalparbeidnir | 3A | Fólk sem biður um mat eða hjálp: stefnan ákveðin fyrir fram | - | - | Það sem er gefið er gefið fjarri húsinu.
+nagrannavarsla | 2A | Nágrannavarsla: gagnkvæm viðvörun og aðstoð við næstu hús
+valdbeiting | 3A | Ákvörðun um valdbeitingu er aldrei eins manns nema í bráðri neyðarvörn
+eftiratvik | 3A | Eftir atvik: aðhlynning, skráning, tilkynning til yfirvalda og samtal í hópnum
+svaedissamstarf | 4A | Samstarf við önnur heimili og bæi um vaktir og viðvaranir á svæðinu
+> born
+barnaaetlun | 2A | Börnin vita hvert þau fara og hjá hverjum þau eru þegar merki er gefið
+laestfraobornum | 1A | Vopn, skotfæri og hættuleg verkfæri alltaf læst frá börnum
+fylgd | 2A | Börn og þeir sem geta ekki varið sig eru aldrei ein úti þegar ástandið er ótryggt
+samtalvidborn | 2A | Talað við börn um hættu: satt, stutt og án þess að hræða
+> undan
+flottaleidir | 2A | Tvær leiðir út úr húsinu og af lóðinni, líka í myrkri
+brottfor | 2A | Hvenær er farið frekar en varist: mörkin ákveðin fyrir fram | - | - | Hús og birgðir má bæta. Fólk ekki.
+brottfarartilbuin | 2U | Burðartöskur og bíll tilbúin til brottfarar (sjá Samgöngur)
+motsstadur | 2A | Mótsstaður ef hópurinn tvístrast, og varastaður
+endurkoma | 3A | Hvernig er snúið aftur og staðan könnuð áður en farið er inn

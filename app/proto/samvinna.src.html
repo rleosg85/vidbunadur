@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samvinna heimila, frumgerð</title>
+<style>
+/*FONT*/
+:root{
+  --hrim:#EDF1EF; --skel:#FAFCFB; --basalt:#162027; --grjot:#55646C; --lina:#C7D0CE;
+  --sjor:#0D5C7A; --sjor-tint:#CDE2E9; --gos:#BF3A1C; --gos-tint:#F6DDD5; --raf:#E0A11B; --raf-ink:#7A5200;
+  --font:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --r:6px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --hrim:#0E161A; --skel:#162127; --basalt:#E5ECEA; --grjot:#9DAFB5; --lina:#2D3C43;
+  --sjor:#5BB8D8; --sjor-tint:#1C3B47; --gos:#FF7A5C; --gos-tint:#43211A; --raf:#EDB548; --raf-ink:#F3CD7E; color-scheme:dark;
+}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--hrim);color:var(--basalt);font:16px/1.5 var(--font);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ol,ul{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:var(--sjor)}
+:focus-visible{outline:3px solid var(--sjor);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 64px;display:flex;flex-direction:column;gap:22px}
+.proto{border-left:8px solid var(--raf);background:var(--skel);padding:14px 18px;max-width:78ch}
+.proto strong{display:block;font-size:17px;margin-bottom:2px}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+header p{color:var(--grjot);max-width:68ch;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1.5px solid var(--basalt);padding-bottom:10px}
+.tab{appearance:none;font:inherit;font-weight:600;font-size:15px;min-height:40px;padding:6px 14px;border:1.5px solid var(--basalt);border-radius:var(--r);background:var(--skel);color:var(--basalt);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--basalt);color:var(--hrim)}
+.sc{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:22px;align-items:start}
+.steps h2{font-size:22px;line-height:1.2}
+.steps>p{color:var(--grjot);margin:6px 0 14px}
+.steps ol{counter-reset:s;display:flex;flex-direction:column;border-top:1.5px solid var(--basalt)}
+.steps li{counter-increment:s;border-bottom:1px solid var(--lina)}
+.steps li button{appearance:none;display:grid;grid-template-columns:28px 1fr;gap:2px 8px;width:100%;padding:10px 0;border:0;background:none;color:var(--grjot);font:inherit;text-align:left;cursor:pointer}
+.steps li button::before{content:counter(s);grid-row:span 2;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:13px;font-weight:700}
+.steps li button strong{font-weight:700}
+.steps li button span{font-size:14px}
+.steps li[data-done="1"] button{color:var(--basalt)}
+.steps li[aria-current="step"] button{color:var(--basalt)}
+.steps li[aria-current="step"] button::before{background:var(--basalt);color:var(--hrim);border-color:var(--basalt)}
+.nav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border:1.5px solid var(--basalt);border-radius:var(--r);background:var(--skel);font:inherit;font-weight:600;cursor:pointer;color:var(--basalt)}
+.btn.p{background:var(--basalt);color:var(--hrim)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.panes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pane{border:1.5px solid var(--basalt);border-radius:var(--r);background:var(--skel);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pane h3{font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pane h3 small{font-size:13px;font-weight:600;color:var(--grjot)}
+.pane.out{border-style:dashed;background:transparent}
+.empty{color:var(--grjot);font-size:15px}
+.units{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:230px}
+.u{aspect-ratio:1;border-radius:2px;border:1.5px solid var(--sjor);background:var(--sjor)}
+.u.res{background:repeating-linear-gradient(135deg,var(--raf) 0 3px,transparent 3px 6px);border-color:var(--raf-ink)}
+.u.cond{background:transparent;border:1.5px dashed var(--sjor)}
+.u.shut{background:transparent;border:1.5px solid var(--lina);position:relative}
+.u.shut::after{content:"";position:absolute;inset:45% -1px auto;border-top:1.5px solid var(--grjot)}
+.u.maybe{background:transparent;border:1.5px dotted var(--grjot)}
+.u.way{background:transparent;border:1.5px dashed var(--raf-ink)}
+dl.vals{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:15px;margin:0}
+dl.vals dt{color:var(--grjot)}
+dl.vals dd{margin:0;font-weight:700;text-align:right}
+.msg{font-size:14px;border-left:4px solid var(--raf);padding:4px 10px;background:var(--hrim)}
+.msg.bad{border-left-color:var(--gos)}
+.msg.ok{border-left-color:var(--sjor)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--grjot)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key .u{width:12px;height:12px;display:inline-block}
+.res{display:flex;flex-direction:column;gap:12px;min-width:0}
+.audit{border-top:1.5px solid var(--basalt);padding-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+.audit strong{font-size:15px}
+.audit span{color:var(--grjot);font-size:14px}
+.audit b{font-size:22px}
+.log{font-size:13px;color:var(--grjot);display:flex;flex-direction:column;gap:2px}
+.log li[data-r="hafnað"],.log li[data-r="árekstur"]{color:var(--gos)}
+.aed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.aed .card{border:1.5px solid var(--basalt);border-radius:var(--r);background:var(--skel);padding:16px;display:flex;flex-direction:column;gap:10px}
+.aed h3{font-size:18px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label{font-size:14px;color:var(--grjot)}
+.f input,.f select{font:inherit;min-height:40px;padding:6px 10px;border:1.5px solid var(--basalt);border-radius:var(--r);background:var(--skel);color:var(--basalt)}
+pre.pv{white-space:pre-wrap;font:15px/1.5 var(--font);background:var(--hrim);border:1px solid var(--lina);border-radius:var(--r);padding:10px 12px;margin:0}
+.off{color:var(--grjot);text-decoration:line-through}
+.bk{display:flex;flex-direction:column;border-top:1px solid var(--lina)}.bk li{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding:8px 0;border-bottom:1px solid var(--lina);font-size:14px}.bk strong{grid-row:span 2;white-space:nowrap}.bk em{font-style:normal;font-weight:700;color:var(--sjor)}.bk li[data-st="árekstur"] em{color:var(--gos)}
+.tl{display:flex;flex-direction:column;gap:6px}
+.tl .row{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center;font-size:14px}
+.tl .bar{position:relative;height:28px;background:var(--hrim);border:1px solid var(--lina);border-radius:3px}
+.tl .slot{position:absolute;top:2px;bottom:2px;border-radius:2px;font-size:12px;padding:3px 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tl .slot.okb{background:var(--sjor);color:var(--skel)}
+.tl .slot.clash{background:repeating-linear-gradient(135deg,var(--gos-tint) 0 4px,transparent 4px 8px);border:1.5px solid var(--gos);color:var(--basalt)}
+.tl .hrs{display:grid;grid-template-columns:90px repeat(6,1fr);font-size:12px;color:var(--grjot)}
+@media (max-width:860px){.sc{grid-template-columns:1fr}.panes{grid-template-columns:1fr}.aed{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="proto" role="note"><strong>Frumgerð á þessu tæki, með tilbúnum heimilum</strong>Ekkert hér er vistað eða sent. Svona gæti samvinna heimila virkað. Raunverulegir hópar verða ekki til fyrr en eigandinn hefur ákveðið hvernig þeir eru hýstir og þeir hafa verið prófaðir með tveimur reikningum á tveimur tækjum.</div>
+  <header><h1>Samvinna heimila</h1><p>Hvert dæmi sýnir sömu aðgerðir frá þremur sjónarhornum. Heimili sér eigið magn. Annað heimili sér aðeins það sem því var boðið. Sá sem er utan hóps sér ekkert.</p></header>
+  <div class="tabs" role="tablist" aria-label="Dæmi" id="tabs"></div>
+  <main id="main" aria-live="polite"></main>
+</div>
+<script>
+/*SAMVINNA*/
+</script>
+<script>
+(function () {
+  'use strict';
+  var V = window.VBS, HH = { A: 'Heimili A', B: 'Heimili B', C: 'Heimili C' }, HHG = { A: 'Heimilis A', B: 'Heimilis B', C: 'Heimilis C' };
+  function cap(x) { x = String(x || ''); return x.charAt(0).toUpperCase() + x.slice(1); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ap(st, op) { st.s = V.ledgerApply(st.s, op); }
+  function units(list) { return '<div class="units" aria-hidden="true">' + list.map(function (x) { return new Array(x[0] + 1).join('<i class="u ' + x[1] + '"></i>'); }).join('') + '</div>'; }
+  function vals(rows) { return '<dl class="vals">' + rows.filter(Boolean).map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>'; }
+  function lastLog(s, by) { var l = s.log.filter(function (x) { return !by || x.by === by; }); return l[l.length - 1]; }
+  function logList(s) {
+    return '<ol class="log" aria-label="Aðgerðir í bókhaldinu">' + s.log.filter(function (x) { return x.type !== 'stock' && x.type !== 'place'; }).map(function (x) {
+      return '<li data-r="' + esc(x.res) + '">' + esc(x.id) + ': ' + esc(TYPE[x.type] || x.type) + ' (' + esc(HH[x.by] || x.by) + '), ' + esc(x.res) + (x.why ? ', ' + esc(x.why) : '') + '</li>';
+    }).join('') + '</ol>';
+  }
+  var TYPE = { offer: 'tilboð', accept: 'samþykki', route: 'leið', deliver: 'afhending', request: 'beiðni', resolve: 'úrlausn', book: 'bókun', move: 'flutningur', receive: 'móttaka', leave: 'úrsögn' };
+  var KEY = '<div class="key"><span><i class="u"></i>Eigið</span><span><i class="u res"></i>Frátekið fyrir aðra</span><span><i class="u cond"></i>Skilyrt aðgengi</span><span><i class="u shut"></i>Leið lokuð</span><span><i class="u maybe"></i>Möguleiki, óstaðfest</span></div>';
+
+  /* Það sem eitt heimili sér af vöru. Tölur annarra heimila birtast aldrei hér. */
+  function household(s, who, item, unit, extra) {
+    var v = V.ledgerView(s, who, item), h = '<section class="pane' + (v.member ? '' : ' out') + '" aria-label="Það sem ' + esc(HH[who]) + ' sér"><h3>' + esc(HH[who]) + '<small>' + (v.member ? 'í hópnum' : v.left != null ? 'sagði sig úr hópnum' : 'utan hóps') + '</small></h3>';
+    if (!v.member) return h + '<p class="empty">' + (v.note ? esc(v.note) : 'Engar upplýsingar um hópinn, tilboð hans eða birgðir.') + '</p>' + (extra || '') + '</section>';
+    var inn = v.offers.filter(function (o) { return o.dir === 'inn'; }), out = v.offers.filter(function (o) { return o.dir === 'út'; });
+    h += units([[v.lausar, ''], [v.fratekid, 'res'], [v.skilyrt, 'cond'], [v.lokad, 'shut'], [v.ostadfest, 'maybe']]);
+    h += vals([['Eigið', v.eigid + ' ' + unit], v.fratekid ? ['Þar af frátekið fyrir aðra', v.fratekid + ' ' + unit] : null, ['Laust til eigin nota', v.lausar + ' ' + unit],
+      inn.length ? ['Skilyrt aðgengi frá hópi', v.skilyrt + ' ' + unit] : null, v.lokad ? ['Leiðin lokuð, ekki aðgengilegt', v.lokad + ' ' + unit] : null,
+      inn.length ? ['Möguleiki, óstaðfest', v.ostadfest + ' ' + unit] : null]);
+    out.forEach(function (o) {
+      var to = o.to === '*' ? 'hópsins' : HHG[o.to];
+      h += '<p class="msg">Tilboð til ' + esc(to) + ': ' + o.qty + ' ' + esc(unit) + ', ' + esc(o.st) + (o.route === 'lokuð' ? ', leiðin lokuð' : '') + '.</p>';
+      Object.keys(o.alloc || {}).forEach(function (k) { h += '<p class="msg ok">' + esc(HH[k]) + ': ' + o.alloc[k].qty + ' ' + esc(unit) + ', ' + esc(o.alloc[k].st) + '.</p>'; });
+      (o.issues || []).forEach(function (x) { h += '<p class="msg' + (/^leyst/.test(x.st) ? ' ok' : ' bad') + '">' + esc(HH[x.by]) + ' bað um ' + x.want + ' þegar ' + x.free + ' voru laus. ' + esc(cap(x.st)) + '.</p>'; });
+    });
+    inn.forEach(function (o) {
+      h += '<p class="msg">Frá ' + esc(HH[o.from]) + ': ' + (o.mine || o.qty) + ' ' + esc(unit) + ', ' + esc(o.st) + (o.route === 'lokuð' ? ', leiðin lokuð' : '') + '.</p>';
+      (o.issues || []).forEach(function (x) { h += '<p class="msg' + (/^leyst/.test(x.st) ? ' ok' : ' bad') + '">Beiðni um ' + x.want + ' þegar ' + x.free + ' voru laus. ' + esc(cap(x.st)) + '.</p>'; });
+    });
+    return h + (extra || '') + '</section>';
+  }
+
+  var SC = [
+    { id: 'loford', tab: 'Loforð og afhending', h: 'Heimili A býður B 10 af 40', d: 'Vatnsbrúsar, talið í stykkjum. A og B eru í hópnum, C er utan hans.',
+      init: function () { var st = { s: V.ledgerNew({ hh: HH, members: ['A', 'B'] }) }; ap(st, { id: 'a0', type: 'stock', by: 'A', item: 'vatn', qty: 40, t: 1 }); ap(st, { id: 'b0', type: 'stock', by: 'B', item: 'vatn', qty: 0, t: 1 }); return st; },
+      steps: [
+        { n: 'A býður B 10', d: 'B sér möguleika en ekkert staðfest magn.', act: function (st) { ap(st, { id: 'a1', type: 'offer', by: 'A', to: 'B', oid: 'o1', item: 'vatn', unit: 'stk.', qty: 10, t: 2 }); } },
+        { n: 'B samþykkir, leiðin er opin', d: 'A hefur 30 til eigin nota og 10 frátekin. B hefur skilyrt aðgengi að 10.', act: function (st) { ap(st, { id: 'b1', type: 'accept', by: 'B', oid: 'o1', t: 3 }); } },
+        { n: 'Leiðin lokast fyrir afhendingu', d: 'Ekkert er aðgengilegt hjá B úr sendingunni. Afhending bíður.', act: function (st) { ap(st, { id: 'a2', type: 'route', by: 'A', oid: 'o1', open: false, t: 4 }); ap(st, { id: 'a3', type: 'deliver', by: 'A', oid: 'o1', both: true, t: 5 }); } },
+        { n: 'Leiðin opnast, afhent', d: 'Bæði heimili staðfesta eignayfirfærsluna. A á 30 og B á 10.', act: function (st) { ap(st, { id: 'b2', type: 'route', by: 'B', oid: 'o1', open: true, t: 6 }); ap(st, { id: 'a4', type: 'deliver', by: 'A', oid: 'o1', both: true, t: 7 }); } },
+        { n: 'Sama afhending send aftur', d: 'Aðgerðin hefur sama auðkenni og tekur ekki gildi aftur. Engar nýjar 10 verða til.', act: function (st) { var before = JSON.stringify(st.s); ap(st, { id: 'a4', type: 'deliver', by: 'A', oid: 'o1', both: true, t: 8 }); st.note = JSON.stringify(st.s) === before ? 'Afhending a4 barst aftur og var hunsuð: hún hafði þegar tekið gildi. Ekkert breyttist.' : ''; } }
+      ],
+      view: function (st) {
+        return '<div class="panes">' + household(st.s, 'A', 'vatn', 'stk.') + household(st.s, 'B', 'vatn', 'stk.') + household(st.s, 'C', 'vatn', 'stk.') + '</div>' + KEY +
+          '<div class="audit"><strong>Prófsýn</strong><span>Heild hópsins, sem ekkert heimili sér:</span><b>' + V.ledgerAudit(st.s, 'vatn') + ' stk.</b><span>Hún breytist hvorki við tilboð, samþykki, lokaða leið né afhendingu.</span></div>' + logList(st.s);
+      } },
+    { id: 'aftengd', tab: 'Tvö tæki án nets', h: 'Tveir biðja um sama framboð', d: 'Gas á kútum, talið í kílóum. A býður hópnum 10 kg. B og C eru bæði í hópnum í þessu dæmi.',
+      init: function () { var st = { s: V.ledgerNew({ hh: HH, members: ['A', 'B', 'C'] }) }; ap(st, { id: 'a0', type: 'stock', by: 'A', item: 'gas', qty: 10, t: 1 }); ap(st, { id: 'a1', type: 'offer', by: 'A', to: '*', oid: 'g1', item: 'gas', unit: 'kg', qty: 10, t: 2 }); st.dB = V.deviceNew(st.s, 'B', '08:00'); st.dC = V.deviceNew(st.s, 'C', '08:00'); return st; },
+      steps: [
+        { n: 'Bæði tæki missa samband', d: 'B biður um 8 og C um 7. Beiðnirnar bíða á tækjunum og teljast ekki til öruggrar þekju.', act: function (st) { st.dB = V.deviceDo(st.dB, { id: 'b-1', type: 'request', by: 'B', oid: 'g1', qty: 8, t: 3 }); st.dC = V.deviceDo(st.dC, { id: 'c-1', type: 'request', by: 'C', oid: 'g1', qty: 7, t: 4 }); } },
+        { n: 'Tæki B nær sambandi', d: 'Beiðni B er staðfest: 8 kg.', act: function (st) { var r = V.deviceSync(st.s, st.dB, '09:12'); st.s = r.ledger; st.dB = r.device; } },
+        { n: 'Tæki C nær sambandi', d: 'Aðeins 2 kg eru laus. Beiðni C fer til úrlausnar í stað þess að fara yfir 10.', act: function (st) { var r = V.deviceSync(st.s, st.dC, '09:20'); st.s = r.ledger; st.dC = r.device; } },
+        { n: 'B sendir sömu beiðni aftur', d: 'Svarið glataðist og tækið reynir aftur. Ekkert breytist.', act: function (st) { var before = JSON.stringify(st.s); var r = V.deviceSync(st.s, V.deviceDo(st.dB, { id: 'b-1', type: 'request', by: 'B', oid: 'g1', qty: 8, t: 3 }), '09:25'); st.s = r.ledger; st.dB = r.device; st.note = JSON.stringify(st.s) === before ? 'Beiðni b-1 barst aftur og var hunsuð: hún hafði þegar tekið gildi. Engin aukafærsla.' : ''; } },
+        { n: 'C tekur þau 2 sem eru laus', d: 'Staðfest úthlutun er samtals 10 kg, aldrei meira.', act: function (st) { ap(st, { id: 'c-2', type: 'resolve', by: 'C', oid: 'g1', qty: 2, t: 6 }); } }
+      ],
+      view: function (st) {
+        function dev(d) {
+          var p = V.devicePending(d);
+          return '<p class="msg' + (p.length ? '' : ' ok') + '">Tæki ' + esc(d.who) + ': síðast staðfest kl. ' + esc(d.synced) + '.' + (p.length ? ' Bíður sambands: ' + p.map(function (x) { return 'beiðni um ' + x.qty + ' kg'; }).join(', ') + '.' : '') + '</p>';
+        }
+        var o = st.s.offers.g1, sum = Object.keys(o.alloc).reduce(function (t, k) { return t + (o.alloc[k].st === 'staðfest' ? o.alloc[k].qty : 0); }, 0);
+        return '<div class="panes">' + household(st.s, 'A', 'gas', 'kg') + household(st.dB.copy, 'B', 'gas', 'kg', dev(st.dB)) + household(st.dC.copy, 'C', 'gas', 'kg', dev(st.dC)) + '</div>' + KEY +
+          '<div class="audit"><strong>Prófsýn</strong><span>Staðfest úthlutun úr 10 kg tilboðinu:</span><b>' + sum + ' kg</b><span>Óstaðfestar beiðnir á tækjum teljast ekki með.</span></div>' + logList(st.s);
+      } },
+    { id: 'flutningur', tab: 'Farartæki og flutningur', h: 'Einn bíll, einn ökumaður og hitari frá A til B', d: 'Á stað A er einn hitari og á stað B er einn fyrir. Bíllinn og ökumaðurinn eru einn hvor.',
+      init: function () { var st = { s: V.ledgerNew({ hh: HH, members: ['A', 'B'] }) }; ap(st, { id: 'p1', type: 'place', by: 'A', place: 'A', item: 'hitari', qty: 1 }); ap(st, { id: 'p2', type: 'place', by: 'A', place: 'B', item: 'hitari', qty: 1 }); return st; },
+      steps: [
+        { n: 'A bókar bíl og ökumann kl. 9 til 12', d: 'Til að flytja hitarann frá A til B.', act: function (st) { ap(st, { id: 'k1', type: 'book', by: 'A', bid: 'bk1', res: ['bíll', 'ökumaður'], from: 9, to: 12, task: 'Flutningur frá A til B', cat: 'fólksbíll' }); } },
+        { n: 'B biður um sama bíl kl. 10 til 11', d: 'Áreksturinn sést hjá B. Bíllinn lofast ekki báðum.', act: function (st) { ap(st, { id: 'k2', type: 'book', by: 'B', bid: 'bk2', res: ['bíll', 'ökumaður'], from: 10, to: 11, task: 'Sækja vistir', cat: 'fólksbíll' }); } },
+        { n: 'B bókar kl. 12 til 13 í staðinn', d: 'Næsti tími er laus.', act: function (st) { ap(st, { id: 'k3', type: 'book', by: 'B', bid: 'bk3', res: ['bíll', 'ökumaður'], from: 12, to: 13, task: 'Sækja vistir', cat: 'fólksbíll' }); } },
+        { n: 'Hitarinn fer af stað', d: 'Flutningurinn er áætlun. B sýnir einn á staðnum og einn á leiðinni, aðskilið.', act: function (st) { ap(st, { id: 'm1', type: 'move', by: 'A', mid: 'mv1', item: 'hitari', qty: 1, from: 'A', to: 'B', cat: 'fólksbíll' }); } },
+        { n: 'B tekur við hitaranum', d: 'A hefur engan, B hefur tvo. Fluttur hlutur telst einu sinni.', act: function (st) { ap(st, { id: 'm2', type: 'receive', by: 'B', mid: 'mv1' }); } }
+      ],
+      view: function (st) {
+        var bk = Object.keys(st.s.books).map(function (k) { return st.s.books[k]; });
+        var tl = '<ul class="bk">' + bk.map(function (b) {
+          return '<li data-st="' + esc(b.st) + '"><strong>kl. ' + esc(b.from) + ' til ' + esc(b.to) + '</strong><span>' + esc(HH[b.by]) + ': ' + esc(b.task) + '</span><em>' + (b.st === 'staðfest' ? 'Staðfest' : 'Árekstur, ekki lofað') + '</em></li>';
+        }).join('') + '</ul>';
+        function place(p) {
+          var v = V.placeView(st.s, p, 'hitari');
+          return '<section class="pane" aria-label="Staður ' + p + '"><h3>Staður ' + p + '<small>hitarar</small></h3>' + units([[v.a_stadnum, ''], [v.a_leidinni, 'way']]) +
+            vals([['Á staðnum', v.a_stadnum], ['Á leiðinni, ekki talið hér', v.a_leidinni]]) + '</section>';
+        }
+        var clash = bk.filter(function (b) { return b.st !== 'staðfest'; });
+        return '<div class="panes"><section class="pane" aria-label="Bókanir á bíl og ökumanni"><h3>Bókanir<small>einn bíll, einn ökumaður</small></h3>' + (bk.length ? tl : '<p class="empty">Engar bókanir.</p>') +
+          clash.map(function (b) { return '<p class="msg bad">' + esc(HH[b.by]) + ' bað um kl. ' + esc(b.from) + ' til ' + esc(b.to) + ', en bíllinn og ökumaðurinn eru þá fráteknir fyrir „' + esc(st.s.books.bk1.task) + '“.</p>'; }).join('') + '</section>' + place('A') + place('B') + '</div>' +
+          '<div class="key"><span><i class="u"></i>Á staðnum</span><span><i class="u way"></i>Á leiðinni</span></div>' +
+          '<div class="audit"><strong>Prófsýn</strong><span>Hitarar alls:</span><b>' + (V.placeView(st.s, 'A', 'hitari').a_stadnum + V.placeView(st.s, 'B', 'hitari').a_stadnum) + '</b><span>Flutningur í gangi bætir engu við.</span></div>' + logList(st.s);
+      } },
+    { id: 'ursogn', tab: 'Úrsögn', h: 'B segir sig úr hópnum', d: 'A á 20 vatnsbrúsa, hefur lofað B 10 og B hefur fengið 3 úr tilboði til hópsins. Ekkert hefur verið afhent.',
+      init: function () {
+        var st = { s: V.ledgerNew({ hh: HH, members: ['A', 'B'] }) };
+        [{ id: 'a0', type: 'stock', by: 'A', item: 'vatn', qty: 20, t: 1 }, { id: 'a1', type: 'offer', by: 'A', to: 'B', oid: 'o1', item: 'vatn', qty: 10, t: 2 }, { id: 'b1', type: 'accept', by: 'B', oid: 'o1', t: 3 },
+         { id: 'a2', type: 'offer', by: 'A', to: '*', oid: 'g1', item: 'vatn', qty: 5, t: 4 }, { id: 'b2', type: 'request', by: 'B', oid: 'g1', qty: 3, t: 5 }].forEach(function (op) { ap(st, op); });
+        st.dB = V.deviceNew(st.s, 'B', '10:00'); return st;
+      },
+      steps: [
+        { n: 'B segir sig úr hópnum', d: 'Af öðru tæki, með sambandi. Samkomulögin fara í endurskoðun hjá A.', act: function (st) { ap(st, { id: 'b3', type: 'leave', by: 'B', t: 6 }); } },
+        { n: 'A býður hópnum meira', d: 'Nýja tilboðið sést ekki hjá B.', act: function (st) { ap(st, { id: 'a3', type: 'offer', by: 'A', to: '*', oid: 'g2', item: 'vatn', qty: 2, t: 7 }); } },
+        { n: 'Tæki B án nets tengist aftur', d: 'Gögn hópsins hverfa af tækinu. Prentuð blöð og eldri afrit annars staðar eru ekki afturkölluð.', act: function (st) { var r = V.deviceSync(st.s, st.dB, '14:30'); st.s = r.ledger; st.dB = r.device; } }
+      ],
+      view: function (st) {
+        var vA = V.ledgerView(st.s, 'A', 'vatn'), rev = vA.offers.filter(function (o) { return o.st === 'til endurskoðunar' || Object.keys(o.alloc || {}).some(function (k) { return o.alloc[k].st === 'til endurskoðunar'; }); }).length;
+        var dv = V.ledgerView(st.dB.copy, 'B', 'vatn');
+        var devPane = '<section class="pane' + (dv.member ? '' : ' out') + '" aria-label="Tæki B án nets"><h3>Tæki B<small>' + (st.dB.copy.offers && Object.keys(st.dB.copy.offers).length ? 'án nets, eldra afrit' : 'tengt aftur') + '</small></h3>' +
+          (dv.member ? units([[dv.lausar, ''], [dv.skilyrt, 'cond']]) + vals([['Skilyrt aðgengi', dv.skilyrt + ' stk.']]) + '<p class="msg">Síðast staðfest kl. ' + esc(st.dB.synced) + '. Þetta afrit er ekki sagt afturkallað, en það er gamalt.</p>'
+            : '<p class="empty">Engin gögn hópsins á tækinu eftir tengingu kl. ' + esc(st.dB.synced) + '. Prentuð blöð eru áfram hjá B.</p>') + '</section>';
+        return '<div class="panes">' + household(st.s, 'A', 'vatn', 'stk.', rev ? '<p class="msg bad">' + (rev === 1 ? 'Eitt samkomulag bíður' : rev + ' samkomulög bíða') + ' nýrrar ákvörðunar: B sagði sig úr hópnum. Frátekið losnar ekki sjálfkrafa.</p>' : '') +
+          household(st.s, 'B', 'vatn', 'stk.') + devPane + '</div>' + KEY + logList(st.s);
+      } },
+    { id: 'aed', tab: 'Æð: kynning og drög', h: 'Frá eigin hópi yfir í Æð', d: 'Heimili býður tvær klukkustundir í smáviðgerðir og óskar eftir flutningi á búnaði. Fyrst er leitað samkomulags í eigin hópi.', aed: true }
+  ];
+
+  var cur = 0, step = [];
+  function tabs() {
+    document.getElementById('tabs').innerHTML = SC.map(function (sc, i) { return '<button type="button" class="tab" role="tab" id="tab-' + sc.id + '" aria-selected="' + (i === cur) + '" aria-controls="main" data-i="' + i + '">' + esc(sc.tab) + '</button>'; }).join('');
+  }
+  var aedState = { drafts: [], msg: '' };
+  function aedView() {
+    var A = V.AED, d = aedState.drafts, h = '<div class="aed"><div class="card"><h3>Kanna vörur og þjónustu í Æð</h3><p>Æð er skiptikerfi fyrir vörur og þjónustu. Viljir þú ná lengra en eigin hópur nær, getur þú skoðað Æð sjálf eða sjálfur. Heimsókn þangað stofnar engan reikning og sendir engar upplýsingar um heimilið.</p>' +
+      '<p><span class="off">Opna kynningu Æðar</span></p><p class="msg">' + esc(A.skyring) + ' Staða slóðar: ' + esc(A.stada) + '.</p></div>' +
+      '<div class="card"><h3>Drög úr einu framlagi</h3><p class="empty">Drögin eru aðeins á þessu tæki. Staðfest staða, nákvæm staðsetning, aðrir í hópnum og afgangsbirgðir fara aldrei með.</p>' +
+      '<div class="f"><label for="aed-k">Framlag</label><select id="aed-k"><option value="0">Tilboð: tvær klukkustundir í smáviðgerðir</option><option value="1">Ósk: flutningur á búnaði</option></select></div>' +
+      '<div class="nav"><button type="button" class="btn" data-a="draft">Semja drög</button></div>';
+    if (d.length) h += '<p><strong>Forskoðun</strong></p>' + d.map(function (x) { return '<pre class="pv">' + esc(V.aedPreview(x)) + '</pre>'; }).join('') +
+      '<div class="nav"><button type="button" class="btn" data-a="copy">Afrita textann</button><button type="button" class="btn" data-a="cancel">Hætta við</button><button type="button" class="btn p" disabled title="Kemur síðar, með samþykki beggja verkefna">Afhenda Æð</button></div>' +
+      '<p class="empty">Afhending til Æðar kemur síðar, þegar bæði verkefnin hafa samþykkt snið, afturköllun og villumeðferð og prófað með gervigögnum. Þar ræður þú birtingu og aðild. Birt tilboð jafngildir hvorki móttekinni vöru né tryggðu aðgengi.</p>';
+    if (aedState.msg) h += '<p class="msg ok" role="status">' + esc(aedState.msg) + '</p>';
+    return h + '</div></div>';
+  }
+  var AED_SRC = [{ tegund: 'Þjónusta, tilboð', lysing: 'Smáviðgerðir á heimili', magn: '2 klst.', svaedi: 'Höfuðborgarsvæðið', skilmalar: 'Skipti eftir samkomulagi', stadsetning: 'ekki með', hopur: ['B'] },
+    { tegund: 'Þjónusta, ósk', lysing: 'Flutningur á búnaði milli staða', magn: 'Ein ferð', svaedi: 'Suðurland', skilmalar: 'Eftir samkomulagi' }];
+  function render(focusId) {
+    var sc = SC[cur], h = '<div class="sc"><div class="steps"><h2>' + esc(sc.h) + '</h2><p>' + esc(sc.d) + '</p>';
+    if (sc.aed) { document.getElementById('main').innerHTML = '<div class="steps"><h2>' + esc(sc.h) + '</h2><p>' + esc(sc.d) + '</p></div>' + aedView(); return; }
+    var k = step[cur] == null ? -1 : step[cur], st = sc.init();
+    for (var i = 0; i <= k; i++) sc.steps[i].act(st);
+    h += '<ol>' + sc.steps.map(function (s, i) { return '<li' + (i === k ? ' aria-current="step"' : '') + (i < k ? ' data-done="1"' : '') + '><button type="button" data-go="' + i + '"><strong>' + esc(s.n) + '</strong><span>' + esc(s.d) + '</span></button></li>'; }).join('') + '</ol>' +
+      '<div class="nav"><button type="button" class="btn" data-go="' + (k - 1) + '"' + (k < 0 ? ' disabled' : '') + '>Fyrra skref</button><button type="button" class="btn p" id="next" data-go="' + (k + 1) + '"' + (k >= sc.steps.length - 1 ? ' disabled' : '') + '>' + (k < 0 ? 'Byrja' : 'Næsta skref') + '</button></div></div>' +
+      '<div class="res">' + (st.note ? '<p class="msg ok" role="status">' + esc(st.note) + '</p>' : '') + sc.view(st) + '</div></div>';
+    document.getElementById('main').innerHTML = h;
+    if (focusId) { var f = document.getElementById(focusId); if (f && !f.disabled) f.focus(); }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button'); if (!t || t.disabled) return;
+    if (t.dataset.i != null) { cur = +t.dataset.i; tabs(); render(); document.getElementById('tab-' + SC[cur].id).focus(); return; }
+    if (t.dataset.go != null) { step[cur] = Math.max(-1, Math.min(SC[cur].steps.length - 1, +t.dataset.go)); render('next'); return; }
+    if (t.dataset.a === 'draft') { aedState.drafts = [V.aedDraft(AED_SRC[+document.getElementById('aed-k').value])]; aedState.msg = ''; render(); return; }
+    if (t.dataset.a === 'copy') { var txt = aedState.drafts.map(V.aedPreview).join('\n\n'); (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { aedState.msg = 'Textinn er afritaður. Ekkert var sent.'; render(); }, function () { aedState.msg = 'Afritun tókst ekki hér. Veldu textann og afritaðu hann sjálf eða sjálfur.'; render(); }); return; }
+    if (t.dataset.a === 'cancel') { var r = V.aedCancel(aedState.drafts); aedState.drafts = r.drafts; aedState.msg = 'Hætt við. Drögunum var eytt og ekkert var stofnað: engin aðild, engin birting og engin úthlutun.'; render(); return; }
+  });
+  document.addEventListener('keydown', function (e) {
+    var t = e.target; if (!t.classList || !t.classList.contains('tab')) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { cur = (cur + (e.key === 'ArrowRight' ? 1 : SC.length - 1)) % SC.length; tabs(); render(); document.getElementById('tab-' + SC[cur].id).focus(); e.preventDefault(); }
+  });
+  tabs(); render();
+})();
+</script>
+</body>
+</html>

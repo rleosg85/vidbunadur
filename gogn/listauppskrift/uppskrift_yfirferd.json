@@ -1,0 +1,334 @@
+{
+  "snid": "vidbunadur-listauppskrift/1",
+  "efnisutgafa": "2026-12-05.1",
+  "efnisutgafa_dags": "2026-12-05",
+  "grunnlisti": {
+    "utgafa": "v4+775",
+    "dags": "2026-12-04",
+    "atridi": 910
+  },
+  "app": {
+    "utgafa": "0.12",
+    "birting": "1796511636-f266",
+    "slod": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY"
+  },
+  "buid_til": "2026-12-05",
+  "uppruni_skrar": "scripts/export_web.js úr src/seed.js, src/core.js og src/visuals.js",
+  "listi": {
+    "id": "yfirferd",
+    "heiti": "Yfirferð tvisvar á ári",
+    "slod_tillaga": "/gatlistar/yfirferd",
+    "threp": null,
+    "dagar": null,
+    "lysing": "Vor og haust. Ein yfirferð heldur öllu við."
+  },
+  "kaflar": [
+    {
+      "id": "yfirferd",
+      "heiti": "Yfirferð tvisvar á ári",
+      "inngangur": "Skrifið dagsetninguna efst í dálkinn og hakið við hverja línu.",
+      "atridi": [
+        {
+          "rod": 1,
+          "kafli": "yfirferd",
+          "id": "y-vatn",
+          "texti": "Vatn",
+          "tegund": "Verklag",
+          "flokkur": {
+            "id": 1,
+            "heiti": "Vatn"
+          },
+          "skyring": "Telja vatnið og skoða ílátin. Skipta um vatn sem er ómerkt eða komið fram yfir merkingu umbúða.",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-can-water",
+            "lina_skra": "takn/obj-can-water.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "water",
+            "mynd_skra": "myndir/water.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          }
+        },
+        {
+          "rod": 2,
+          "kafli": "yfirferd",
+          "id": "y-matur",
+          "texti": "Matur",
+          "tegund": "Verklag",
+          "flokkur": {
+            "id": 2,
+            "heiti": "Matur og ræktun"
+          },
+          "skyring": "Nota það elsta í daglegri matargerð og kaupa nýtt í staðinn. Skoða dagsetningar.",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-grain-bag",
+            "lina_skra": "takn/obj-grain-bag.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "food",
+            "mynd_skra": "myndir/food.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          }
+        },
+        {
+          "rod": 3,
+          "kafli": "yfirferd",
+          "id": "y-lyf",
+          "texti": "Lyf og sjúkrakassi",
+          "tegund": "Verklag",
+          "flokkur": {
+            "id": 5,
+            "heiti": "Heilsa og lyf"
+          },
+          "skyring": "Telja skammta af nauðsynlegum lyfjum og skoða fyrningu. Fylla á það sem hefur verið notað úr sjúkrakassanum.",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-medcase",
+            "lina_skra": "takn/obj-medcase.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "health",
+            "mynd_skra": "myndir/health.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          }
+        },
+        {
+          "rod": 4,
+          "kafli": "yfirferd",
+          "id": "y-ljos",
+          "texti": "Ljós, útvarp og hleðsla",
+          "tegund": "Verklag",
+          "flokkur": {
+            "id": 4,
+            "heiti": "Orka og ljós"
+          },
+          "skyring": "Kveikja á hverju ljósi og á útvarpinu. Hlaða hleðslubanka. Skipta um rafhlöður sem eru orðnar slappar.",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-lantern",
+            "lina_skra": "takn/obj-lantern.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "power",
+            "mynd_skra": "myndir/power.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          }
+        },
+        {
+          "rod": 5,
+          "kafli": "yfirferd",
+          "id": "y-eldur",
+          "texti": "Skynjarar og slökkvitæki",
+          "tegund": "Verklag",
+          "flokkur": {
+            "id": 11,
+            "heiti": "Eldvarnir og slysavarnir"
+          },
+          "skyring": "Prófa reykskynjara og kolmónoxíðskynjara. Slökkvitæki á sínum stað og þrýstingur í lagi.",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-extinguisher-kit",
+            "lina_skra": "takn/obj-extinguisher-kit.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "fire",
+            "mynd_skra": "myndir/fire.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          }
+        },
+        {
+          "rod": 6,
+          "kafli": "yfirferd",
+          "id": "y-hiti",
+          "texti": "Eldun og hiti",
+          "tegund": "Verklag",
+          "flokkur": {
+            "id": 3,
+            "heiti": "Hiti og skjól"
+          },
+          "skyring": "Kveikja á prímus og ofni eftir leiðbeiningum framleiðanda, prímus aðeins úti. Skoða slöngur og telja gas.",
+          "fyrirvarar": [
+            "Kveikja á prímus og ofni eftir leiðbeiningum framleiðanda, prímus aðeins úti."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-warm-house",
+            "lina_skra": "takn/obj-warm-house.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "shelter",
+            "mynd_skra": "myndir/shelter.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          }
+        },
+        {
+          "rod": 7,
+          "kafli": "yfirferd",
+          "id": "y-bill",
+          "texti": "Bíllinn",
+          "tegund": "Verklag",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "skyring": "Dekk eftir árstíð, neyðarbúnaður í bílnum og eldsneyti á tanki.",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-wagon",
+            "lina_skra": "takn/obj-wagon.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "transport",
+            "mynd_skra": "myndir/transport.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          }
+        },
+        {
+          "rod": 8,
+          "kafli": "yfirferd",
+          "id": "y-taska",
+          "texti": "Burðartöskur",
+          "tegund": "Verklag",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "skyring": "Föt eftir árstíð og stærð barna. Endurnýja mat og vatn í töskunum. Prófa að bera þær.",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-wagon",
+            "lina_skra": "takn/obj-wagon.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "transport",
+            "mynd_skra": "myndir/transport.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          }
+        },
+        {
+          "rod": 9,
+          "kafli": "yfirferd",
+          "id": "y-blad",
+          "texti": "Tengiliðablaðið",
+          "tegund": "Verklag",
+          "flokkur": {
+            "id": 7,
+            "heiti": "Fjarskipti og upplýsingar"
+          },
+          "skyring": "Símanúmer og fundarstaðir réttir. Allir vita hvar blaðið og bókin eru.",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-field-radio",
+            "lina_skra": "takn/obj-field-radio.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "radio",
+            "mynd_skra": "myndir/radio.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          }
+        },
+        {
+          "rod": 10,
+          "kafli": "yfirferd",
+          "id": "y-aefing",
+          "texti": "Æfing",
+          "tegund": "Verklag",
+          "flokkur": {
+            "id": 13,
+            "heiti": "Samvinna heimila og vöruskipti"
+          },
+          "skyring": "Ein kvöldstund án rafmagns og rennandi vatns. Skrifa niður hvað vantaði og bæta úr því.",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-homes-exchange",
+            "lina_skra": "takn/obj-homes-exchange.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "households",
+            "mynd_skra": "myndir/households.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          }
+        }
+      ]
+    }
+  ],
+  "heimildir": {
+    "Mat": {
+      "kodi": "Mat",
+      "flokkur": "Mat verkefnisins",
+      "lysing": "Mat verkefnisins: forsenda eða tillaga, ekki opinbert viðmið.",
+      "tenglar": []
+    }
+  }
+}

@@ -1,0 +1,607 @@
+{
+  "snid": "vidbunadur-listauppskrift/1",
+  "efnisutgafa": "2026-12-05.1",
+  "efnisutgafa_dags": "2026-12-05",
+  "grunnlisti": {
+    "utgafa": "v4+775",
+    "dags": "2026-12-04",
+    "atridi": 910
+  },
+  "app": {
+    "utgafa": "0.12",
+    "birting": "1796511636-f266",
+    "slod": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY"
+  },
+  "buid_til": "2026-12-05",
+  "uppruni_skrar": "scripts/export_web.js úr src/seed.js, src/core.js og src/visuals.js",
+  "listi": {
+    "id": "taskan",
+    "heiti": "Burðartaskan",
+    "slod_tillaga": "/gatlistar/taskan",
+    "threp": 1,
+    "dagar": 3,
+    "lysing": "Ein taska á hvern fullorðinn, tilbúin við útganginn."
+  },
+  "kaflar": [
+    {
+      "id": "taskan",
+      "heiti": "Burðartaskan",
+      "inngangur": "Ein taska á hvern fullorðinn, tilbúin við útganginn.",
+      "atridi": [
+        {
+          "rod": 1,
+          "kafli": "taskan",
+          "id": "X08-bakpoki",
+          "texti": "Bakpoki, 40 til 65 L",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 stk. á fullorðinn",
+            "magn": 1,
+            "eining": "stk.",
+            "a": "fullorðinn",
+            "kodi": "a",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-backpack",
+            "lina_skra": "takn/obj-backpack.svg",
+            "lina_uppruni": "Lucide 1.8.0",
+            "mynd": "backpack",
+            "mynd_skra": "myndir/backpack.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "1 stk.",
+            "2+0": "2 stk.",
+            "2+2": "2 stk.",
+            "4+3": "4 stk."
+          }
+        },
+        {
+          "rod": 2,
+          "kafli": "taskan",
+          "id": "X08-innihaldslisti",
+          "texti": "Innihaldslisti í hverri tösku: vatn og sía, matur í 72 klst., föt, skjól, ljós, sjúkrabúnaður, skjöl og reiðufé",
+          "tegund": "Áætlun",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-clipboard-list",
+            "lina_skra": "takn/obj-clipboard-list.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 3,
+          "kafli": "taskan",
+          "id": "X01-1-01",
+          "texti": "Ferðasía í burðartösku",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 1,
+            "heiti": "Vatn"
+          },
+          "threp": 1,
+          "skyring": "Uppgefin holustærð, hvort hún er algild (absolute), og ending í lítrum samkvæmt framleiðanda",
+          "profun": "Sía með algilda holustærð 1 míkron eða fínni tekur Giardia og Cryptosporidium, og 0,3 míkron eða fínni tekur líka bakteríur. Slíkar síur taka ekki veirur. Blaut sía sem frýs getur skemmst án þess að það sjáist. Prófa heima og sótthreinsa vatnið eftir síun.",
+          "abending": "",
+          "fyrirvarar": [
+            "Slíkar síur taka ekki veirur.",
+            "Blaut sía sem frýs getur skemmst án þess að það sjáist.",
+            "Prófa heima og sótthreinsa vatnið eftir síun."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "VAT",
+            "HFERD",
+            "Mat"
+          ],
+          "uppruni": [
+            "Erlend stofnun eða alþjóðlegur staðall",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "sub-01-sia",
+            "lina_skra": "takn/sub-01-sia.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "filter",
+            "mynd_skra": "myndir/filter.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 4,
+          "kafli": "taskan",
+          "id": "X02-neydarskammtar",
+          "texti": "Neyðarskammtar eða frostþurrkaðar máltíðir í burðartösku og bíl",
+          "tegund": "Birgðir",
+          "flokkur": {
+            "id": 2,
+            "heiti": "Matur og ræktun"
+          },
+          "threp": 1,
+          "skyring": "Mat: þrjár máltíðir á dag í þrjá daga. Aðeins það sem viðkomandi getur borðað, og vatn og eldun sem máltíðin þarf fylgir með.",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [
+            "Aðeins það sem viðkomandi getur borðað, og vatn og eldun sem máltíðin þarf fylgir með."
+          ],
+          "vidmid": {
+            "texti": "9 máltíðir á mann",
+            "magn": 9,
+            "eining": "máltíðir",
+            "a": "mann",
+            "kodi": "p",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-ration",
+            "lina_skra": "takn/obj-ration.svg",
+            "lina_uppruni": "verkefnisteikning"
+          },
+          "magn_daemi": {
+            "1+0": "9 máltíðir",
+            "2+0": "18 máltíðir",
+            "2+2": "36 máltíðir",
+            "4+3": "63 máltíðir"
+          }
+        },
+        {
+          "rod": 5,
+          "kafli": "taskan",
+          "id": "X03-alteppi",
+          "texti": "Álteppi eða neyðarpoki í hverja tösku og bíl",
+          "tegund": "Birgðir",
+          "flokkur": {
+            "id": 3,
+            "heiti": "Hiti og skjól"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 stk. á mann",
+            "magn": 1,
+            "eining": "stk.",
+            "a": "mann",
+            "kodi": "p",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-blanket",
+            "lina_skra": "takn/obj-blanket.svg",
+            "lina_uppruni": "verkefnisteikning"
+          },
+          "magn_daemi": {
+            "1+0": "1 stk.",
+            "2+0": "2 stk.",
+            "2+2": "4 stk.",
+            "4+3": "7 stk."
+          }
+        },
+        {
+          "rod": 6,
+          "kafli": "taskan",
+          "id": "X04-hofudljos",
+          "texti": "Höfuðljós",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 4,
+            "heiti": "Orka og ljós"
+          },
+          "threp": 1,
+          "skyring": "Eitt á hvern fullorðinn, og barnaljós eftir aldri.",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 stk. á fullorðinn",
+            "magn": 1,
+            "eining": "stk.",
+            "a": "fullorðinn",
+            "kodi": "a",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-head-lamp",
+            "lina_skra": "takn/obj-head-lamp.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "headlamp",
+            "mynd_skra": "myndir/headlamp.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "1 stk.",
+            "2+0": "2 stk.",
+            "2+2": "2 stk.",
+            "4+3": "4 stk."
+          }
+        },
+        {
+          "rod": 7,
+          "kafli": "taskan",
+          "id": "X05-sjukratoskur",
+          "texti": "Sjúkrataska í hverjum bíl og lítil í hverri burðartösku",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 5,
+            "heiti": "Heilsa og lyf"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-medcase",
+            "lina_skra": "takn/obj-medcase.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "health",
+            "mynd_skra": "myndir/health.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 8,
+          "kafli": "taskan",
+          "id": "X07-kort",
+          "texti": "Prentuð kort: landshluti, leiðir A–B, gönguleiðir og sjókort ef við á",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 7,
+            "heiti": "Fjarskipti og upplýsingar"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-map",
+            "lina_skra": "takn/obj-map.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 9,
+          "kafli": "taskan",
+          "id": "X07-attaviti",
+          "texti": "Áttaviti",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 7,
+            "heiti": "Fjarskipti og upplýsingar"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 stk. á fullorðinn",
+            "magn": 1,
+            "eining": "stk.",
+            "a": "fullorðinn",
+            "kodi": "a",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-compass",
+            "lina_skra": "takn/obj-compass.svg",
+            "lina_uppruni": "Lucide 1.8.0",
+            "mynd": "compass",
+            "mynd_skra": "myndir/compass.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "1 stk.",
+            "2+0": "2 stk.",
+            "2+2": "2 stk.",
+            "4+3": "4 stk."
+          }
+        },
+        {
+          "rod": 10,
+          "kafli": "taskan",
+          "id": "X07-merkjataeki",
+          "texti": "Flautur, ljósmerki og fánar sem varaleið",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 7,
+            "heiti": "Fjarskipti og upplýsingar"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 stk. á mann",
+            "magn": 1,
+            "eining": "stk.",
+            "a": "mann",
+            "kodi": "p",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-flag",
+            "lina_skra": "takn/obj-flag.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "1 stk.",
+            "2+0": "2 stk.",
+            "2+2": "4 stk.",
+            "4+3": "7 stk."
+          }
+        },
+        {
+          "rod": 11,
+          "kafli": "taskan",
+          "id": "X08-vatnsheldirpokar",
+          "texti": "Vatnsheldir pokar í töskur",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "2 stk. á mann",
+            "magn": 2,
+            "eining": "stk.",
+            "a": "mann",
+            "kodi": "p",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-shopping-bag",
+            "lina_skra": "takn/obj-shopping-bag.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "2 stk.",
+            "2+0": "4 stk.",
+            "2+2": "8 stk.",
+            "4+3": "14 stk."
+          }
+        },
+        {
+          "rod": 12,
+          "kafli": "taskan",
+          "id": "X08-barnataska",
+          "texti": "Lítil taska fyrir hvert barn með nafni, símanúmeri og huggunarhlut",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 stk. á barn",
+            "magn": 1,
+            "eining": "stk.",
+            "a": "barn",
+            "kodi": "b",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": "Aðeins ef börn eru í hópnum",
+          "takn": {
+            "lina": "obj-backpack",
+            "lina_skra": "takn/obj-backpack.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": null,
+            "2+0": null,
+            "2+2": "2 stk.",
+            "4+3": "3 stk."
+          }
+        }
+      ]
+    }
+  ],
+  "heimildir": {
+    "HFERD": {
+      "kodi": "HFERD",
+      "kodar": [
+        "HFERD"
+      ],
+      "flokkur": "Erlend stofnun eða alþjóðlegur staðall",
+      "lysing": "Bandaríska sóttvarnastofnunin CDC um vatnshreinsun á ferðalögum: algild holustærð síu ræður því hvað hún tekur, síur taka ekki veirur, fyrst er síað og svo sótthreinsað, og klórdíoxíð virkar aðeins að hluta á Cryptosporidium. Lesið 4. desember 2026.",
+      "tenglar": [
+        {
+          "heiti": "Water Treatment Options When Hiking, Camping, or Traveling",
+          "slod": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html"
+        }
+      ]
+    },
+    "Mat": {
+      "kodi": "Mat",
+      "flokkur": "Mat verkefnisins",
+      "lysing": "Mat verkefnisins: forsenda eða tillaga, ekki opinbert viðmið.",
+      "tenglar": []
+    },
+    "VAT": {
+      "kodi": "VAT",
+      "kodar": [
+        "VAT",
+        "BARN"
+      ],
+      "flokkur": "Erlend stofnun eða alþjóðlegur staðall",
+      "lysing": "Bandaríska sóttvarnastofnunin CDC, öruggt vatn í neyð og fæði ungra barna í neyð. Almenn öryggisatriði. Á Íslandi gilda staðbundin fyrirmæli um tiltekinn vatnsatburð.",
+      "tenglar": [
+        {
+          "heiti": "öruggt vatn í neyð",
+          "slod": "https://www.cdc.gov/water-emergency/about/"
+        },
+        {
+          "heiti": "fæði ungra barna í neyð",
+          "slod": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/faqs.html"
+        }
+      ]
+    }
+  }
+}

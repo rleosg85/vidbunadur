@@ -1,0 +1,300 @@
+cat 5
+group lyf | Lyf og lyfjaforði | Lyf
+group sar | Sár, blæðingar og áverkar | Áverkar
+group taeki | Mælitæki og áhöld | Tæki
+group smit | Smitvarnir og sýkingar | Smitvarnir
+group tann | Tennur, augu og heyrn | Tennur og augu
+group kven | Tíðir, meðganga og fæðing | Fæðing
+group ged | Hvíld, líðan og seigla | Seigla
+group thekk | Þekking, þjálfun og fagfólk | Þekking
+group umonn | Samfelld meðferð og umönnun | Umönnun
+old V05-1-01 lyf
+old V05-1-02 sar
+old V05-2-01 lyf
+old V05-2-02 thekk
+old V05-3-01 umonn
+old V05-3-02 umonn
+old V05-3-03 umonn
+old V05-4-01 umonn
+old V05-4-02 umonn
+old V05-4-03 umonn
+> lyf
+verkjalyf | 1B | Verkja- og hitalækkandi lyf fyrir fullorðna | 2 a pakkar
+barnalyf | 1B | Hitalækkandi lyf fyrir börn í réttu formi | 2 b pakkar | - | Skammtar fara eftir þyngd og standa á fylgiseðli. Kerfið reiknar ekki skammta.
+ofnaemislyf | 1B | Ofnæmislyf | 1 p pakkar
+ors | 1B | Sölt við vökvatapi (ORS) | 10 p stk. | - | Niðurgangur og uppköst eru hættulegust börnum og öldruðum.
+meltingarlyf | 2B | Lyf við niðurgangi og hægðalyf
+magalyf | 2B | Sýrubindandi lyf og lyf við ógleði
+kveflyf | 2B | Hálstöflur, hóstasaft, nefúði og saltvatn
+hudkrem | 2B | Húðkrem: hýdrókortisón, sveppakrem og sótthreinsandi smyrsl
+augndropar | 2B | Augndropar og augnskol
+lus | 2B | Lúsa- og njálgsmeðferð og lúsakambur
+neydarlyf | 3A | Sýklalyf og önnur lyfseðilsskyld neyðarlyf: rætt við lækni hvað er forsvaranlegt að eiga og hvenær það er notað
+adrenalin | 2B | Adrenalínpenni ef bráðaofnæmi er í hópnum, samkvæmt lyfseðli
+lyfjageymsla | 2A | Lyfjageymsla: svöl, þurr og læst, og fyrningardagar skráðir
+fylgisedlar | 2U | Lyfjahandbók og fylgiseðlar á pappír
+laekningajurtir | 3B | Lækningajurtir og bætiefni sem hópurinn kann að nota: skrá, geymsla og notkun
+geislava | 3A | Geislavá: leiðbeiningar Geislavarna ríkisins prentaðar. Joðtöflur aðeins samkvæmt fyrirmælum þeirra.
+> sar
+plastrar | 1B | Plástrar, grisjur, sárabindi og sáralímband | 1 h sett
+thrystiumbudir | 1B | Þrýstiumbúðir | 2 a stk.
+snarvondull | 1U | Snarvöndull af viðurkenndri gerð | 1 a stk. | - | Gagnast aðeins þeim sem hefur æft sig.
+blodstodvandi | 2B | Blóðstöðvandi grisja | 2 h stk.
+brjostholsplastur | 2B | Brjóstholsplástur með ventli | 2 h stk.
+sarastrimlar | 1B | Sárastrimlar og sáralím
+saraskol | 1B | Saltvatn og sprauta til að skola sár | 1 h L
+sotthreinsandi | 1B | Sótthreinsandi efni á sár: klórhexidín, joðlausn | 1 h L
+brunaumbudir | 1B | Brunagel og brunaumbúðir | 4 h stk.
+spelkur | 2U | Spelkur, teygjubindi og þríhyrnur | 2 h sett
+hanskar | 1B | Einnota hanskar | 100 h stk.
+sjukraskaeri | 1U | Sjúkraskæri, flísatöng, nálar og naglaklippur
+sjukraborur | 3U | Sjúkrabörur eða burðardúkur
+blastursmaski | 1U | Blástursmaski | 1 h stk.
+hjartastudtaeki | 3A | Hjartastuðtæki: eigið, eða vitað hvar það næsta er
+sjukratoskur | 1U | Sjúkrataska í hverjum bíl og lítil í hverri burðartösku
+saralokun | 4F | Sáralokun og umbúðaskipti á djúpum sárum: aðeins eftir kennslu fagmanns
+ofkaeling | 2F | Ofkæling og kal: viðbrögð æfð
+> taeki
+blodthrystingur | 2U | Blóðþrýstingsmælir | 1 h stk.
+mettunarmaelir | 2U | Súrefnismettunarmælir | 1 h stk.
+hlustpipa | 3U | Hlustpípa
+blodsykur | 2U | Blóðsykurmælir og strimlar ef við á
+prof | 3B | Þungunarpróf og þvagstrimlar
+sprautur | 3B | Sprautur og nálar ef lyfjagjöf krefst
+kaelipokar | 2U | Kæli- og hitapokar
+> smit
+grimur | 1B | Grímur, FFP2 eða FFP3, gegn smiti, ösku og ryki | 20 p stk.
+hlifar | 2B | Hlífðargleraugu og einnota svuntur
+einangrun | 2A | Einangrun veikra: rými, áhöld, þvottur og hver sinnir
+bolusetningar | 2A | Bólusetningar í lagi hjá öllum, stífkrampi sérstaklega, meðan heilsugæslan starfar
+yfirbord | 2F | Sótthreinsun yfirborða og áhalda með klór: blöndunartafla prentuð
+magapest | 2A | Magapest í hópnum: aðskilið salerni, handþvottur og vökvi
+> tann
+tannhirda | 2B | Tannburstar, tannkrem, tannþráður og flúor | 4 p stk.
+tannneyd | 3U | Tannneyðarsett: bráðabirgðafylling, negulolía og vax
+tannvidgerdir | 2A | Tannviðgerðir kláraðar núna og engum skoðunum frestað
+varagleraugu | 2U | Varagleraugu, gleraugnaviðgerðarsett og linsuvökvi
+heyrnartaeki | 2B | Rafhlöður og varahlutir í heyrnartæki
+> kven
+tidavorur | 2B | Tíðavörur til vara og margnota lausn: álfabikar eða taubindi
+getnadarvarnir | 3B | Getnaðarvarnir
+faeding | 4A | Meðganga og fæðing án sjúkrahúss: ljósmóðir eða læknir í netinu, fæðingarsett og flutningsleið
+> ged
+hvild | 2A | Hvíld og vaktaskipti: enginn vakir sólarhringum saman
+dagskipulag | 2A | Fast dagskipulag og verk fyrir alla, líka börnin
+afthreying | 2U | Afþreying án rafmagns: spil, bækur, hljóðfæri og handavinna
+salraenhjalp | 3F | Sálræn fyrsta hjálp: námskeið hjá að minnsta kosti einum
+fravorf | 3A | Fráhvörf fyrirséð: tóbak, áfengi, koffín og lyf
+andlat | 4A | Andlát: verklag, skráning og greftrun ef yfirvöld ná ekki til
+> thekk
+vettvangshjalp | 3F | Vettvangshjálp í óbyggðum eða sambærilegt nám hjá að minnsta kosti tveimur
+handbaekur | 3U | Prentaðar handbækur: skyndihjálp, „Where There Is No Doctor“ og „Where There Is No Dentist“
+fagfolk | 2A | Heilbrigðisfagfólk í netinu: hver, hvar og með hvað
+heilsublad | 2A | Heilsublað hvers og eins á pappír: lyf, ofnæmi og blóðflokkur. Geymt hjá viðkomandi, ekki í kerfinu.
+blaedingaaefing | 2F | Æfing: stöðva blæðingu, endurlífgun, hliðarlega og flutningur slasaðs
+
+cat 6
+group hend | Handþvottur og persónulegt hreinlæti | Hreinlæti
+group sal | Salerni og saur | Salerni
+group thv | Þvottur, bað og uppvask | Þvottur
+group urg | Úrgangur og meindýr | Úrgangur
+group efni | Sápa og hreinsiefni | Efni
+group rek | Rekstur á dvalarstað | Rekstur
+old V06-1-01 hend
+old V06-1-02 sal
+old V06-2-01 sal
+old V06-2-02 thv
+old V06-3-01 rek
+old V06-3-02 efni
+old V06-4-01 rek
+old V06-4-02 thv
+old V06-4-03 rek
+> hend
+sapa | 1B | Sápa til handþvotta og baða | 0.008 pd kg | SPHERE | 250 g á mann á mánuði.
+thvottaefni | 2B | Þvottaefni eða þvottasápa | 0.007 pd kg | SPHERE | 200 g á mann á mánuði.
+handspritt | 1B | Handspritt | 0.25 p L
+handthvottastod | 1U | Handþvottastöð án rennandi vatns: brúsi með krana, fat og sápa | 1 h stk.
+salernispappir | 1B | Salernispappír | 0.15 pd rúllur | - | Mat: rúlla á mann á viku.
+margnotaklutar | 4B | Margnota klútar þegar pappírinn klárast
+sjampo | 2B | Sjampó, svitalyktareyðir og húðkrem
+rakstur | 2U | Rakvélar, naglaklippur, greiður og hárklippur
+handklaedi | 1B | Handklæði og þvottapokar | 2 p stk.
+blautthurrkur | 1B | Blautþurrkur þegar vatn er naumt | 2 p pakkar
+solarvorn | 2B | Sólarvörn, varasalvi og handáburður
+> sal
+fotusalerni | 1U | Tveggja fötu salerni með setu og loki: önnur fatan fyrir þvag, hin fyrir saur | 1 h sett | - | Aðskilnaður minnkar lykt og rúmmál.
+salernispokar | 1B | Sterkir pokar í salernisfötu | 2 hd stk.
+thekjuefni | 1B | Þekjuefni: sag, mómold, aska eða þurr mold | 0.5 hd L
+kamar | 3U | Útikamar eða þurrsalerni | - | SPHERE | Minnst 30 m frá vatnsbóli og neðan við það í landinu.
+moltusalerni | 4U | Moltusalerni með tveimur hólfum sem notuð eru til skiptis
+rotthro | 3A | Rotþró á B: ástand, tæming og hvað tekur við ef tæming fæst ekki
+gravatn | 1F | Skolað með fötu af gráu vatni meðan fráveitan virkar
+nidurfoll | 2U | Tappar í niðurföll ef fráveita stíflast
+naeturgagn | 1U | Næturgagn fyrir börn og nætur
+thrifasett | 1U | Gúmmíhanskar, bursti og fata eingöngu fyrir salernisþrif
+losunarstadur | 2A | Losunarstaður fyrir saur: grafið, merkt og fjarri vatni og leiksvæði
+> thv
+thvottabali | 2U | Þvottabali, þvottabretti eða handknúin þvottatromla | 1 h stk.
+handvinda | 3U | Handvinda
+thvottasnurur | 2U | Þvottasnúrur, klemmur og þurrkgrind inni
+bad | 2U | Bað án rennandi vatns: fata, kanna, sólarsturta eða bali
+uppvask | 2F | Uppvask í þremur bölum: þvo, skola, sótthreinsa
+uppthvottalogur | 2B | Uppþvottalögur, burstar og svampar
+> urg
+ruslapokar | 1B | Ruslapokar, sterkir | 1 hd stk.
+flokkun | 2A | Flokkun: lífrænt í moltu eða fóður, brennanlegt sér, málmar og gler sér
+brennsla | 3A | Örugg brennsla á pappír og timbri
+gildrur | 2U | Músa- og rottugildrur | 10 h stk.
+flugnavarnir | 2U | Flugnanet í glugga, flugnaspaðar og límborðar
+urgangsilat | 2U | Lokuð ílát fyrir úrgang gegn hröfnum, refum, hundum og músum
+hrae | 4A | Dýrahræ og sláturúrgangur: urðun fjarri vatni
+spilliefni | 2A | Spilliefni geymd sér: olía, rafhlöður og efni
+> efni
+klor | 2B | Ilmefnalaus klór til sótthreinsunar | 2 p L | EPA | Dofnar á um það bil ári og þarf að velta.
+edik | 2B | Edik, matarsódi og sítrónusýra til þrifa
+sapugerd | 4F | Sápugerð úr fitu og vítissóda
+vitissodi | 4B | Vítissódi og hlífðarbúnaður til sápugerðar
+oskulutur | 4F | Lútur úr viðarösku
+
+cat 7
+group mott | Móttaka: útvarp, viðvaranir og veður | Móttaka
+group talst | Talstöðvar og boð innan hópsins | Talstöðvar
+group lang | Langdræg sambönd | Langdrægt
+group gogn | Tölvur og gögn án internets | Gögn
+group papp | Pappír, kort og merki | Pappír
+group thekk | Þekkingarsafn | Þekking
+group aaetl | Sambandsáætlun | Áætlun
+old V07-1-01 mott
+old V07-1-02 papp
+old V07-1-03 papp
+old V07-2-01 aaetl
+old V07-2-02 gogn
+old V07-3-01 aaetl
+old V07-3-02 papp
+old V07-4-01 aaetl
+old V07-4-02 gogn
+> mott
+varautvarp | 1U | Varaútvarp með sveif eða sólarhleðslu | 1 h stk.
+stuttbylgja | 3U | Stuttbylgjuviðtæki til að ná erlendum stöðvum ef innlendar þagna | 1 h stk.
+tidnitafla | 1A | Tíðnitafla á pappír: útvarpssendar sem nást á A, B og leiðinni á milli
+vidvaranir | 1A | SMS-viðvaranir og 112-appið uppsett. Vitað að hvort tveggja hverfur með farsímakerfinu.
+vedurtaeki | 3U | Veður án nets: loftvog, útihitamælir og vindmælir
+vedurathugun | 3F | Veðurathugun og skýjalestur, skráð daglega
+> talst
+pmr | 2U | PMR446-handstöðvar, sem eru leyfislausar | 4 h stk.
+talstodvahledsla | 2U | Hleðsla og aukarafhlöður fyrir talstöðvar
+draegniprof | 2F | Drægnipróf milli húsa og á leiðinni, niðurstöður merktar á kort
+rasaplan | 2A | Rásaplan, kallmerki og fastir hlustunartímar
+bilastod | 3U | Bílatalstöð með útiloftneti, á leyfisskyldri tíðni
+loftnet | 3U | Betra og hærra loftnet, sem eykur drægni meira en afl
+lora | 3U | Textaskilaboð án nets yfir LoRa (Meshtastic) á leyfislausri tíðni | 4 h stk.
+gervihnottur | 2U | Gervihnattasamband: skilaboðatæki, sími eða nettenging, með áskrift og hleðslu
+merkjataeki | 1U | Flautur, ljósmerki og fánar sem varaleið | 1 p stk.
+> lang
+amatorleyfi | 3F | Radíóamatörleyfi hjá að minnsta kosti einum í hópnum
+hfstod | 4U | Stuttbylgjustöð (HF) með loftneti og 12 V afli
+vhfstod | 3U | VHF/UHF-stöð og þekking á endurvörpum og varaafli þeirra
+sambandsskra | 4A | Sambandsskrá: tíðnir, tímar og viðmælendur í öðrum landshlutum
+batastod | 3U | VHF-bátastöð ef bátur er notaður, með tilskildu skírteini
+> gogn
+fartolva | 2U | Sparneytin fartölva með hleðslu úr 12 V eða USB-C
+gagnasafn | 2U | Ónettengt gagnasafn á tveimur drifum: Wikipedia (Kiwix), kort og handbækur | 2 h stk.
+simakort | 1U | Ónettengd kort af öllu landinu í hverjum síma
+stadarnet | 3U | Staðarnet án internets á 12 V til að deila skrám
+prentun | 2A | Lykilgögn prentuð fyrir fram, og prentari, blek og pappír til vara
+neydarutgafa | 1A | Neyðarútgáfa þessa kerfis sótt og prentblöðin uppfærð eftir stórar breytingar
+minnislyklar | 2B | Minnislyklar og minniskort til að bera gögn milli heimila | 4 h stk.
+gagnaadgangur | 2A | Aðgangur að dulkóðuðum gögnum hjá tveimur fullorðnum
+> papp
+kort | 1U | Prentuð kort: landshluti, leiðir A–B, gönguleiðir og sjókort ef við á
+attaviti | 1U | Áttaviti | 1 a stk.
+rotun | 2F | Rötun með korti og áttavita
+minnisbaekur | 1B | Vatnsheldar minnisbækur, blýantar, tússpennar og krít | 1 p stk.
+tilkynningatafla | 2A | Tilkynningatafla eða skilaboðastaður hópsins
+klukkur | 2U | Úr og klukkur sem ganga án nets, samstilltar, og dagatal á pappír
+atvikadagbok | 2A | Dagbók atvika: hver, hvað, hvenær
+> thekk
+flokkabaekur | 3U | Prentaðar handbækur fyrir hvern flokk: viðgerðir, ræktun, lækningar og verkun matvæla
+verkhaettir | 3U | Íslenskar bækur um eldri verkhætti: matargerð, verkun, sjósókn, torf og grjót
+husateikningar | 2U | Teikningar og handbækur að eigin húsi, tækjum og bílum
+> aaetl
+husmerki | 2A | Merki á húsi samið við nágranna: allt í lagi, eða þurfum hjálp
+sannprofun | 2A | Upplýsingar metnar: staðfest eða óstaðfest, og heimildin skráð. Orðrómur stýrir ekki ákvörðunum.
+sendibodi | 3A | Sendiboði gangandi eða á hjóli, með fasta tíma og leið
+
+cat 8
+group toskur | Burðartöskur og rýmingarfarangur | Töskur
+group bill | Bíllinn: búnaður og viðhald | Bíllinn
+group eldsn | Eldsneyti | Eldsneyti
+group vetur | Vetrarferðir og torfærur | Vetur
+group annad | Hjól, bátur, sleði og hestar | Önnur tæki
+group leid | Leiðir og ákvarðanir | Leiðir
+group farm | Farmur milli A og B | Farmur
+old V08-1-01 toskur
+old V08-1-02 leid
+old V08-1-03 bill
+old V08-1-04 toskur
+old V08-2-01 leid
+old V08-2-02 vetur
+old V08-2-03 farm
+old V08-3-01 farm
+old V08-3-02 farm
+old V08-3-03 farm
+old V08-4-01 vetur
+old V08-4-02 vetur
+old V08-4-03 farm
+> toskur
+bakpoki | 1U | Bakpoki, 40 til 65 L | 1 a stk.
+innihaldslisti | 1A | Innihaldslisti í hverri tösku: vatn og sía, matur í 72 klst., föt, skjól, ljós, sjúkrabúnaður, skjöl og reiðufé
+barnataska | 1U | Lítil taska fyrir hvert barn með nafni, símanúmeri og huggunarhlut | 1 b stk.
+torfaerukerra | 2U | Kerra eða vagn sem ber barn og farangur utan vega
+vatnsheldirpokar | 1U | Vatnsheldir pokar í töskur | 2 p stk.
+> bill
+varadekk | 1U | Varadekk í fullri stærð, tjakkur og felgulykill | 1 h sett
+dekkjavidgerd | 1U | Dekkjatappasett og 12 V loftdæla | 1 h sett
+startbanki | 1U | Startkaplar eða startbanki | 1 h stk.
+drattartog | 1U | Dráttartóg og sjakklar | 1 h sett
+bilskofla | 1U | Skófla og gripmottur í bíl | 1 h sett
+bilverkfaeri | 1U | Verkfæri í bíl: lyklar, tangir, skrúfjárn, límband, vír og benslabönd | 1 h sett
+vokvar | 2B | Smurolía, kælivökvi, rúðuvökvi og bremsuvökvi til vara
+bilvarahlutir | 3B | Varahlutir í bílinn: reimar, perur, öryggi, síur, þurrkublöð og kerti
+bilthjonusta | 1A | Bíllinn í lagi: engum viðgerðum eða skoðunum frestað
+vidgerdarbok | 3U | Viðgerðarhandbók bílsins á pappír
+bilneydarbunadur | 1U | Neyðarbúnaður í bíl: teppi, vatn, matur, ljós, vesti og viðvörunarþríhyrningur
+adblue | 2B | AdBlue ef bíllinn þarf það
+aukalyklar | 1A | Aukalyklar hjá öðrum fullorðnum
+rafbill | 2A | Rafbíll: drægni að vetri, og hleðsla þegar netið er úti
+> eldsn
+brusar | 2U | Viðurkenndir eldsneytisbrúsar | 2 h stk.
+ferdafordi | 2B | Eldsneyti fyrir ferðina A–B og til baka, tvöfalt | - | - | Settu þitt viðmið í lítrum eftir eyðslu bílsins við vetraraðstæður.
+eldsneytisvelta | 2A | Velta á eldsneyti: bætiefni og árleg endurnýjun, því bensín skemmist fyrr en dísill
+handdaela | 2U | Handdæla, slanga og trekt | 1 h sett
+eldsneytisthurrd | 4A | Þegar eldsneyti þrýtur: hvaða ferðir og vélar skipta mestu og hvað kemur í staðinn
+> vetur
+vetrardekk | 1U | Vetrardekk og snjókeðjur
+veghaed | 2A | Bíll sem kemst leiðina að B að vetri: drif og veghæð
+spil | 3U | Spil eða handspil, festingar og drullutjakkur
+urhleyping | 3U | Úrhleypibúnaður og loftdæla
+vedurmork | 1A | Veður- og færðarmörk fyrir brottför ákveðin fyrir fram
+gonguskidi | 3U | Gönguskíði eða snjóþrúgur, og púlka fyrir farm
+velsledi | 4U | Vélsleði, fjórhjól eða sexhjól með kerru
+snjoflodabunadur | 3U | Snjóflóðaýlir, stöng og skófla ef leiðin liggur um flóðasvæði
+> annad
+reidhjol | 3U | Reiðhjól með bögglabera og kerru | 1 a stk.
+hjolavidgerdir | 3B | Hjólaviðgerðir: slöngur, bætur, pumpa, keðjur, bremsuklossar og verkfæri
+handvagn | 2U | Handvagn eða sterk kerra fyrir burð innan svæðis
+batur | 3A | Bátur sem flutningsleið á sjó, vatni eða á (sjá Veiðar)
+hestar | 4A | Hestar: reiðtygi, klyfjar, hey, járning og fólk sem kann með þá að fara
+> leid
+thrjarleidir | 2A | Þrjár leiðir A–B eknar og merktar á korti: aðalleið, varaleið og vetrarleið
+floskuhalsar | 2A | Flöskuhálsar á leiðinni: brýr, göng, heiðar og ár, og hvað ef þeir lokast
+afangastadir | 2A | Áfangastaðir á leiðinni: skjól, eldsneyti og fólk sem tekur á móti
+gonguhradi | 3F | Hve langt kemst hópurinn gangandi á dag með börn og byrðar: mælt einu sinni
+kveikjur | 1A | Kveikjur að brottför: hvað þarf að gerast, hver ákveður og hvað er tekið með
+rymingaraaetlun | 1A | Rýmingaráætlun sveitarfélagsins og næsta fjöldahjálparstöð þekkt
+> farm
+farmforgangur | 2A | Forgangslisti farms: hvað fer í fyrstu, aðra og þriðju ferð
+kassar | 2U | Staflanlegir kassar, merktir eftir flokki og forgangi
+tengivagn | 3U | Kerra, dráttarbeisli, þakbogar, strekkibönd og net
+burdargeta | 2A | Burðargeta bíls og kerru þekkt í kg
+fyrirfram | 2A | Sem mest flutt á B fyrir fram. Það sem er þegar á B þarf ekki að flytja í neyð.

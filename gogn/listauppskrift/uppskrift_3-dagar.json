@@ -1,0 +1,1426 @@
+{
+  "snid": "vidbunadur-listauppskrift/1",
+  "efnisutgafa": "2026-12-05.1",
+  "efnisutgafa_dags": "2026-12-05",
+  "grunnlisti": {
+    "utgafa": "v4+775",
+    "dags": "2026-12-04",
+    "atridi": 910
+  },
+  "app": {
+    "utgafa": "0.12",
+    "birting": "1796511636-f266",
+    "slod": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY"
+  },
+  "buid_til": "2026-12-05",
+  "uppruni_skrar": "scripts/export_web.js úr src/seed.js, src/core.js og src/visuals.js",
+  "listi": {
+    "id": "3-dagar",
+    "heiti": "Fyrstu þrír dagarnir",
+    "slod_tillaga": "/gatlistar/3-dagar",
+    "threp": 1,
+    "dagar": 3,
+    "lysing": "Rafmagn, vatn og verslun geta fallið út í nokkra daga. Þetta er grunnurinn sem allt annað byggir á."
+  },
+  "kaflar": [
+    {
+      "id": "fyrst",
+      "heiti": "Tíu atriði fyrst",
+      "inngangur": "Það sem skiptir mestu. Byrjaðu hér ef tíminn er naumur.",
+      "atridi": [
+        {
+          "rod": 1,
+          "kafli": "fyrst",
+          "id": "V01-1-01",
+          "texti": "Neysluvatn í lokuðum ílátum",
+          "tegund": "Birgðir",
+          "flokkur": {
+            "id": 1,
+            "heiti": "Vatn"
+          },
+          "threp": 1,
+          "skyring": "Minnst 3 L á mann á dag til drykkjar (Rauði krossinn). Listinn telur geymt vatn í mest 14 daga. Eftir það þarf vatnsból og prófaða hreinsun.",
+          "profun": "Telja mælt, drykkjarhæft vatn heima. Geyma svalt og dimmt, frostvarið. Skrá áfyllingu eða merkingu umbúða.",
+          "abending": "Geyma svalt og dimmt, frostvarið.",
+          "fyrirvarar": [
+            "Listinn telur geymt vatn í mest 14 daga.",
+            "Eftir það þarf vatnsból og prófaða hreinsun.",
+            "Geyma svalt og dimmt, frostvarið."
+          ],
+          "vidmid": {
+            "texti": "3 L á mann á dag, talið í mest 14 daga",
+            "magn": 3,
+            "eining": "L",
+            "a": "mann á dag",
+            "kodi": "pd",
+            "hamark_daga": 14,
+            "hamark_uppruni": "Mat verkefnisins",
+            "heimild": "RK",
+            "uppruni": "Rauði krossinn",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "AV",
+            "RK",
+            "Mat"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Rauði krossinn",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-can-water",
+            "lina_skra": "takn/obj-can-water.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "water",
+            "mynd_skra": "myndir/water.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "9 L",
+            "2+0": "18 L",
+            "2+2": "36 L",
+            "4+3": "63 L"
+          }
+        },
+        {
+          "rod": 2,
+          "kafli": "fyrst",
+          "id": "V02-1-01",
+          "texti": "Máltíðir sem má borða kaldar",
+          "tegund": "Birgðir",
+          "flokkur": {
+            "id": 2,
+            "heiti": "Matur og ræktun"
+          },
+          "threp": 1,
+          "skyring": "Venjulegir skammtar á hvern heimilismann/dag",
+          "profun": "Telja heilar máltíðir sem fjölskyldan borðar, t.d. kunnuglegan dósamat, hrökkbrauð og ávaxtamauk. Velja áferð sem hentar barni. Skrá ofnæmi og dagsetningar.",
+          "abending": "Telja heilar máltíðir sem fjölskyldan borðar, t.d. kunnuglegan dósamat, hrökkbrauð og ávaxtamauk.",
+          "fyrirvarar": [
+            "Skrá ofnæmi og dagsetningar."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "AV",
+            "Mat"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-utensils",
+            "lina_skra": "takn/obj-utensils.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 3,
+          "kafli": "fyrst",
+          "id": "V04-1-01",
+          "texti": "Höfuðljós eða vasaljós og réttar rafhlöður",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 4,
+            "heiti": "Orka og ljós"
+          },
+          "threp": 1,
+          "skyring": "Nýtanlegir ljósatímar við valda stillingu",
+          "profun": "Prófa leiðina frá svefnstað að útgangi með hendur lausar. Geyma lausar rafhlöður þar sem börn ná ekki til.",
+          "abending": "Prófa leiðina frá svefnstað að útgangi með hendur lausar.",
+          "fyrirvarar": [
+            "Geyma lausar rafhlöður þar sem börn ná ekki til."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "AV",
+            "Mat"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-head-lamp",
+            "lina_skra": "takn/obj-head-lamp.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "headlamp",
+            "mynd_skra": "myndir/headlamp.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 4,
+          "kafli": "fyrst",
+          "id": "V07-1-01",
+          "texti": "FM-útvarp á rafhlöðum, og annað með sveif eða sólarhleðslu til vara",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 7,
+            "heiti": "Fjarskipti og upplýsingar"
+          },
+          "threp": 1,
+          "skyring": "Hlustunartímar á mældri notkun",
+          "profun": "Finna Rás 1 eða Rás 2 þar sem búið er og skrá staðbundna tíðni á pappír. Prófa móttöku þar sem hún er verst í húsinu og finna betri stað ef það þarf.",
+          "abending": "Finna Rás 1 eða Rás 2 þar sem búið er og skrá staðbundna tíðni á pappír.",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "2 stk. á heimili",
+            "magn": 2,
+            "eining": "stk.",
+            "a": "heimili",
+            "kodi": "h",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "AV",
+            "RUV",
+            "Mat"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Opinber stofnun á Íslandi",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-field-radio",
+            "lina_skra": "takn/obj-field-radio.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "radio",
+            "mynd_skra": "myndir/radio.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "2 stk.",
+            "2+0": "2 stk.",
+            "2+2": "2 stk.",
+            "4+3": "2 stk."
+          }
+        },
+        {
+          "rod": 5,
+          "kafli": "fyrst",
+          "id": "V03-1-01",
+          "texti": "Þurr hlý lög, teppi og svefnbúnaður",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 3,
+            "heiti": "Hiti og skjól"
+          },
+          "threp": 1,
+          "skyring": "Passandi sett fyrir hvern einstakling",
+          "profun": "Máta ull eða önnur hlý lög, húfur og vettlinga. Skrá næturbúnað sem hæfir aldri hvers barns. Halda þurru og aðgengilegu.",
+          "abending": "Máta ull eða önnur hlý lög, húfur og vettlinga.",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "AV",
+            "Mat"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-blanket",
+            "lina_skra": "takn/obj-blanket.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "blanket",
+            "mynd_skra": "myndir/blanket.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 6,
+          "kafli": "fyrst",
+          "id": "V05-1-01",
+          "texti": "Persónubundin nauðsynleg lyf",
+          "tegund": "Birgðir",
+          "flokkur": {
+            "id": 5,
+            "heiti": "Heilsa og lyf"
+          },
+          "threp": 1,
+          "skyring": "Samkvæmt gildandi fyrirmælum fyrir hvern notanda",
+          "profun": "Telja raunverulega tiltæka skammta. Staðfesta geymsluhita, fyrningu og aðgengi fullorðinna. Þetta eru einkagögn heimilisins.",
+          "abending": "Telja raunverulega tiltæka skammta.",
+          "fyrirvarar": [
+            "Samkvæmt gildandi fyrirmælum fyrir hvern notanda",
+            "Staðfesta geymsluhita, fyrningu og aðgengi fullorðinna.",
+            "Þetta eru einkagögn heimilisins."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "AV",
+            "Mat"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-pill",
+            "lina_skra": "takn/obj-pill.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 7,
+          "kafli": "fyrst",
+          "id": "V05-1-02",
+          "texti": "Skyndihjálpartaska og hitamælir",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 5,
+            "heiti": "Heilsa og lyf"
+          },
+          "threp": 1,
+          "skyring": "Nýtileg taska á viðverustað",
+          "profun": "Fara yfir plástra, umbúðir, hanska og hitamæli. Skrá hvað vantar og hvað þarf að endurnýja. Geyma örugglega frá börnum.",
+          "abending": "Fara yfir plástra, umbúðir, hanska og hitamæli.",
+          "fyrirvarar": [
+            "Geyma örugglega frá börnum."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "AV",
+            "Mat"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-medcase",
+            "lina_skra": "takn/obj-medcase.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "health",
+            "mynd_skra": "myndir/health.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 8,
+          "kafli": "fyrst",
+          "id": "V04-1-02",
+          "texti": "Hleðslubanki, hleðslusnúrur og millistykki",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 4,
+            "heiti": "Orka og ljós"
+          },
+          "threp": 1,
+          "skyring": "Mældar símahleðslur eða nýtanleg Wh",
+          "profun": "Prófa á símum allra fullorðinna. Skrá raunhleðslu, rétta snúru og hversu lengi hún dugar í valinni notkun.",
+          "abending": "Prófa á símum allra fullorðinna.",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "AV",
+            "Mat"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-powerbank",
+            "lina_skra": "takn/obj-powerbank.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "powerbank",
+            "mynd_skra": "myndir/powerbank.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 9,
+          "kafli": "fyrst",
+          "id": "X02-1-01",
+          "texti": "Eldunarbúnaður: prímus eða gasgrill, gaskútur og eldfæri",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 2,
+            "heiti": "Matur og ræktun"
+          },
+          "threp": 1,
+          "skyring": "Prófaðar máltíðir á tiltækt gas og eldfæri á vísum stað",
+          "profun": "Er á gátlista almannavarna og í viðlagakassa Rauða krossins. Elda eina máltíð til prófunar. Prímus og gasgrill eru aðeins notuð úti. Um geymslu á gasi, sjá V11-2-02.",
+          "abending": "Prímus og gasgrill eru aðeins notuð úti.",
+          "fyrirvarar": [
+            "Prímus og gasgrill eru aðeins notuð úti."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "AV",
+            "RK",
+            "CO"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Rauði krossinn",
+            "Erlend stofnun eða alþjóðlegur staðall"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-cooking-pot",
+            "lina_skra": "takn/obj-cooking-pot.svg",
+            "lina_uppruni": "Lucide 1.8.0",
+            "mynd": "camp-stove",
+            "mynd_skra": "myndir/camp-stove.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, bættist við í 0.9"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 10,
+          "kafli": "fyrst",
+          "id": "V07-1-02",
+          "texti": "Prentað tengiliða- og upplýsingablað",
+          "tegund": "Áætlun",
+          "flokkur": {
+            "id": 7,
+            "heiti": "Fjarskipti og upplýsingar"
+          },
+          "threp": 1,
+          "skyring": "Eintak á notkunarstað",
+          "profun": "112, nánustu tengiliðir, fundarstaður og heimildir um staðbundnar tilkynningar. Merkja dagsetningu og tungumál sem allir fullorðnir skilja.",
+          "abending": "112, nánustu tengiliðir, fundarstaður og heimildir um staðbundnar tilkynningar.",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "AV",
+            "Mat"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-contact-round",
+            "lina_skra": "takn/obj-contact-round.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "birgdir",
+      "heiti": "Birgðir í 3 daga",
+      "inngangur": "",
+      "atridi": [
+        {
+          "rod": 11,
+          "kafli": "birgdir",
+          "id": "X06-salernispappir",
+          "texti": "Salernispappír",
+          "tegund": "Birgðir",
+          "flokkur": {
+            "id": 6,
+            "heiti": "Hreinlæti og frárennsli"
+          },
+          "threp": 1,
+          "skyring": "Mat: rúlla á mann á viku.",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "0,15 rúllur á mann á dag",
+            "magn": 0.15,
+            "eining": "rúllur",
+            "a": "mann á dag",
+            "kodi": "pd",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-scroll",
+            "lina_skra": "takn/obj-scroll.svg",
+            "lina_uppruni": "Lucide 1.8.0",
+            "mynd": "toilet-paper",
+            "mynd_skra": "myndir/toilet-paper.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, bættist við í 0.9"
+          },
+          "magn_daemi": {
+            "1+0": "1 rúlla",
+            "2+0": "1 rúlla",
+            "2+2": "2 rúllur",
+            "4+3": "4 rúllur"
+          }
+        },
+        {
+          "rod": 12,
+          "kafli": "birgdir",
+          "id": "X06-sapa",
+          "texti": "Sápa til handþvotta og baða",
+          "tegund": "Birgðir",
+          "flokkur": {
+            "id": 6,
+            "heiti": "Hreinlæti og frárennsli"
+          },
+          "threp": 1,
+          "skyring": "250 g á mann á mánuði.",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "8 g á mann á dag",
+            "magn": 0.008,
+            "eining": "kg",
+            "a": "mann á dag",
+            "kodi": "pd",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "SPHERE",
+            "uppruni": "Erlend stofnun eða alþjóðlegur staðall",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "SPHERE"
+          ],
+          "uppruni": [
+            "Erlend stofnun eða alþjóðlegur staðall"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-soap-bar",
+            "lina_skra": "takn/obj-soap-bar.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "hygiene",
+            "mynd_skra": "myndir/hygiene.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "100 g",
+            "2+0": "100 g",
+            "2+2": "100 g",
+            "4+3": "200 g"
+          }
+        },
+        {
+          "rod": 13,
+          "kafli": "birgdir",
+          "id": "X06-salernispokar",
+          "texti": "Sterkir pokar í salernisfötu",
+          "tegund": "Birgðir",
+          "flokkur": {
+            "id": 6,
+            "heiti": "Hreinlæti og frárennsli"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "2 stk. á heimili á dag",
+            "magn": 2,
+            "eining": "stk.",
+            "a": "heimili á dag",
+            "kodi": "hd",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-shopping-bag",
+            "lina_skra": "takn/obj-shopping-bag.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "6 stk.",
+            "2+0": "6 stk.",
+            "2+2": "6 stk.",
+            "4+3": "6 stk."
+          }
+        },
+        {
+          "rod": 14,
+          "kafli": "birgdir",
+          "id": "X06-thekjuefni",
+          "texti": "Þekjuefni: sag, mómold, aska eða þurr mold",
+          "tegund": "Birgðir",
+          "flokkur": {
+            "id": 6,
+            "heiti": "Hreinlæti og frárennsli"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "500 ml á heimili á dag",
+            "magn": 0.5,
+            "eining": "L",
+            "a": "heimili á dag",
+            "kodi": "hd",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-layers",
+            "lina_skra": "takn/obj-layers.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "1,5 L",
+            "2+0": "1,5 L",
+            "2+2": "1,5 L",
+            "4+3": "1,5 L"
+          }
+        },
+        {
+          "rod": 15,
+          "kafli": "birgdir",
+          "id": "X09-einnotableyjur",
+          "texti": "Einnota bleyjur í núverandi og næstu stærð",
+          "tegund": "Birgðir",
+          "flokkur": {
+            "id": 9,
+            "heiti": "Börn og umönnun"
+          },
+          "threp": 1,
+          "skyring": "Mat: sex á dag á hvert bleyjubarn, talið í mest tvær vikur. Mældu eigin notkun. Lengri tími kallar á taubleyjur. Merktu „Á ekki við“ ef ekkert barn notar bleyjur.",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [
+            "Merktu „Á ekki við“ ef ekkert barn notar bleyjur."
+          ],
+          "vidmid": {
+            "texti": "6 stk. á barn á dag, talið í mest 14 daga",
+            "magn": 6,
+            "eining": "stk.",
+            "a": "barn á dag",
+            "kodi": "bd",
+            "hamark_daga": 14,
+            "hamark_uppruni": "Mat verkefnisins",
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": "Aðeins ef börn eru í hópnum",
+          "takn": {
+            "lina": "sub-09-bleyj",
+            "lina_skra": "takn/sub-09-bleyj.svg",
+            "lina_uppruni": "verkefnisteikning",
+            "mynd": "diaper",
+            "mynd_skra": "myndir/diaper.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": null,
+            "2+0": null,
+            "2+2": "36 stk.",
+            "4+3": "54 stk."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bunadur",
+      "heiti": "Búnaður og ráðstafanir",
+      "inngangur": "",
+      "atridi": [
+        {
+          "rod": 16,
+          "kafli": "bunadur",
+          "id": "X01-1-03",
+          "texti": "Sótthreinsitöflur ætlaðar drykkjarvatni",
+          "tegund": "Birgðir",
+          "flokkur": {
+            "id": 1,
+            "heiti": "Vatn"
+          },
+          "threp": 1,
+          "skyring": "Fjöldi taflna × lítrar á töflu, og fyrningardagur",
+          "profun": "Fylgja merkingu um skammt og biðtíma. Klórdíoxíðtöflur drepa Cryptosporidium ef rétt er notað, klór- og joðtöflur ekki. Joð hentar hvorki þunguðum konum né fólki með skjaldkirtilssjúkdóma og ekki lengur en nokkrar vikur.",
+          "abending": "",
+          "fyrirvarar": [
+            "Fylgja merkingu um skammt og biðtíma.",
+            "Klórdíoxíðtöflur drepa Cryptosporidium ef rétt er notað, klór- og joðtöflur ekki.",
+            "Joð hentar hvorki þunguðum konum né fólki með skjaldkirtilssjúkdóma og ekki lengur en nokkrar vikur."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "VAT"
+          ],
+          "uppruni": [
+            "Erlend stofnun eða alþjóðlegur staðall"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-pill",
+            "lina_skra": "takn/obj-pill.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 17,
+          "kafli": "bunadur",
+          "id": "V02-1-02",
+          "texti": "Handvirkur dósaopnari",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 2,
+            "heiti": "Matur og ræktun"
+          },
+          "threp": 1,
+          "skyring": "Einn þar sem dósirnar eru geymdar og annar til vara.",
+          "profun": "Opna dós af þeirri gerð sem heimilið á. Sá sem er einn heima með börn finnur opnarann.",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "2 stk. á heimili",
+            "magn": 2,
+            "eining": "stk.",
+            "a": "heimili",
+            "kodi": "h",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "AV",
+            "Mat"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-tin-can",
+            "lina_skra": "takn/obj-tin-can.svg",
+            "lina_uppruni": "verkefnisteikning"
+          },
+          "magn_daemi": {
+            "1+0": "2 stk.",
+            "2+0": "2 stk.",
+            "2+2": "2 stk.",
+            "4+3": "2 stk."
+          }
+        },
+        {
+          "rod": 18,
+          "kafli": "bunadur",
+          "id": "X06-fotusalerni",
+          "texti": "Tveggja fötu salerni með setu og loki: önnur fatan fyrir þvag, hin fyrir saur",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 6,
+            "heiti": "Hreinlæti og frárennsli"
+          },
+          "threp": 1,
+          "skyring": "Aðskilnaður minnkar lykt og rúmmál.",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 sett á heimili",
+            "magn": 1,
+            "eining": "sett",
+            "a": "heimili",
+            "kodi": "h",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-toilet",
+            "lina_skra": "takn/obj-toilet.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "1 sett",
+            "2+0": "1 sett",
+            "2+2": "1 sett",
+            "4+3": "1 sett"
+          }
+        },
+        {
+          "rod": 19,
+          "kafli": "bunadur",
+          "id": "V09-1-02",
+          "texti": "Kunnuglegur matur og drykkjarílát barns",
+          "tegund": "Birgðir",
+          "flokkur": {
+            "id": 9,
+            "heiti": "Börn og umönnun"
+          },
+          "threp": 1,
+          "skyring": "Venjulegir skammtar á hvert barn/dag",
+          "profun": "Nota sömu máltíðir og í matarflokki með barnamerkingu. Formúla aðeins ef barnið notar hana. Sé hún notuð þarf örugga gjöf og rétta blöndun samkvæmt leiðbeiningum.",
+          "abending": "",
+          "fyrirvarar": [
+            "Formúla aðeins ef barnið notar hana.",
+            "Sé hún notuð þarf örugga gjöf og rétta blöndun samkvæmt leiðbeiningum."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "AV",
+            "BARN",
+            "Mat"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Erlend stofnun eða alþjóðlegur staðall",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": "Aðeins ef börn eru í hópnum",
+          "takn": {
+            "lina": "obj-utensils",
+            "lina_skra": "takn/obj-utensils.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": null,
+            "2+0": null,
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 20,
+          "kafli": "bunadur",
+          "id": "X09-nafnmidi",
+          "texti": "Nafn og símanúmer á hverju barni, á armbandi eða miða í vasa",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 9,
+            "heiti": "Börn og umönnun"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 stk. á barn",
+            "magn": 1,
+            "eining": "stk.",
+            "a": "barn",
+            "kodi": "b",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": "Aðeins ef börn eru í hópnum",
+          "takn": {
+            "lina": "obj-contact-round",
+            "lina_skra": "takn/obj-contact-round.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": null,
+            "2+0": null,
+            "2+2": "2 stk.",
+            "4+3": "3 stk."
+          }
+        },
+        {
+          "rod": 21,
+          "kafli": "bunadur",
+          "id": "V11-1-01",
+          "texti": "Reykskynjarar, eldvarnarteppi og slökkvitæki",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 11,
+            "heiti": "Eldvarnir og slysavarnir"
+          },
+          "threp": 1,
+          "skyring": "Samkvæmt leiðbeiningum um viðkomandi rými og búnað",
+          "profun": "Fara yfir prófun og aðgengi, hlusta eftir skynjara við svefnstað. Fullorðnir kunna að koma börnunum út og hringja í 112.",
+          "abending": "",
+          "fyrirvarar": [
+            "Samkvæmt leiðbeiningum um viðkomandi rými og búnað",
+            "Fullorðnir kunna að koma börnunum út og hringja í 112."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "ELDVAR",
+            "AV",
+            "Mat"
+          ],
+          "uppruni": [
+            "Lög og reglur á Íslandi",
+            "Almannavarnir",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-alarm-smoke",
+            "lina_skra": "takn/obj-alarm-smoke.svg",
+            "lina_uppruni": "Lucide 1.8.0",
+            "mynd": "fire",
+            "mynd_skra": "myndir/fire.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 22,
+          "kafli": "bunadur",
+          "id": "X11-loftun",
+          "texti": "Bruni innandyra: aðeins tæki sem eru gerð til þess, og loftun. Regla sem allir kunna",
+          "tegund": "Áætlun",
+          "flokkur": {
+            "id": 11,
+            "heiti": "Eldvarnir og slysavarnir"
+          },
+          "threp": 1,
+          "skyring": "Prímus, grill og rafstöð eru aðeins notuð úti. Kolmónoxíðskynjari er viðbótarvörn, ekki leyfi.",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [
+            "Prímus, grill og rafstöð eru aðeins notuð úti.",
+            "Kolmónoxíðskynjari er viðbótarvörn, ekki leyfi."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "CO"
+          ],
+          "uppruni": [
+            "Erlend stofnun eða alþjóðlegur staðall"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-wind",
+            "lina_skra": "takn/obj-wind.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 23,
+          "kafli": "bunadur",
+          "id": "V12-1-01",
+          "texti": "Reiðufé og önnur greiðsluleið",
+          "tegund": "Birgðir",
+          "flokkur": {
+            "id": 12,
+            "heiti": "Skjöl og greiðslur"
+          },
+          "threp": 1,
+          "skyring": "ISK miðað við raunverulega körfu heimilis, engin föst tala á mann",
+          "profun": "Velja hentugar stærðir seðla og kanna hvaða nauðsynjar eru fáanlegar. Upphæð og geymslustaður eiga eingöngu heima í einkagögnum.",
+          "abending": "",
+          "fyrirvarar": [
+            "Upphæð og geymslustaður eiga eingöngu heima í einkagögnum."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "AV",
+            "Mat"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-documents-wallet",
+            "lina_skra": "takn/obj-documents-wallet.svg",
+            "lina_uppruni": "verkefnisteikning"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 24,
+          "kafli": "bunadur",
+          "id": "V12-1-02",
+          "texti": "Skilríki, nauðsynleg skjöl og pappírsafrit",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 12,
+            "heiti": "Skjöl og greiðslur"
+          },
+          "threp": 1,
+          "skyring": "Nauðsynleg gögn fyrir hvern sem fer",
+          "profun": "Velja lágmarksgögn fyrir tímabundna dvöl og umönnun. Merkja útgáfudag einkamöppu, geyma þurrt og halda kortanúmerum og PIN utan hennar.",
+          "abending": "",
+          "fyrirvarar": [
+            "Merkja útgáfudag einkamöppu, geyma þurrt og halda kortanúmerum og PIN utan hennar."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "AV",
+            "Mat"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-files",
+            "lina_skra": "takn/obj-files.svg",
+            "lina_uppruni": "Lucide 1.8.0",
+            "mynd": "documents",
+            "mynd_skra": "myndir/documents.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 25,
+          "kafli": "bunadur",
+          "id": "V08-1-03",
+          "texti": "Ökuhæfur bíll og eldsneyti í tanki",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "Raunveruleg staða tanks og drægni við aðstæður",
+          "profun": "Skrá tiltækileika bíls, lykla, bílstóla og ökumanns. Við óleysta bilun eða viðvörun sem skerðir öryggi fellur bíllinn út. Rafhlöðustaða ein segir ekki til um ferðagetu.",
+          "abending": "",
+          "fyrirvarar": [
+            "Við óleysta bilun eða viðvörun sem skerðir öryggi fellur bíllinn út.",
+            "Rafhlöðustaða ein segir ekki til um ferðagetu."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-wagon",
+            "lina_skra": "takn/obj-wagon.svg",
+            "lina_uppruni": "verkefnisteikning"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 26,
+          "kafli": "bunadur",
+          "id": "V08-1-04",
+          "texti": "Burðartaska með tilgreindum burðarmanni",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "Mæld þyngd fullrar tösku og prófaður burður",
+          "profun": "Prófa með börnunum á leiðinni sem verður notuð. Sleppa tösku ef hún tefur brottför við beina hættu.",
+          "abending": "",
+          "fyrirvarar": [
+            "Sleppa tösku ef hún tefur brottför við beina hættu."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "RYM",
+            "Mat"
+          ],
+          "uppruni": [
+            "Opinber stofnun á Íslandi",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-backpack",
+            "lina_skra": "takn/obj-backpack.svg",
+            "lina_uppruni": "Lucide 1.8.0",
+            "mynd": "backpack",
+            "mynd_skra": "myndir/backpack.webp",
+            "mynd_uppruni": "OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 27,
+          "kafli": "bunadur",
+          "id": "V04-1-03",
+          "texti": "Aðgerðablað þegar rafmagn fer",
+          "tegund": "Áætlun",
+          "flokkur": {
+            "id": 4,
+            "heiti": "Orka og ljós"
+          },
+          "threp": 1,
+          "skyring": "Ein prófuð leið fyrir hvert heimili",
+          "profun": "Skrá upphaf, hver gætir barnanna, hvaða álag fer á rafhlöðu og hvar FM-útvarp eða pappír er tiltækur.",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "AV",
+            "RUV",
+            "Mat"
+          ],
+          "uppruni": [
+            "Almannavarnir",
+            "Opinber stofnun á Íslandi",
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-clipboard-list",
+            "lina_skra": "takn/obj-clipboard-list.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        }
+      ]
+    }
+  ],
+  "heimildir": {
+    "AV": {
+      "kodi": "AV",
+      "kodar": [
+        "AV"
+      ],
+      "flokkur": "Almannavarnir",
+      "lysing": "Almannavarnadeild ríkislögreglustjóra, Verum viðbúin og íslenskur bæklingur. Opinbert lágmarksviðmið, ráð um hita, mat, greiðslur, heimilisáætlun og rýmingu.",
+      "tenglar": [
+        {
+          "heiti": "Verum viðbúin",
+          "slod": "https://verumvidbuin.is/"
+        },
+        {
+          "heiti": "íslenskur bæklingur",
+          "slod": "https://verumvidbuin.is/wp-content/uploads/2026/11/verumvidbuin_islenska_01.pdf"
+        },
+        {
+          "heiti": "frétt um útgáfu bæklingsins",
+          "slod": "https://www.almannavarnir.is/frettir/almannavarnadeild-gefur-ut-baeklinginn-verum-vidbuin/"
+        }
+      ]
+    },
+    "BARN": {
+      "kodi": "BARN",
+      "kodar": [
+        "VAT",
+        "BARN"
+      ],
+      "flokkur": "Erlend stofnun eða alþjóðlegur staðall",
+      "lysing": "Bandaríska sóttvarnastofnunin CDC, öruggt vatn í neyð og fæði ungra barna í neyð. Almenn öryggisatriði. Á Íslandi gilda staðbundin fyrirmæli um tiltekinn vatnsatburð.",
+      "tenglar": [
+        {
+          "heiti": "öruggt vatn í neyð",
+          "slod": "https://www.cdc.gov/water-emergency/about/"
+        },
+        {
+          "heiti": "fæði ungra barna í neyð",
+          "slod": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/faqs.html"
+        }
+      ]
+    },
+    "CO": {
+      "kodi": "CO",
+      "kodar": [
+        "CO"
+      ],
+      "flokkur": "Erlend stofnun eða alþjóðlegur staðall",
+      "lysing": "Rauði krossinn í Bandaríkjunum, rafstöðvar og eldsneyti og CDC, kolmónoxíð. Tæknileg öryggisráð, ekki heimild um íslensk magnmörk.",
+      "tenglar": [
+        {
+          "heiti": "Rauði krossinn í Bandaríkjunum, rafstöðvar og eldsneyti",
+          "slod": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage/safe-generator-use.html"
+        },
+        {
+          "heiti": "CDC, kolmónoxíð",
+          "slod": "https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html"
+        }
+      ]
+    },
+    "ELDVAR": {
+      "kodi": "ELDVAR",
+      "kodar": [
+        "ELD",
+        "GAS",
+        "ELDVAR"
+      ],
+      "flokkur": "Lög og reglur á Íslandi",
+      "lysing": "Reglugerð nr. 723/2017, 18. gr.. Tæknileiðbeiningar um F-gas á heimilum, einkum gr. 4.1.5, afrit hjá Gastec. Tæknileiðbeiningar eru ekki lagatexti. Leiðbeiningar slökkviliðs um áhættur á heimilum og slökkvibúnaður hjá SHS. Fyrir sértæka eldsneytisgeymslu gilda aðstæður, rými og skilmálar.",
+      "tenglar": [
+        {
+          "heiti": "Reglugerð nr. 723/2017, 18. gr.",
+          "slod": "https://island.is/reglugerdir/nr/0723-2017"
+        },
+        {
+          "heiti": "Tæknileiðbeiningar um F-gas á heimilum, einkum gr. 4.1.5, afrit hjá Gastec",
+          "slod": "https://www.gastec.is/wp-content/uploads/2022/09/leidbeiningar-um-f-gas-heimili.pdf"
+        },
+        {
+          "heiti": "Leiðbeiningar slökkviliðs um áhættur á heimilum",
+          "slod": "https://www.slokkvilid.is/rafmagn-og-raftengingar"
+        },
+        {
+          "heiti": "slökkvibúnaður hjá SHS",
+          "slod": "https://shs.is/forvarnir/fraedsla/slokkvibunadur/"
+        }
+      ]
+    },
+    "Mat": {
+      "kodi": "Mat",
+      "flokkur": "Mat verkefnisins",
+      "lysing": "Mat verkefnisins: forsenda eða tillaga, ekki opinbert viðmið.",
+      "tenglar": []
+    },
+    "RK": {
+      "kodi": "RK",
+      "kodar": [
+        "RK"
+      ],
+      "flokkur": "Rauði krossinn",
+      "lysing": "Rauði krossinn á Íslandi, Viðlagakassinn í átakinu 3 dagar. Sérstök heimild um 3 L á mann á dag.",
+      "tenglar": [
+        {
+          "heiti": "Viðlagakassinn í átakinu 3 dagar",
+          "slod": "https://www.raudikrossinn.is/verkefni/innanlandsverkefni/hamfarir-og-neydaradstod/3-dagar-ertu-klar-original/vidlagakassinn/"
+        }
+      ]
+    },
+    "RUV": {
+      "kodi": "RUV",
+      "kodar": [
+        "GOS",
+        "VED",
+        "VEG",
+        "RUV"
+      ],
+      "flokkur": "Opinber stofnun á Íslandi",
+      "lysing": "Almannavarnir, gasmengun. Veðurstofa Íslands, viðvaranir. Vegagerðin, ferðaupplýsingar. RÚV, dreifikerfi og FM-tíðnir.",
+      "tenglar": [
+        {
+          "heiti": "gasmengun",
+          "slod": "https://www.almannavarnir.is/gasmengun/"
+        },
+        {
+          "heiti": "viðvaranir",
+          "slod": "https://www.vedur.is/vidvaranir/"
+        },
+        {
+          "heiti": "ferðaupplýsingar",
+          "slod": "https://www.vegagerdin.is/ferdaupplysingar"
+        },
+        {
+          "heiti": "dreifikerfi og FM-tíðnir",
+          "slod": "https://www.ruv.is/um-ruv/dreifikerfi-ruv"
+        }
+      ]
+    },
+    "RYM": {
+      "kodi": "RYM",
+      "kodar": [
+        "RYM",
+        "GRIND"
+      ],
+      "flokkur": "Opinber stofnun á Íslandi",
+      "lysing": "Almannavarnir, rýmingar, rýming Grindavíkur og breyttar aðgangsheimildir.",
+      "tenglar": [
+        {
+          "heiti": "rýmingar",
+          "slod": "https://www.almannavarnir.is/almannavarnarstig/rymingar/"
+        },
+        {
+          "heiti": "rýming Grindavíkur",
+          "slod": "https://www.almannavarnir.is/frettir/ryming-i-grindavik-neydarstig-almannavarna/"
+        },
+        {
+          "heiti": "breyttar aðgangsheimildir",
+          "slod": "https://www.almannavarnir.is/frettir/rymri-heimildir-ibua-grindavikur/"
+        }
+      ]
+    },
+    "SPHERE": {
+      "kodi": "SPHERE",
+      "kodar": [
+        "SPHERE"
+      ],
+      "flokkur": "Erlend stofnun eða alþjóðlegur staðall",
+      "lysing": "Sphere-staðlarnir um mannúðaraðstoð: vatnsmagn á mann á dag til að lifa af og með matargerð og hreinlæti.",
+      "tenglar": [
+        {
+          "heiti": "Sphere, vatnsmagn",
+          "slod": "https://interactive.spherestandards.org/"
+        },
+        {
+          "heiti": "Water supply standard 1",
+          "slod": "https://sphereprototype.conted.ox.ac.uk/standards/watersupply/accessAndWaterQuantity.html"
+        }
+      ]
+    },
+    "VAT": {
+      "kodi": "VAT",
+      "kodar": [
+        "VAT",
+        "BARN"
+      ],
+      "flokkur": "Erlend stofnun eða alþjóðlegur staðall",
+      "lysing": "Bandaríska sóttvarnastofnunin CDC, öruggt vatn í neyð og fæði ungra barna í neyð. Almenn öryggisatriði. Á Íslandi gilda staðbundin fyrirmæli um tiltekinn vatnsatburð.",
+      "tenglar": [
+        {
+          "heiti": "öruggt vatn í neyð",
+          "slod": "https://www.cdc.gov/water-emergency/about/"
+        },
+        {
+          "heiti": "fæði ungra barna í neyð",
+          "slod": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/faqs.html"
+        }
+      ]
+    }
+  }
+}

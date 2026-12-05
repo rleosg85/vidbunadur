@@ -1,0 +1,63 @@
+﻿tegund,heiti,skra,uppruni
+lína,obj-alarm-smoke,takn/obj-alarm-smoke.svg,Lucide 1.8.0: AlarmSmoke
+lína,obj-backpack,takn/obj-backpack.svg,Lucide 1.8.0: Backpack
+lína,obj-blanket,takn/obj-blanket.svg,verkefnisteikning: Blanket
+lína,obj-cable,takn/obj-cable.svg,Lucide 1.8.0: Cable
+lína,obj-can-water,takn/obj-can-water.svg,verkefnisteikning: CanWater
+lína,obj-circle-dot,takn/obj-circle-dot.svg,Lucide 1.8.0: CircleDot
+lína,obj-clipboard-list,takn/obj-clipboard-list.svg,Lucide 1.8.0: ClipboardList
+lína,obj-compass,takn/obj-compass.svg,Lucide 1.8.0: Compass
+lína,obj-contact-round,takn/obj-contact-round.svg,Lucide 1.8.0: Contact2
+lína,obj-cooking-pot,takn/obj-cooking-pot.svg,Lucide 1.8.0: CookingPot
+lína,obj-documents-wallet,takn/obj-documents-wallet.svg,verkefnisteikning: DocumentsWallet
+lína,obj-extinguisher-kit,takn/obj-extinguisher-kit.svg,verkefnisteikning: ExtinguisherKit
+lína,obj-field-radio,takn/obj-field-radio.svg,verkefnisteikning: FieldRadio
+lína,obj-files,takn/obj-files.svg,Lucide 1.8.0: Files
+lína,obj-flag,takn/obj-flag.svg,Lucide 1.8.0: Flag
+lína,obj-fuel,takn/obj-fuel.svg,Lucide 1.8.0: Fuel
+lína,obj-grain-bag,takn/obj-grain-bag.svg,verkefnisteikning: GrainBag
+lína,obj-head-lamp,takn/obj-head-lamp.svg,verkefnisteikning: HeadLamp
+lína,obj-homes-exchange,takn/obj-homes-exchange.svg,verkefnisteikning: HomesExchange
+lína,obj-lantern,takn/obj-lantern.svg,verkefnisteikning: Lantern
+lína,obj-layers,takn/obj-layers.svg,Lucide 1.8.0: Layers
+lína,obj-link,takn/obj-link.svg,Lucide 1.8.0: Link
+lína,obj-map,takn/obj-map.svg,Lucide 1.8.0: Map
+lína,obj-medcase,takn/obj-medcase.svg,verkefnisteikning: Medcase
+lína,obj-pill,takn/obj-pill.svg,Lucide 1.8.0: Pill
+lína,obj-powerbank,takn/obj-powerbank.svg,verkefnisteikning: Powerbank
+lína,obj-ration,takn/obj-ration.svg,verkefnisteikning: Ration
+lína,obj-scroll,takn/obj-scroll.svg,Lucide 1.8.0: Scroll
+lína,obj-shopping-bag,takn/obj-shopping-bag.svg,Lucide 1.8.0: ShoppingBag
+lína,obj-shovel,takn/obj-shovel.svg,Lucide 1.8.0: Shovel
+lína,obj-snowflake,takn/obj-snowflake.svg,Lucide 1.8.0: Snowflake
+lína,obj-soap-bar,takn/obj-soap-bar.svg,verkefnisteikning: SoapBar
+lína,obj-tin-can,takn/obj-tin-can.svg,verkefnisteikning: TinCan
+lína,obj-toilet,takn/obj-toilet.svg,Lucide 1.8.0: Toilet
+lína,obj-tool-chest,takn/obj-tool-chest.svg,verkefnisteikning: ToolChest
+lína,obj-usb,takn/obj-usb.svg,Lucide 1.8.0: Usb
+lína,obj-utensils,takn/obj-utensils.svg,Lucide 1.8.0: ForkKnife
+lína,obj-wagon,takn/obj-wagon.svg,verkefnisteikning: Wagon
+lína,obj-warm-house,takn/obj-warm-house.svg,verkefnisteikning: WarmHouse
+lína,obj-wind,takn/obj-wind.svg,Lucide 1.8.0: Wind
+lína,sub-01-sia,takn/sub-01-sia.svg,verkefnisteikning: WaterFilter
+lína,sub-09-bleyj,takn/sub-09-bleyj.svg,verkefnisteikning: Diaper
+mynd,backpack,myndir/backpack.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,blanket,myndir/blanket.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,camp-stove,myndir/camp-stove.webp,OpenAI-myndgerð fyrir verkefnið, bættist við í 0.9
+mynd,compass,myndir/compass.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,diaper,myndir/diaper.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,documents,myndir/documents.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,filter,myndir/filter.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,fire,myndir/fire.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,food,myndir/food.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,headlamp,myndir/headlamp.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,health,myndir/health.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,households,myndir/households.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,hygiene,myndir/hygiene.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,power,myndir/power.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,powerbank,myndir/powerbank.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,radio,myndir/radio.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,shelter,myndir/shelter.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,toilet-paper,myndir/toilet-paper.webp,OpenAI-myndgerð fyrir verkefnið, bættist við í 0.9
+mynd,transport,myndir/transport.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1
+mynd,water,myndir/water.webp,OpenAI-myndgerð fyrir verkefnið, úr útgáfu ChatGPT 0.6.1

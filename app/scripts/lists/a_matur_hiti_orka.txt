@@ -1,0 +1,296 @@
+# Snið: auðkenni | þrep+tegund (B birgðir, U búnaður, F færni, A áætlun) | heiti | viðmið | heimildir og aukagildi | skýring
+# Viðmið: tala, eining á hvern (h heimili, p mann, a fullorðinn, b barn; pd/ad/bd/hd = á dag), eining. @N festir dagafjölda.
+
+cat 2
+group geym | Geymslumatur og grunnbirgðir | Geymslumatur
+group eld | Eldun án rafmagns | Eldun
+group vard | Varðveisla: salt, reykur, þurrkun, súr og niðursuða | Varðveisla
+group raekt | Ræktun úti og undir gleri | Ræktun
+group frae | Fræ, útsæði og jarðvegur | Fræ og jörð
+group bufe | Búfé, alifuglar og mjólk | Búfé
+group villt | Villt fæða | Villt fæða
+group naer | Næring og bætiefni | Næring
+group aaetl | Matseðill, velta og forði | Áætlun
+old V02-1-01 geym
+old V02-1-02 eld
+old V02-1-03 aaetl
+old X02-1-01 eld
+old X02-1-02 geym
+old V02-2-01 aaetl
+old V02-2-02 eld
+old V02-2-03 aaetl
+old V02-3-01 aaetl
+old V02-3-02 raekt
+old V02-3-03 frae
+old V02-3-04 aaetl
+old V02-4-01 aaetl
+old V02-4-02 raekt
+old V02-4-03 frae
+old V02-4-04 aaetl
+> geym
+hveiti | 2B | Hveiti og annað mjöl | 0.13 pd kg | LDS kc=3500 | Korn alls um 0,5 kg á mann á dag, 181 kg á ári. Mjöl geymist skemur en heilt korn.
+hveitikorn | 3B | Heilt hveitikorn eða bygg til mölunar | 0.1 pd kg | LDS kc=3400 | Geymist 30 ár eða lengur í loftþéttum umbúðum á svölum stað. Kallar á kornmyllu.
+hrisgrjon | 2B | Hvít hrísgrjón | 0.1 pd kg | LDS kc=3600 | Hýðishrísgrjón þrána og henta ekki í langtímageymslu.
+hafrar | 2B | Hafraflögur | 0.09 pd kg | LDS kc=3700
+pasta | 2B | Pasta og núðlur | 0.08 pd kg | LDS kc=3600
+baunir | 2B | Þurrkaðar baunir, linsur og ertur | 0.075 pd kg | LDS kc=3400 | 27 kg á mann á ári. Gamlar baunir þurfa lengri suðu og þrýstipottur sparar eldsneyti.
+mjolkurduft | 2B | Mjólkurduft | 0.02 pd kg | LDS kc=3600 | 7 kg á mann á ári. Meira ef börn eru í hópnum.
+olia | 2B | Matarolía | 0.025 pd L | LDS kc=8200 | 9 L á mann á ári. Þránar með tímanum og þarf að velta.
+fita | 2B | Smjör, ghee, tólg eða kókosfeiti | 0.02 pd kg | kc=7500 | Fita er það sem fyrst vantar þegar lifað er á geymslumat.
+sykur | 2B | Sykur og hunang | 0.075 pd kg | LDS kc=3900 | 27 kg á mann á ári, líka í sultur og saft.
+salt | 2B | Matarsalt, joðbætt | 0.01 pd kg | LDS | 3,6 kg á mann á ári til matar. Salt til söltunar er talið sér.
+dosafiskur | 2B | Niðursoðinn fiskur og þorsklifur | 0.06 pd kg | kc=2000
+dosakjot | 2B | Niðursoðið kjöt og tilbúnir réttir í dós | 0.05 pd kg | kc=2000
+dosagraenmeti | 2B | Niðursoðið grænmeti, tómatar og baunir í dós | 0.1 pd kg | kc=600
+avextir | 2B | Þurrkaðir og niðursoðnir ávextir, sultur | 0.03 pd kg | kc=1800
+hardfiskur | 2B | Harðfiskur og þurrkað kjöt | 0.01 pd kg | kc=3300
+hnetur | 2B | Hnetur, fræ og hnetusmjör | 0.02 pd kg | kc=6000 | Þrána með tímanum og þarf að velta.
+kartofluduft | 3B | Kartöfluflögur eða kartöfluduft og þurrkað grænmeti | 0.02 pd kg | LDS kc=3500
+kraftur | 2B | Súputeningar, kraftur og þurrsúpur | 0.005 pd kg
+krydd | 2B | Krydd, pipar, edik, sinnep, tómatmauk og sósur
+lyftiefni | 2B | Ger, lyftiduft og matarsódi | 0.003 pd kg
+kaffi | 2B | Kaffi, te og kakó | 0.02 pd kg
+saelgaeti | 2B | Súkkulaði, kex og annað til hressingar
+neydarskammtar | 1B | Neyðarskammtar eða frostþurrkaðar máltíðir í burðartösku og bíl | 9 p máltíðir
+matarfotur | 2U | Matvælafötur með þéttu loki, álpokar og súrefnisgleypar
+matargeymsla | 2A | Matargeymsla: svöl, þurr, dimm og músheld | - | - | Hiti styttir geymsluþol mest. Ekkert geymt beint á gólfi.
+velta | 2A | Velta: allt dagsett, elsta notað fyrst og birgðirnar borðaðar í daglegu lífi
+musavarnir | 2U | Músagildrur og málmhirslur í matargeymslu
+> eld
+gas | 2B | Gas á kútum til eldunar | 0.15 hd kg | - | Mat: um klukkustund á hellu á dag. Mældu eigin notkun og settu þitt viðmið.
+eldavel | 3U | Viðareldavél, kamína með hellu eða hlóðir úti | 1 h stk.
+steypujarn | 2U | Steypujárnspottur með loki og panna sem þola opinn eld | 1 h sett
+thrystipottur | 2U | Þrýstipottur | 1 h stk. | - | Styttir suðu á baunum og kjöti og sparar eldsneyti.
+ketill | 1U | Ketill og hitabrúsar | 2 h stk.
+sudukassi | 3U | Suðukassi: einangraður kassi sem lýkur suðunni án eldsneytis
+kornmylla | 3U | Handknúin kornmylla | 1 h stk.
+hakkavel | 3U | Handknúin hakkavél, rifjárn og þeytari
+eldhusahold | 2U | Eldhúsáhöld án rafmagns: hnífar, bretti, ausur, sigti, mælikönnur og vog
+dosaopnarar | 1U | Dósaopnarar til vara | 2 h stk.
+eldfaeri | 1B | Kveikjarar, eldspýtur og eldstál | 20 h stk.
+alpappir | 2B | Álpappír, bökunarpappír, frystipokar og plastfilma
+bakstur | 3F | Brauð bakað án rafmagns: í potti, á pönnu eða í viðarofni
+surdeig | 3F | Súrdeigsmóður haldið við, því ger þrýtur
+matarilat | 2U | Matarílát með loki og nestisbox til að skammta og flytja mat
+> vard
+grofsalt | 3B | Gróft salt til söltunar á fiski og kjöti | 10 p kg | - | Mat. Söltun er saltfrek. Reiknaðu magnið eftir þeim afla sem á að verka.
+edik | 3B | Edik, 5 % eða sterkara, til súrsunar | 3 p L
+krukkur | 3U | Niðursuðukrukkur með lokum og hringjum | 30 p stk.
+aukalok | 3B | Aukalok og gúmmíhringir, því lok eru einnota við niðursuðu
+thrystisuda | 3U | Þrýstisuðupottur til niðursuðu | 1 h stk. | USDA | Kjöt, fisk og grænmeti má aðeins sjóða niður undir þrýstingi vegna hættu á bótúlisma. Sultur og súrsað grænmeti þola vatnsbað.
+reykofn | 3U | Reykofn eða reykkofi og reykefni: birki, tað
+hjallur | 3U | Þurrkhjallur með flugnaneti fyrir fisk og kjöt
+tunnur | 3U | Tunnur og kör með loki fyrir saltfisk, saltkjöt og súrmat
+jardhysi | 3U | Jarðhýsi eða köld geymsla fyrir kartöflur og rótargrænmeti | - | - | Mat: frostlaust, dimmt og 2 til 5 °C.
+thurrkgrindur | 3U | Þurrkgrindur fyrir grænmeti, jurtir, ber og söl
+frystir | 2A | Frystirinn: varaafl, og áætlun um að salta, reykja eða sjóða niður innihaldið áður en það þiðnar
+kuldi | 3F | Kuldinn nýttur: útigeymsla að vetri, ís og snjór
+soltun | 3F | Söltun og þurrkun á fiski: saltfiskur, harðfiskur, siginn fiskur
+reyking | 3F | Söltun og reyking á kjöti og fiski
+surmatur | 4F | Súrsun í mysu og mjólkursýring á grænmeti
+sultur | 3F | Sultur, saft og hlaup úr berjum og rabarbara
+nidursuda | 3F | Niðursuða: ein heil lota æfð með eigin búnaði
+> raekt
+gardur | 3A | Matjurtagarður: stærð, skjól, girðing gegn fé og vatn að garðinum
+kartoflur | 3F | Kartöflurækt | - | - | Uppistaðan í íslenskri heimaræktun. Geymast vetrarlangt í kaldri geymslu.
+rotargraenmeti | 3F | Rófur, gulrætur, næpur og rauðrófur
+kal | 3F | Grænkál, hvítkál, spergilkál, salat og spínat
+fjolaerar | 3F | Fjölærar matjurtir: rabarbari, graslaukur, skessujurt, hvönn
+berjarunnar | 4F | Berjarunnar: rifs, sólber, stikilsber
+korn | 4F | Bygg eða hafrar þar sem sumarið leyfir
+grodurhus | 3U | Gróðurhús eða vermireitur
+upphitad | 4A | Upphitað gróðurhús eða innirækt undir ljósum: orku- og vatnsþörf mæld
+spirur | 2B | Spírufræ og krukkur: ferskt grænmeti innandyra allt árið
+dukur | 3B | Akrýldúkur, plast og bogar yfir beð
+gardverkfaeri | 3U | Garðverkfæri: stungugaffall, skófla, hrífa, arfaskafa, klippur og vökvunarkönnur
+vokvun | 3U | Vökvun: slöngur, tunnur og dropakerfi
+forraektun | 3U | Forræktun inni: bakkar, pottar, sáðmold og ljós
+plontuvarnir | 3U | Varnir: kálflugunet, sniglavarnir og fuglanet
+raektunardagbok | 3A | Ræktunardagbók: afbrigði, sáning, uppskera í kg og geymslutap
+> frae
+fraesafn | 3B | Matjurtafræ til tveggja vertíða, afbrigði sem reynst hafa á Íslandi | - | - | Stofnafbrigði, ekki F1, ef taka á fræ af eigin plöntum.
+utsaedi | 3B | Útsæðiskartöflur | 15 p kg | - | Mat. Geymdar frostlaust og látnar spíra í birtu fyrir niðursetningu.
+fraegeymsla | 3F | Fræ geymd þurr, svöl og dimm, og spírunarpróf á hverju vori
+fraetaka | 4F | Frætaka af eigin plöntum. Tvíærar tegundir (rófur, kál, gulrætur) þurfa yfirvetrun.
+molta | 3U | Safnhaugur eða moltukassar
+aburdur | 3B | Áburður: húsdýraáburður, þang, fiskúrgangur og tilbúinn áburður til fyrstu ára
+kalk | 3B | Kalk eða skeljasandur
+sadmold | 3B | Sáðmold og pottamold
+syrustig | 3U | Jarðvegspróf (pH)
+> bufe
+haenur | 3A | Varphænur: kofi, girðing, vatns- og fóðurílát | 2 p stk. | - | Mat: tvær til þrjár hænur á mann. Kannaðu reglur sveitarfélagsins í þéttbýli.
+haensnafodur | 3B | Hænsnafóður og skeljasandur | - | - | Mat: um 120 g á hænu á dag.
+saudfe | 4A | Sauðfé eða geitur: beit, hús, hey og sauðburður
+mjolkurdyr | 4A | Mjólkurdýr og mjaltaáhöld
+heyskapur | 4U | Heyskapur án véla: orf og ljár, hrífa, brýni, yfirbreiðsla eða hlaða
+girding | 3B | Girðingarefni: staurar, net og lykkjur, eða rafgirðing með sólarsellu
+mjolkurvinnsla | 4U | Skyr-, smjör- og ostagerð: hleypir, skyrþéttir, síudúkar og strokkur
+dyraheilsa | 4A | Dýralæknir í netinu og grunnlyf fyrir búfé
+slatrun | 4F | Slátrun, fláning og úrbeining: færni, áhöld og aðstaða
+fiskeldi | 4A | Bleikja eða silungur í tjörn eða keri þar sem vatn leyfir
+undaneldi | 4A | Undaneldi: hani, hrútur eða aðgangur að þeim hjá nágranna
+> villt
+ber | 3F | Berjatínsla: krækiber, bláber og aðalbláber, með tínum og ílátum
+villijurtir | 3F | Villtar matjurtir: fjallagrös, hvönn, skarfakál, njóli, hundasúra og túnfífill
+sol | 3F | Söl og annað þang: tínsla, þurrkun og geymsla
+sveppir | 3F | Sveppir: aðeins tegundir sem einhver í hópnum þekkir með vissu
+greiningarbaekur | 3U | Prentaðar greiningarbækur um íslenskar plöntur, sveppi og fjörulíf
+> naer
+dvitamin | 2B | Lýsi eða D-vítamín | 1 pd dagskammtar | - | Að vetri myndar húðin ekkert D-vítamín af sól á Íslandi.
+cvitamin | 3B | C-vítamín | 1 pd dagskammtar | LDS | Korn og baunir gefa ekkert C-vítamín. Kartöflur, kál, spírur og skarfakál gera það.
+fjolvitamin | 3B | Fjölvítamín með steinefnum | 1 pd dagskammtar | LDS | Grunnforða af korni, baunum, sykri, olíu og mjólkurdufti vantar kalk og A-, C-, B12- og E-vítamín.
+orkuthorf | 2A | Orkuþörf hópsins reiknuð: kcal á dag eftir aldri og erfiði
+protein | 3A | Prótein og fita í matseðlinum talin, ekki bara hitaeiningar
+serfaedi | 2A | Sérfæði, ofnæmi og óþol hvers og eins liggur fyrir hjá þeim sem elda
+
+cat 3
+group fot | Fatnaður og skór | Fatnaður
+group svefn | Svefn og hlýtt rými | Svefn
+group hiti | Hitagjafar og eldsneyti | Hitagjafar
+group hus | Húsið: lagnir, þéttingar og viðgerðir | Húsið
+group skjol | Varaskjól og útilega | Varaskjól
+group ull | Ull, saumar og viðgerðir á fatnaði | Saumar
+group aaetl | Vetrarrekstur | Rekstur
+old V03-1-01 svefn
+old V03-1-02 svefn
+old V03-2-01 skjol
+old V03-2-02 fot
+old V03-3-01 hiti
+old V03-3-02 hus
+old V03-3-03 skjol
+old V03-4-01 aaetl
+old V03-4-02 hus
+old V03-4-03 hiti
+> fot
+ullarnaerfot | 1B | Ullarnærföt, bolur og síðar buxur | 2 p sett
+millilag | 1B | Ullarpeysa eða flíspeysa | 2 p stk.
+skel | 1B | Vind- og vatnsheldur jakki og buxur | 1 p sett
+ulpa | 1B | Dúnúlpa eða kuldagalli | 1 p stk.
+vinnugalli | 3B | Vinnugalli og slitsterkar buxur | 1 a stk.
+ullarsokkar | 1B | Ullarsokkar | 6 p pör
+naerfot | 2B | Nærföt og bolir | 7 p stk.
+hofudfot | 1B | Húfa, lambhúshetta og hálskragi | 2 p stk.
+vettlingar | 1B | Vettlingar, bæði ullar og vatnsheldir | 2 p pör
+gonguskor | 1B | Vatnsheldir gönguskór | 1 p pör
+stigvel | 2B | Stígvél, fóðruð að vetri | 1 p pör
+kuldaskor | 2B | Kuldaskór | 1 p pör
+skovidgerdir | 3B | Skóviðgerðir: lím, reimar, innlegg, skóáburður og vatnsvörn
+mannbroddar | 1U | Mannbroddar | 1 a pör
+hlifdargleraugu | 2U | Sólgleraugu eða skíðagleraugu gegn snjóbirtu, skafrenningi og ösku | 1 p stk.
+flugnanet | 3U | Flugnanet á höfuð | 1 p stk.
+> svefn
+svefnpoki | 1U | Vetrarsvefnpoki með þægindamörk við −10 °C eða lægra | 1 p stk.
+dyna | 1U | Einangrunardýna | 1 p stk.
+ullarteppi | 1B | Ullarteppi og aukasængur | 2 p stk.
+hitaflaska | 1U | Hitaflöskur eða hitapokar | 1 p stk.
+alteppi | 1B | Álteppi eða neyðarpoki í hverja tösku og bíl | 1 p stk.
+eittrymi | 1A | Eitt rými valið til að halda heitu: hurðir lokaðar, teppi fyrir glugga og mottur á gólf
+innitjald | 2U | Tjald sett upp inni sem svefnrými, það heldur líkamshitanum
+> hiti
+kamina | 3U | Kamína eða viðarofn með viðurkenndum reykháf | 1 h stk.
+sotun | 3U | Sótarabursti og stangir, og reykháfur hreinsaður árlega
+eldividur | 3B | Þurr eldiviður | - | - | Mældu notkun á köldum degi og margfaldaðu með kyndidögum. Settu þitt viðmið í rúmmetrum.
+vidarskyli | 3U | Viðarskýli, loftað og þurrt
+uppkveikja | 2B | Uppkveikja: næfrar, kubbar og spænir
+innlenteldsneyti | 4F | Innlent eldsneyti: rekaviður, birki, mór og tað. Aðgangur, verkun og þurrkun.
+gasofn | 2U | Gasofn ætlaður til notkunar inni, með súrefnisvara | 1 h stk. | CO | Aðeins með loftun og kolmónoxíðskynjara. Útigrill og prímus hita aldrei hús.
+gasfordi | 2B | Gas til hitunar | - | - | Notkun ofnsins á klukkustund × klukkustundir á dag × dagar.
+steinoliuofn | 3U | Steinolíuofn og steinolía
+hitakerfi | 2A | Hitakerfi hússins: hvað stöðvast án rafmagns og hvað þarf til að halda því gangandi
+hringrasardaela | 3U | Hringrásardæla á varaafli, um inverter eða 12 V
+heittvatn | 2U | Heitt vatn án veitu: stór pottur á eldstæði, sólarhitari að sumri
+jardhiti | 4A | Jarðhiti eða heit laug við B: nýting til húshitunar, þvotta og ræktunar
+> hus
+frostvorn | 2F | Frostvörn lagna þegar hús kólnar: loka inntaki, tæma kerfi og setja frostlög í vatnslása
+byggingarplast | 2B | Byggingarplast og límband til að loka gluggum og skipta rýmum | 20 h m²
+gluggaplotur | 3B | Krossviður eða plötur fyrir brotna glugga | 4 h stk.
+thettilistar | 3B | Þéttilistar, þéttifrauð og einangrun
+thakvidgerdir | 3B | Þakviðgerðir: pappi, þakskrúfur, þéttiefni og bárujárn
+yfirbreidslur | 2B | Yfirbreiðslur | 4 h stk.
+snjomokstur | 2U | Snjóskóflur, ísskafa og sandur eða salt | 2 h stk.
+rakavorn | 3F | Loftun og rakavörn í köldu húsi gegn myglu
+hlerar | 3U | Hlerar eða þykk tjöld fyrir glugga: einangrun, óveður og myrkvun
+> skjol
+tjald | 2U | Fjögurra árstíða tjald sem þolir íslenskt rok | 1 h stk.
+tjaldhitun | 3U | Hitun í tjaldi eða skála, aðeins með loftun og kolmónoxíðskynjara
+neydarskyli | 1U | Vindpoki eða neyðarskýli í bíl og tösku | 1 h stk.
+snjoskyli | 3F | Neyðarskýli í snjó eða úr því sem til er: æft einu sinni
+> ull
+saumadot | 2B | Saumadót: nálar, tvinni, öryggisnælur, tölur, rennilásar og bætur
+saumavel | 4U | Fótstigin eða handknúin saumavél
+garn | 3B | Ullargarn, prjónar og heklunálar
+prjon | 3F | Prjón, stopp og bætingar
+ullarvinnsla | 4U | Ullarvinnsla: klippur, kambar, snælda eða rokkur
+skinnaverkun | 4F | Verkun á gærum og skinnum
+fataefni | 3B | Efni í föt og rúmföt: ullarefni, bómull og vatnshelt efni
+
+cat 4
+group ljos | Lýsing | Lýsing
+group rafhl | Rafhlöður og hleðsla smátækja | Rafhlöður
+group kerfi | Rafgeymar, inverter og dreifing | Rafkerfi
+group fram | Framleiðsla: sól, vindur og vatn | Framleiðsla
+group rafst | Rafstöð og eldsneyti | Rafstöð
+group alag | Forgangsálag og orkujöfnuður | Álag
+group vidh | Viðhald og varahlutir | Viðhald
+old V04-1-01 ljos
+old V04-1-02 rafhl
+old V04-1-03 alag
+old X04-1-01 ljos
+old V04-2-01 kerfi
+old V04-2-02 rafst
+old V04-3-01 alag
+old V04-3-02 rafst
+old V04-3-03 rafst
+old V04-3-04 alag
+old V04-4-01 fram
+old V04-4-02 vidh
+old V04-4-03 alag
+> ljos
+hofudljos | 1U | Höfuðljós | 1 p stk.
+vasaljos | 1U | Öflugt vasaljós | 2 h stk.
+luktir | 1U | Luktir fyrir rými, hlaðanlegar | 3 h stk.
+kertabirgdir | 2B | Kerti til lengri tíma | 0.5 hd stk. | - | Mat. Alltaf í lukt eða stjaka sem veltur ekki.
+oliulampi | 3U | Olíulampi, lampaolía og kveikir til vara | 2 h stk.
+solarljos | 2U | Sólarljós sem hlaðast úti á daginn | 4 h stk.
+ljosstautar | 1B | Ljósstautar | 6 h stk.
+endurskin | 1U | Endurskin og ljós á fólk úti í myrkri | 1 p stk.
+> rafhl
+hladanlegar | 1B | Hlaðanlegar AA- og AAA-rafhlöður | 8 p stk.
+einnota | 1B | Einnota rafhlöður í þeim stærðum sem tækin nota | 12 h stk.
+hledslutaeki | 2U | Hleðslutæki fyrir AA og AAA sem gengur á USB eða 12 V | 1 h stk.
+hnapparafhlodur | 2B | Hnapparafhlöður í mæla, skynjara og heyrnartæki
+solarsella | 2U | Samanbrjótanleg sólarsella með USB | 1 h stk.
+bilhledsla | 1U | Hleðsla úr bíl: USB-tengi og lítill inverter | 1 h stk.
+snurur | 1B | Hleðslusnúrur og millistykki til vara
+> kerfi
+aflstod | 2U | Færanleg aflstöð með rafhlöðu | 1 h stk. | - | Wh skráð og mæld við raunálag.
+rafgeymar | 3U | Rafgeymabanki fyrir húsið eða skálann
+inverter | 3U | Inverter með hreinni sínusbylgju, nógu stór fyrir forgangsálagið
+hledslustyring | 3U | Hleðslustýring (MPPT)
+kaplar | 3B | Kaplar í réttum sverleika, öryggi, rofar og tengi
+maelar | 2U | Fjölmælir, straumtöng og aflmælir í innstungu
+skiptirofi | 3A | Tenging varaafls við hús: aðeins löggiltur rafvirki, og skiptirofi sem útilokar straum út á veituna
+jafnstraumstaeki | 3U | 12 V og USB tæki í stað 230 V: ljós, dælur og viftur
+kaelibox | 3U | 12 V kælibox eða frystir með litla orkuþörf
+> fram
+solarkerfi | 3U | Sólarsellur | - | - | Framleiðsla mæld eftir mánuðum. Í desember og janúar gefur sól nær ekkert á Íslandi.
+vindrafstod | 4U | Lítil vindrafstöð sem þolir íslensk veður, með mastri og stögum
+orvirkjun | 4A | Örvirkjun í bæjarlæk eða á: fallhæð og rennsli mælt og leyfi könnuð
+handafl | 3U | Handsnúin eða fótstigin hleðsla fyrir smátæki
+> rafst
+gasrafstod | 3U | Rafstöð sem gengur líka á gasi, því gas skemmist ekki í geymslu
+eldsneyti | 2B | Eldsneyti á viðurkenndum brúsum með bætiefni, velt árlega
+utikaplar | 2U | Útikaplar og fjöltengi með lekaliða | 2 h stk.
+keyrsluaaetlun | 2A | Keyrsluáætlun: klukkustundir á dag fyrir frysti, dælur og hleðslu
+hljodogljos | 3A | Hljóð og ljós frá rafstöð heyrist og sést langt að (sjá Öryggi)
+> alag
+alagslisti | 2A | Forgangsálag skráð: tæki, W, klukkustundir á dag og Wh á dag
+frystir | 2A | Frystir og kælir: mæld orkunotkun á sólarhring
+daelur | 3A | Dælur: afl og ræsistraumur fyrir vatn, hringrás og brunn
+laekningataeki | 2A | Lækningatæki sem þurfa rafmagn: orkuþörf og varaleið
+> vidh
+varahlutir | 3B | Varahlutir: öryggi, tengi og hleðslustýring til vara
+lodbolti | 3U | Lóðbolti (gas eða 12 V), tin og herpihólkar
+teikningar | 3U | Teikningar og handbækur rafkerfisins á pappír
+faerni12v | 3F | Grunnfærni í 12 V kerfum: öryggi, vírasverleiki og pólun
+malmkassi | 3U | Málmkassi fyrir varaútvarp, hleðslustýringu og talstöðvar, vörn gegn rafsegulhöggi | - | - | Mat. Gagnsemin er umdeild en kostnaðurinn lítill.

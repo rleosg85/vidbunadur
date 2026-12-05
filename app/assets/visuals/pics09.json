@@ -1,0 +1,251 @@
+{
+ "axe": {
+  "groups": [
+   "10:tre"
+  ]
+ },
+ "barrel": {
+  "items": [
+   "X01-3-12"
+  ]
+ },
+ "batteries": {
+  "groups": [
+   "04:rafhl"
+  ]
+ },
+ "beans": {
+  "items": [
+   "X02-baunir"
+  ]
+ },
+ "boots": {
+  "groups": [
+   "03:fot"
+  ]
+ },
+ "camp-stove": {
+  "groups": [
+   "02:eld"
+  ],
+  "items": [
+   "X02-1-01"
+  ],
+  "needs": [
+   "eldun"
+  ]
+ },
+ "canned-food": {
+  "items": [
+   "X02-dosafiskur",
+   "X02-dosakjot",
+   "X02-dosagraenmeti"
+  ]
+ },
+ "cash": {
+  "groups": [
+   "12:fe"
+  ]
+ },
+ "dried-fish": {
+  "items": [
+   "X02-hardfiskur"
+  ]
+ },
+ "firewood": {
+  "items": [
+   "X03-eldividur"
+  ]
+ },
+ "fish-net": {
+  "groups": [
+   "14:net"
+  ]
+ },
+ "fishing-rod": {
+  "groups": [
+   "14:stong"
+  ]
+ },
+ "gas-bottle": {
+  "items": [
+   "X02-gas",
+   "X03-gasfordi"
+  ]
+ },
+ "hand-cart": {
+  "items": [
+   "X01-3-13"
+  ]
+ },
+ "hen": {
+  "groups": [
+   "02:bufe"
+  ]
+ },
+ "honey": {
+  "items": [
+   "X02-sykur"
+  ]
+ },
+ "jerry-can": {
+  "groups": [
+   "08:eldsn"
+  ]
+ },
+ "map": {
+  "groups": [
+   "08:leid"
+  ]
+ },
+ "medicine": {
+  "groups": [
+   "05:lyf"
+  ]
+ },
+ "milk-powder": {
+  "items": [
+   "X02-mjolkurduft"
+  ]
+ },
+ "oil": {
+  "items": [
+   "X02-olia"
+  ]
+ },
+ "padlock": {
+  "groups": [
+   "15:hus"
+  ]
+ },
+ "place-c": {
+  "places": [
+   "C"
+  ]
+ },
+ "potatoes": {
+  "groups": [
+   "02:raekt"
+  ]
+ },
+ "scen-g1": {
+  "scen": [
+   "G1"
+  ]
+ },
+ "scen-g2": {
+  "scen": [
+   "G2"
+  ]
+ },
+ "scen-g3": {
+  "scen": [
+   "G3"
+  ]
+ },
+ "scen-g4": {
+  "scen": [
+   "G4"
+  ]
+ },
+ "scen-s01": {
+  "scen": [
+   "S01"
+  ]
+ },
+ "scen-s02": {
+  "scen": [
+   "S02"
+  ]
+ },
+ "scen-s03": {
+  "scen": [
+   "S03"
+  ]
+ },
+ "scen-s04": {
+  "scen": [
+   "S04"
+  ]
+ },
+ "scen-s05": {
+  "scen": [
+   "S05"
+  ]
+ },
+ "scen-s06": {
+  "scen": [
+   "S06"
+  ]
+ },
+ "scen-s07": {
+  "scen": [
+   "S07"
+  ]
+ },
+ "scen-s08": {
+  "scen": [
+   "S08"
+  ]
+ },
+ "scen-s09": {
+  "scen": [
+   "S09"
+  ]
+ },
+ "scen-s10": {
+  "scen": [
+   "S10"
+  ]
+ },
+ "scen-s11": {
+  "scen": [
+   "S11"
+  ]
+ },
+ "sewing": {
+  "groups": [
+   "03:ull"
+  ]
+ },
+ "smoke-detector": {
+  "groups": [
+   "11:eldur"
+  ]
+ },
+ "stove": {
+  "groups": [
+   "03:hiti"
+  ],
+  "items": [
+   "X03-kamina",
+   "X02-eldavel"
+  ],
+  "needs": [
+   "hiti"
+  ]
+ },
+ "tent": {
+  "groups": [
+   "03:skjol"
+  ]
+ },
+ "test-strips": {
+  "groups": [
+   "01:mael"
+  ]
+ },
+ "toilet": {
+  "groups": [
+   "06:sal"
+  ],
+  "needs": [
+   "salerni"
+  ]
+ },
+ "toilet-paper": {
+  "items": [
+   "X06-salernispappir"
+  ]
+ }
+}

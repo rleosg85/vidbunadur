@@ -1,0 +1,521 @@
+{
+  "snid": "vidbunadur-listauppskrift/1",
+  "efnisutgafa": "2026-12-05.1",
+  "efnisutgafa_dags": "2026-12-05",
+  "grunnlisti": {
+    "utgafa": "v4+775",
+    "dags": "2026-12-04",
+    "atridi": 910
+  },
+  "app": {
+    "utgafa": "0.12",
+    "birting": "1796511636-f266",
+    "slod": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY"
+  },
+  "buid_til": "2026-12-05",
+  "uppruni_skrar": "scripts/export_web.js úr src/seed.js, src/core.js og src/visuals.js",
+  "listi": {
+    "id": "billinn",
+    "heiti": "Bíllinn",
+    "slod_tillaga": "/gatlistar/billinn",
+    "threp": 1,
+    "dagar": 3,
+    "lysing": ""
+  },
+  "kaflar": [
+    {
+      "id": "billinn",
+      "heiti": "Bíllinn",
+      "inngangur": "",
+      "atridi": [
+        {
+          "rod": 1,
+          "kafli": "billinn",
+          "id": "V08-1-03",
+          "texti": "Ökuhæfur bíll og eldsneyti í tanki",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "Raunveruleg staða tanks og drægni við aðstæður",
+          "profun": "Skrá tiltækileika bíls, lykla, bílstóla og ökumanns. Við óleysta bilun eða viðvörun sem skerðir öryggi fellur bíllinn út. Rafhlöðustaða ein segir ekki til um ferðagetu.",
+          "abending": "",
+          "fyrirvarar": [
+            "Við óleysta bilun eða viðvörun sem skerðir öryggi fellur bíllinn út.",
+            "Rafhlöðustaða ein segir ekki til um ferðagetu."
+          ],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-wagon",
+            "lina_skra": "takn/obj-wagon.svg",
+            "lina_uppruni": "verkefnisteikning"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 2,
+          "kafli": "billinn",
+          "id": "X08-bilneydarbunadur",
+          "texti": "Neyðarbúnaður í bíl: teppi, vatn, matur, ljós, vesti og viðvörunarþríhyrningur",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-medcase",
+            "lina_skra": "takn/obj-medcase.svg",
+            "lina_uppruni": "verkefnisteikning"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        },
+        {
+          "rod": 3,
+          "kafli": "billinn",
+          "id": "X08-varadekk",
+          "texti": "Varadekk í fullri stærð, tjakkur og felgulykill",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 sett á heimili",
+            "magn": 1,
+            "eining": "sett",
+            "a": "heimili",
+            "kodi": "h",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-circle-dot",
+            "lina_skra": "takn/obj-circle-dot.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "1 sett",
+            "2+0": "1 sett",
+            "2+2": "1 sett",
+            "4+3": "1 sett"
+          }
+        },
+        {
+          "rod": 4,
+          "kafli": "billinn",
+          "id": "X08-dekkjavidgerd",
+          "texti": "Dekkjatappasett og 12 V loftdæla",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 sett á heimili",
+            "magn": 1,
+            "eining": "sett",
+            "a": "heimili",
+            "kodi": "h",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-circle-dot",
+            "lina_skra": "takn/obj-circle-dot.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "1 sett",
+            "2+0": "1 sett",
+            "2+2": "1 sett",
+            "4+3": "1 sett"
+          }
+        },
+        {
+          "rod": 5,
+          "kafli": "billinn",
+          "id": "X08-startbanki",
+          "texti": "Startkaplar eða startbanki",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 stk. á heimili",
+            "magn": 1,
+            "eining": "stk.",
+            "a": "heimili",
+            "kodi": "h",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-cable",
+            "lina_skra": "takn/obj-cable.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "1 stk.",
+            "2+0": "1 stk.",
+            "2+2": "1 stk.",
+            "4+3": "1 stk."
+          }
+        },
+        {
+          "rod": 6,
+          "kafli": "billinn",
+          "id": "X08-drattartog",
+          "texti": "Dráttartóg og sjakklar",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 sett á heimili",
+            "magn": 1,
+            "eining": "sett",
+            "a": "heimili",
+            "kodi": "h",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-link",
+            "lina_skra": "takn/obj-link.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "1 sett",
+            "2+0": "1 sett",
+            "2+2": "1 sett",
+            "4+3": "1 sett"
+          }
+        },
+        {
+          "rod": 7,
+          "kafli": "billinn",
+          "id": "X08-bilskofla",
+          "texti": "Skófla og gripmottur í bíl",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 sett á heimili",
+            "magn": 1,
+            "eining": "sett",
+            "a": "heimili",
+            "kodi": "h",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-shovel",
+            "lina_skra": "takn/obj-shovel.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "1 sett",
+            "2+0": "1 sett",
+            "2+2": "1 sett",
+            "4+3": "1 sett"
+          }
+        },
+        {
+          "rod": 8,
+          "kafli": "billinn",
+          "id": "X08-bilverkfaeri",
+          "texti": "Verkfæri í bíl: lyklar, tangir, skrúfjárn, límband, vír og benslabönd",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 sett á heimili",
+            "magn": 1,
+            "eining": "sett",
+            "a": "heimili",
+            "kodi": "h",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-tool-chest",
+            "lina_skra": "takn/obj-tool-chest.svg",
+            "lina_uppruni": "verkefnisteikning"
+          },
+          "magn_daemi": {
+            "1+0": "1 sett",
+            "2+0": "1 sett",
+            "2+2": "1 sett",
+            "4+3": "1 sett"
+          }
+        },
+        {
+          "rod": 9,
+          "kafli": "billinn",
+          "id": "X04-bilhledsla",
+          "texti": "Hleðsla úr bíl: USB-tengi og lítill inverter",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 4,
+            "heiti": "Orka og ljós"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": {
+            "texti": "1 stk. á heimili",
+            "magn": 1,
+            "eining": "stk.",
+            "a": "heimili",
+            "kodi": "h",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-usb",
+            "lina_skra": "takn/obj-usb.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "1 stk.",
+            "2+0": "1 stk.",
+            "2+2": "1 stk.",
+            "4+3": "1 stk."
+          }
+        },
+        {
+          "rod": 10,
+          "kafli": "billinn",
+          "id": "X08-brusar",
+          "texti": "Viðurkenndir eldsneytisbrúsar",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 2,
+          "skyring": "Aðeins brúsar sem eru gerðir fyrir eldsneytið. Magnið sem má geyma ræðst af húsnæðinu.",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [
+            "Aðeins brúsar sem eru gerðir fyrir eldsneytið.",
+            "Magnið sem má geyma ræðst af húsnæðinu."
+          ],
+          "vidmid": {
+            "texti": "2 stk. á heimili",
+            "magn": 2,
+            "eining": "stk.",
+            "a": "heimili",
+            "kodi": "h",
+            "hamark_daga": null,
+            "hamark_uppruni": null,
+            "heimild": "Mat",
+            "uppruni": "Mat verkefnisins",
+            "skrad": "2026-12-04"
+          },
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-fuel",
+            "lina_skra": "takn/obj-fuel.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "2 stk.",
+            "2+0": "2 stk.",
+            "2+2": "2 stk.",
+            "4+3": "2 stk."
+          }
+        },
+        {
+          "rod": 11,
+          "kafli": "billinn",
+          "id": "X08-vetrardekk",
+          "texti": "Vetrardekk og snjókeðjur",
+          "tegund": "Búnaður",
+          "flokkur": {
+            "id": 8,
+            "heiti": "Samgöngur og rýming"
+          },
+          "threp": 1,
+          "skyring": "",
+          "profun": "",
+          "abending": "",
+          "fyrirvarar": [],
+          "vidmid": null,
+          "heimildir": [
+            "Mat"
+          ],
+          "uppruni": [
+            "Mat verkefnisins"
+          ],
+          "skilyrdi": null,
+          "takn": {
+            "lina": "obj-snowflake",
+            "lina_skra": "takn/obj-snowflake.svg",
+            "lina_uppruni": "Lucide 1.8.0"
+          },
+          "magn_daemi": {
+            "1+0": "",
+            "2+0": "",
+            "2+2": "",
+            "4+3": ""
+          }
+        }
+      ]
+    }
+  ],
+  "heimildir": {
+    "Mat": {
+      "kodi": "Mat",
+      "flokkur": "Mat verkefnisins",
+      "lysing": "Mat verkefnisins: forsenda eða tillaga, ekki opinbert viðmið.",
+      "tenglar": []
+    }
+  }
+}

@@ -1,0 +1,307 @@
+cat 9
+group matur | Matur og drykkur barna | Matur
+group bleyj | Bleyjur og hreinlæti | Bleyjur
+group fot | Föt og búnaður eftir stærð | Föt
+group heilsa | Heilsa barna | Heilsa
+group oryggi | Gæsla, öryggi og endurfundir | Öryggi
+group leikur | Leikur, nám og líðan | Leikur og nám
+group umonn | Aldraðir og aðrir sem þurfa umönnun | Umönnun
+old V09-1-01 bleyj
+old V09-1-02 matur
+old V09-1-03 fot
+old V09-2-01 oryggi
+old V09-2-02 bleyj
+old V09-2-03 oryggi
+old V09-3-01 fot
+old V09-3-02 fot
+old V09-4-01 leikur
+old V09-4-02 leikur
+> matur
+ungbarnablanda | 1B | Ungbarnablanda til vara, líka þótt barn sé á brjósti | - | BARN | Aðeins blönduð í öruggt vatn.
+pelar | 1U | Pelar, túttur og áhöld sem má sjóða
+barnamatur | 2B | Barnagrautar, mauk og matur sem barnið þekkir
+dvitamindropar | 2B | D-vítamíndropar fyrir ungbörn
+drykkjarilat | 1U | Stútkönnur, skeiðar og smekkir
+> bleyj
+einnotableyjur | 1B | Einnota bleyjur í núverandi og næstu stærð | 6 bd@14 stk. | - | Mat: sex á dag á hvert bleyjubarn í tvær vikur. Lengri tími kallar á taubleyjur.
+taubleyjur | 3B | Taubleyjur, hlífar og innlegg | 25 b stk.
+barnathurrkur | 1B | Blautþurrkur og margnota klútar | 4 b pakkar
+bossakrem | 1B | Bossakrem | 2 b stk.
+koppur | 2U | Koppur og koppaþjálfun, sem minnkar bleyjuþörfina
+bleyjufata | 2U | Lokuð fata og pokar fyrir bleyjur
+> fot
+naestustaerdir | 3B | Föt í næstu tveimur stærðum: ull innst, pollagalli og kuldagalli | 1 b sett
+barnaskor | 3B | Skór og stígvél í næstu stærðum | 2 b pör
+barnasvefnpoki | 2U | Svefnpoki eða kerrupoki fyrir barn | 1 b stk.
+barnakerra | 2U | Kerra sem þolir möl og snjó
+endurskinsvesti | 1U | Endurskinsvesti og nafnmerkingar í föt | 1 b stk.
+barnabjorgunarvesti | 2U | Björgunarvesti í barnastærð ef á, vatn eða bátur er nærri | 1 b stk.
+> heilsa
+skammtasprautur | 1U | Hitamælir og skammtasprautur fyrir lyf
+barnatannhirda | 2B | Tannburstar og flúortannkrem fyrir börn
+ungbarnavernd | 2A | Ungbarnavernd og bólusetningar samkvæmt áætlun meðan þjónustan starfar
+haettumerki | 2A | Veikt barn án læknis: hættumerki á prentuðu blaði, og hvert er leitað
+> oryggi
+nafnmidi | 1U | Nafn og símanúmer á hverju barni, á armbandi eða miða í vasa | 1 b stk.
+lykilord | 1A | Lykilorð fjölskyldunnar: barn fer aðeins með þeim sem kann orðið
+nyrstadur | 2A | Barnaöryggi á nýjum stað: eldur, vatn, verkfæri, lyf og vopn læst
+arvatn | 2A | Á og vatn við B: börn aldrei ein við vatnið
+ofnhlif | 2U | Hlíf við kamínu og eldstæði
+barnamyndir | 1A | Nýlegar myndir af börnunum á pappír
+leikaefing | 2F | Æfingar sem leikur: rýming, myrkur og merkið sem þýðir „komdu strax“
+> leikur
+leikfong | 1B | Leikföng, litir, pappír og bækur sem þurfa ekki rafmagn
+utileikfong | 2U | Útileikföng, boltar og sleðar
+namsefni | 4U | Námsefni á pappír til næstu ára: lestur, skrift og reikningur
+barnaverk | 3A | Verk við hæfi: börnin taka þátt í eggjum, vökvun og eldiviði
+tonlist | 3U | Hljóðfæri og söngbækur
+> umonn
+aldradir | 2A | Aldraðir og veikir í netinu: þarfir, lyf, hjálpartæki og hver sækir þá
+hjalpartaeki | 3U | Göngugrind, hjólastóll og bleyjur fyrir fullorðna ef þarf
+hreyfihamladir | 2A | Flutningur hreyfihamlaðra: tæki og mannskapur
+
+cat 10
+group hand | Handverkfæri | Handverkfæri
+group tre | Tré og eldiviður | Viður
+group jard | Jarðvinna og útiverk | Jarðvinna
+group malm | Málmur, smíði og suða | Málmur
+group raf | Rafmagn | Rafmagn
+group lagnir | Lagnir og dælur | Lagnir
+group efni | Festingar, lím, bönd og efni | Efni
+group vel | Vélar og smurning | Vélar
+group bryn | Brýnsla og umhirða | Brýnsla
+group hlif | Hlífðarbúnaður | Hlífar
+group faerni | Færni og skipulag | Færni
+old V10-1-01 hand
+old V10-1-02 faerni
+old V10-2-01 vel
+old V10-3-01 faerni
+old V10-3-02 vel
+old V10-3-03 faerni
+old V10-4-01 faerni
+old V10-4-02 hand
+old V10-4-03 faerni
+> hand
+hamrar | 1U | Klaufhamar og sleggja | 2 h stk.
+skrufjarn | 1U | Skrúfjárna- og bitasett: PH, PZ, Torx og sexkant
+tangir | 1U | Tangir: spóatöng, bítari, gripatöng og vatnspumputöng
+lyklar | 2U | Fastir lyklar, toppasett, skiptilykill og átaksskaft
+sexkantar | 2U | Sexkant- og torxlyklar
+sagir | 2U | Handsög, bogasög og járnsög með aukablöðum
+hnifar | 1U | Dúkahnífur með blöðum og fjölverkfæri | 1 a stk.
+maelitaeki | 2U | Málband, hallamál, vinkill, snúra og blýantar
+thvingur | 3U | Þvingur og skrúfstykki
+kubein | 2U | Kúbein og naglbítur
+sporjarn | 3U | Sporjárn, heflar, raspar og þjalir
+handbor | 3U | Handbor eða borsveif með borum, sem virkar án rafmagns
+rafborvel | 2U | Rafhlöðuborvél með aukarafhlöðum, borum og hleðslu úr 12 V
+heftibyssa | 3U | Heftibyssa og hnoðtöng
+stigi | 2U | Stigi og trappa
+ferdaverkfaeri | 2U | Verkfærataska sem fer með í ferð milli A og B
+> tre
+axir | 2U | Skógaröxi og klofningsöxi | 2 h stk.
+kedjusog | 3U | Keðjusög, aukakeðjur, sverð, keðjuolía, tvígengisolía og þjalir
+sagarhlifar | 3U | Sagarbuxur og hjálmur með andlitshlíf og heyrnarhlífum
+sogunarbukki | 3U | Sögunarbúkki og fleygar
+timbur | 3B | Timburlager: burðarviður, borð og plötur
+tresmidi | 3F | Grunnfærni í trésmíði og viðgerðum á húsi
+> jard
+skoflur | 2U | Stunguskófla, malarskófla, gaffall, haki og járnkarl
+hjolborur | 2U | Hjólbörur og varaslanga
+girdingatol | 3U | Girðingatöng, staurahnallur og vírstrekkjari
+torfoggrjot | 4F | Hleðsla úr torfi og grjóti
+steypa | 3B | Sement, múrblanda og múrverkfæri
+> malm
+rafsuda | 4U | Rafsuðuvél sem gengur á rafstöð, rafskaut og suðuhjálmur
+gasbrennari | 3U | Gasbrennari og slaglóð
+eldsmidi | 4F | Eldsmíði: steðji, hamar, tangir og afl
+slipirokkur | 3U | Slípirokkur og skífur
+snittasett | 3U | Málmborar og snittasett
+malmlager | 3B | Málmlager: flatjárn, vinklar, snittteinar, rör og plötur
+blikkklippur | 3U | Blikkklippur og hnoð
+> raf
+rafefni | 3B | Rafmagnsvír í sverleikum, klær, tenglar, tengiklemmur og einangrunarlímband
+raftangir | 3U | Afeinangrunartöng, krumputöng og kapalskór
+perur | 2B | LED-perur, 12 V og 230 V
+oryggi | 2B | Öryggi í bíla, tæki og töflu
+> lagnir
+lagnaefni | 3B | Rör, tengi, lokar og hné í þeim gerðum sem húsið notar
+rortangir | 3U | Rörtöng og rörskeri
+thettingar | 3B | Þéttingar, O-hringir, þéttiband og slönguklemmur
+vatnsdaela | 3U | Handdæla fyrir vatn og 12 V dæla til vara
+slongur | 2B | Slöngur og hraðtengi
+rorvidgerdir | 2B | Viðgerðarklemmur og viðgerðarlímband fyrir sprungin rör
+hitakerfishlutir | 3B | Varahlutir í hitakerfi: dæla, þensluker og ofnlokar
+> efni
+naglar | 2B | Naglar og saumur í stærðum | 10 h kg
+skrufur | 2B | Skrúfur: tré, þak og múr, með töppum
+boltar | 3B | Boltar, rær, skinnur og snittteinar
+vir | 2B | Bindivír, girðingavír og stálvír
+reipi | 1B | Reipi, bönd og snúrur í sverleikum | 100 h m
+strekkibond | 2U | Strekkibönd, keðjur, sjakklar og karabínur
+limband | 1B | Límband: sterkt viðgerðarlímband, einangrunar-, ál- og málningarlímband | 10 h rúllur
+lim | 2B | Lím og kítti: trélím, epoxý, snertilím, sílikon og þéttifrauð
+benslabond | 1B | Benslabönd í stærðum | 200 h stk.
+malning | 3B | Málning, fúavörn, ryðvörn og penslar
+gler | 3B | Gler eða plexí og kítti til rúðuviðgerða
+virnet | 3B | Vírnet og hænsnanet
+ledur | 3B | Leður, ólar, sylgjur, seglnálar og sýll
+> vel
+smurefni | 2B | Smurolíur, koppafeiti, ryðolía og keðjuolía
+varahlutaskra | 3A | Skrá: hvert tæki og vél, með síum, kertum og reimum sem passa
+rafgeymahledsla | 3U | Hleðslutæki fyrir rafgeyma og rafgeymir til vara
+smavelar | 3F | Smávélaviðgerðir: blöndungur, kveikja og eldsneytiskerfi
+dekkjaefni | 3B | Dekkjaviðgerðir fyrir bíl, kerru og hjólbörur
+lyftibunadur | 3U | Tjakkar, búkkar, talía eða kraftblökk
+> bryn
+bryni | 2U | Brýni, gróft og fínt, stál og leðuról
+thjalir | 3U | Þjalir fyrir sagir, keðjusög og axir
+aukaskoft | 3B | Aukasköft á axir, hamra og skóflur
+brynsla | 2F | Brýnsla á hnífum, öxum og ljáum
+rydvorn | 2F | Verkfæri geymd þurr og olíuborin
+> hlif
+vinnuhanskar | 1B | Vinnuhanskar: leður, gúmmí og vetrar | 4 a pör
+oryggisgleraugu | 1U | Öryggisgleraugu | 1 a stk.
+heyrnarhlifar | 2U | Heyrnarhlífar | 1 a stk.
+hjalmur | 2U | Hjálmur | 1 a stk.
+oryggisskor | 2U | Öryggisskór | 1 a pör
+hnehlifar | 3U | Hnéhlífar
+fallvorn | 3U | Fallvarnarbelti og lína við þakvinnu
+> faerni
+verkstaedi | 3U | Vinnuaðstaða á B: bekkur, ljós og þurr geymsla
+verkfaeraskra | 2A | Verkfæraskrá: hvað er á A og hvað á B, og hver lánaði hverjum
+
+cat 11
+group eldur | Eldvarnir | Eldvarnir
+group gas | Gas, kolmónoxíð og eldsneyti | Gas og CO
+group slys | Slysavarnir við vinnu og útiveru | Slysavarnir
+group natt | Náttúruvá | Náttúruvá
+group aef | Yfirferð og æfingar | Æfingar
+old V11-1-01 eldur
+old V11-1-02 eldur
+old V11-2-01 gas
+old V11-2-02 gas
+old V11-2-03 aef
+old V11-3-01 slys
+old V11-3-02 aef
+old V11-4-01 aef
+old V11-4-02 aef
+> eldur
+slokkvitaeki | 1U | Slökkvitæki við útgang, eldhús, kamínu, bílskúr og í bíl | 3 h stk.
+skynjararafhlodur | 1B | Rafhlöður í reykskynjara til vara
+flottastigi | 2U | Flóttastigi eða kaðall af efri hæð
+slokkvivatn | 2A | Slökkvivatn þegar veitan bregst: tunnur og fötur við húsið
+oskufata | 2U | Öskufata úr málmi með loki
+opinneldur | 1A | Reglur um opinn eld: kerti í lukt, aldrei án eftirlits og aldrei hjá sofandi fólki
+grodureldar | 2A | Gróðureldar við B: klöppur, slöngur, slegið kringum hús og flóttaleið
+rafmagnsbruni | 2A | Engar heimatilbúnar tengingar og ekkert yfirálag á fjöltengi þegar varaafl er í notkun
+> gas
+gasskynjari | 2U | Gasskynjari þar sem gas er notað inni
+loftun | 1A | Loftun við alla brennslu inni: regla sem allir kunna
+gaskutar | 2A | Gaskútar geymdir úti eða í loftuðu rými, og slöngur og þrýstijafnarar skoðaðir
+lekaprof | 2F | Lekaprófun á gastengingum með sápuvatni
+> slys
+aldreieinn | 2A | Enginn vinnur einn við hættuleg verk: keðjusög, þak, ís, bát eða á
+isoryggi | 3U | Ísöryggi: ísnálar, lína og broddar
+vatnsbjorgun | 2U | Björgunarvesti og kastlína við á og vatn
+eiturefni | 2A | Eiturefni merkt og læst: klór, vítissódi, eldsneyti og lyf
+utilysing | 2U | Ljós og hálkuvarnir á gönguleiðum úti í skammdegi
+> natt
+jardskjalfti | 1A | Jarðskjálfti: þungir munir festir og viðbrögð æfð (krjúpa, skýla, halda) | - | AV
+eldgos | 2A | Eldgos: gasmengun og aska. Grímur, gleraugu, gluggar þéttir og vatnsból varin. | - | GOS
+ovedur | 1A | Óveður: lausamunir bundnir, hlerar fyrir glugga og bílar í skjóli
+flod | 2A | Flóð, jökulhlaup og sjávarflóð: hættumat fyrir A og B
+skridur | 2A | Snjóflóð og skriður: hættumat fyrir B og leiðina þangað
+haettumat | 2A | Skriflegt hættumat fyrir A, B og C: hvað getur gerst hér og hvað gerum við þá
+
+cat 12
+group skjol | Skjöl og afrit | Skjöl
+group fe | Reiðufé og greiðslur | Greiðslur
+group verdm | Skiptivörur og verðmæti | Skiptivörur
+group heim | Heimildir og samningar | Heimildir
+old V12-1-01 fe
+old V12-1-02 skjol
+old V12-2-01 fe
+old V12-3-01 heim
+old V12-3-02 skjol
+old V12-3-03 heim
+old V12-4-01 fe
+old V12-4-02 verdm
+> skjol
+skilriki | 1A | Vegabréf og ökuskírteini í gildi hjá öllum, endurnýjuð fyrir fram
+hirsla | 2U | Eld- og vatnsheld hirsla fyrir frumrit
+eignamyndir | 2A | Myndaskrá yfir eignir og búnað vegna trygginga
+lyklaskra | 2A | Aukalyklar að húsum, bílum og geymslum: hver hefur hvað
+umbod | 2A | Skriflegt umboð: hver má sækja börn, taka við lyfjum og ráða ef foreldrar eru fjarri
+erfdamal | 3A | Erfðaskrá og óskir um forsjá barna frágengnar
+pappirsleid | 2A | Hvað krefst rafrænna skilríkja í dag, og hver er pappírsleiðin
+> fe
+smasedlar | 1B | Reiðufé í smáum seðlum og mynt
+gjaldeyrir | 3B | Lítil upphæð í erlendum gjaldeyri
+tvokort | 1A | Tvö greiðslukort frá ólíkum útgefendum. Posar virka ekki án rafmagns og nets.
+skuldbindingar | 2A | Reikningar og skuldbindingar: hvað gerist ef greiðslukerfi liggja niðri vikum saman
+> verdm
+skiptilager | 3B | Skiptivörur: smáar, eftirsóttar og geymast vel | - | SELCO | Kveikjarar, kerti, rafhlöður, salt, sykur, kaffi, tóbak, áfengi, sápa, nálar og tvinni.
+edalmalmar | 4B | Gull og silfur í smáum einingum | - | SELCO | Reyndist lítils virði meðan neyðin var mest í umsátrinu í Bosníu. Þá réðu matur, eldsneyti og færni.
+skiptireglur | 3A | Reglur um skipti: aldrei heima, aldrei allt í einu og alltaf tveir saman | - | SELCO
+faernisala | 3A | Færni sem hópurinn getur selt: viðgerðir, hleðsla, vatnshreinsun, mölun, lækningar og kennsla | - | SELCO
+> heim
+dvolab | 2A | Skriflegt samkomulag um dvöl á B: hverjir, hve lengi og hvað hver leggur til
+landsnot | 3A | Afnot af landi, veiði, beit og eldiviði við B: skriflegt
+tryggingar | 2A | Tryggingar yfirfarnar: hvað er tryggt gegn náttúruhamförum, bruna og tjóni á B
+
+cat 13
+group hop | Hópurinn: fólk, hlutverk og færni | Hópurinn
+group regl | Ákvarðanir, reglur og ágreiningur | Reglur
+group sam | Sameiginlegar birgðir og vinna | Sameign
+group nagr | Nágrannar og nærsamfélag | Nágrannar
+group skipti | Vöruskipti | Skipti
+group upp | Uppbygging til lengri tíma | Uppbygging
+old V13-1-01 nagr
+old V13-2-01 sam
+old V13-2-02 sam
+old V13-3-01 regl
+old V13-3-02 skipti
+old V13-3-03 regl
+old V13-4-01 upp
+old V13-4-02 skipti
+old V13-4-03 hop
+old V13-4-04 upp
+old V13-4-05 upp
+> hop
+skilgreining | 1A | Hópurinn skilgreindur: hvaða heimili, hve margir og á hvaða aldri (valheiti í kerfinu)
+faernibanki | 2A | Færnibanki: lækningar, rafmagn, vélar, smíði, ræktun, búfé, veiðar, matvælavinnsla, kennsla og fjarskipti. Tveir í hverri grein.
+faernigot | 2A | Göt í færni: hver lærir hvað á næstu tólf mánuðum
+inntaka | 3A | Inntaka nýrra í hópinn: hver ákveður, reynslutími og framlag | - | SELCO | Reynslan úr Bosníu: hópurinn var fjölskyldan og fáir aðrir sem treyst var fyrir fram.
+uthald | 3A | Vinnugeta hópsins í stundum á viku borin saman við verkin
+aefingahelgi | 2F | Æfingahelgi á B: hópurinn lifir af eigin birgðum og búnaði í tvo sólarhringa án veitna
+> regl
+akvardanir | 2A | Hvernig ákvarðanir eru teknar: daglegar, stórar og í neyð
+stodufundur | 2A | Daglegur stöðufundur í rofi: fólk, vatn, matur, eldsneyti, hættur og verk dagsins
+agreiningur | 3A | Ágreiningur: sáttaleið, og hvað gerist ef reglur eru brotnar
+eignarhald | 3A | Hvað er sameign og hvað einkaeign
+thagmaelska | 1A | Þagmælska: hvað er sagt út á við um birgðir, stað og búnað
+skommtun | 3A | Skömmtun ákveðin fyrir fram: hver fær hvað þegar skortir
+> sam
+birgdavordur | 2A | Birgðavörður og sameiginleg birgðaskrá, talið mánaðarlega
+uttektir | 3A | Úttektir úr sameiginlegum birgðum skráðar
+sameldhus | 3A | Sameiginlegt eldhús, sem sparar eldsneyti og vinnu
+vaktatafla | 3A | Vaktatafla: vatn, eldur, matur, börn, vakt og viðhald
+samtaeki | 3A | Sameiginleg tæki: umsjónarmaður og viðhald
+magnkaup | 2A | Sameiginleg innkaup í magni meðan verslun starfar
+> nagr
+nagrannar | 2A | Nágrannar við A og B þekktir með nafni, og hvað hver hefur: tæki, dýr, land og færni
+baendur | 2A | Bændur, útgerð og verkstæði í nágrenni B: samband og gagnkvæmur hagur fyrir fram
+vidbragdsadilar | 2A | Sveitarfélag, björgunarsveit og Rauði krossinn: hlutverk þeirra og hvernig hópurinn styður þau
+adstodarstefna | 3A | Aðstoð við aðra: hvað er gefið, hvar og hvernig, án þess að opna birgðirnar
+adkomufolk | 3A | Aðkomufólk: skammtímaskjól, vinna á móti mat, eða vísað áfram
+> skipti
+verdvidmid | 3A | Verðviðmið í skiptum: vinnustund, kíló af mat, lítri af eldsneyti
+skiptistadur | 3A | Skiptistaður utan heimilis | - | SELCO
+> upp
+undaneldisskipti | 4A | Skipti á fræi, útsæði og dýrum til undaneldis milli bæja
+skoli | 4A | Kennsla og umönnun barna á svæðinu
+heilsugaesla | 4A | Heilsugæsla svæðisins: hver, hvar og með hvað
+smidja | 4A | Verkstæði og smiðja sem þjónar svæðinu
+regla | 4A | Regla og öryggi á svæðinu í samvinnu við það yfirvald sem starfar
+laerdomur | 2A | Dagbók hópsins: hvað lærðist af hverri æfingu og hverju atviki

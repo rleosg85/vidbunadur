@@ -1,0 +1,73 @@
+# Viðbætur í útgáfu 0.5: úr rýni ChatGPT 4. desember 2026 (metnar hver fyrir sig) og úr eigin endurskoðun.
+
+cat 1
+> mael
+synaglos | 2B | Sýnatökuílát frá rannsóknarstofu | - | MATVAT | Rétt ílát fyrir hvern mæliþátt. Merkja tíma og hvort sýnið er tekið fyrir eða eftir hreinsun.
+kvaralausn | 3B | Kvörðunarlausnir fyrir pH- og leiðnimæli | - | - | Ókvarðaður mælir gefur trúverðuga en ranga tölu. Skrá gildistíma.
+> geym
+hreinends | 2U | Lokuð áfyllingarslanga og tappar fyrir hreint vatn | - | - | Hreina leiðin er merkt og aldrei notuð í hrávatn.
+> rek
+afkastailat | 2U | Mæliílát með rúmmálsmerkingu | 1 h stk. | - | Til að mæla lítra á klukkustund eftir hreinsun, og það sem skilar sér heim eftir burð.
+daeluafl | 2A | Vatnsdæla hússins: orkuþörf mæld, og varaafl eða handdæla prófuð | - | - | Hús með eigin dælu fær ekkert vatn úr krana án rafmagns. Tvær vatnsleiðir sem nota sömu dælu eru ein leið.
+
+cat 2
+> geym
+matvigt | 2U | Eldhúsvog til að mæla notkun | 1 h stk. | - | Vigta fyrir og eftir venjulega viku. Þannig fæst vikunotkun heimilisins.
+lotumidar | 2B | Rakaþolnir miðar til að merkja lotur | - | - | Vara, dagur og opnun. Þá má taka eina lotu úr notkun án þess að fella alla birgðina.
+> vard
+nidurpakkning | 3B | Varapakkning og varahlutir í þrýstisuðupott | - | NCH | Eftir nákvæmri gerð og handbók. Einn ónýtur hringur stöðvar heila lotu.
+> frae
+utsadiskassar | 3U | Aðskildir, merktir kassar fyrir útsæði og matarkartöflur | - | KART | Útsæði sem er ekki tekið frá er borðað.
+> aaetl
+vikunotkun | 2A | Vikunotkun heimilisins mæld á helstu vörum | - | - | Skráð í reitinn „Notkun okkar á viku“ á hverju atriði. Þá reiknast viðmiðið af ykkar eigin neyslu í stað viðmiðs listans.
+
+cat 3
+> hiti
+varahitunarprof | 2F | Varahitun prófuð heila nótt í frosti: hiti, eldsneytisnotkun og loftgæði skráð
+> hus
+hitaferill | 2F | Hitaferill hússins mældur: hve hratt kólnar það án hitunar í frosti | - | - | Mælt yfir nótt á meðan annað skjól er tiltækt. Segir hve lengi má dvelja og hvaða rými á að halda heitu.
+
+cat 5
+> lyf
+lyfjakaelimaelir | 2U | Lágmarks- og hámarkshitamælir í lyfjakæli, ef lyf þurfa kælingu | - | - | Rafmagn á kæli sannar ekki að hitinn hafi haldist.
+
+cat 6
+> urg
+skarpilat | 2U | Stunguhelt ílát fyrir nálar og beitta hluti, ef við á
+
+cat 7
+> papp
+sendingablad | 1B | Tölusett skilaboðablöð með móttökureit | - | - | Greinir skilaboð sem voru skrifuð frá þeim sem komust til skila.
+
+cat 8
+> farm
+farmmidar | 1B | Varanleg merki á poka og kassa: auðkenni, þyngd og móttökureitur | - | - | Sama merki fylgir töskunni úr húsi í bíl og á áfangastað, svo hún teljist aðeins einu sinni.
+farmvog | 2U | Vog fyrir poka og kassa | 1 h stk. | - | Borið saman við burðargetu fólks og bíls, að frádregnum farþegum og barnastólum.
+
+cat 9
+> oryggi
+afhending | 1A | Staðfest afhending barns milli fullorðinna | - | - | Sá sem tekur við segir það upphátt áður en hinn fer. Þá heldur enginn að hinn sé með barnið.
+
+cat 10
+> faerni
+maeliblad | 3B | Prentuð prófblöð og vikmörk fyrir mikilvæg mælitæki | - | - | Bilaður mælir getur látið fleiri en eina þjónustu líta út fyrir að virka.
+
+cat 12
+> skjol
+kvittanahefti | 2B | Tölusett kvittanahefti í tvíriti | 1 h stk. | - | Sá sem afhendir og sá sem tekur við halda hvor sínu eintaki, með magni og einingu.
+
+cat 13
+> sam
+framlagsblad | 2B | Framlagsblað: hvað hver býður, hve mikið, hve lengi og hvernig boðið er dregið til baka | - | - | Sama tækið er þá hvorki talið hjá tveimur né boðið út fyrir hópinn.
+> upp
+opinaefing | 3A | Opin verkleg æfing með fólki úr nærbyggð, með tilbúnum gögnum | - | - | Fólk sér verk takast og velur sitt framlag án þess að sýna hvað það á.
+
+cat 14
+> leyfi
+selrettur | 4A | Selur: aðeins með sérstöku leyfi Fiskistofu til eigin nytja | - | SEL | Selveiðar eru annars bannaðar. Ekki hluti af sjálfgefinni mataráætlun.
+> verkun
+aflakassi | 2U | Matvælahæfur kælikassi fyrir afla, með hitamæli | - | - | Veiðiferð skilar engum mat ef kælingin bregst á leiðinni heim.
+
+cat 15
+> born
+endurfundakort | 1B | Endurfundakort fyrir hvern umönnunaraðila | - | - | Hver sækir hvern, hvert er farið og varastaður. Raunupplýsingar aðeins á einkaeintaki.
