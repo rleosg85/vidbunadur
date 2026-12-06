@@ -56,6 +56,13 @@ def water_at(page, place='A'):
     return (r.get('qp') or {}).get(place)
 
 
+def keep(page, name):
+    """Sýnidæmi: þau skjöl gagnanna sem áætlun, pöntun og móttaka snerta (áætlanir, pantanir og móttökur, vatn, útvarp, matur)."""
+    d = docs(page)
+    out = {k: d[k] for k in ('plans', 'orders', 'custom', 'i01', 'i02', 'i07') if d.get(k)}
+    (OUT / name).write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8'); print('gögn', name)
+
+
 def kv(loc, label):
     return loc.locator('.kv', has=loc.page.locator('span', has_text=re.compile('^' + re.escape(label) + '$'))).locator('b').first
 
@@ -104,6 +111,7 @@ with sync_playwright() as pw:
     expect(kv(w, 'Til á staðnum')).to_have_text('24 L'); expect(kv(w, 'Vantar')).to_have_text('60 L')
     expect(page.locator('#pl-act ul.shop').first.locator(':scope > li[data-id="radio"]')).to_have_count(0)
     assert water_at(page) == 24
+    keep(page, 'gogn-eftir-innflutning.json')
     page.wait_for_timeout(2600)                                                       # tilkynningin hverfur
     shot(page, '05-app-innkaupalisti.png', '#pl-next')
     for li in page.locator('#pl-act ul.shop').first.locator(':scope > li').all():
@@ -121,6 +129,7 @@ with sync_playwright() as pw:
     expect(page.locator('#toast')).to_have_text('Móttaka skráð.')
     assert water_at(page) == 44
     expect(kv(w, 'Til á staðnum')).to_have_text('44 L'); expect(kv(w, 'Vantar')).to_have_text('40 L')
+    keep(page, 'gogn-eftir-mottoku.json')
     page.wait_for_timeout(2600)
     shot(page, '08-app-eftir-mottoku.png', '#pl-next')
     print('ok   árangur á síma: 60 L á lista og ekkert útvarp; 20 L móttekin á A gefa 44 L og 40 L vantar enn')
