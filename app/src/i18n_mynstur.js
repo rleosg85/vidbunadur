@@ -24,6 +24,10 @@
   var PER = { 'mann': 'per person', 'fullorðinn': 'per adult', 'barn': 'per child', 'heimili': 'per household' };
   function end(s) { return s ? '.' : ''; }
 
+  /* Innkaup (0.15): pakkar af tiltekinni stærð („12 × 5 L“) og dagsetning ein og sér („1. jan. 2028“). */
+  P(new RegExp('^' + N + ' × ' + N + ' (' + UNITS + ')$'), function (m) { return num(m[1]) + ' × ' + q(m[2], m[3]); });
+  P(/^(\d{1,2}\. (?:jan\.|feb\.|mars|apr\.|maí|júní|júlí|ágú\.|sep\.|okt\.|nóv\.|des\.) \d{4})$/, function (m) { return date(m[1]); });
+  P(/^((?:mán|þri|mið|fim|fös|lau|sun)\. \d{1,2}\. (?:jan\.|feb\.|mars|apr\.|maí|júní|júlí|ágú\.|sep\.|okt\.|nóv\.|des\.) kl\. \d{1,2}:\d{2})$/, function (m) { return date(m[1]); });
   /* Magn: „3 L á mann á dag, talið í mest 14 daga.“ og öll afbrigði þess */
   P(new RegExp('^' + N + ' (' + UNITS + ')(?: á (mann|fullorðinn|barn|heimili))?( á dag)?(?:, talið í mest ' + N + ' daga)?(\\.)?$'), function (m) {
     return q(m[1], m[2]) + (m[3] ? ' ' + PER[m[3]] : '') + (m[4] ? ' per day' : '') + (m[5] ? ', counted for up to ' + num(m[5]) + ' ' + pl(m[5], 'day', 'days') : '') + end(m[6]);

@@ -108,7 +108,8 @@ with sync_playwright() as p:
     expect(page.locator('.guide li')).to_have_count(6)
     expect(page.locator('.guide li[data-next="1"] h3')).to_contain_text('Hópurinn')
     expect(page.locator('.cidx-b')).to_have_count(15)
-    expect(page.locator('.navl a')).to_have_count(5)
+    expect(page.locator('.navl a')).to_have_count(6)                               # 0.15: Innkaup bættist við
+    expect(page.locator('.navl a[href="#innkaup"]')).to_have_count(1)
     page.locator('.door-1').click()                                           # fyrstu dyrnar á tómu eintaki: talning, vatnið fyrst
     expect(page).to_have_url(re.compile('#listinn$'))
     expect(page.locator('#f-cat')).to_have_value('1')
