@@ -1129,7 +1129,10 @@
     return '{' + Object.keys(o).sort().map(function (k) { return JSON.stringify(k) + ':' + stableKey(o[k]); }).join(',') + '}';
   }
   function bareObs(r) { var o = assign({}, r); delete o.tv; return o; }
-  function obsOf(r) { return r && r.tv && r.tv.length ? r.tv.map(bareObs) : [bareObs(r)]; }
+  /* Árekstur er opinn meðan allar athuganir bera sama tíma og færslan sjálf. Eldri útgáfa (0.12) þekkir ekki tv og skilur það eftir
+     þegar hún skrifar færsluna upp á nýtt: þá ber færslan nýrri tíma og athuganirnar eru úreltar, ekki opinn árekstur. */
+  function liveTv(r) { return !!(r && r.tv && r.tv.length > 1 && r.tv.every(function (o) { return o && num(o.u) === num(r.u); })); }
+  function obsOf(r) { return liveTv(r) ? r.tv.map(bareObs) : [bareObs(r)]; }
   function tieMerge(l, r) {
     var obs = [], seen = {};
     obsOf(l).concat(obsOf(r)).forEach(function (o) { var k = stableKey(o); if (!seen[k]) { seen[k] = 1; obs.push(o); } });
@@ -1157,7 +1160,7 @@
     for (k in out) if (has(out, k)) {
       var o = out[k], rr = has(remote, k) ? remote[k] : null;
       if (!rr || num(o.u) > num(rr.u) || (num(o.u) === num(rr.u) && stableKey(o) !== stableKey(rr))) push.push(k);
-      if (o && o.tv && o.tv.length > 1) conflicts.push(k);
+      if (liveTv(o)) conflicts.push(k);
     }
     return { map: out, adopted: adopted, push: push, conflicts: conflicts };
   }
@@ -1177,7 +1180,7 @@
   function conflictsOf(docs) {
     var out = [];
     for (var d in docs) if (has(docs, d)) for (var k in docs[d]) if (has(docs[d], k)) {
-      var r = docs[d][k]; if (r && r.tv && r.tv.length > 1) out.push({ doc: d, key: k, obs: r.tv.map(bareObs) });
+      var r = docs[d][k]; if (liveTv(r)) out.push({ doc: d, key: k, obs: r.tv.map(bareObs) });
     }
     return out;
   }
@@ -1188,7 +1191,7 @@
       var loc = (localDocs || {})[d] || {}, m = mergeMap(loc, incoming[d]);
       m.adopted.forEach(function (k) {
         var x = m.map[k];
-        if (x && x.tv && x.tv.length > 1) conf++;
+        if (liveTv(x)) conf++;
         else if (!loc[k]) add++;
         else if (loc[k].x && x && !x.x) res++;
         else upd++;

@@ -200,6 +200,18 @@ t('M1: tvær talningar á sama tíma. Báðar geymdar, sama vinnutala í báðar
   assert.deepStrictEqual(VB.mergeMap({ x: { u: 100, q: 3, o: 'h' } }, { x: { o: 'h', q: 3, u: 100 } }).conflicts, []);
 });
 
+t('M1 og leið til baka: árekstur sem eldri útgáfa skrifaði yfir er ekki opinn lengur', () => {
+  const a = { o: 'h', q: 3, u: 100 }, b = { o: 'h', q: 8, u: 100 };
+  const tie = VB.mergeMap({ x: a }, { x: b }).map.x;
+  assert.deepStrictEqual(VB.conflictsOf({ i01: { x: tie } }).length, 1);
+  // 0.12 þekkir ekki tv: hún skrifar færsluna upp á nýtt með nýjum tíma og skilur athuganirnar eftir
+  const stale = Object.assign({}, tie, { q: 5, u: 200 });
+  assert.deepStrictEqual(VB.conflictsOf({ i01: { x: stale } }), [], 'úreltar athuganir eru ekki opinn árekstur');
+  const m = VB.mergeMap({ x: stale }, { x: { o: 'h', q: 5, u: 200 } });
+  assert.deepStrictEqual([m.conflicts, m.map.x.q], [[], 5], 'sameining vekur áreksturinn ekki upp aftur');
+  assert.strictEqual(VB.previewDocs({ i01: {} }, { i01: { x: stale } }).conf, 0);
+});
+
 t('M1: forskoðun á afriti segir hvað bætist við, breytist og stangast á, og breytir engu', () => {
   const local = { i01: { a: { o: 'h', q: 3, u: 100 }, b: { o: 'h', q: 1, u: 50 } } };
   const snap = JSON.stringify(local);
