@@ -1,18 +1,40 @@
 {
   "snid": "vidbunadur-listauppskrift/1",
-  "efnisutgafa": "2026-12-05.1",
-  "efnisutgafa_dags": "2026-12-05",
+  "efnisutgafa": "2026-12-06.1",
+  "efnisutgafa_dags": "2026-12-06",
+  "fyrri_efnisutgafa": "2026-12-05.1",
+  "breytingar": [
+    {
+      "id": "X01-1-01",
+      "reitir": [
+        "fv",
+        "v"
+      ],
+      "oryggi": false,
+      "skyring": "Fyrirvarinn „Slíkar síur taka ekki veirur.“ vísaði í ekkert þegar hann stóð einn. Nú: flestar ferðasíur taka hvorki veirur né allar bakteríur."
+    },
+    {
+      "id": "X01-1-03",
+      "reitir": [
+        "fv",
+        "v",
+        "lr"
+      ],
+      "oryggi": true,
+      "skyring": "Klórdíoxíð vinnur aðeins að hluta á Cryptosporidium, ekki að fullu. Bætt við: sía fyrst, og ofnæmi fyrir joði."
+    }
+  ],
   "grunnlisti": {
     "utgafa": "v4+775",
     "dags": "2026-12-04",
     "atridi": 910
   },
   "app": {
-    "utgafa": "0.12",
-    "birting": "1796511636-f266",
+    "utgafa": "0.13",
+    "birting": "0.13 í prufu, ekki birt í framleiðslu",
     "slod": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY"
   },
-  "buid_til": "2026-12-05",
+  "buid_til": "2026-12-06",
   "uppruni_skrar": "scripts/export_web.js úr src/seed.js, src/core.js og src/visuals.js",
   "listi": {
     "id": "3-dagar",
@@ -70,6 +92,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-can-water",
             "lina_skra": "takn/obj-can-water.svg",
@@ -112,6 +135,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-utensils",
             "lina_skra": "takn/obj-utensils.svg",
@@ -151,6 +175,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-head-lamp",
             "lina_skra": "takn/obj-head-lamp.svg",
@@ -204,6 +229,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-field-radio",
             "lina_skra": "takn/obj-field-radio.svg",
@@ -244,6 +270,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-blanket",
             "lina_skra": "takn/obj-blanket.svg",
@@ -288,6 +315,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-pill",
             "lina_skra": "takn/obj-pill.svg",
@@ -327,6 +355,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-medcase",
             "lina_skra": "takn/obj-medcase.svg",
@@ -367,6 +396,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-powerbank",
             "lina_skra": "takn/obj-powerbank.svg",
@@ -411,6 +441,7 @@
             "Erlend stofnun eða alþjóðlegur staðall"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-cooking-pot",
             "lina_skra": "takn/obj-cooking-pot.svg",
@@ -451,6 +482,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-contact-round",
             "lina_skra": "takn/obj-contact-round.svg",
@@ -504,6 +536,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-scroll",
             "lina_skra": "takn/obj-scroll.svg",
@@ -553,6 +586,7 @@
             "Erlend stofnun eða alþjóðlegur staðall"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-soap-bar",
             "lina_skra": "takn/obj-soap-bar.svg",
@@ -602,6 +636,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-shopping-bag",
             "lina_skra": "takn/obj-shopping-bag.svg",
@@ -648,6 +683,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-layers",
             "lina_skra": "takn/obj-layers.svg",
@@ -696,6 +732,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": "Aðeins ef börn eru í hópnum",
+          "leidretting": null,
           "takn": {
             "lina": "sub-09-bleyj",
             "lina_skra": "takn/sub-09-bleyj.svg",
@@ -730,12 +767,13 @@
           },
           "threp": 1,
           "skyring": "Fjöldi taflna × lítrar á töflu, og fyrningardagur",
-          "profun": "Fylgja merkingu um skammt og biðtíma. Klórdíoxíðtöflur drepa Cryptosporidium ef rétt er notað, klór- og joðtöflur ekki. Joð hentar hvorki þunguðum konum né fólki með skjaldkirtilssjúkdóma og ekki lengur en nokkrar vikur.",
+          "profun": "Fylgja merkingu um skammt og biðtíma. Klórdíoxíðtöflur vinna aðeins að hluta á Cryptosporidium og klór- og joðtöflur vinna illa á sníkjudýrum. Sía vatnið fyrst ef hægt er. Joð hentar hvorki þunguðum konum, fólki með skjaldkirtilssjúkdóma né fólki með ofnæmi fyrir joði, og enginn ætti að nota það lengur en nokkrar vikur í senn.",
           "abending": "",
           "fyrirvarar": [
             "Fylgja merkingu um skammt og biðtíma.",
-            "Klórdíoxíðtöflur drepa Cryptosporidium ef rétt er notað, klór- og joðtöflur ekki.",
-            "Joð hentar hvorki þunguðum konum né fólki með skjaldkirtilssjúkdóma og ekki lengur en nokkrar vikur."
+            "Klórdíoxíðtöflur vinna aðeins að hluta á Cryptosporidium og klór- og joðtöflur vinna illa á sníkjudýrum.",
+            "Sía vatnið fyrst ef hægt er.",
+            "Joð hentar hvorki þunguðum konum, fólki með skjaldkirtilssjúkdóma né fólki með ofnæmi fyrir joði, og enginn ætti að nota það lengur en nokkrar vikur í senn."
           ],
           "vidmid": null,
           "heimildir": [
@@ -745,6 +783,11 @@
             "Erlend stofnun eða alþjóðlegur staðall"
           ],
           "skilyrdi": null,
+          "leidretting": {
+            "efnisutgafa": "2026-12-06.1",
+            "dags": "2026-12-06",
+            "texti": "Leiðrétt 6. desember 2026. Eldri texti sagði að klórdíoxíðtöflur dræpu Cryptosporidium ef rétt væri notað. Þær vinna aðeins að hluta á því sníkjudýri, svo sía þarf vatnið fyrst ef hægt er."
+          },
           "takn": {
             "lina": "obj-pill",
             "lina_skra": "takn/obj-pill.svg",
@@ -793,6 +836,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-tin-can",
             "lina_skra": "takn/obj-tin-can.svg",
@@ -839,6 +883,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-toilet",
             "lina_skra": "takn/obj-toilet.svg",
@@ -881,6 +926,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": "Aðeins ef börn eru í hópnum",
+          "leidretting": null,
           "takn": {
             "lina": "obj-utensils",
             "lina_skra": "takn/obj-utensils.svg",
@@ -927,6 +973,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": "Aðeins ef börn eru í hópnum",
+          "leidretting": null,
           "takn": {
             "lina": "obj-contact-round",
             "lina_skra": "takn/obj-contact-round.svg",
@@ -969,6 +1016,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-alarm-smoke",
             "lina_skra": "takn/obj-alarm-smoke.svg",
@@ -1010,6 +1058,7 @@
             "Erlend stofnun eða alþjóðlegur staðall"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-wind",
             "lina_skra": "takn/obj-wind.svg",
@@ -1049,6 +1098,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-documents-wallet",
             "lina_skra": "takn/obj-documents-wallet.svg",
@@ -1088,6 +1138,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-files",
             "lina_skra": "takn/obj-files.svg",
@@ -1129,6 +1180,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-wagon",
             "lina_skra": "takn/obj-wagon.svg",
@@ -1168,6 +1220,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-backpack",
             "lina_skra": "takn/obj-backpack.svg",
@@ -1210,6 +1263,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-clipboard-list",
             "lina_skra": "takn/obj-clipboard-list.svg",

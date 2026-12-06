@@ -1,0 +1,93 @@
+{
+  "id": "isskapur",
+  "heiti": "Þegar rafmagnið fer",
+  "inngangur": "Hengið blaðið á ísskápinn. Fyllið út með penna og farið yfir það saman. Skrifið hvorki PIN, kortanúmer né felustaði á blaðið.",
+  "skref_heiti": "Fyrst, í þessari röð",
+  "skref": [
+    {
+      "id": "i1",
+      "app": "s1",
+      "heiti": "Fólkið fyrst.",
+      "texti": "Teljið alla. Er einhver slasaður, kaldur eða í hættu? Hringið þá í 112. Ákveðið hver er með hvert barn."
+    },
+    {
+      "id": "i2",
+      "app": "s2",
+      "heiti": "Ljós og útvarp.",
+      "texti": "Kveikið á vasaljósi eða höfuðljósi. Hlustið á RÚV í útvarpi á rafhlöðum, FM-tíðni hér: ________"
+    },
+    {
+      "id": "i3",
+      "app": "s3",
+      "heiti": "Vatn og kælir.",
+      "texti": "Haldið ísskáp og frysti lokuðum. Teljið drykkjarvatnið. Fyllið hrein ílát ef vatnið úr krananum er drykkjarhæft."
+    },
+    {
+      "id": "i4",
+      "app": "s4",
+      "heiti": "Hiti án elds inni.",
+      "texti": "Klæðið ykkur í hlý lög. Prímus, grill og rafstöð eru aðeins notuð úti, fjarri gluggum og dyrum, aldrei inni eða í bílskúr."
+    },
+    {
+      "id": "i5",
+      "app": "s5",
+      "heiti": "Vera eða fara.",
+      "texti": "Ef rofið dregst eða húsið kólnar förum við til: __________________\nEf það gengur ekki: __________________"
+    }
+  ],
+  "hvar_heiti": "Hvar er það?",
+  "hvar": [
+    {
+      "id": "h1",
+      "atridi": "V04-1-01",
+      "texti": "Vasaljós og rafhlöður"
+    },
+    {
+      "id": "h2",
+      "atridi": "V07-1-01",
+      "texti": "Útvarp á rafhlöðum"
+    },
+    {
+      "id": "h3",
+      "atridi": "V01-1-01",
+      "texti": "Drykkjarvatn"
+    },
+    {
+      "id": "h4",
+      "atridi": "V05-1-02",
+      "texti": "Skyndihjálpartaska"
+    },
+    {
+      "id": "h5",
+      "atridi": "V03-1-01",
+      "texti": "Teppi og hlý föt"
+    },
+    {
+      "id": "h6",
+      "atridi": "V07-1-02",
+      "texti": "Tengiliðablaðið"
+    }
+  ],
+  "samband_heiti": "Ef síminn virkar ekki",
+  "samband": [
+    {
+      "id": "f1",
+      "texti": "Við hittumst við"
+    },
+    {
+      "id": "f2",
+      "texti": "Börnin sækir"
+    },
+    {
+      "id": "f3",
+      "texti": "Við lítum til"
+    }
+  ],
+  "fotur": "Neyðarnúmer 112. Lengri listar: viðbúnaður.is/gatlistar",
+  "qr": "https://xn--vibnaur-xzad1h.is/gatlistar/3-dagar",
+  "efnisutgafa": "2026-12-05.1",
+  "tengist": {
+    "V04-1-03": "Aðgerðablað þegar rafmagn fer: þetta blað",
+    "app": "Rof í appinu (#rof), skref s1 til s5 stytt"
+  }
+}

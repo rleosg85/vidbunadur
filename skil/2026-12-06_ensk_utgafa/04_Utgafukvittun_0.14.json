@@ -1,0 +1,110 @@
+{
+ "utgafa_apps": "0.14",
+ "efnisutgafa": "2026-12-06.1",
+ "dagsetning": "2026-12-06",
+ "stada": "birt",
+ "grein": "claude/lota-a-rett-astand",
+ "commit_smidar": "f467f436e238791d8f0f6580a880bd250cf9f151",
+ "smidi": "cd app && python3 -I scripts/build_visuals.py && python3 -I scripts/build_i18n.py && python3 -I scripts/build.py && python3 -I scripts/build_proto.py",
+ "framleidsla": {
+  "slod": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY",
+  "birting": "1796574150-ef48",
+  "fyrri_birting": "1796572424-a4b5",
+  "opinber": true,
+  "keyrsluutgafa": "0.2.100",
+  "getur": [
+   "db",
+   "downloads",
+   "user"
+  ],
+  "birting_012": "1796511636-f266"
+ },
+ "prufuumhverfi": {
+  "slod": "https://claude.ai/artifact/H5LPUMPn1ZDjaG7Un2bfPg",
+  "birting": "1796574140-2509"
+ },
+ "skrar_sha256": {
+  "app.js": "0f3f1b608af899a99c3e843c0d74bac607ed92a908a942346961db52f68f9178",
+  "core.js": "ae4082b23e6d26981c55791d777af6682bd4c080c2a86bba7445e42332471551",
+  "i18n.js": "2a44898401d0e651e699bda0f21ddc8ced5f80b89e6e272e655e1f4b2c84f7c8",
+  "i18n_en.js": "d8fd6873ef036ce86fc4ea7d33acff8283a64fd262723f31698d5274ef29d22f",
+  "i18n_mynstur.js": "a1826a223625e20e998ade9afb6602140e00a44241e931afa1fda8e1e3e18d39",
+  "index.html": "b633a5f0547bef34a0be2bfca4df8312d9cc346dc3c4c620567f3d023d633a41",
+  "seed.js": "3f831fde7b6566c6b8f6f48975b0ae976dcdf9bf41830e81fb2664f3daa4dc07",
+  "style.css": "a7d2db0708701d5a831832c38c9a1b39d9ae7f3edd33f797a0dda4dde9ad0b12",
+  "visuals.js": "2ee6c4aeb2dd123dcfb135530730225800724f05f6d0b12bb446b3c0e64ee025"
+ },
+ "standalone_sha256": "87c000829915e4d28ebdb189292b6cbc1b48b7c3df97b74f03fe42e760d1a4bb",
+ "enska": {
+  "meta": {
+   "locale": "en-GB",
+   "region": "IS",
+   "grunnur": "Pakki ChatGPT 6. desember 2026 (þýðingaminni 5aac4c9f1b54367b)",
+   "fjoldi": {
+    "birt_yfirfarid": 3415,
+    "birt_vel": 0,
+    "bidur_yfirferdar": 3,
+    "yfirfarid_af_claude": 2988,
+    "hald": 9,
+    "snidmat": 101
+   }
+  },
+  "strengir": 3418,
+  "lokad": 3,
+  "hald": [
+   "X14-byssutaska",
+   "X14-haglabyssa",
+   "X14-haglaskot",
+   "X14-hreinsisett",
+   "X14-riffill22",
+   "X14-riffilskot",
+   "X14-skotaefingar",
+   "X14-veidiriffill",
+   "X15-skotthjalfun"
+  ]
+ },
+ "prof": {
+  "kjarni": "59/59",
+  "samvinna": "12/12",
+  "uttekt": "10/10",
+  "vafra": "78/78",
+  "leid_til_baka": "3/3 (0.12 úr 6c50f2f)",
+  "samstada_opnu_blada": "4 listar, 0 frávik",
+  "enska": "15/15 (þar með síðufjöldi á A4 jafn á ensku og íslensku)",
+  "skrid_a_ensku": "0 óþýdd (texti og merki skjálesara; 9 merktir strengir bera skráningu notandans eða sérnöfn)",
+  "keyrt_a": "f467f43, sama smíð og er birt"
+ },
+ "listar": {
+  "islenska": "gogn/listauppskrift/listar.csv",
+  "enska": "gogn/listauppskrift_en/listar.en.csv",
+  "samanburdur": "gogn/listauppskrift_en/samanburdur.json"
+ },
+ "leid_til_baka": "Endurbirta 0.12 úr sögu birtingarinnar (1796511636-f266) eða smíða úr 6c50f2f. Gögn sem 0.14 skrifar opnast í 0.12 (prófað). Tungumálavalið er aðeins á tækinu og hefur ekki áhrif á gögn.",
+ "prentun_a4": {
+  "3-dagar": [
+   2,
+   2
+  ],
+  "taskan": [
+   1,
+   1
+  ],
+  "billinn": [
+   1,
+   1
+  ],
+  "yfirferd": [
+   1,
+   1
+  ],
+  "tiu": [
+   1,
+   1
+  ],
+  "bok_med_gognum_heimilis": [
+   18,
+   18
+  ],
+  "_snid": "[íslenska, enska]"
+ }
+}

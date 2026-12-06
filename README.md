@@ -13,8 +13,9 @@ Opni vefurinn (upplýsingar, HTML-listar og A4) er í smíðum hjá ChatGPT og v
 ## Útgáfur
 
 - **Slóð appsins:** https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY. Lénið viðbúnaður.is vísar þangað.
-- **Merkið `app-v0.12`:** kóðinn sem smíðar birtingu `1796511636-f266`. sha256 birtu skránna stendur í `skil/`.
-- **Merkið `efni-2026-12-05.1`:** efnisútgáfan sem listauppskriftirnar, bókin og appið bera.
+- **Í framleiðslu:** app 0.14 á íslensku og ensku, efnisútgáfa `2026-12-06.1`, birting `1796574150-ef48`. Kóðinn er á greininni `claude/lota-a-rett-astand` (PR #2), commit `f467f43`, og bíður sameiningar í `main`. Sjá `skil/2026-12-06_ensk_utgafa/`.
+- **Enska:** rofinn „Íslenska / English“ er efst á hverjum skjá. Enski textinn er í `app/i18n/en/` (pakki ChatGPT og yfirferð Claude), listauppskriftin á ensku í `gogn/listauppskrift_en/`.
+- **Merkin `app-v0.12` og `efni-2026-12-05.1`:** fyrri útgáfan, birting `1796511636-f266`.
 
 ## Reglur
 

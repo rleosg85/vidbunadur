@@ -1,18 +1,40 @@
 {
   "snid": "vidbunadur-listauppskrift/1",
-  "efnisutgafa": "2026-12-05.1",
-  "efnisutgafa_dags": "2026-12-05",
+  "efnisutgafa": "2026-12-06.1",
+  "efnisutgafa_dags": "2026-12-06",
+  "fyrri_efnisutgafa": "2026-12-05.1",
+  "breytingar": [
+    {
+      "id": "X01-1-01",
+      "reitir": [
+        "fv",
+        "v"
+      ],
+      "oryggi": false,
+      "skyring": "Fyrirvarinn „Slíkar síur taka ekki veirur.“ vísaði í ekkert þegar hann stóð einn. Nú: flestar ferðasíur taka hvorki veirur né allar bakteríur."
+    },
+    {
+      "id": "X01-1-03",
+      "reitir": [
+        "fv",
+        "v",
+        "lr"
+      ],
+      "oryggi": true,
+      "skyring": "Klórdíoxíð vinnur aðeins að hluta á Cryptosporidium, ekki að fullu. Bætt við: sía fyrst, og ofnæmi fyrir joði."
+    }
+  ],
   "grunnlisti": {
     "utgafa": "v4+775",
     "dags": "2026-12-04",
     "atridi": 910
   },
   "app": {
-    "utgafa": "0.12",
-    "birting": "1796511636-f266",
+    "utgafa": "0.13",
+    "birting": "0.13 í prufu, ekki birt í framleiðslu",
     "slod": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY"
   },
-  "buid_til": "2026-12-05",
+  "buid_til": "2026-12-06",
   "uppruni_skrar": "scripts/export_web.js úr src/seed.js, src/core.js og src/visuals.js",
   "listi": {
     "id": "billinn",
@@ -54,6 +76,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-wagon",
             "lina_skra": "takn/obj-wagon.svg",
@@ -89,6 +112,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-medcase",
             "lina_skra": "takn/obj-medcase.svg",
@@ -135,6 +159,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-circle-dot",
             "lina_skra": "takn/obj-circle-dot.svg",
@@ -181,6 +206,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-circle-dot",
             "lina_skra": "takn/obj-circle-dot.svg",
@@ -227,6 +253,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-cable",
             "lina_skra": "takn/obj-cable.svg",
@@ -273,6 +300,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-link",
             "lina_skra": "takn/obj-link.svg",
@@ -319,6 +347,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-shovel",
             "lina_skra": "takn/obj-shovel.svg",
@@ -365,6 +394,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-tool-chest",
             "lina_skra": "takn/obj-tool-chest.svg",
@@ -411,6 +441,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-usb",
             "lina_skra": "takn/obj-usb.svg",
@@ -460,6 +491,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-fuel",
             "lina_skra": "takn/obj-fuel.svg",
@@ -495,6 +527,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-snowflake",
             "lina_skra": "takn/obj-snowflake.svg",

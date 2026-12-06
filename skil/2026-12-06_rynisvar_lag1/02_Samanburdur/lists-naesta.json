@@ -1,0 +1,355 @@
+{
+  "build": "1796511636-f266",
+  "extractedAt": "2026-12-05",
+  "lists": [
+    {
+      "slug": "3-dagar",
+      "title": "Fyrstu þrír dagarnir",
+      "description": "Farðu yfir vatn, mat, hita og upplýsingar sem heimilið þarf fyrstu þrjá dagana. Byrjaðu á tíu efstu atriðunum.",
+      "groups": [
+        {
+          "title": "Tíu atriði fyrst",
+          "items": [
+            {
+              "id": "V01-1-01",
+              "label": "Neysluvatn í lokuðum ílátum",
+              "note": "Rauði krossinn miðar við minnst 3 lítra á mann á dag, eða minnst 9 lítra á mann fyrir þrjá daga. Geymt vatn er fyrir fyrstu dagana. Í lengra rofi þarf vatnsból og prófaða hreinsun.",
+              "source": "https://www.raudikrossinn.is/verkefni/innanlandsverkefni/hamfarir-og-neydaradstod/3-dagar-ertu-klar/"
+            },
+            {
+              "id": "V02-1-01",
+              "label": "Máltíðir sem má borða kaldar"
+            },
+            {
+              "id": "V04-1-01",
+              "label": "Höfuðljós eða vasaljós og réttar rafhlöður",
+              "note": "Geymdu lausar rafhlöður þar sem börn ná ekki til."
+            },
+            {
+              "id": "V07-1-01",
+              "label": "FM-útvarp á rafhlöðum, og annað með sveif eða sólarhleðslu til vara"
+            },
+            {
+              "id": "V03-1-01",
+              "label": "Þurr hlý lög, teppi og svefnbúnaður"
+            },
+            {
+              "id": "V05-1-01",
+              "label": "Persónubundin nauðsynleg lyf",
+              "note": "Samkvæmt gildandi fyrirmælum hvers og eins. Athugaðu geymsluhita og fyrningu. Upplýsingar um lyf eru einkamál heimilisins."
+            },
+            {
+              "id": "V05-1-02",
+              "label": "Skyndihjálpartaska og hitamælir",
+              "note": "Geymdu þar sem börn ná ekki til."
+            },
+            {
+              "id": "V04-1-02",
+              "label": "Hleðslubanki, hleðslusnúrur og millistykki"
+            },
+            {
+              "id": "X02-1-01",
+              "label": "Eldunarbúnaður: prímus eða gasgrill, gaskútur og eldfæri",
+              "note": "Notaðu prímus og gasgrill eingöngu utandyra. Fylgdu leiðbeiningum framleiðanda.",
+              "source": "https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html"
+            },
+            {
+              "id": "V07-1-02",
+              "label": "Prentað tengiliða- og upplýsingablað"
+            }
+          ]
+        },
+        {
+          "title": "Birgðir í 3 daga",
+          "items": [
+            {
+              "id": "X06-salernispappir",
+              "label": "Salernispappír",
+              "note": "Magnviðmið appsins: 0,15 rúllur á mann á dag."
+            },
+            {
+              "id": "X06-sapa",
+              "label": "Sápa til handþvotta og baða",
+              "note": "Magnviðmið appsins: 8 g á mann á dag."
+            },
+            {
+              "id": "X06-salernispokar",
+              "label": "Sterkir pokar í salernisfötu"
+            },
+            {
+              "id": "X06-thekjuefni",
+              "label": "Þekjuefni: sag, mómold, aska eða þurr mold"
+            },
+            {
+              "id": "X09-einnotableyjur",
+              "label": "Einnota bleyjur í núverandi og næstu stærð",
+              "note": "Magnviðmið appsins: 6 á dag fyrir hvert barn sem notar bleyjur. Miðaðu við ykkar notkun."
+            }
+          ]
+        },
+        {
+          "title": "Búnaður og ráðstafanir",
+          "items": [
+            {
+              "id": "X01-1-03",
+              "label": "Sótthreinsitöflur ætlaðar drykkjarvatni",
+              "note": "Fylgdu leiðbeiningum á umbúðum og tilmælum vatnsveitu um vatnið á þínu svæði. Klórdíoxíðtöflur vinna á Cryptosporidium ef leiðbeiningum er fylgt, klór- og joðtöflur ekki. Joð hentar hvorki þunguðum konum, fólki með skjaldkirtilssjúkdóm né fólki með joðofnæmi, og ekki lengur en nokkrar vikur í senn.",
+              "source": "https://www.cdc.gov/water-emergency/about/"
+            },
+            {
+              "id": "V02-1-02",
+              "label": "Handvirkur dósaopnari"
+            },
+            {
+              "id": "X06-fotusalerni",
+              "label": "Tveggja fötu salerni með setu og loki: önnur fatan fyrir þvag, hin fyrir saur"
+            },
+            {
+              "id": "V09-1-02",
+              "label": "Kunnuglegur matur og drykkjarílát barns",
+              "note": "Formúla aðeins ef barnið notar hana. Sé hún notuð þarf örugga gjöf og rétta blöndun samkvæmt leiðbeiningum.",
+              "source": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/faqs.html"
+            },
+            {
+              "id": "X09-nafnmidi",
+              "label": "Nafn og símanúmer á hverju barni, á armbandi eða miða í vasa",
+              "note": "Í appinu er miðað við einn miða fyrir hvert barn."
+            },
+            {
+              "id": "V11-1-01",
+              "label": "Reykskynjarar, eldvarnarteppi og slökkvitæki",
+              "note": "Fylgdu leiðbeiningum um búnaðinn og rýmið. Allir fullorðnir kunna að koma börnunum út og hringja í 112."
+            },
+            {
+              "id": "X11-loftun",
+              "label": "Bruni innandyra: aðeins tæki sem eru gerð til þess, og loftun. Regla sem allir kunna",
+              "note": "Prímus, útigrill og rafstöð á að nota utandyra. Loftræsting gerir þau ekki hæf til notkunar inni og kolmónoxíðskynjari er viðbótarvörn, ekki leyfi.",
+              "source": "https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html"
+            },
+            {
+              "id": "V12-1-01",
+              "label": "Reiðufé og önnur greiðsluleið",
+              "note": "Skrifaðu hvorki upphæð né geymslustað á listann."
+            },
+            {
+              "id": "V12-1-02",
+              "label": "Skilríki, nauðsynleg skjöl og pappírsafrit",
+              "note": "Geymdu þurrt og merktu dagsetningu. Kortanúmer og PIN eiga hvorki heima í möppunni né á listanum."
+            },
+            {
+              "id": "V08-1-03",
+              "label": "Ökuhæfur bíll og eldsneyti í tanki",
+              "note": "Bíll með óleysta bilun eða viðvörun sem skerðir öryggi telst ekki ökuhæfur. Hleðslustaða ein segir ekki til um hve langt bíllinn kemst."
+            },
+            {
+              "id": "V08-1-04",
+              "label": "Burðartaska með tilgreindum burðarmanni",
+              "note": "Við beina hættu er farið strax, líka án töskunnar."
+            },
+            {
+              "id": "V04-1-03",
+              "label": "Aðgerðablað þegar rafmagn fer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "taskan",
+      "title": "Burðartaskan",
+      "description": "Veldu það sem þú getur borið ef þið þurfið að fara fótgangandi. Prófaðu að ganga með pakkaða töskuna.",
+      "groups": [
+        {
+          "title": "Í töskuna",
+          "items": [
+            {
+              "id": "X08-bakpoki",
+              "label": "Bakpoki, 40 til 65 L",
+              "note": "Stærð töskunnar er viðmið verkefnisins. Veldu þyngd sem þú ræður við, líka ef þú þarft að bera barn."
+            },
+            {
+              "id": "X08-innihaldslisti",
+              "label": "Innihaldslisti í hverri tösku: vatn og sía, matur í 72 klst., föt, skjól, ljós, sjúkrabúnaður, skjöl og reiðufé"
+            },
+            {
+              "id": "X01-1-01",
+              "label": "Ferðasía í burðartösku",
+              "note": "Ferðasíur taka ekki veirur, svo sótthreinsa þarf vatnið eftir síun. Blaut sía sem frýs getur skemmst án þess að það sjáist. Prófaðu síuna heima.",
+              "source": "https://www.cdc.gov/water-emergency/about/"
+            },
+            {
+              "id": "X02-neydarskammtar",
+              "label": "Neyðarskammtar eða frostþurrkaðar máltíðir í burðartösku og bíl",
+              "note": "Veldu mat sem hver og einn getur borðað og hafðu með vatnið og eldunina sem máltíðin þarf."
+            },
+            {
+              "id": "X03-alteppi",
+              "label": "Álteppi eða neyðarpoki í hverja tösku og bíl"
+            },
+            {
+              "id": "X04-hofudljos",
+              "label": "Höfuðljós"
+            },
+            {
+              "id": "X05-sjukratoskur",
+              "label": "Sjúkrataska í hverjum bíl og lítil í hverri burðartösku"
+            },
+            {
+              "id": "X07-kort",
+              "label": "Prentuð kort: landshluti, leiðir A–B, gönguleiðir og sjókort ef við á"
+            },
+            {
+              "id": "X07-attaviti",
+              "label": "Áttaviti"
+            },
+            {
+              "id": "X07-merkjataeki",
+              "label": "Flautur, ljósmerki og fánar sem varaleið"
+            },
+            {
+              "id": "X08-vatnsheldirpokar",
+              "label": "Vatnsheldir pokar í töskur"
+            },
+            {
+              "id": "X08-barnataska",
+              "label": "Lítil taska fyrir hvert barn með nafni, símanúmeri og huggunarhlut",
+              "note": "Fullorðinn ber ábyrgð á nauðsynjum barna. Prófið saman hver ber hvaða tösku."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "billinn",
+      "title": "Bíllinn",
+      "description": "Farðu yfir búnaðinn í bílnum og það sem þú þarft að hafa með ef yfirgefa þarf heimilið. Veldu það sem hentar bílnum og árstíðinni.",
+      "groups": [
+        {
+          "title": "Í bílinn",
+          "items": [
+            {
+              "id": "V08-1-03",
+              "label": "Ökuhæfur bíll og eldsneyti í tanki",
+              "note": "Bíll með óleysta bilun eða viðvörun sem skerðir öryggi telst ekki ökuhæfur. Hleðslustaða ein segir ekki til um hve langt bíllinn kemst."
+            },
+            {
+              "id": "X08-bilneydarbunadur",
+              "label": "Neyðarbúnaður í bíl: teppi, vatn, matur, ljós, vesti og viðvörunarþríhyrningur"
+            },
+            {
+              "id": "X08-varadekk",
+              "label": "Varadekk í fullri stærð, tjakkur og felgulykill",
+              "note": "Athugaðu hvaða búnaður passar í þinn bíl samkvæmt handbókinni."
+            },
+            {
+              "id": "X08-dekkjavidgerd",
+              "label": "Dekkjatappasett og 12 V loftdæla"
+            },
+            {
+              "id": "X08-startbanki",
+              "label": "Startkaplar eða startbanki"
+            },
+            {
+              "id": "X08-drattartog",
+              "label": "Dráttartóg og sjakklar"
+            },
+            {
+              "id": "X08-bilskofla",
+              "label": "Skófla og gripmottur í bíl"
+            },
+            {
+              "id": "X08-bilverkfaeri",
+              "label": "Verkfæri í bíl: lyklar, tangir, skrúfjárn, límband, vír og benslabönd"
+            },
+            {
+              "id": "X04-bilhledsla",
+              "label": "Hleðsla úr bíl: USB-tengi og lítill inverter"
+            },
+            {
+              "id": "X08-brusar",
+              "label": "Viðurkenndir eldsneytisbrúsar",
+              "note": "Athugaðu hvort þú þurfir brúsa og hvar heimilt er að geyma þá. Fylgdu leiðbeiningum umbúða og slökkviliðs."
+            },
+            {
+              "id": "X08-vetrardekk",
+              "label": "Vetrardekk og snjókeðjur"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "yfirferd",
+      "title": "Yfirferð tvisvar á ári",
+      "description": "Taktu listann fram tvisvar á ári. Prófaðu búnaðinn, endurnýjaðu birgðir og farið saman yfir áætlun heimilisins.",
+      "groups": [
+        {
+          "title": "Yfirferð heimilisins",
+          "items": [
+            {
+              "id": "y-vatn",
+              "label": "Vatn",
+              "note": "Telja vatnið og skoða ílátin. Skipta um vatn sem er ómerkt eða komið fram yfir merkingu umbúða."
+            },
+            {
+              "id": "y-matur",
+              "label": "Matur",
+              "note": "Nota það elsta í daglegri matargerð og kaupa nýtt í staðinn. Skoða dagsetningar."
+            },
+            {
+              "id": "y-lyf",
+              "label": "Lyf og sjúkrakassi",
+              "note": "Telja skammta af nauðsynlegum lyfjum og skoða fyrningu. Fylla á það sem hefur verið notað úr sjúkrakassanum."
+            },
+            {
+              "id": "y-ljos",
+              "label": "Ljós, útvarp og hleðsla",
+              "note": "Kveikja á hverju ljósi og á útvarpinu. Hlaða hleðslubanka. Skipta um rafhlöður sem eru orðnar slappar."
+            },
+            {
+              "id": "y-eldur",
+              "label": "Skynjarar og slökkvitæki",
+              "note": "Prófa reykskynjara og kolmónoxíðskynjara. Slökkvitæki á sínum stað og þrýstingur í lagi."
+            },
+            {
+              "id": "y-hiti",
+              "label": "Eldun og hiti",
+              "note": "Kveikja á prímus og ofni eftir leiðbeiningum framleiðanda, prímus aðeins úti. Skoða slöngur og telja gas.",
+              "source": "https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html"
+            },
+            {
+              "id": "y-bill",
+              "label": "Bíllinn",
+              "note": "Dekk eftir árstíð, neyðarbúnaður í bílnum og eldsneyti á tanki."
+            },
+            {
+              "id": "y-taska",
+              "label": "Burðartöskur",
+              "note": "Föt eftir árstíð og stærð barna. Endurnýja mat og vatn í töskunum. Prófa að bera þær."
+            },
+            {
+              "id": "y-blad",
+              "label": "Tengiliðablaðið",
+              "note": "Símanúmer og fundarstaðir réttir. Allir vita hvar blaðið og bókin eru."
+            },
+            {
+              "id": "y-aefing",
+              "label": "Æfing",
+              "note": "Ein kvöldstund án rafmagns og rennandi vatns. Skrifa niður hvað vantaði og bæta úr því."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "appUrl": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY",
+  "appBuild": "1796511636-f266",
+  "sources": {
+    "app": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY",
+    "redCross": "https://www.raudikrossinn.is/verkefni/innanlandsverkefni/hamfarir-og-neydaradstod/3-dagar-ertu-klar/",
+    "carbonMonoxide": "https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html",
+    "almannavarnir": "https://www.almannavarnir.is/frettir/almannavarnadeild-gefur-ut-baeklinginn-verum-vidbuin/"
+  },
+  "efnisutgafa": "2026-12-05.1",
+  "commit": "6c50f2fe24925b246c78a8816ee24daa555257c4"
+}

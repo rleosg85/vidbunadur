@@ -1,0 +1,6657 @@
+[
+ {
+  "key": "1da291537a09a6c8",
+  "reasons": [
+   "number-format-or-value"
+  ],
+  "is": "Viðbúnaður.is · 05.12.2026 · Vefútgáfa 2026.12.05.4-rc1 · viðbúnaður.is/gatlistar/yfirferd",
+  "en": "Viðbúnaður.is · 5 December 2026 · Web release 2026.12.05.4-rc1 · viðbúnaður.is/gatlistar/yfirferd",
+  "refs": [
+   "webpage//gatlistar/yfirferd"
+  ]
+ },
+ {
+  "key": "23bef065c7832284",
+  "reasons": [
+   "number-format-or-value"
+  ],
+  "is": "Rauði krossinn á Íslandi · 3 dagar – Ertu klár?",
+  "en": "Icelandic Red Cross · Three days — are you ready? (in Icelandic)",
+  "refs": [
+   "webpage//um-vidmid"
+  ]
+ },
+ {
+  "key": "299d9a341bbd48bb",
+  "reasons": [
+   "number-format-or-value"
+  ],
+  "is": "Viðbúnaður.is · 05.12.2026 · Vefútgáfa 2026.12.05.4-rc1 · viðbúnaður.is/gatlistar/billinn",
+  "en": "Viðbúnaður.is · 5 December 2026 · Web release 2026.12.05.4-rc1 · viðbúnaður.is/gatlistar/billinn",
+  "refs": [
+   "webpage//gatlistar/billinn"
+  ]
+ },
+ {
+  "key": "35911aa10c283b34",
+  "reasons": [
+   "number-format-or-value"
+  ],
+  "is": "Birgðir í 3 daga",
+  "en": "Supplies for three days",
+  "refs": [
+   "tier1/3-dagar/group/1",
+   "webpage//gatlistar/3-dagar"
+  ]
+ },
+ {
+  "key": "7546ff49f0ec04b7",
+  "reasons": [
+   "number-format-or-value"
+  ],
+  "is": "Viðbúnaður.is · 05.12.2026 · Vefútgáfa 2026.12.05.4-rc1 · viðbúnaður.is/gatlistar/3-dagar",
+  "en": "Viðbúnaður.is · 5 December 2026 · Web release 2026.12.05.4-rc1 · viðbúnaður.is/gatlistar/3-dagar",
+  "refs": [
+   "webpage//gatlistar/3-dagar"
+  ]
+ },
+ {
+  "key": "8f33b8fd673041c5",
+  "reasons": [
+   "number-format-or-value"
+  ],
+  "is": "Efnisútgáfa 2026-12-05.1 · Vefútgáfa 2026.12.05.4-rc1 · 05.12.2026 ·",
+  "en": "Content release 2026-12-05.1 · Web release 2026.12.05.4-rc1 · 5 December 2026 ·",
+  "refs": [
+   "webpage//gatlistar/3-dagar",
+   "webpage//gatlistar/taskan",
+   "webpage//gatlistar/billinn",
+   "webpage//gatlistar/yfirferd"
+  ]
+ },
+ {
+  "key": "ad16943a8bf7fea2",
+  "reasons": [
+   "number-format-or-value"
+  ],
+  "is": "Viðbúnaður.is · 05.12.2026 · Vefútgáfa 2026.12.05.4-rc1 · viðbúnaður.is/gatlistar/taskan",
+  "en": "Viðbúnaður.is · 5 December 2026 · Web release 2026.12.05.4-rc1 · viðbúnaður.is/gatlistar/taskan",
+  "refs": [
+   "webpage//gatlistar/taskan"
+  ]
+ },
+ {
+  "key": "01e593ba7128cd29",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fjöldi strimla og fyrningardagur",
+  "en": "Number of strips and expiration date",
+  "refs": [
+   "catalog/X01-2-06/m"
+  ]
+ },
+ {
+  "key": "023b6dd0489d045b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fylla og bera frá geymslu með aðra hönd lausa fyrir barn. Merkja drykkjarvatn sérstaklega.",
+  "en": "Fill and carry from storage with one hand free for a child. Label drinking water separately.",
+  "refs": [
+   "catalog/V01-1-02/v"
+  ]
+ },
+ {
+  "key": "0244428260643238",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Æft á þekktri leið með dauft ljós til taks og útgönguleiðir auðar. Börn æfa með fullorðnum.",
+  "en": "Practice on a known route with dim light available and exits clear. Children practice with adults.",
+  "refs": [
+   "catalog/X15-myrkuraefing/m"
+  ]
+ },
+ {
+  "key": "028ee80155cc3eb4",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Húðkrem: hýdrókortisón, sveppakrem og sótthreinsandi smyrsl",
+  "en": "Skin cream: hydrocortisone, antifungal cream and antiseptic ointment",
+  "refs": [
+   "catalog/X05-hudkrem/n"
+  ]
+ },
+ {
+  "key": "02928ac32b4cfa9a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sprautur og nálar ef lyfjagjöf krefst",
+  "en": "Syringes and needles if medication administration is required",
+  "refs": [
+   "catalog/X05-sprautur/n"
+  ]
+ },
+ {
+  "key": "035c627d64043bf2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skylt við veiðar á villtum fuglum og spendýrum. Bundið við mann og endurnýjað árlega.",
+  "en": "Mandatory for hunting wild birds and mammals. Tied to a person and renewed annually.",
+  "refs": [
+   "catalog/X14-veidikort/m"
+  ]
+ },
+ {
+  "key": "03654697eb31ea05",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Varið vatnsból við B: lind, brunnur eða borhola",
+  "en": "Protected water source at B: spring, well or borehole",
+  "refs": [
+   "catalog/X01-4-01/n"
+  ]
+ },
+ {
+  "key": "03c515c445d765c0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Tannviðgerðir kláraðar núna og engum skoðunum frestað",
+  "en": "Dental repairs completed now and no inspections postponed",
+  "refs": [
+   "catalog/X05-tannvidgerdir/n"
+  ]
+ },
+ {
+  "key": "03f66886ece31f91",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skriflegt leyfi landeigenda fyrir fuglaveiði þar sem á að veiða",
+  "en": "Written permission from landowners for bird hunting where hunting is to be done",
+  "refs": [
+   "catalog/X14-landeigendaleyfi/n"
+  ]
+ },
+ {
+  "key": "04184462dd15772e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sýnt verk á þeim stað sem treyst er á",
+  "en": "Shown work at the place relied on",
+  "refs": [
+   "catalog/V01-4-02/m"
+  ]
+ },
+ {
+  "key": "04a16317ac2b38eb",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Flot, sökkur, teinar, stjakar og merkibaujur",
+  "en": "Floats, sinkers, rails, stakes and marker buoys",
+  "refs": [
+   "catalog/X14-netabunadur/n"
+  ]
+ },
+ {
+  "key": "04a8812cc4bd1470",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sjóstangir eða handfærarúllur án sjálfvirkni",
+  "en": "Poles or hand rollers without automation",
+  "refs": [
+   "catalog/X14-sjostangir/n"
+  ]
+ },
+ {
+  "key": "04ae9a6ad76d444a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hvernig er snúið aftur og staðan könnuð áður en farið er inn",
+  "en": "How to return and check the status before entering",
+  "refs": [
+   "catalog/X15-endurkoma/n"
+  ]
+ },
+ {
+  "key": "04f996276079d8d1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Þurr eldiviður",
+  "en": "Dry firewood",
+  "refs": [
+   "catalog/X03-eldividur/n"
+  ]
+ },
+ {
+  "key": "0500495358c33d18",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mannaðar vaktir, hvíld og aðgengi að hæfri aðstoð",
+  "en": "Manned shifts, rest and access to qualified assistance",
+  "refs": [
+   "catalog/V05-4-02/m"
+  ]
+ },
+ {
+  "key": "05365ecc1781e6f1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ungbarnablanda fyrir barn sem fær blöndu, og til vara fyrir brjóstabarn",
+  "en": "Infant formula for a formula-fed child, and as a backup for a breastfed child",
+  "refs": [
+   "catalog/X09-ungbarnablanda/n"
+  ]
+ },
+ {
+  "key": "066e94e4a343f3cb",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skriflegt hættumat fyrir A, B og C: hvað getur gerst hér og hvað gerum við þá",
+  "en": "Written risk assessment for A, B and C: what can happen here and what do we do then",
+  "refs": [
+   "catalog/X11-haettumat/n"
+  ]
+ },
+ {
+  "key": "068ea1e8235d62d1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Veiðiréttur einn dugar ekki: veiðifélag og reglur svæðisins ráða því hvort net eru leyfð, hvar og hvenær.",
+  "en": "Fishing rights alone are not enough: the fishing association and the rules of the area determine whether nets are allowed, where and when.",
+  "refs": [
+   "catalog/X14-silunganet/m"
+  ]
+ },
+ {
+  "key": "0711ba1b2853b69c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Afleysing við vatnsöflun og bilanir",
+  "en": "Water supply and breakdown replacement",
+  "refs": [
+   "catalog/V01-4-03/n"
+  ]
+ },
+ {
+  "key": "0792463230977b94",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Æfing undir álagi: óvænt atvik að nóttu, hver gerir hvað",
+  "en": "Exercise under stress: unexpected events at night, who does what",
+  "refs": [
+   "catalog/X15-alagsaefing/n"
+  ]
+ },
+ {
+  "key": "07963bda2139a27f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Tíðavörur til vara og margnota lausn: álfabikar eða taubindi",
+  "en": "Menstrual products as a backup and a multi-purpose solution: fairy cups or rope ties",
+  "refs": [
+   "catalog/X05-tidavorur/n"
+  ]
+ },
+ {
+  "key": "08eecce69faa4492",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hús og birgðir má bæta. Fólk ekki.",
+  "en": "Houses and supplies can be improved. People cannot.",
+  "refs": [
+   "catalog/X15-brottfor/m"
+  ]
+ },
+ {
+  "key": "090b00e5079eafff",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Tímabilin ráðast af reglugerð hvers árs.",
+  "en": "The periods depend on the regulations of each year.",
+  "refs": [
+   "catalog/X14-veiditimar/m"
+  ]
+ },
+ {
+  "key": "0a110115a34a3b10",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Það sem er gefið er gefið fjarri húsinu.",
+  "en": "What is given is given away from the house.",
+  "refs": [
+   "catalog/X15-hjalparbeidnir/m"
+  ]
+ },
+ {
+  "key": "0a47eb7d477a3d5f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Krossviður eða plötur fyrir brotna glugga",
+  "en": "Plywood or boards for broken windows",
+  "refs": [
+   "catalog/X03-gluggaplotur/n"
+  ]
+ },
+ {
+  "key": "0ab6100ae2af2587",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lyfjageymsla: svöl, þurr og læst, og fyrningardagar skráðir",
+  "en": "Medicine storage: cool, dry and locked, and expiration dates recorded",
+  "refs": [
+   "catalog/X05-lyfjageymsla/n"
+  ]
+ },
+ {
+  "key": "0b26db0bc2e0fa3b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Þéttilistar, þéttifrauð og einangrun",
+  "en": "Sealants, sealing foam and insulation",
+  "refs": [
+   "catalog/X03-thettilistar/n"
+  ]
+ },
+ {
+  "key": "0b640c31b5fd5f88",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mæla leiðina með fullum brúsum. Vagn að sumri og sleði að vetri, handdæla eða sogslanga ef hæðarmunur leyfir. Sá sem ber vatn gætir ekki barna á meðan.",
+  "en": "Measure the route with full cans. Cart in summer and sled in winter, hand pump or suction hose if height difference allows. The person carrying water does not look after children during this time.",
+  "refs": [
+   "catalog/X01-3-13/v"
+  ]
+ },
+ {
+  "key": "0c94bbbdedb15018",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Orkujöfnuður í köldustu rekstrarlotu og varaskjól",
+  "en": "Energy balance in coldest operating cycle and backup shelter",
+  "refs": [
+   "catalog/V03-4-01/m"
+  ]
+ },
+ {
+  "key": "0da78587aad600ad",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fyrsti kostur er inntak sem frýs ekki eða vatnstaka frá öruggum bakka. Út á ís er ekki farið nema ísinn sé mældur og traustur, aldrei einn og alltaf með línu og mannbrodda. Ótryggur ís lokar þeirri leið og þá er farið á varaból. Slöngur og síur eru tæmdar eða geymdar inni svo þær frjósi ekki.",
+  "en": "The first option is an inlet that does not freeze or a water source from a safe bank. Do not go out onto the ice unless the ice is measured and solid, never alone and always with a line and a man-point. Unsecured ice blocks the path and then resort to a backup. Hoses and filters are emptied or stored inside so they do not freeze.",
+  "refs": [
+   "catalog/X01-4-07/v"
+  ]
+ },
+ {
+  "key": "0dc40509d3e6e5d5",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skrá síuhylki, þéttingar og rétta aukahluti. Athuga frostþol notaðrar síu samkvæmt handbók.",
+  "en": "Register filter cartridges, seals and correct accessories. Check the frost resistance of the used filter according to the manual.",
+  "refs": [
+   "catalog/V01-3-02/v"
+  ]
+ },
+ {
+  "key": "0ebd32a72f1fc911",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Öruggt rými í húsinu: læsanlegt innan frá, með ljósi, vatni, talstöð og útgönguleið",
+  "en": "Safe space in the house: lockable from the inside, with light, water, intercom and exit",
+  "refs": [
+   "catalog/X15-oryggisrymi/n"
+  ]
+ },
+ {
+  "key": "0ee6803b8b0d8e9f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Andlát: verklag, skráning og greftrun ef yfirvöld ná ekki til",
+  "en": "Death: procedure, registration and burial if the authorities cannot reach",
+  "refs": [
+   "catalog/X05-andlat/n"
+  ]
+ },
+ {
+  "key": "0f126b1562179b9e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Birgðir, búnaður og staðurinn B eru ekki umræðuefni utan hópsins, hvorki í tali né á samfélagsmiðlum",
+  "en": "Supplies, equipment and place B are not a topic of discussion outside the group, neither in conversation nor on social media",
+  "refs": [
+   "catalog/X15-thogn/n"
+  ]
+ },
+ {
+  "key": "0f1d2a9c4cae4b2f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Leiðnimælir og pH-mælir",
+  "en": "Conductivity meter and pH meter",
+  "refs": [
+   "catalog/X01-3-10/n"
+  ]
+ },
+ {
+  "key": "10262956baa6c63e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Snjóflóð og skriður: hættumat fyrir B og leiðina þangað",
+  "en": "Avalanches and landslides: risk assessment for B and the route there",
+  "refs": [
+   "catalog/X11-skridur/n"
+  ]
+ },
+ {
+  "key": "10503b35ecb4a884",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Einangrun veikra: rými, áhöld, þvottur og hver sinnir",
+  "en": "Isolation of the sick: space, utensils, laundry and who does what",
+  "refs": [
+   "catalog/X05-einangrun/n"
+  ]
+ },
+ {
+  "key": "1057e53e8e467b17",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Geyma staðbundnar leiðbeiningar um hitakerfi, vatnsinntak og frostvarnir. Aðkoma að sameign er háð umráðum.",
+  "en": "Keep local instructions on heating systems, water intake and frost protection. Access to common areas is subject to occupancy.",
+  "refs": [
+   "catalog/V03-3-02/v"
+  ]
+ },
+ {
+  "key": "108adb3dc0eb86c3",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vettvangshjálp í óbyggðum eða sambærilegt nám hjá að minnsta kosti tveimur",
+  "en": "Field assistance in the wilderness or equivalent training with at least two",
+  "refs": [
+   "catalog/X05-vettvangshjalp/n"
+  ]
+ },
+ {
+  "key": "118ce1f89e44e9cd",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Bleyjur og skiptivörur",
+  "en": "Diapers and replacement products",
+  "refs": [
+   "catalog/V09-1-01/n"
+  ]
+ },
+ {
+  "key": "11a5872185f27aec",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Stígvél, fóðruð að vetri",
+  "en": "Boots, lined for winter",
+  "refs": [
+   "catalog/X03-stigvel/n"
+  ]
+ },
+ {
+  "key": "12130c8c6b7703f1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ungbarnavernd og bólusetningar samkvæmt áætlun meðan þjónustan starfar",
+  "en": "Infant protection and vaccinations as per schedule while the service is operating",
+  "refs": [
+   "catalog/X09-ungbarnavernd/n"
+  ]
+ },
+ {
+  "key": "12db6cd58fe1949e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Manns × lítrar á dag × 365 ÷ ending hylkis = fjöldi hylkja",
+  "en": "Person × litres per day × 365 ÷ cartridge life = number of cartridges",
+  "refs": [
+   "catalog/X01-4-02/m"
+  ]
+ },
+ {
+  "key": "13c3ee5e80ed01c6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Steinolía fyrir steinolíuofn",
+  "en": "Kerosene for kerosene heater",
+  "refs": [
+   "catalog/X03-steinolia/n"
+  ]
+ },
+ {
+  "key": "13c4143f185d4146",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Gaskútar geymdir rétt, og slöngur og þrýstijafnarar skoðaðir",
+  "en": "Gas cylinders stored properly, and hoses and regulators checked",
+  "refs": [
+   "catalog/X11-gaskutar/n"
+  ]
+ },
+ {
+  "key": "146150351139c7ad",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Augndropar og augnskol",
+  "en": "Eye drops and eyewash",
+  "refs": [
+   "catalog/X05-augndropar/n"
+  ]
+ },
+ {
+  "key": "146a3b90f09b0944",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Staðfest afhending barns milli fullorðinna",
+  "en": "Verified handover of child between adults",
+  "refs": [
+   "catalog/X09-afhending/n"
+  ]
+ },
+ {
+  "key": "148b794f54324548",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Til viðmiðunar: 2,5–3 L á mann á dag til að lifa af og minnst 15 L á mann á dag með matargerð og hreinlæti. Drykkur, matur, uppþvottur og tannburstun þurfa hreinsað vatn.",
+  "en": "As a guideline: 2.5–3 L per person per day for survival and at least 15 L per person per day with cooking and sanitation. Drinking, eating, washing dishes and brushing teeth require purified water.",
+  "refs": [
+   "catalog/X01-2-09/v"
+  ]
+ },
+ {
+  "key": "14bef0ed1e7d9a35",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Efnamengun: skipt um ból, ekki meiri hreinsun",
+  "en": "Chemical contamination: change of bedding, no more cleaning",
+  "refs": [
+   "catalog/X01-3-08/n"
+  ]
+ },
+ {
+  "key": "14d8faba42345f87",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lokuð fata og pokar fyrir bleyjur",
+  "en": "Closed clothes and bags for nappies",
+  "refs": [
+   "catalog/X09-bleyjufata/n"
+  ]
+ },
+ {
+  "key": "14e041734d002ada",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skrá heimild til vatnstöku, staðfest gæði, aðkomu, orku og vatn við bilun. Frátekið vatn annars heimilis telst aðeins einu sinni.",
+  "en": "Register permission to take water, confirm quality, access, energy and water in case of failure. Reserved water from another household is counted only once.",
+  "refs": [
+   "catalog/V01-3-01/v"
+  ]
+ },
+ {
+  "key": "14ed3a87e5a68324",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Neyðarskýli í snjó eða úr því sem til er: æft einu sinni",
+  "en": "Emergency shelter in snow or from what is available: practiced once",
+  "refs": [
+   "catalog/X03-snjoskyli/n"
+  ]
+ },
+ {
+  "key": "14fbd98bd7c91aed",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ísöryggi: ísnálar, lína og broddar",
+  "en": "Ice safety: ice needles, line and spikes",
+  "refs": [
+   "catalog/X11-isoryggi/n"
+  ]
+ },
+ {
+  "key": "1545c130b76859ea",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Blóðþrýstingsmælir",
+  "en": "Blood pressure monitor",
+  "refs": [
+   "catalog/X05-blodthrystingur/n"
+  ]
+ },
+ {
+  "key": "15b4dc186efa2c45",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Einstaklingsbundin notkun, stærð og raforkuþörf",
+  "en": "Individual use, size and power requirement",
+  "refs": [
+   "catalog/V05-3-02/m"
+  ]
+ },
+ {
+  "key": "15df95d101d138c1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skráðir dagar að endurnýjun samkvæmt gildandi fyrirmælum",
+  "en": "Registered days for renewal according to current instructions",
+  "refs": [
+   "catalog/V05-3-03/m"
+  ]
+ },
+ {
+  "key": "1665246ef10bd299",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Óveður: lausamunir bundnir, hlerar fyrir glugga og bílar í skjóli",
+  "en": "Storm: loose items tied down, window shutters and cars under cover",
+  "refs": [
+   "catalog/X11-ovedur/n"
+  ]
+ },
+ {
+  "key": "169a08d7fd834968",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Þrýstiumbúðir",
+  "en": "Pressure tanks",
+  "refs": [
+   "catalog/X05-thrystiumbudir/n"
+  ]
+ },
+ {
+  "key": "173226e3a3d1a759",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Afþreying án rafmagns: spil, bækur, hljóðfæri og handavinna",
+  "en": "Non-electric activities: games, books, musical instruments, and crafts",
+  "refs": [
+   "catalog/X05-afthreying/n"
+  ]
+ },
+ {
+  "key": "17451c274daed7f0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Síuhylki og himnur til heils árs",
+  "en": "Year-round filter cartridges and membranes",
+  "refs": [
+   "catalog/X01-4-02/n"
+  ]
+ },
+ {
+  "key": "18fbe8626f5c4949",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Verkun á gærum og skinnum",
+  "en": "Effect on pelts and skins",
+  "refs": [
+   "catalog/X03-skinnaverkun/n"
+  ]
+ },
+ {
+  "key": "194618a8173fb66c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fráhvörf fyrirséð: tóbak, áfengi, koffín og lyf",
+  "en": "Exclusions foreseen: tobacco, alcohol, caffeine and drugs",
+  "refs": [
+   "catalog/X05-fravorf/n"
+  ]
+ },
+ {
+  "key": "1a047f267ac1de0a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Súrefnismettunarmælir",
+  "en": "Oxygen saturation meter",
+  "refs": [
+   "catalog/X05-mettunarmaelir/n"
+  ]
+ },
+ {
+  "key": "1a992ec936ea3088",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Saumadót: nálar, tvinni, öryggisnælur, tölur, rennilásar og bætur",
+  "en": "Sewing supplies: needles, thread, safety pins, hooks, zippers and fasteners",
+  "refs": [
+   "catalog/X03-saumadot/n"
+  ]
+ },
+ {
+  "key": "1ae90e4e21fac861",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Máta ull eða önnur hlý lög, húfur og vettlinga. Skrá næturbúnað sem hæfir aldri hvers barns. Halda þurru og aðgengilegu.",
+  "en": "Fit wool or other warm layers, hats and mittens. List nightwear appropriate for each child's age. Keep dry and accessible.",
+  "refs": [
+   "catalog/V03-1-01/v"
+  ]
+ },
+ {
+  "key": "1b09d7ad374ab43e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Athuga vinnuvaktir, hvíld, afhendingu og umboð til að sækja börn ef við á. Ein manneskja getur ekki samtímis sótt vatn langt frá og gætt ungra barna heima.",
+  "en": "Check work shifts, rest, drop-off and pick-up arrangements if applicable. One person cannot simultaneously fetch water from a distance and look after young children at home.",
+  "refs": [
+   "catalog/V09-2-01/v"
+  ]
+ },
+ {
+  "key": "1cd52a296923667d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lítrar á dag utan drykkjarvatns, eftir árstíð",
+  "en": "Liters per day outside drinking water, by season",
+  "refs": [
+   "catalog/X01-4-08/m"
+  ]
+ },
+ {
+  "key": "1cdd145100dd2a9c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Loftun og rakavörn í köldu húsi gegn myglu",
+  "en": "Ventilation and moisture protection in a cold house against mold",
+  "refs": [
+   "catalog/X03-rakavorn/n"
+  ]
+ },
+ {
+  "key": "1d95f4f5baf83bd8",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hægsía með sandi sem tekur við þegar hylkin klárast",
+  "en": "Slow sand filter that takes over when the cartridges run out",
+  "refs": [
+   "catalog/X01-4-03/n"
+  ]
+ },
+ {
+  "key": "1e84085de83f3ead",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fara yfir hálkuvarnir, ljós, örugga geymslu efna og vernd barna við útivinnu. Samþykkja hver stöðvar verk í ótryggu veðri.",
+  "en": "Review anti-slip, lighting, safe storage of materials and protection of children when working outdoors. Agree who stops work in unsafe weather.",
+  "refs": [
+   "catalog/V11-3-01/v"
+  ]
+ },
+ {
+  "key": "1e99ec96d6704e77",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Persónuviðvörun með hárri sírenu",
+  "en": "Personal alarm with loud siren",
+  "refs": [
+   "catalog/X15-personuvidvorun/n"
+  ]
+ },
+ {
+  "key": "1ecdf443c6d310ca",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Æfa ef fullorðnir eru aðskildir og venjulegur fundarstaður verður óöruggur. Geyma aðeins lágmarksupplýsingar um börnin á deiliblaði.",
+  "en": "Practice if adults are separated and the usual meeting place becomes unsafe. Keep only minimal information about the children on a share sheet.",
+  "refs": [
+   "catalog/V09-2-03/v"
+  ]
+ },
+ {
+  "key": "1f52c61e86f57457",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Umönnun, þroski og náms- og leikrými",
+  "en": "Care, Development, and Learning and Play Space",
+  "refs": [
+   "catalog/V09-4-01/n"
+  ]
+ },
+ {
+  "key": "1fa24dd373648c61",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sá sem gætir barna við vatn sækir ekki vatn eða vinnur önnur verk á meðan.",
+  "en": "The person who is looking after children at water does not fetch water or do other work in the meantime.",
+  "refs": [
+   "catalog/X09-arvatn/m"
+  ]
+ },
+ {
+  "key": "1fbe367b794fab38",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Kamína eða viðarofn með viðurkenndum reykháf",
+  "en": "Fireplace or wood stove with an approved chimney",
+  "refs": [
+   "catalog/X03-kamina/n"
+  ]
+ },
+ {
+  "key": "205d867c88100fbb",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Aðeins tæki sem er gert fyrir rýmið, með loftun og kolmónoxíðskynjara. Útigrill, prímus og hitarar til útinota hita aldrei hús. Ef örugg hitun fæst ekki er farið í annað skjól.",
+  "en": "Only equipment that is made for the space, with ventilation and a carbon monoxide detector. Outdoor grills, primus and heaters for outdoor use never heat a house. If safe heating is not available, go to another shelter.",
+  "refs": [
+   "catalog/X03-gasofn/m"
+  ]
+ },
+ {
+  "key": "209af67e0c6f8f4f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Langtímamarkmiðið er grunnvatn í stað árvatns. Yfirborðsvatn sem kemst í vatnsból ber með sér örverur og grugg, svo frágangurinn skiptir öllu. Styðjast við bækling Matvælastofnunar um litlar vatnsveitur.",
+  "en": "The long-term goal is groundwater instead of river water. Surface water that enters a water source carries microorganisms and turbidity, so the finishing is everything. Refer to the Icelandic Food and Veterinary Authority's brochure on small water supplies.",
+  "refs": [
+   "catalog/X01-4-01/v"
+  ]
+ },
+ {
+  "key": "209f9e959d2d6a97",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Að tala niður átök og koma sér burt: æft",
+  "en": "Talking down conflicts and getting away: practiced",
+  "refs": [
+   "catalog/X15-afstyring/n"
+  ]
+ },
+ {
+  "key": "20d141f253468b2e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Neyðarvörn: reglan kunn öllum fullorðnum",
+  "en": "Emergency protection: the rule is known to all adults",
+  "refs": [
+   "catalog/X15-neydarvorn/n"
+  ]
+ },
+ {
+  "key": "2187124a5fbb6baf",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skráðu útihita, innihita, tímalengd og eldsneytisnotkun. Notaðu aðeins búnað sem er ætlaður rýminu samkvæmt leiðbeiningum framleiðanda. Æft með vakandi umsjón og varaleið tilbúna, ekki meðan sofið er.",
+  "en": "Record outdoor temperature, indoor temperature, duration and fuel consumption. Use only equipment intended for the space according to the manufacturer's instructions. Practice with vigilant supervision and backup routes ready, not while sleeping.",
+  "refs": [
+   "catalog/X03-varahitunarprof/m"
+  ]
+ },
+ {
+  "key": "219d581a93b225da",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Rykgríma og gleraugu verja gegn ösku en ekki gasi. Við gasmengun: inn, gluggar lokaðir, slökkt á loftræstingu og fyrirmælum almannavarna fylgt. Vatnsból varin fyrir ösku.",
+  "en": "Dust mask and goggles protect against ash but not gas. In case of gas contamination: inside, windows closed, air conditioning turned off and civil protection instructions followed. Water sources protected from ash.",
+  "refs": [
+   "catalog/X11-eldgos/m"
+  ]
+ },
+ {
+  "key": "21ab9a1afc03659b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Enginn vinnur einn við hættuleg verk: keðjusög, þak, ís, bát eða á",
+  "en": "No one works alone in dangerous work: chainsaw, roof, ice, boat or river",
+  "refs": [
+   "catalog/X11-aldreieinn/n"
+  ]
+ },
+ {
+  "key": "21c947b1e6aaf202",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Flutningur hreyfihamlaðra: tæki og mannskapur",
+  "en": "Transport of people with reduced mobility: equipment and personnel",
+  "refs": [
+   "catalog/X09-hreyfihamladir/n"
+  ]
+ },
+ {
+  "key": "224578cde30f181e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lágmarks- og hámarkshitamælir í lyfjakæli, ef lyf þurfa kælingu",
+  "en": "Minimum and maximum thermometer in medicine refrigerator, if medicine requires refrigeration",
+  "refs": [
+   "catalog/X05-lyfjakaelimaelir/n"
+  ]
+ },
+ {
+  "key": "228c71c56f103eac",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Björgunarvesti í barnastærð ef á, vatn eða bátur er nærri",
+  "en": "Child-sized life jackets if a river, body of water or boat is nearby",
+  "refs": [
+   "catalog/X09-barnabjorgunarvesti/n"
+  ]
+ },
+ {
+  "key": "22f2067b59208eb6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hvert heimili velur viðmið um svefn, hvíld og samveru. Athuga þau sérstaklega þegar vinnuálag eykst við sáningu eða uppskeru.",
+  "en": "Each household chooses criteria for sleep, rest and togetherness. Check them especially when the workload increases during sowing or harvesting.",
+  "refs": [
+   "catalog/V09-4-02/v"
+  ]
+ },
+ {
+  "key": "22ff544a8e42308d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Aðeins gerð sem er ætluð til notkunar inni, með loftun og kolmónoxíðskynjara. Eldsneytið er geymt utan íbúðarrýmis.",
+  "en": "Only type intended for indoor use, with ventilation and carbon monoxide detector. Fuel is stored outside the living space.",
+  "refs": [
+   "catalog/X03-steinoliuofn/m"
+  ]
+ },
+ {
+  "key": "2319feea0abbe039",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Afli skráður: hvað gefur veiðin í kg á mánuði á móti vinnu og eldsneyti",
+  "en": "Catch recorded: what does the fishing yield in kg per month in return for work and fuel",
+  "refs": [
+   "catalog/X14-aflaskra/n"
+  ]
+ },
+ {
+  "key": "2323941dc5c8d12f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Svefnpláss og aðgengi fyrir allan hópinn",
+  "en": "Sleeping space and access for the entire group",
+  "refs": [
+   "catalog/V03-2-01/m"
+  ]
+ },
+ {
+  "key": "232a631faf7cd17a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hópurinn ratar um húsið og lóðina í myrkri",
+  "en": "The group navigates the house and grounds in the dark",
+  "refs": [
+   "catalog/X15-myrkuraefing/n"
+  ]
+ },
+ {
+  "key": "237916911a1e7e45",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Merkt ílát af hvorri gerð á hverjum stað",
+  "en": "Labeled container of each type at each location",
+  "refs": [
+   "catalog/X01-2-08/m"
+  ]
+ },
+ {
+  "key": "23b334ceca1d5b0d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Prentaðar handbækur: skyndihjálp, „Where There Is No Doctor“ og „Where There Is No Dentist“",
+  "en": "Printed manuals: first aid, \"Where There Is No Doctor\" and \"Where There Is No Dentist\"",
+  "refs": [
+   "catalog/X05-handbaekur/n"
+  ]
+ },
+ {
+  "key": "2427b79a6d2a8efd",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Virkar fyrir núverandi stærð og hreyfigetu hvers barns",
+  "en": "Works for each child's current size and mobility",
+  "refs": [
+   "catalog/V09-1-03/m"
+  ]
+ },
+ {
+  "key": "2456441a4546e04a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Línur og taumaefni til vara",
+  "en": "Spare lines and leashes",
+  "refs": [
+   "catalog/X14-linur/n"
+  ]
+ },
+ {
+  "key": "279a3265bc5cea29",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Magapest í hópnum: aðskilið salerni, handþvottur og vökvi",
+  "en": "Group Stomach Plague: Separate Toilet, Handwashing, and Fluids",
+  "refs": [
+   "catalog/X05-magapest/n"
+  ]
+ },
+ {
+  "key": "28b9397df2d4869c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Myrkvun: þykk tjöld eða hlerar svo ljós sjáist ekki út",
+  "en": "Blackout: thick curtains or shutters so light is not visible",
+  "refs": [
+   "catalog/X15-myrkvun/n"
+  ]
+ },
+ {
+  "key": "299c660b85155b10",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ullarvinnsla: klippur, kambar, snælda eða rokkur",
+  "en": "Wool processing: shears, combs, spindle or rocker",
+  "refs": [
+   "catalog/X03-ullarvinnsla/n"
+  ]
+ },
+ {
+  "key": "2a06bfb05a409bde",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Tannburstar og flúortannkrem fyrir börn",
+  "en": "Toothbrushes and fluoride toothpaste for children",
+  "refs": [
+   "catalog/X09-barnatannhirda/n"
+  ]
+ },
+ {
+  "key": "2a732deb42c8da37",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sálræn fyrsta hjálp: námskeið hjá að minnsta kosti einum",
+  "en": "Psychological first aid: course with at least one",
+  "refs": [
+   "catalog/X05-salraenhjalp/n"
+  ]
+ },
+ {
+  "key": "2a86dd8fb5816f27",
+  "reasons": [
+   "number-format-or-value"
+  ],
+  "is": "Selco Begovic lifði ár í umsetinni borg í Bosníu á tíunda áratugnum, án rafmagns, rennandi vatns og matardreifingar. Frásagnir hans um skipti, hópa og hvað reyndist verðmætt. Reynsla eins manns, ekki rannsókn. Lesið 3. desember 2026.",
+  "en": "Selco Begovic lived for a year in a besieged Bosnian city in the 1990s, without electricity, running water and food distribution. His accounts of exchanges, groups and what proved valuable. One man's experience, not a study. Read December 3, 2026.",
+  "refs": [
+   "sources/SELCO/title"
+  ]
+ },
+ {
+  "key": "2cb583f2bc33d9fd",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Slóðar, pilkar, önglar og sökkur fyrir sjó",
+  "en": "Trails, jigs, fishing rods and sinkers for sea",
+  "refs": [
+   "catalog/X14-slodar/n"
+  ]
+ },
+ {
+  "key": "2cbb24aa73b0bd75",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Viðvörunarstig og merki hópsins: hvað þýðir hvert merki og hvað gerir hver",
+  "en": "Warning levels and group signs: what each sign means and what each does",
+  "refs": [
+   "catalog/X15-vidvorunarstig/n"
+  ]
+ },
+ {
+  "key": "2d903fce65b4b670",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fjöldi bóla sem gengið hefur verið að, skráður á hvern stað fyrir sig: aðalból og varaból. Valheiti, fjarlægð, hæðarmunur, árstíð og það sem er ofar í vatnasviðinu fara í athugasemd.",
+  "en": "Number of wells visited, listed for each location: primary well and secondary well. Alternative names, distance, elevation, season, and what is higher in the watershed are noted.",
+  "refs": [
+   "catalog/X01-2-01/m"
+  ]
+ },
+ {
+  "key": "2f2d2eeccd01e52a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Húsið lítur ekki út fyrir að vera betur statt en önnur",
+  "en": "The house does not look better than others",
+  "refs": [
+   "catalog/X15-asynd/n"
+  ]
+ },
+ {
+  "key": "2fce3c965673b29f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sjálfbær nýting: stofninn við B þolir ekki ofveiði þegar margir treysta á hann",
+  "en": "Sustainable exploitation: the stock at B cannot tolerate overfishing when many people rely on it",
+  "refs": [
+   "catalog/X14-sjalfbaerni/n"
+  ]
+ },
+ {
+  "key": "2febda5ea710b744",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Veiðistangir með hjólum: kaststöng og flugustöng",
+  "en": "Fishing rods with reels: casting rods and fly rods",
+  "refs": [
+   "catalog/X14-veidistangir/n"
+  ]
+ },
+ {
+  "key": "307a114680e990bd",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fiskigildrur eða kistur, þar sem réttur leyfir",
+  "en": "Fish traps or chests, where legal permits",
+  "refs": [
+   "catalog/X14-fiskigildrur/n"
+  ]
+ },
+ {
+  "key": "30818bfab7cb8079",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Þurrklór (kalsíumhýpóklórít) sem geymist lengur en fljótandi klór",
+  "en": "Dry chlorine (calcium hypochlorite) which is stored longer than liquid chlorine",
+  "refs": [
+   "catalog/X01-4-04/n"
+  ]
+ },
+ {
+  "key": "313fad4fc1fb37bd",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fast dagskipulag og verk fyrir alla, líka börnin",
+  "en": "Fixed daily schedule and chores for everyone, including the children",
+  "refs": [
+   "catalog/X05-dagskipulag/n"
+  ]
+ },
+ {
+  "key": "31ad58d2deb9d3bb",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Umbúðir og sorp sýna hvað er til: geymt inni eða í lokuðum ílátum þar til það er losað",
+  "en": "Packaging and garbage show what is there: stored indoors or in closed containers until it is unloaded",
+  "refs": [
+   "catalog/X15-sorp/n"
+  ]
+ },
+ {
+  "key": "31cc2328bc09f8f9",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ullarnærföt, bolur og síðar buxur",
+  "en": "Wool underwear, shirt and later trousers",
+  "refs": [
+   "catalog/X03-ullarnaerfot/n"
+  ]
+ },
+ {
+  "key": "3200e3de74f79243",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hljóð og lykt: rafstöð, matarlykt og reykur berast langt",
+  "en": "Sound and smell: power plant, food smell and smoke travel far",
+  "refs": [
+   "catalog/X15-hljodoglykt/n"
+  ]
+ },
+ {
+  "key": "3297c944bc2f4e2a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fuglagreining á færi: friðaðar tegundir og veiðanlegar",
+  "en": "Bird identification at range: protected species and huntable",
+  "refs": [
+   "catalog/X14-fuglagreining/n"
+  ]
+ },
+ {
+  "key": "3325af9b5e8dfb40",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Verk sem er nauðsynlegt til að verjast ólögmætri árás, sem er hafin eða vofir yfir, er refsilaust ef vörnin er ekki augljóslega hættulegri en árásin gaf tilefni til.",
+  "en": "Actions necessary to defend against an unlawful attack that has begun or is imminent are not punishable if the defense is not clearly more dangerous than the attack that gave rise to it.",
+  "refs": [
+   "catalog/X15-neydarvorn/m"
+  ]
+ },
+ {
+  "key": "33fe696342c3334c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mæld orkunotkun og endurnýjun eftir veðri",
+  "en": "Measured energy consumption and weather-related renewal",
+  "refs": [
+   "catalog/V03-3-01/m"
+  ]
+ },
+ {
+  "key": "34a43b5e888b3f54",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Eimingartæki",
+  "en": "Distillation equipment",
+  "refs": [
+   "catalog/X01-3-07/n"
+  ]
+ },
+ {
+  "key": "34a789148d2ddf6c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Kolasía fyrir bragð, lykt og sum efni",
+  "en": "Carbon filter for taste, odor and some substances",
+  "refs": [
+   "catalog/X01-3-04/n"
+  ]
+ },
+ {
+  "key": "35290ade521c6692",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Pelar, túttur og áhöld sem má sjóða",
+  "en": "Boiling pots, spouts and utensils",
+  "refs": [
+   "catalog/X09-pelar/n"
+  ]
+ },
+ {
+  "key": "35474f42bf3cec9f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hlíf við kamínu og eldstæði",
+  "en": "Fireplace and fireplace cover",
+  "refs": [
+   "catalog/X09-ofnhlif/n"
+  ]
+ },
+ {
+  "key": "35a1e83c639d0561",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Adrenalínpenni ef bráðaofnæmi er í hópnum, samkvæmt lyfseðli",
+  "en": "Adrenaline pen if there is anaphylaxis in the group, according to a prescription",
+  "refs": [
+   "catalog/X05-adrenalin/n"
+  ]
+ },
+ {
+  "key": "3647bd59e5df2e68",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Prófa á staðnum og skrá til hvaða nota prófið tók: hitun, eldun eða hvort tveggja. Mæla heildarnotkun á viði í dæmigerðri lotu.",
+  "en": "Test on site and record the purpose of the test: heating, cooking or both. Measure the total wood consumption in a typical cycle.",
+  "refs": [
+   "catalog/X03-kamina/v"
+  ]
+ },
+ {
+  "key": "3688cb5871f5a812",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Einnota hanskar",
+  "en": "Disposable gloves",
+  "refs": [
+   "catalog/X05-hanskar/n"
+  ]
+ },
+ {
+  "key": "36ae72b301d93e66",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Burðarhjálp, hlífðarföt og róandi hlutur",
+  "en": "Support aids, protective clothing and tranquilizers",
+  "refs": [
+   "catalog/V09-1-03/n"
+  ]
+ },
+ {
+  "key": "3760da9493733125",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Tekur örverur og uppleyst efni á borð við salt og blý og getur dregið úr flúor. Þarf þrýsting, forsíu og nýjar himnur og skilar hluta vatnsins sem affalli. Minni orka en eiming, fleiri varahlutir.",
+  "en": "Removes microorganisms and dissolved substances such as salt and lead and can reduce fluoride. Requires pressure, pre-filter and new membranes and returns part of the water as waste. Less energy than distillation, more spare parts.",
+  "refs": [
+   "catalog/X01-4-05/v"
+  ]
+ },
+ {
+  "key": "382cfa61b75b1869",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Nýtanlegir L/dag að frádregnu tapi",
+  "en": "Usable L/day less losses",
+  "refs": [
+   "catalog/V01-3-01/m"
+  ]
+ },
+ {
+  "key": "382db30bf1ff1682",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vetrardvöl og viðgerðir á skjóli",
+  "en": "Winter stay and shelter repairs",
+  "refs": [
+   "catalog/V03-4-01/n"
+  ]
+ },
+ {
+  "key": "39203ef46f05be34",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Heitt vatn án veitu: stór pottur á eldstæði, sólarhitari að sumri",
+  "en": "Hot water without mains supply: large pot on the fireplace, solar heater in summer",
+  "refs": [
+   "catalog/X03-heittvatn/n"
+  ]
+ },
+ {
+  "key": "393c400ba70e59c6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Öskufata úr málmi með loki",
+  "en": "Metal ashtray with lid",
+  "refs": [
+   "catalog/X11-oskufata/n"
+  ]
+ },
+ {
+  "key": "39ac24800c1c0f26",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Tvær leiðir út úr húsinu og af lóðinni, líka í myrkri",
+  "en": "Two ways out of the house and the property, even in the dark",
+  "refs": [
+   "catalog/X15-flottaleidir/n"
+  ]
+ },
+ {
+  "key": "39c1c5928395546d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Flúormæling í vatni eftir öskufall",
+  "en": "Fluoride measurement in water after ash fall",
+  "refs": [
+   "catalog/X01-4-06/n"
+  ]
+ },
+ {
+  "key": "3a4867c361f3dd88",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vatnssía og hreinsibúnaður heimilis",
+  "en": "Water filter and household cleaning equipment",
+  "refs": [
+   "catalog/V01-2-03/n"
+  ]
+ },
+ {
+  "key": "3a668cdfd754faae",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vandaðir lásar á útihurðir, glugga, geymslur og skúra",
+  "en": "High-quality locks on front doors, windows, storage rooms and sheds",
+  "refs": [
+   "catalog/X15-lasar/n"
+  ]
+ },
+ {
+  "key": "3aff31ccb02fcfa4",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mínútur á dag fyrir dagsþörfina, mælt. Styður afkastamælinguna á sama stað en gefur ein og sér enga daga í greiningunni.",
+  "en": "Minutes per day for daily requirement, measured. Supports the performance measurement at the same location but does not provide days in the analysis on its own.",
+  "refs": [
+   "catalog/X01-3-14/m"
+  ]
+ },
+ {
+  "key": "3b2e859d3eacabfe",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Suða: pottur með loki, hitagjafi og eldsneyti",
+  "en": "Boiling: pot with lid, heat source and fuel",
+  "refs": [
+   "catalog/X01-1-02/n"
+  ]
+ },
+ {
+  "key": "3b5a6b4071602b66",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Dagur, ból, grugg, aðferð, klórleif og niðurstöður prófa. Dagbókin sýnir hvenær áin breytist og hvenær sía fer að gefa sig.",
+  "en": "Day, turbidity, method, chlorine residual and test results. The diary shows when the river changes and when the filter starts to give out.",
+  "refs": [
+   "catalog/X01-3-11/v"
+  ]
+ },
+ {
+  "key": "3b5c3c6b6861ef3b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Uppsetning og reykháfur eftir byggingarreglum, skoðað af fagmanni. Þetta atriði telst til hitunar. Ef eldað er á kamínunni, skráðu hana líka undir Mat sem viðareldavél eða kamínu með hellu.",
+  "en": "Installation and chimney according to building regulations, inspected by a professional. This item is considered heating. If cooking is done on the stove, also list it under Food as a wood stove or stove with a hob.",
+  "refs": [
+   "catalog/X03-kamina/m"
+  ]
+ },
+ {
+  "key": "3c094c71382145e3",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hlýr svefnbúnaður sem hæfir aldri barnsins",
+  "en": "Warm sleeping equipment appropriate to the child's age",
+  "refs": [
+   "catalog/X09-barnasvefnpoki/n"
+  ]
+ },
+ {
+  "key": "3c2656f8f6786c70",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sjúkraskæri, flísatöng, nálar og naglaklippur",
+  "en": "Medical scissors, chipping forceps, needles and nail clippers",
+  "refs": [
+   "catalog/X05-sjukraskaeri/n"
+  ]
+ },
+ {
+  "key": "3d86e2d3bfd8a844",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Tjald sett upp inni sem svefnrými, það heldur líkamshitanum",
+  "en": "Tent set up inside as a sleeping space, it maintains body temperature",
+  "refs": [
+   "catalog/X03-innitjald/n"
+  ]
+ },
+ {
+  "key": "3d91f498a96016e7",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Meta með fagaðila eftir uppsprettu. Útirafstöð, gasgrill og útileguprímus eiga aðeins heima í viðeigandi útiaðstöðu. Skynjari gerir inninotkun þeirra ekki örugga.",
+  "en": "Evaluate with a professional according to the source. Outdoor power station, gas grill and camping primus only belong in appropriate outdoor facilities. The sensor does not make their indoor use safe.",
+  "refs": [
+   "catalog/V11-2-01/v"
+  ]
+ },
+ {
+  "key": "3dcb46465ffdaab3",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Getnaðarvarnir",
+  "en": "Contraception",
+  "refs": [
+   "catalog/X05-getnadarvarnir/n"
+  ]
+ },
+ {
+  "key": "3ebbd4fef089e115",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sáralokun og umbúðaskipti á djúpum sárum: aðeins eftir kennslu fagmanns",
+  "en": "Wound closure and dressing changes for deep wounds: only after professional instruction",
+  "refs": [
+   "catalog/X05-saralokun/n"
+  ]
+ },
+ {
+  "key": "3ed5d04b1cbee013",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Einangrunardýna",
+  "en": "Isolation mattress",
+  "refs": [
+   "catalog/X03-dyna/n"
+  ]
+ },
+ {
+  "key": "3f07a2d63191fafa",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sjálfsvarnarþjálfun hjá viðurkenndu félagi fyrir fullorðna og unglinga",
+  "en": "Self-defense training with a recognized organization for adults and adolescents",
+  "refs": [
+   "catalog/X15-sjalfsvorn/n"
+  ]
+ },
+ {
+  "key": "3f3ea5d95ae0385c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Reiknidæmi ef ekkert bætist við. Skrá hvað kemst fyrir, hvenær þarf áfyllingu og hver sækir. Heildin inniheldur fyrstu 36 L.",
+  "en": "Calculation example if nothing is added. List what can be used, when refilling is required and who collects it. The total includes the first 36 L.",
+  "refs": [
+   "catalog/V01-2-01/v"
+  ]
+ },
+ {
+  "key": "3f94b78bad01eead",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vatnsbirgðir og staðfest áfylling",
+  "en": "Water supplies and confirmed refilling",
+  "refs": [
+   "catalog/V01-2-01/n"
+  ]
+ },
+ {
+  "key": "3faa6db62db03e24",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skrá hvaða kerfi er heimilt að nota, uppsetningu og aðila sem kann á það. Ef enginn öruggur hitagjafi eða flutningsleið er fyrir hendi er þörfin óleyst.",
+  "en": "List which system is permitted to be used, the installation and the person who knows it. If there is no secure heat source or transport route, the need is unmet.",
+  "refs": [
+   "catalog/V03-3-01/v"
+  ]
+ },
+ {
+  "key": "410a851b428a094f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vind- og vatnsheldur jakki og buxur",
+  "en": "Wind and waterproof jacket and pants",
+  "refs": [
+   "catalog/X03-skel/n"
+  ]
+ },
+ {
+  "key": "420075661b4ddc5c",
+  "reasons": [
+   "number-format-or-value",
+   "specialist-read"
+  ],
+  "is": "Vaktaskrá allan sólarhringinn og dagbók vakta",
+  "en": "24/7 Shift Schedule and Shift Log",
+  "refs": [
+   "catalog/X15-vaktaskra/n"
+  ]
+ },
+ {
+  "key": "421e7fd508781ed2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skrá hvað rekstur krefst ef enginn varahlutur eða eldsneytisafhending berst að utan. Tilgreina annað skjól ef gengur ekki upp.",
+  "en": "List what the operation requires if no spare parts or fuel delivery arrives from outside. Specify another shelter if that doesn't work.",
+  "refs": [
+   "catalog/V03-4-03/v"
+  ]
+ },
+ {
+  "key": "425006c3c99cbe80",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Eiturefni merkt og læst: klór, vítissódi, eldsneyti og lyf",
+  "en": "Toxins marked and locked: chlorine, baking soda, fuel and medicine",
+  "refs": [
+   "catalog/X11-eiturefni/n"
+  ]
+ },
+ {
+  "key": "426bcd4bac929d10",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skipuleggja vetur með veikindum eða fjarveru fullorðins, plássi til leiks og endurnýjun stærða. Nafn barns á aðeins heima í einkaáætlun heimilis.",
+  "en": "Plan for winter with illness or absence of an adult, space for play and renewal of sizes. A child's name only belongs in the private household plan.",
+  "refs": [
+   "catalog/V09-4-01/v"
+  ]
+ },
+ {
+  "key": "42c0ebf28f0bc57b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Varagleraugu, gleraugnaviðgerðarsett og linsuvökvi",
+  "en": "Spare glasses, glasses repair kit and contact lens solution",
+  "refs": [
+   "catalog/X05-varagleraugu/n"
+  ]
+ },
+ {
+  "key": "42d2a233c20a802d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mældir L/heimili/dag eftir notkun",
+  "en": "Measured L/household/day by use",
+  "refs": [
+   "catalog/V01-2-02/m"
+  ]
+ },
+ {
+  "key": "435d65432ae83249",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Öll skipti og öll aðstoð við ókunnuga fara fram utan heimilis",
+  "en": "All exchanges and all assistance to strangers are carried out outside the home",
+  "refs": [
+   "catalog/X15-skiptiutan/n"
+  ]
+ },
+ {
+  "key": "4372cc72278463b0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Myndavélar á rafhlöðu eða sól við aðkomuleiðir",
+  "en": "Battery or solar cameras at access points",
+  "refs": [
+   "catalog/X15-myndavelar/n"
+  ]
+ },
+ {
+  "key": "437fc117f99c1cec",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "L á dag",
+  "en": "L per day",
+  "refs": [
+   "catalog/V01-3-03/un",
+   "ui/app/1090:200.0",
+   "ui/app/1235:119.0"
+  ]
+ },
+ {
+  "key": "43a13e5ae11d4618",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Rétt ílát fyrir hvern mæliþátt. Merkja tíma og hvort sýnið er tekið fyrir eða eftir hreinsun.",
+  "en": "Correct container for each measurement element. Mark the time and whether the sample is taken before or after cleaning.",
+  "refs": [
+   "catalog/X01-synaglos/m"
+  ]
+ },
+ {
+  "key": "43cd301a029390a6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skrá ár, læki, vötn, lindir og brunna í göngufæri. Merkja hvað er ofar: búfé, rotþrær, byggð og vegir. Grunnvatn er fyrsti kostur þar sem það fæst. Vatn úr á eða vatni er hrávatn þar til það er hreinsað. Staðfestingin gildir aðeins á þeim stað og við þær aðstæður sem voru kannaðar: ból á einum stað segir ekkert um annan, og sumarleið er óstaðfest í frosti.",
+  "en": "List rivers, streams, lakes, springs and wells within walking distance. Mark what is above: livestock, septic tanks, settlements and roads. Groundwater is the first option where it is available. Water from a river or lake is raw water until it is purified. The confirmation is only valid at the location and under the conditions that were surveyed: a pond in one place does not say anything about another, and a summer route is unconfirmed in frost.",
+  "refs": [
+   "catalog/X01-2-01/v"
+  ]
+ },
+ {
+  "key": "4466577eb41e41dd",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Heilbrigðisfagfólk í netinu: hver, hvar og með hvað",
+  "en": "Health professionals in the network: who, where and with what",
+  "refs": [
+   "catalog/X05-fagfolk/n"
+  ]
+ },
+ {
+  "key": "44d65eaa6023e406",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Burðartöskur og bíll tilbúin til brottfarar (talið í Samgöngum)",
+  "en": "Carry bags and car ready to leave (counted in Transportation)",
+  "refs": [
+   "catalog/X15-brottfarartilbuin/n"
+  ]
+ },
+ {
+  "key": "4511d84a5d29a267",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Brunagel og brunaumbúðir",
+  "en": "Fire gel and fire wraps",
+  "refs": [
+   "catalog/X05-brunaumbudir/n"
+  ]
+ },
+ {
+  "key": "451ba0c8e3062bdd",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hlerar eða þykk tjöld fyrir glugga: einangrun, óveður og myrkvun",
+  "en": "Shutters or thick curtains for windows: insulation, storm and blackout",
+  "refs": [
+   "catalog/X03-hlerar/n"
+  ]
+ },
+ {
+  "key": "45565debe88bb22d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lítrar á ferð og mínútur á ferð, mælt á staðnum",
+  "en": "Liters per trip and minutes per trip, measured on site",
+  "refs": [
+   "catalog/X01-3-02/m"
+  ]
+ },
+ {
+  "key": "4558bafb15dfe69a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hjálpartæki og nauðsynjavörur við umönnun",
+  "en": "Assistive devices and essential care products",
+  "refs": [
+   "catalog/V05-3-02/n"
+  ]
+ },
+ {
+  "key": "45b45de274f3c3d4",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Háfur til lundaveiða þar sem hefð og réttur er fyrir",
+  "en": "Hat for puffin fishing where tradition and right exist",
+  "refs": [
+   "catalog/X14-lundahafur/n"
+  ]
+ },
+ {
+  "key": "45ccc1342dd6e727",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Matvælahæfur kælikassi fyrir afla, með hitamæli",
+  "en": "Food-grade cooler for catch, with thermometer",
+  "refs": [
+   "catalog/X14-aflakassi/n"
+  ]
+ },
+ {
+  "key": "45ecefaa90f3cbee",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Prófa aðgengi í frosti og við rafmagnsleysi. Skrá hvernig gæði eru staðfest ef hefðbundin sýnataka er ófáanleg. Óstaðfest gæði skilja eftir gat.",
+  "en": "Test accessibility in frost and during power outages. Document how quality is confirmed if traditional sampling is unavailable. Unconfirmed quality leaves a hole.",
+  "refs": [
+   "catalog/V01-4-01/v"
+  ]
+ },
+ {
+  "key": "45f8f60b45efb8d6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Gróðureldar við B: klöppur, slöngur, slegið kringum hús og flóttaleið",
+  "en": "Vegetation fires at B: rocks, hoses, mowed around house and escape route",
+  "refs": [
+   "catalog/X11-grodureldar/n"
+  ]
+ },
+ {
+  "key": "460ee1175d2ba3bf",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skynjari sem hæfir rýminu, prófaður eftir leiðbeiningum. Einn hið minnsta, og einn á hverri hæð þar sem brennt er eða sofið.",
+  "en": "A detector that is suitable for the space, tested according to the instructions. One at least, and one on each floor where burning or sleeping is done.",
+  "refs": [
+   "catalog/V11-2-01/m"
+  ]
+ },
+ {
+  "key": "4733392fe93487a4",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skrá leyfi gestgjafa, aðgengi án síma og hvaða hitaveitu eða rafkerfi staðurinn notar. Við rof á sömu veitu gætu báðir staðir kólnað.",
+  "en": "Record the host's permission, access without a phone and which heating or electrical system the place uses. If the same utility fails, both places could cool down.",
+  "refs": [
+   "catalog/V03-2-01/v"
+  ]
+ },
+ {
+  "key": "475fe8057f84a914",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Næsta stærð og varagæsla",
+  "en": "Next size and backup",
+  "refs": [
+   "catalog/V09-3-01/n"
+  ]
+ },
+ {
+  "key": "479d871065b36236",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mat: þrjú hið minnsta. Fjöldi og gerð ráðast af húsinu. Þrýstimælir skoðaður árlega.",
+  "en": "Assessment: three at least. Number and type depend on the house. Pressure gauge checked annually.",
+  "refs": [
+   "catalog/X11-slokkvitaeki/m"
+  ]
+ },
+ {
+  "key": "47f0ec4a8aab3c2c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Öruggur útgangur og söfnunarstaður við eld",
+  "en": "Safe exit and gathering place in case of fire",
+  "refs": [
+   "catalog/V11-1-02/n"
+  ]
+ },
+ {
+  "key": "49ebaafe075d7bf1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Dagleg vatnsvinna: hver, hvenær og hve lengi",
+  "en": "Daily water work: who, when and how long",
+  "refs": [
+   "catalog/X01-3-14/n"
+  ]
+ },
+ {
+  "key": "4a5a9ae52fbd243a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ilmefnalaus klór, dropateljari og skömmtunartafla",
+  "en": "Unscented chlorine, drop counter and dosing chart",
+  "refs": [
+   "catalog/X01-3-05/n"
+  ]
+ },
+ {
+  "key": "4ae43a90392c2a19",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hlustpípa",
+  "en": "Stethoscope",
+  "refs": [
+   "catalog/X05-hlustpipa/n"
+  ]
+ },
+ {
+  "key": "4c7953295f3dc8a0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Prófa vikur með veikindum, endurmeta álag og sjá hvað verður óleysanlegt ef fagleg þjónusta fæst ekki.",
+  "en": "Try weeks with illness, reassess the load and see what becomes unsolvable if professional service is not available.",
+  "refs": [
+   "catalog/V05-4-03/v"
+  ]
+ },
+ {
+  "key": "4ca31e09d97cb4a4",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Reikna út frá mældri notkun og gruggi í eigin bóli, ekki tölunni á umbúðunum. Geyma þurrt. Blaut sía sem frýs getur skemmst án þess að það sjáist.",
+  "en": "Calculate based on measured usage and turbidity in your own home, not the number on the packaging. Store dry. A wet filter that freezes can be damaged without being seen.",
+  "refs": [
+   "catalog/X01-4-02/v"
+  ]
+ },
+ {
+  "key": "4cd1264fa73e4549",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Varahlutir í utanborðsmótor: kerti, dæluhjól, splitti og olía",
+  "en": "Spare parts for an outboard motor: spark plug, impeller, splitter and oil",
+  "refs": [
+   "catalog/X14-motorvarahlutir/n"
+  ]
+ },
+ {
+  "key": "4cd7e89c33c60b73",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Nætursjónauki eða hitamyndavél til vöktunar",
+  "en": "Night vision or thermal imaging camera for monitoring",
+  "refs": [
+   "catalog/X15-naetursjon/n"
+  ]
+ },
+ {
+  "key": "4d4917de641eab9f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ullarteppi og aukasængur",
+  "en": "Wool blanket and extra blanket",
+  "refs": [
+   "catalog/X03-ullarteppi/n"
+  ]
+ },
+ {
+  "key": "4e97fe5cc8586c5b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Árvekni: taka eftir því sem er óvenjulegt og segja frá því",
+  "en": "Vigilance: notice and report anything unusual",
+  "refs": [
+   "catalog/X15-arvekni/n"
+  ]
+ },
+ {
+  "key": "502929c0c116841b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Nota sömu máltíðir og í matarflokki með barnamerkingu. Formúla aðeins ef barnið notar hana. Sé hún notuð þarf örugga gjöf og rétta blöndun samkvæmt leiðbeiningum.",
+  "en": "Use the same meals as in the food category with child labeling. Formula only if the child uses it. If used, safe feeding and proper mixing according to instructions are required.",
+  "refs": [
+   "catalog/V09-1-02/v"
+  ]
+ },
+ {
+  "key": "502f4aaf537952f2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Viðeigandi svefnpláss og stærð fyrir hvert barn",
+  "en": "Appropriate sleeping space and size for each child",
+  "refs": [
+   "catalog/V09-3-02/m"
+  ]
+ },
+ {
+  "key": "50ecc183cea02eda",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Grímur, FFP2 eða FFP3, gegn smiti, ösku og ryki",
+  "en": "Mask, FFP2 or FFP3, against infection, ash and dust",
+  "refs": [
+   "catalog/X05-grimur/n"
+  ]
+ },
+ {
+  "key": "512395cc707d5d4d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hitakerfi hússins: hvað stöðvast án rafmagns og hvað þarf til að halda því gangandi",
+  "en": "The heating system of the house: what stops without electricity and what is needed to keep it running",
+  "refs": [
+   "catalog/X03-hitakerfi/n"
+  ]
+ },
+ {
+  "key": "51561b23ade1df35",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Akkeri, tóg, austurtrog, neyðarblys, áttaviti og sjókort",
+  "en": "Anchor, rope, east trough, emergency flare, compass and nautical chart",
+  "refs": [
+   "catalog/X14-batabunadur/n"
+  ]
+ },
+ {
+  "key": "5162c6c3744863fa",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Umönnunarafleysing á löngu tímabili",
+  "en": "Long-term care respite",
+  "refs": [
+   "catalog/V05-4-02/n"
+  ]
+ },
+ {
+  "key": "521b98933d8cf67c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Dagar að næstu lögmætu afgreiðslu, samkvæmt apóteki",
+  "en": "Days until next legal delivery, according to pharmacy",
+  "refs": [
+   "catalog/V05-2-01/m"
+  ]
+ },
+ {
+  "key": "5227d071e97a8ad4",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ung börn bera enga ábyrgð á eigin undankomu. Áætlunin gengur líka þegar aðeins einn fullorðinn er heima.",
+  "en": "Young children are not responsible for their own escape. The plan also works when only one adult is home.",
+  "refs": [
+   "catalog/X15-barnaaetlun/m"
+  ]
+ },
+ {
+  "key": "52e2b056f1457500",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vatnsból kortlögð og staðfest á hverjum stað",
+  "en": "Water sources mapped and confirmed at each location",
+  "refs": [
+   "catalog/X01-2-01/n"
+  ]
+ },
+ {
+  "key": "534074158b54f691",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Kvörðunarlausnir fyrir pH- og leiðnimæli",
+  "en": "Calibration solutions for pH and conductivity meters",
+  "refs": [
+   "catalog/X01-kvaralausn/n"
+  ]
+ },
+ {
+  "key": "55084d8e34a7ef2e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vettlingar, bæði ullar og vatnsheldir",
+  "en": "Mittens, both wool and waterproof",
+  "refs": [
+   "catalog/X03-vettlingar/n"
+  ]
+ },
+ {
+  "key": "56525b74eca3ef5e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Varnir gegn íkveikju: slökkvitæki við útganga og vatn tiltækt (tækin eru talin í Eldvörnum)",
+  "en": "Fire protection: fire extinguishers at exits and water available (the equipment is counted in Fire Protection)",
+  "refs": [
+   "catalog/X15-ikveikjuvorn/n"
+  ]
+ },
+ {
+  "key": "56956b046ca05627",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Snarvöndull af viðurkenndri gerð",
+  "en": "Approved type of smoke detector",
+  "refs": [
+   "catalog/X05-snarvondull/n"
+  ]
+ },
+ {
+  "key": "57dcbf8a8b0de5d5",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Dúnúlpa eða kuldagalli",
+  "en": "Down jacket or cold jacket",
+  "refs": [
+   "catalog/X03-ulpa/n"
+  ]
+ },
+ {
+  "key": "5844970280ff91f3",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Æfingar sem leikur: rýming, myrkur og merkið sem þýðir „komdu strax“",
+  "en": "Exercises as a game: evacuation, darkness and the sign that means \"come immediately\"",
+  "refs": [
+   "catalog/X09-leikaefing/n"
+  ]
+ },
+ {
+  "key": "5848f838335cead6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ein rannsókn á örverum og efnum á meðan rannsóknarstofur starfa, og önnur eftir leysingar",
+  "en": "One study of microorganisms and substances while laboratories are operating, and another after dissolution",
+  "refs": [
+   "catalog/X01-3-01/m"
+  ]
+ },
+ {
+  "key": "5861e4daeab0be32",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mæld afköst vatnsleiðar á dvalarstað",
+  "en": "Measured water line performance at a resort",
+  "refs": [
+   "catalog/V01-3-03/n"
+  ]
+ },
+ {
+  "key": "58769846e2cf0fae",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Virkar aðeins á lítið magn af tæru vatni í einu, svo gruggugt vatn er síað fyrst. Þarf rafmagn eða rafhlöður og varaperu. Íslenskar veitur sem nota yfirborðsvatn sía það oftast og geisla.",
+  "en": "Only works on small amounts of clear water at a time, so cloudy water is filtered first. Requires electricity or batteries and a spare bulb. Icelandic utilities that use surface water usually filter and irradiate it.",
+  "refs": [
+   "catalog/X01-3-06/v"
+  ]
+ },
+ {
+  "key": "5878a86bf295850a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Forhreinsun á gruggugu vatni: setfata, klútur og trekt",
+  "en": "Pre-treatment of turbid water: sedimentation tank, cloths and funnel",
+  "refs": [
+   "catalog/X01-2-02/n"
+  ]
+ },
+ {
+  "key": "58a6e8524f486d7b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Raunnotkun og tiltæk svefnpláss",
+  "en": "Actual usage and available sleeping space",
+  "refs": [
+   "catalog/V09-2-02/m"
+  ]
+ },
+ {
+  "key": "58e5b216a970d3e6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Blautþurrkur og margnota klútar",
+  "en": "Wet wipes and reusable cloths",
+  "refs": [
+   "catalog/X09-barnathurrkur/n"
+  ]
+ },
+ {
+  "key": "591e384d0c8ebb03",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Tvö ílát hið minnsta: annað til að sækja vatn og hitt til að geyma það. Stærð sem fullorðinn ber með aðra hönd lausa.",
+  "en": "At least two containers: one for fetching water and the other for storing it. Size that an adult can carry with one hand free.",
+  "refs": [
+   "catalog/V01-1-02/m"
+  ]
+ },
+ {
+  "key": "5a3e0451d097cfe0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Leikföng, litir, pappír og bækur sem þurfa ekki rafmagn",
+  "en": "Toys, colors, paper and books that do not require electricity",
+  "refs": [
+   "catalog/X09-leikfong/n"
+  ]
+ },
+ {
+  "key": "5b913de35a3f3423",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sjáist ekki skýrt í gegnum vatnið er það forhreinsað áður en það er síað, klórað eða geislað. Skrá grugg við hverja vatnstöku svo breytingar í ánni sjáist.",
+  "en": "If you cannot see clearly through the water, it is pre-cleaned before it is filtered, chlorinated or irradiated. Record turbidity at each water intake so that changes in the river can be seen.",
+  "refs": [
+   "catalog/X01-2-07/v"
+  ]
+ },
+ {
+  "key": "5d83946b9c75a803",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Matís er með faggilta mælingu á flúoríði í vatni. Óstaðfest er hvort mælisett fyrir heimili fæst hér á landi. Án mælingar er öskumengað yfirborðsvatn ekki notað til drykkjar.",
+  "en": "Matís has an accredited fluoride measurement in water. It is not confirmed whether a measuring set for homes is available in this country. Without measurement, ash-contaminated surface water is not used for drinking.",
+  "refs": [
+   "catalog/X01-4-06/v"
+  ]
+ },
+ {
+  "key": "5d8dc7196dfcc902",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ein lína við hverja vatnstöku og hverja mælingu",
+  "en": "One line at each water intake and each measurement",
+  "refs": [
+   "catalog/X01-3-11/m"
+  ]
+ },
+ {
+  "key": "5dd8fe16e2fdda20",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Bullsjóða tært vatn í eina mínútu. Suða drepur örverur en fjarlægir hvorki sölt, málma né önnur efni. Til lengdar er það eldsneytið sem takmarkar.",
+  "en": "BullsBoil clear water for one minute. Boiling kills microorganisms but does not remove salts, metals or other substances. In the long run, it is the fuel that limits.",
+  "refs": [
+   "catalog/X01-1-02/v"
+  ]
+ },
+ {
+  "key": "5dfc9fd209fd4912",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ullarsokkar",
+  "en": "Wool socks",
+  "refs": [
+   "catalog/X03-ullarsokkar/n"
+  ]
+ },
+ {
+  "key": "5ebb12a7891996b7",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ofnæmislyf",
+  "en": "Allergy medicine",
+  "refs": [
+   "catalog/X05-ofnaemislyf/n"
+  ]
+ },
+ {
+  "key": "5fd44880720f911f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vatnsdæla hússins: orkuþörf mæld, og varaafl eða handdæla prófuð",
+  "en": "House water pump: energy demand measured, and backup power or hand pump tested",
+  "refs": [
+   "catalog/X01-daeluafl/n"
+  ]
+ },
+ {
+  "key": "605606cabe1f1c0c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Einn stafli er ein birgðafærsla, líka þegar hann fer bæði í hitun og eldun. Mældu notkun á köldum degi og skráðu hana sem vikunotkun: heildarnotkun ef sama keyrsla hitar og eldar, annars notkunina í hvort um sig og merktu notin aðskilin. Þá reiknast bæði viðmiðið og hve lengi viðurinn endist.",
+  "en": "One stack is one inventory entry, even when it goes into both heating and cooking. Measure usage on a cold day and record it as weekly usage: total usage if the same drive heats and cooks, otherwise the usage for each and mark the usage separately. This will calculate both the standard and how long the wood will last.",
+  "refs": [
+   "catalog/X03-eldividur/m"
+  ]
+ },
+ {
+  "key": "606f0b2e1cca6cfc",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mannbroddar",
+  "en": "Man-made poles",
+  "refs": [
+   "catalog/X03-mannbroddar/n"
+  ]
+ },
+ {
+  "key": "60add77738f67c7a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Börn og þeir sem geta ekki varið sig eru aldrei ein úti þegar ástandið er ótryggt",
+  "en": "Children and those who cannot defend themselves are never alone in the open when the situation is uncertain",
+  "refs": [
+   "catalog/X15-fylgd/n"
+  ]
+ },
+ {
+  "key": "60b9aba9897cccba",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Björgunarvesti eða flotgalli",
+  "en": "Life jackets or flotation suits",
+  "refs": [
+   "catalog/X14-bjorgunarvesti/n"
+  ]
+ },
+ {
+  "key": "60c0e81af55917c0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Leið fær fullorðnum með börnin",
+  "en": "The route is difficult for adults with children",
+  "refs": [
+   "catalog/V11-1-02/m"
+  ]
+ },
+ {
+  "key": "60d5b74470c56132",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Niðurgangur og uppköst eru hættulegust börnum og öldruðum.",
+  "en": "Diarrhea and vomiting are most dangerous for children and the elderly.",
+  "refs": [
+   "catalog/X05-ors/m"
+  ]
+ },
+ {
+  "key": "611d6a1fed47c996",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Viðmiðunargildi úr eigin bóli og kvörðunarvökvi",
+  "en": "Reference values ​​from own body and calibration fluid",
+  "refs": [
+   "catalog/X01-3-10/m"
+  ]
+ },
+ {
+  "key": "61a2ddebdb59c5cb",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Matvælahæfir brúsar sem fullorðinn ræður við",
+  "en": "Food-grade canisters that an adult can handle",
+  "refs": [
+   "catalog/V01-1-02/n"
+  ]
+ },
+ {
+  "key": "624cec411de98ecd",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lúsa- og njálgsmeðferð og lúsakambur",
+  "en": "Lice and nit treatment and lice comb",
+  "refs": [
+   "catalog/X05-lus/n"
+  ]
+ },
+ {
+  "key": "62d661e9cdd3a238",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Gas til hitunar",
+  "en": "Gas for heating",
+  "refs": [
+   "catalog/X03-gasfordi/n"
+  ]
+ },
+ {
+  "key": "63bad1923097dc9e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Blóðsykurmælir og strimlar ef við á",
+  "en": "Blood glucose meter and strips if applicable",
+  "refs": [
+   "catalog/X05-blodsykur/n"
+  ]
+ },
+ {
+  "key": "6412898d3a5c8929",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Barnagrautar, mauk og matur sem barnið þekkir",
+  "en": "Baby porridge, puree and food that the child knows",
+  "refs": [
+   "catalog/X09-barnamatur/n"
+  ]
+ },
+ {
+  "key": "650b6ecae5911e7b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hnútar, netabætingar og taumahnýtingar",
+  "en": "Knots, net improvements and leash knots",
+  "refs": [
+   "catalog/X14-hnutar/n"
+  ]
+ },
+ {
+  "key": "65b77114345d34af",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lítrar af klór, styrkur á merkimiða og kaupdagur",
+  "en": "Liters of chlorine, concentration on the label and date of purchase",
+  "refs": [
+   "catalog/X01-3-05/m"
+  ]
+ },
+ {
+  "key": "66b790025077c673",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Öllum heimil með sjóstöng og handfæri án sjálfvirkni. Aflinn er aðeins til eigin neyslu: hann má hvorki selja né fénýta á annan hátt, og fer því ekki í skipti.",
+  "en": "Everyone is allowed to use a fishing rod and hand tools without automation. The catch is for personal consumption only: it may not be sold or used for other purposes, and therefore cannot be exchanged.",
+  "refs": [
+   "catalog/X14-sjoreglur/m"
+  ]
+ },
+ {
+  "key": "675750fa32919090",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Passandi sett fyrir hvern einstakling",
+  "en": "Appropriate set for each person",
+  "refs": [
+   "catalog/V03-1-01/m"
+  ]
+ },
+ {
+  "key": "694a75a8feb68666",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Bátur með árum og mótor, eða aðgangur að báti",
+  "en": "Boat with oars and motor, or access to a boat",
+  "refs": [
+   "catalog/X14-batur/n"
+  ]
+ },
+ {
+  "key": "699ba4284f0550fc",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Þátttaka og dagsett verkleg æfing",
+  "en": "Participation and dated practical exercise",
+  "refs": [
+   "catalog/V05-2-02/m"
+  ]
+ },
+ {
+  "key": "69af1a46b7f1ae01",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Samið um mælingu hjá rannsóknarstofu, og fjöldi mælinga",
+  "en": "Agree on measurement at a laboratory, and number of measurements",
+  "refs": [
+   "catalog/X01-4-06/m"
+  ]
+ },
+ {
+  "key": "69b92bddf2f47423",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Varaból og birgðir sem duga á meðan aðalbólið er lokað",
+  "en": "Backup pit and supplies sufficient while the main pit is closed",
+  "refs": [
+   "catalog/X01-3-08/m"
+  ]
+ },
+ {
+  "key": "69ca0bfa53d754a0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Smíðuð, gangsett og mæld: lítrar á dag og grugg fyrir og eftir",
+  "en": "Built, commissioned and measured: litres per day and sludge before and after",
+  "refs": [
+   "catalog/X01-4-03/m"
+  ]
+ },
+ {
+  "key": "69cc0eb716ad5f01",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Innlent eldsneyti: rekaviður, birki, mór og tað. Aðgangur, verkun og þurrkun.",
+  "en": "Domestic fuel: driftwood, birch, peat and that. Access, effect and drying.",
+  "refs": [
+   "catalog/X03-innlenteldsneyti/n"
+  ]
+ },
+ {
+  "key": "69e0f1ce5cd3d60d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Önglar, spúnar, flugur, sökkur og flot",
+  "en": "Fishing rods, spoons, flies, sinkers and floats",
+  "refs": [
+   "catalog/X14-onglar/n"
+  ]
+ },
+ {
+  "key": "69f691c3798d25dc",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hitalækkandi lyf fyrir börn í réttu formi",
+  "en": "Antipyretics for children in the correct form",
+  "refs": [
+   "catalog/X05-barnalyf/n"
+  ]
+ },
+ {
+  "key": "6a1e6a90b4ff3caa",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sólgleraugu eða skíðagleraugu gegn snjóbirtu, skafrenningi og ösku",
+  "en": "Sunglasses or ski goggles against snow glare, snow drifts and ash",
+  "refs": [
+   "catalog/X03-hlifdargleraugu/n"
+  ]
+ },
+ {
+  "key": "6a53ee562055e9c9",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Enginn í hópnum getur veitt öðrum leyfi til valdbeitingar",
+  "en": "No one in the group can grant permission to use force to others",
+  "refs": [
+   "catalog/X15-valdbeiting/n"
+  ]
+ },
+ {
+  "key": "6ab593079247e79e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Flökunarhnífar og aðgerðarborð",
+  "en": "Flaking knives and operating tables",
+  "refs": [
+   "catalog/X14-flokunarhnifar/n"
+  ]
+ },
+ {
+  "key": "6b47496447065b5e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Flautur eða lúðrar sem viðvörunarmerki",
+  "en": "Whistles or horns as warning signals",
+  "refs": [
+   "catalog/X15-vidvorunarflautur/n"
+  ]
+ },
+ {
+  "key": "6b66be6487f1f7b9",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Útiljós með hreyfiskynjara og sólarrafhlöðu",
+  "en": "Outdoor lights with motion sensors and solar panels",
+  "refs": [
+   "catalog/X15-utiljos/n"
+  ]
+ },
+ {
+  "key": "6b9d9ffef11efc4a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Plástrar, grisjur, sárabindi og sáralímband",
+  "en": "Plasters, gauze, bandages and adhesive tape",
+  "refs": [
+   "catalog/X05-plastrar/n"
+  ]
+ },
+ {
+  "key": "6bc466ebf02987b2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Veiðiréttur í ám og vötnum fylgir landi.",
+  "en": "Fishing rights in rivers and lakes are attached to land.",
+  "refs": [
+   "catalog/X14-veidirettur/m"
+  ]
+ },
+ {
+  "key": "6bdd5dcf6f0aed9d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Kæli- og hitapokar",
+  "en": "Cooling and heating bags",
+  "refs": [
+   "catalog/X05-kaelipokar/n"
+  ]
+ },
+ {
+  "key": "6c908f06904bde52",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Öfug osmósa sem valkostur við eimingu",
+  "en": "Reverse osmosis as an alternative to distillation",
+  "refs": [
+   "catalog/X01-4-05/n"
+  ]
+ },
+ {
+  "key": "6cc190f0b6ee4316",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Leiðni sýnir uppleyst efni: salt, ösku eða aðra breytingu frá grunnmælingunni, og hvort eimingartækið skilar sínu. Hún segir ekkert um örverur. Skrá viðmiðið þegar allt er með felldu.",
+  "en": "Conductivity shows dissolved substances: salt, ash, or other changes from the baseline measurement, and whether the distillation device is delivering its result. It does not say anything about microorganisms. List the criterion when everything is included.",
+  "refs": [
+   "catalog/X01-3-10/v"
+  ]
+ },
+ {
+  "key": "6d58020c2acfb2ae",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Eiming tekur örverur og efni sem sía og suða ráða ekki við, meðal annars sölt, nítrat og málma, en sum rokgjörn efni fara með gufunni. Hæg og orkufrek. Þrífa kælispíralinn: þar geta bakteríur vaxið þegar tækið stendur.",
+  "en": "Distillation removes microorganisms and substances that filtering and boiling cannot remove, including salts, nitrates and metals, but some volatile substances are carried away with the steam. Slow and energy-intensive. Clean the cooling coil: bacteria can grow there when the device is standing.",
+  "refs": [
+   "catalog/X01-3-07/v"
+  ]
+ },
+ {
+  "key": "6d87e3c0455fa3fb",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Brennslutæki eru ekki notuð í svefntjaldi. Í skála aðeins tæki sem er gert fyrir rýmið, með loftun og kolmónoxíðskynjara.",
+  "en": "Combustion devices are not used in sleeping tents. In the cabin, only a device made for the space, with ventilation and a carbon monoxide detector.",
+  "refs": [
+   "catalog/X03-tjaldhitun/m"
+  ]
+ },
+ {
+  "key": "6ea60742d9d81971",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Grunnmæling á vatnsbóli hjá rannsóknarstofu",
+  "en": "Basic measurement of water source by laboratory",
+  "refs": [
+   "catalog/X01-3-01/n"
+  ]
+ },
+ {
+  "key": "6f365cdf677a1f5a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fjögurra árstíða tjald sem þolir íslenskt rok",
+  "en": "Four-season tent that can withstand Icelandic winds",
+  "refs": [
+   "catalog/X03-tjald/n"
+  ]
+ },
+ {
+  "key": "6f58509caa45cbcc",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ádráttur og lagnir undir ís, þar sem réttur leyfir",
+  "en": "Drafts and pipes under ice, where the right allows",
+  "refs": [
+   "catalog/X14-adrattur/n"
+  ]
+ },
+ {
+  "key": "6ff3a6c9d05df038",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Gasofn sem framleiðandi ætlar til notkunar inni, með súrefnisvara",
+  "en": "Gas stove intended by the manufacturer for indoor use, with oxygen product",
+  "refs": [
+   "catalog/X03-gasofn/n"
+  ]
+ },
+ {
+  "key": "7044e21b5ba7c47d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Rekstur og viðhald vatnsöflunar",
+  "en": "Water harvesting operation and maintenance",
+  "refs": [
+   "catalog/V01-4-02/n"
+  ]
+ },
+ {
+  "key": "717c264c76a39a05",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Nágrannavarsla: gagnkvæm viðvörun og aðstoð við næstu hús",
+  "en": "Neighborhood watch: mutual warning and assistance to the nearest house",
+  "refs": [
+   "catalog/X15-nagrannavarsla/n"
+  ]
+ },
+ {
+  "key": "71b02eb11a53630e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Raunhæfar umönnunar- og hvíldarstundir í viku",
+  "en": "Realistic care and rest hours per week",
+  "refs": [
+   "catalog/V09-4-01/m"
+  ]
+ },
+ {
+  "key": "71ca135a2ecaa164",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Föt í næstu tveimur stærðum: ull innst, pollagalli og kuldagalli",
+  "en": "Clothing in the next two sizes: wool innerwear, polka dot and cold weather suit",
+  "refs": [
+   "catalog/X09-naestustaerdir/n"
+  ]
+ },
+ {
+  "key": "724625ad6bfd54fb",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "ból",
+  "en": "housing",
+  "refs": [
+   "catalog/X01-2-01/un"
+  ]
+ },
+ {
+  "key": "73140af6e14a9d68",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mæliílát með rúmmálsmerkingu",
+  "en": "Measuring containers with volume markings",
+  "refs": [
+   "catalog/X01-afkastailat/n"
+  ]
+ },
+ {
+  "key": "73ca7fcdf675669a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skyndihjálp fullorðinna og barna",
+  "en": "First aid for adults and children",
+  "refs": [
+   "catalog/V05-2-02/n"
+  ]
+ },
+ {
+  "key": "744039083ddb0c75",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Tvær óháðar aðferðir tilbúnar á hverjum stað",
+  "en": "Two independent methods ready at each location",
+  "refs": [
+   "catalog/X01-2-03/n"
+  ]
+ },
+ {
+  "key": "748790d749f1d225",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Endurnýjun lyfja og kæling ef við á",
+  "en": "Drug replenishment and refrigeration if applicable",
+  "refs": [
+   "catalog/V05-2-01/n"
+  ]
+ },
+ {
+  "key": "7490db9f3ca77223",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Telja raunverulega tiltæka skammta. Staðfesta geymsluhita, fyrningu og aðgengi fullorðinna. Þetta eru einkagögn heimilisins.",
+  "en": "Count the actual available doses. Confirm storage temperature, expiration date, and adult access. This is private household data.",
+  "refs": [
+   "catalog/V05-1-01/v"
+  ]
+ },
+ {
+  "key": "75af64610dce2eb6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vatn í eldamennsku og þrif umfram skráðan grunn",
+  "en": "Water for cooking and cleaning in excess of the registered base",
+  "refs": [
+   "catalog/V01-2-02/n"
+  ]
+ },
+ {
+  "key": "75bd5911f1dcdfd1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Virkt kol bætir bragð og tekur sum efni, en hvorki örverur né uppleyst sölt. Kolasían kemur á eftir örverusíunni, ekki í stað hennar.",
+  "en": "Activated carbon improves taste and removes some substances, but does not remove microorganisms or dissolved salts. The carbon filter comes after the microbial filter, not instead of it.",
+  "refs": [
+   "catalog/X01-3-04/v"
+  ]
+ },
+ {
+  "key": "75c21faa7950db05",
+  "reasons": [
+   "number-format-or-value"
+  ],
+  "is": "B bókar kl. 12 til 13 í staðinn",
+  "en": "B books 12 to 1 pm instead",
+  "refs": [
+   "prototype/78:13.0"
+  ]
+ },
+ {
+  "key": "76f2127f852cbfd8",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Velja viðeigandi kennslu. Allir fullorðnir geta kallað eftir hjálp og fundið töskuna. Skrá 112 á pappír og hvernig næst í aðstoð án eigin síma.",
+  "en": "Choose appropriate instruction. All adults can call for help and find the bag. Record 112 on paper and how to reach help without your own phone.",
+  "refs": [
+   "catalog/V05-2-02/v"
+  ]
+ },
+ {
+  "key": "77839c5d12ec4f05",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Prófa hvar blaut útiföt barnanna þorna án venjulegs þurrkara. Gera ráð fyrir vindi og bleytu á leiðinni í varaskjól.",
+  "en": "Test where the children's wet outdoor clothes dry without a regular dryer. Allow for wind and wetness on the way to a backup shelter.",
+  "refs": [
+   "catalog/V03-2-02/v"
+  ]
+ },
+ {
+  "key": "7839fd7f88628f8f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sýklalyf og önnur lyfseðilsskyld neyðarlyf: rætt við lækni hvað er forsvaranlegt að eiga og hvenær það er notað",
+  "en": "Antibiotics and other prescription emergency medications: discuss with your doctor what is reasonable to have and when to use them",
+  "refs": [
+   "catalog/X05-neydarlyf/n"
+  ]
+ },
+ {
+  "key": "785c56205e68c3f0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ungbarn sefur í svefnpoka eða undir barnasæng, ekki hvoru tveggja. Kerra, kerrupoki og bílstóll eru ekki svefnstaður án eftirlits.",
+  "en": "An infant sleeps in a sleeping bag or under a child's bed, not both. A stroller, stroller bag, and car seat are not places to sleep without supervision.",
+  "refs": [
+   "catalog/X09-barnasvefnpoki/m"
+  ]
+ },
+ {
+  "key": "795807047f8a5f80",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Samkvæmt gerð og mældri notkun",
+  "en": "According to type and measured usage",
+  "refs": [
+   "catalog/V01-3-02/m"
+  ]
+ },
+ {
+  "key": "79725544a802ea1b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hitamælir og skammtasprautur fyrir lyf",
+  "en": "Thermometer and medication syringes",
+  "refs": [
+   "catalog/X09-skammtasprautur/n"
+  ]
+ },
+ {
+  "key": "797c9455cce38e00",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hringrásardæla á varaafli, um inverter eða 12 V",
+  "en": "Circulation pump on backup power, via inverter or 12 V",
+  "refs": [
+   "catalog/X03-hringrasardaela/n"
+  ]
+ },
+ {
+  "key": "799b76b68844f47c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Burðargrind eða púlka til að koma bráð heim",
+  "en": "Carrier or pulka to get home quickly",
+  "refs": [
+   "catalog/X14-bradarburdur/n"
+  ]
+ },
+ {
+  "key": "7a4f4f601d627e2e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Þegar hjálp er innan seilingar er hún sótt: 112. Djúp sár, sár sem hættir ekki að blæða úr og bit þurfa faglegt mat. Þetta er færni fyrir þann tíma þegar engin hjálp fæst.",
+  "en": "When help is within reach, it is sought: 112. Deep wounds, wounds that do not stop bleeding and bites require professional assessment. This is a skill for when no help is available.",
+  "refs": [
+   "catalog/X05-saralokun/m"
+  ]
+ },
+ {
+  "key": "7b208051d409ffca",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Efni í föt og rúmföt: ullarefni, bómull og vatnshelt efni",
+  "en": "Clothing and bedding materials: wool, cotton and waterproof materials",
+  "refs": [
+   "catalog/X03-fataefni/n"
+  ]
+ },
+ {
+  "key": "7b42e60d2be0d3c4",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fyrst er fólki komið í skjól og kallað eftir hjálp. Neyðarvörn ræðst af atvikum hverju sinni samkvæmt 12. gr. almennra hegningarlaga, ekki af samþykkt hóps.",
+  "en": "First, people are taken to shelter and called for help. Emergency protection is determined by the circumstances of each case according to Article 12 of the General Penal Code, not by group agreement.",
+  "refs": [
+   "catalog/X15-valdbeiting/m"
+  ]
+ },
+ {
+  "key": "7ba04811b2a84021",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Jarðskjálfti: þungir munir festir og viðbrögð æfð (krjúpa, skýla, halda)",
+  "en": "Earthquake: heavy objects secured and reactions practiced (kneeling, sheltering, holding)",
+  "refs": [
+   "catalog/X11-jardskjalfti/n"
+  ]
+ },
+ {
+  "key": "7be7fc7c3937e994",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lítrar á hleðslu eða á dag, og ending peru",
+  "en": "Liters per charge or per day, and bulb life",
+  "refs": [
+   "catalog/X01-3-06/m"
+  ]
+ },
+ {
+  "key": "7cc151844410bb07",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Samfelld umönnun við skerta þjónustu",
+  "en": "Continuous care with reduced services",
+  "refs": [
+   "catalog/V05-3-01/n"
+  ]
+ },
+ {
+  "key": "7ce4ddd77953b4d1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hver sækir hvern, hvert er farið og varastaður. Raunupplýsingar aðeins á einkaeintaki.",
+  "en": "Who picks up who, where they went and where to go. Real information only on a private copy.",
+  "refs": [
+   "catalog/X15-endurfundakort/m"
+  ]
+ },
+ {
+  "key": "7dc76afd845bb2f6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Eigandi staðfestir hvaða rými má nota, lykla og hvenær taka má á móti börnunum. Telja núverandi íbúa með.",
+  "en": "The owner confirms which spaces can be used, keys and when the children can be received. Count the current residents.",
+  "refs": [
+   "catalog/V03-3-03/v"
+  ]
+ },
+ {
+  "key": "7dd4c9e613fc2aa2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Til að mæla lítra á klukkustund eftir hreinsun, og það sem skilar sér heim eftir burð.",
+  "en": "To measure litres per hour after cleaning, and what returns home after carrying.",
+  "refs": [
+   "catalog/X01-afkastailat/m"
+  ]
+ },
+ {
+  "key": "7dd88a46773b06dd",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Örugg öflun, flutningur og geymsla neysluvatns",
+  "en": "Safe procurement, transport and storage of drinking water",
+  "refs": [
+   "catalog/V01-3-01/n"
+  ]
+ },
+ {
+  "key": "7df3735a776d22c6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ullargarn, prjónar og heklunálar",
+  "en": "Woolen yarn, knitting needles and crochet hooks",
+  "refs": [
+   "catalog/X03-garn/n"
+  ]
+ },
+ {
+  "key": "7f3eb8188f744cd1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Æfð aðkoma og skráð slysahætta",
+  "en": "Practiced approach and recorded accident risk",
+  "refs": [
+   "catalog/V11-3-01/m"
+  ]
+ },
+ {
+  "key": "7f440b50e49909f6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Staðfest gerð, fjöldi og endurnýjunartími á staðnum",
+  "en": "Confirmed type, quantity and renewal time on site",
+  "refs": [
+   "catalog/V03-4-02/m"
+  ]
+ },
+ {
+  "key": "7fc0948286d517d2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sýrubindandi lyf og lyf við ógleði",
+  "en": "Antacids and nausea medication",
+  "refs": [
+   "catalog/X05-magalyf/n"
+  ]
+ },
+ {
+  "key": "80210812779558aa",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fluguhnýtingar og eigin smíði á veiðarfærum",
+  "en": "Fly tying and making your own fishing gear",
+  "refs": [
+   "catalog/X14-flugugerd/n"
+  ]
+ },
+ {
+  "key": "8036db08396cec8b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Nærföt og bolir",
+  "en": "Underwear and shirts",
+  "refs": [
+   "catalog/X03-naerfot/n"
+  ]
+ },
+ {
+  "key": "805598c888029545",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sá sem tekur við segir það upphátt áður en hinn fer. Þá heldur enginn að hinn sé með barnið.",
+  "en": "The person taking over says it out loud before the other person leaves. Then no one thinks the other person is with the child.",
+  "refs": [
+   "catalog/X09-afhending/m"
+  ]
+ },
+ {
+  "key": "80a1f7139c91bdde",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Grömm, styrkur og geymslustaður",
+  "en": "Gram, strength and storage location",
+  "refs": [
+   "catalog/X01-4-04/m"
+  ]
+ },
+ {
+  "key": "80ffcc42b3a18e03",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sjóveiði til eigin neyslu: reglurnar þekktar",
+  "en": "Fishing for personal consumption: knowing the rules",
+  "refs": [
+   "catalog/X14-sjoreglur/n"
+  ]
+ },
+ {
+  "key": "819ce2717b19c3ab",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Boðleið vaktar prófuð: talstöðvar og varaleið (tækin eru talin í Fjarskiptum)",
+  "en": "Watch communication system tested: radios and backup (devices are included in Fjarskipti)",
+  "refs": [
+   "catalog/X15-vakttalstodvar/n"
+  ]
+ },
+ {
+  "key": "8203b211eab43c5e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lyfjahandbók og fylgiseðlar á pappír",
+  "en": "Medication manual and leaflets on paper",
+  "refs": [
+   "catalog/X05-fylgisedlar/n"
+  ]
+ },
+ {
+  "key": "826e9d340fa5aa8d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mæling, tími og varaleið liggja fyrir. Kolmónoxíðskynjari er þar sem brennt er. Óvissa um lengri rekstur er skráð.",
+  "en": "Measurement, time and backup are available. Carbon monoxide detector is where the fire is burning. Uncertainty about longer operation is recorded.",
+  "refs": [
+   "catalog/X03-varahitunarprof/v"
+  ]
+ },
+ {
+  "key": "82702c851d4bb81d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lítrar á dag, þrýstingur sem þarf og ending himnu",
+  "en": "Liters per day, pressure required and membrane durability",
+  "refs": [
+   "catalog/X01-4-05/m"
+  ]
+ },
+ {
+  "key": "82d0dbb962463244",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Rafhlöður í reykskynjara til vara",
+  "en": "Spare batteries for smoke detectors",
+  "refs": [
+   "catalog/X11-skynjararafhlodur/n"
+  ]
+ },
+ {
+  "key": "82fa135cd5b3900a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Netanálar og netagarn til viðgerða",
+  "en": "Netting needles and netting twine for repairs",
+  "refs": [
+   "catalog/X14-netavidgerdir/n"
+  ]
+ },
+ {
+  "key": "83552cd792d27ea9",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Handsjónauki",
+  "en": "Handheld binoculars",
+  "refs": [
+   "catalog/X15-sjonauki/n"
+  ]
+ },
+ {
+  "key": "83ae6c45c70b685e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Verkja- og hitalækkandi lyf fyrir fullorðna",
+  "en": "Pain and fever reducers for adults",
+  "refs": [
+   "catalog/X05-verkjalyf/n"
+  ]
+ },
+ {
+  "key": "83c63ac79d328c9c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Selveiðar eru annars bannaðar. Ekki hluti af sjálfgefinni mataráætlun.",
+  "en": "Otherwise, hunting is prohibited. Not part of the default meal plan.",
+  "refs": [
+   "catalog/X14-selrettur/m"
+  ]
+ },
+ {
+  "key": "84378accf1ffe6ff",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Salt, tunnur, reykofn og hjallur (sjá Matur, varðveisla)",
+  "en": "Salt, barrels, smoker and shelves (see Food, preservation)",
+  "refs": [
+   "catalog/X14-verkunarbunadur/n"
+  ]
+ },
+ {
+  "key": "8496d919c1c7a3f7",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hreindýr: aðeins með leyfi, verklegu skotprófi og leiðsögumanni, á veiðisvæðunum eystra",
+  "en": "Reindeer: only with a permit, practical shooting test and guide, in the eastern hunting areas",
+  "refs": [
+   "catalog/X14-hreindyr/n"
+  ]
+ },
+ {
+  "key": "84debde273e50476",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Blóðstöðvandi grisja",
+  "en": "Hemostatic gauze",
+  "refs": [
+   "catalog/X05-blodstodvandi/n"
+  ]
+ },
+ {
+  "key": "86cefc681adaca2c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Langtímaaðgengi að nauðsynlegri meðferð",
+  "en": "Long-term access to necessary treatment",
+  "refs": [
+   "catalog/V05-4-01/n"
+  ]
+ },
+ {
+  "key": "86d7343d2f988a60",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hlýtt rými og innihitamælir",
+  "en": "Warm space and indoor thermometer",
+  "refs": [
+   "catalog/V03-1-02/n"
+  ]
+ },
+ {
+  "key": "8830a09f934ace9b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lítrar í einu og biðtími þar til vatnið er tært",
+  "en": "Liters at a time and waiting time until the water is clear",
+  "refs": [
+   "catalog/X01-2-02/m"
+  ]
+ },
+ {
+  "key": "8a8dcf91385fe5ca",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Gagnast aðeins þeim sem hefur æft sig.",
+  "en": "Only useful for those who have practiced.",
+  "refs": [
+   "catalog/X05-snarvondull/m"
+  ]
+ },
+ {
+  "key": "8aad99121e8c4c51",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Æfing: stöðva blæðingu, endurlífgun, hliðarlega og flutningur slasaðs",
+  "en": "Practice: stopping bleeding, CPR, lateral and transfer of the casualty",
+  "refs": [
+   "catalog/X05-blaedingaaefing/n"
+  ]
+ },
+ {
+  "key": "8b67dae4182fe9ef",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hreinn söfnunarflötur og fyrsta skolvatninu hent. Snjór kostar eldsneyti að bræða. Hvorugt er sjálfkrafa drykkjarhæft. Eftir öskufall er vatn af þaki ekki notað.",
+  "en": "Clean collection area and first flush water thrown away. Snow costs fuel to melt. Neither is automatically potable. After an ash fall, water from the roof is not used.",
+  "refs": [
+   "catalog/X01-3-03/v"
+  ]
+ },
+ {
+  "key": "8ba063a63b9e8765",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Rekstrarvörur í réttri stærð og einföld rútína",
+  "en": "Properly sized consumables and a simple routine",
+  "refs": [
+   "catalog/V09-2-02/n"
+  ]
+ },
+ {
+  "key": "8bcdc4f5fbe315db",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Gestapláss á B með núverandi heimilisfólki",
+  "en": "Guest space on B with current household members",
+  "refs": [
+   "catalog/V03-3-03/n"
+  ]
+ },
+ {
+  "key": "8d2d0ae3479f4982",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skammtar fara eftir þyngd og standa á fylgiseðli. Kerfið reiknar ekki skammta.",
+  "en": "Dosages are based on weight and are on the packing slip. The system does not calculate dosages.",
+  "refs": [
+   "catalog/X05-barnalyf/m"
+  ]
+ },
+ {
+  "key": "8f2a66be686dcb8d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lykilorð fjölskyldunnar: barn fer aðeins með þeim sem kann orðið",
+  "en": "Family motto: a child only goes with those who can speak",
+  "refs": [
+   "catalog/X09-lykilord/n"
+  ]
+ },
+ {
+  "key": "8f3754ccaf27864c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fjörunytjar: söl, þang, kuðungar og reki",
+  "en": "Beach products: salt, seaweed, snails and driftwood",
+  "refs": [
+   "catalog/X14-fjorunytjar/n"
+  ]
+ },
+ {
+  "key": "8fe9182b24ae832f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Blástursmaski",
+  "en": "Blow mask",
+  "refs": [
+   "catalog/X05-blastursmaski/n"
+  ]
+ },
+ {
+  "key": "907b013c0c8b96c3",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Varahitun og hitatap mæld í vetraraðstæðum",
+  "en": "Backup heating and heat loss measured in winter conditions",
+  "refs": [
+   "catalog/X03-varahitunarprof/n"
+  ]
+ },
+ {
+  "key": "909208c4a8eaef0a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ullarpeysa eða flíspeysa",
+  "en": "Wool sweater or fleece jacket",
+  "refs": [
+   "catalog/X03-millilag/n"
+  ]
+ },
+ {
+  "key": "9096dff380cf20ee",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Kuldaskór",
+  "en": "Cold weather boots",
+  "refs": [
+   "catalog/X03-kuldaskor/n"
+  ]
+ },
+ {
+  "key": "90cba018c82f5c15",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Uppréttir og skorðaðir. Ekki í kjallara eða rými neðan jarðhæðar. Mest 11 kg af gasi inni í íbúð eða sumarhúsi. Úti í læsanlegum skáp með loftopum efst og neðst.",
+  "en": "Upright and restrained. Not in basements or spaces below ground level. Maximum 11 kg of gas inside an apartment or summer house. Outside in a lockable cupboard with vents at the top and bottom.",
+  "refs": [
+   "catalog/X11-gaskutar/m"
+  ]
+ },
+ {
+  "key": "912f11f19de36ac1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Verk við hæfi: börnin taka þátt í eggjum, vökvun og eldiviði",
+  "en": "Suitable work: the children participate in eggs, watering and firewood",
+  "refs": [
+   "catalog/X09-barnaverk/n"
+  ]
+ },
+ {
+  "key": "917f796c02e77756",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Birgðum dreift á fleiri en einn stað. Felustaðir eru ekki skráðir í kerfið.",
+  "en": "Supplies distributed to more than one location. Hidden locations are not recorded in the system.",
+  "refs": [
+   "catalog/X15-dreifing/n"
+  ]
+ },
+ {
+  "key": "92317166c1cc12c2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Meta hita og raka í raunhúsnæði, ásamt eldsneyti ef við á, viðhaldi og flutningi. Sumarnotkun húss sannar ekki vetrargetu.",
+  "en": "Assess temperature and humidity in actual building, including fuel if applicable, maintenance and transportation. Summer use of a building does not prove winter capacity.",
+  "refs": [
+   "catalog/V03-4-01/v"
+  ]
+ },
+ {
+  "key": "92ad6429ff8fd342",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Miðað við það sem barnið fær venjulega. Duft er aðeins blandað í öruggt vatn. Tilbúin fljótandi blanda þarf ekkert vatn. Merktu „Á ekki við“ ef ekkert ungbarn er í hópnum.",
+  "en": "Based on what the child normally receives. Powder is mixed only with safe water. Ready-made liquid formula does not require any water. Mark “Not applicable” if there is no infant in the group.",
+  "refs": [
+   "catalog/X09-ungbarnablanda/m"
+  ]
+ },
+ {
+  "key": "9326dfcf2523b564",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Eldgos: aska og gas eru tvennt ólíkt",
+  "en": "Volcanic eruption: ash and gas are two different things",
+  "refs": [
+   "catalog/X11-eldgos/n"
+  ]
+ },
+ {
+  "key": "93436df0d789c785",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Endurmat á öryggi fjölskyldu",
+  "en": "Re-evaluating family safety",
+  "refs": [
+   "catalog/V11-2-03/n"
+  ]
+ },
+ {
+  "key": "935adb320a734771",
+  "reasons": [
+   "number-format-or-value",
+   "specialist-read"
+  ],
+  "is": "Hvíld og vaktaskipti: enginn vakir sólarhringum saman",
+  "en": "Rest and shift rotation: no one stays awake 24/7",
+  "refs": [
+   "catalog/X05-hvild/n"
+  ]
+ },
+ {
+  "key": "941efed5757bb59a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fullorðinn fer til barnanna þegar merki er gefið: hver, hvert og hver tekur við",
+  "en": "An adult goes to the children when the signal is given: who, where and who takes over",
+  "refs": [
+   "catalog/X15-barnaaetlun/n"
+  ]
+ },
+ {
+  "key": "9447da648c0e5c8f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Saltvatn og sprauta til að skola sár",
+  "en": "Salt water and a syringe to flush wounds",
+  "refs": [
+   "catalog/X05-saraskol/n"
+  ]
+ },
+ {
+  "key": "9456514ef6f23bf9",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Þeir sýna hvort klórinn er enn virkur eftir biðtímann. Strimill mælir aðeins það sem á honum stendur: hann greinir ekki örverur og hreinn strimill sannar ekki að vatn sé drykkjarhæft. Geyma þurrt, fylgjast með fyrningu og æfa aflestur á kranavatni.",
+  "en": "They show whether the chlorine is still active after the waiting time. A strip only measures what it says: it does not detect microorganisms and a clean strip does not prove that water is safe to drink. Store dry, monitor expiration and practice reading tap water.",
+  "refs": [
+   "catalog/X01-2-06/v"
+  ]
+ },
+ {
+  "key": "94b2a43e0a62a3a8",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Öryggi í myrkri, á hálku og við viðhald",
+  "en": "Safety in the dark, on slippery surfaces and during maintenance",
+  "refs": [
+   "catalog/V11-3-01/n"
+  ]
+ },
+ {
+  "key": "94edb47ef50ac928",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Regnvatn og snjór sem varaból",
+  "en": "Rainwater and snow as a backup",
+  "refs": [
+   "catalog/X01-3-03/n"
+  ]
+ },
+ {
+  "key": "951f71fab4efb3e8",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hlutverk við ógn: hver fer til barnanna, hver kallar út og hver mætir gestinum",
+  "en": "Roles in the event of a threat: who goes to the children, who calls out, and who meets the visitor",
+  "refs": [
+   "catalog/X15-ognarhlutverk/n"
+  ]
+ },
+ {
+  "key": "9630a69b931c73b9",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vatnstaka úr á eða vatni: inntak, sigti og ílát",
+  "en": "Water extraction from a river or lake: inlet, strainer and container",
+  "refs": [
+   "catalog/X01-3-02/n"
+  ]
+ },
+ {
+  "key": "96c429a37b27b901",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Námsefni á pappír til næstu ára: lestur, skrift og reikningur",
+  "en": "Paper learning materials for the next years: reading, writing and arithmetic",
+  "refs": [
+   "catalog/X09-namsefni/n"
+  ]
+ },
+ {
+  "key": "96c852df08075a2d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Traustar útihurðir: langar skrúfur í lamir og læsingarjárn, og slagbrandar eða þverslár",
+  "en": "Sturdy front doors: long screws in hinges and locking bars, and deadbolts or crossbars",
+  "refs": [
+   "catalog/X15-hurdir/n"
+  ]
+ },
+ {
+  "key": "96e90161f75395c9",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Bólusetningar í lagi hjá öllum, stífkrampi sérstaklega, meðan heilsugæslan starfar",
+  "en": "Vaccinations in order for everyone, especially tetanus, while the health center is open",
+  "refs": [
+   "catalog/X05-bolusetningar/n"
+  ]
+ },
+ {
+  "key": "9708cad33ee0ec5e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Dorgveiði: ísbor, dorgstangir og ísöryggisbúnaður",
+  "en": "Ice fishing: ice auger, ice fishing rods and ice safety equipment",
+  "refs": [
+   "catalog/X14-dorg/n"
+  ]
+ },
+ {
+  "key": "9768028a360cedfa",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Rafhlöður og varahlutir í heyrnartæki",
+  "en": "Batteries and spare parts for hearing aids",
+  "refs": [
+   "catalog/X05-heyrnartaeki/n"
+  ]
+ },
+ {
+  "key": "97b530b3f2e5a12a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Kanna og prófa á meðan annar búnaður er til. Þarf frostfrítt rými og nokkrar vikur til að ná jafnvægi. Vatnið er sótthreinsað áfram eftir síun.",
+  "en": "Examine and test while other equipment is available. Requires a frost-free space and a few weeks to reach equilibrium. The water is further disinfected after filtration.",
+  "refs": [
+   "catalog/X01-4-03/v"
+  ]
+ },
+ {
+  "key": "97d9dc9dc5bde390",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Viðhaldsefni fyrir húsnæði og hitakerfi",
+  "en": "Maintenance materials for housing and heating systems",
+  "refs": [
+   "catalog/V03-4-02/n"
+  ]
+ },
+ {
+  "key": "98582e9916b0b905",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Blóðgun, slæging og kæling á fiski strax við veiði",
+  "en": "Bleeding, gutting and chilling fish immediately after catching",
+  "refs": [
+   "catalog/X14-blodgun/n"
+  ]
+ },
+ {
+  "key": "98e57e524cc8859f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Slökkvitæki við útgang, eldhús, kamínu, bílskúr og í bíl",
+  "en": "Fire extinguishers at exit, kitchen, fireplace, garage and in car",
+  "refs": [
+   "catalog/X11-slokkvitaeki/n"
+  ]
+ },
+ {
+  "key": "9921b675b34f186a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fara yfir prófun og aðgengi, hlusta eftir skynjara við svefnstað. Fullorðnir kunna að koma börnunum út og hringja í 112.",
+  "en": "Review testing and accessibility, listen for sensors at sleeping area. Adults may bring the children out and call 112.",
+  "refs": [
+   "catalog/V11-1-01/v"
+  ]
+ },
+ {
+  "key": "992b532a1b11b000",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Prufudagur með venjulegum mat og barnahirðu. Forðast tvítalningu vatns í matargerð og telja salernisvatn sérstaklega.",
+  "en": "Trial day with normal food and childcare. Avoid double counting water in cooking and count toilet water separately.",
+  "refs": [
+   "catalog/V01-2-02/v"
+  ]
+ },
+ {
+  "key": "99af4a1845b0b45b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Blæðingasett á vísum stað við höndina (búnaðurinn er talinn í Heilsu)",
+  "en": "Bleeding kit in a designated place at hand (the equipment is counted in Health)",
+  "refs": [
+   "catalog/X15-blaedingasett/n"
+  ]
+ },
+ {
+  "key": "9aa1356451f86a94",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Staðfest upphitað varaskjól",
+  "en": "Confirmed heated shelter",
+  "refs": [
+   "catalog/V03-2-01/n"
+  ]
+ },
+ {
+  "key": "9c7bf90cd6b3c7ae",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Endurnýjun öryggisbúnaðar",
+  "en": "Renewal of safety equipment",
+  "refs": [
+   "catalog/V11-4-02/n"
+  ]
+ },
+ {
+  "key": "9c96010857b26760",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sérkerfi sem þarf ekki fulla hreinsun. Reikna vatnsþörf ræktunar eftir árstíð og hvort sama dæla, slanga og orka þjónar hvoru tveggja.",
+  "en": "Special systems that do not require full cleaning. Calculate the water requirement of the crop by season and whether the same pump, hose and energy serve both.",
+  "refs": [
+   "catalog/X01-4-08/v"
+  ]
+ },
+ {
+  "key": "9cc5af0c711c3e09",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Staðfest aðkoma og móttakandi á hverjum mögulegum stað",
+  "en": "Confirmed access and receiver at every possible location",
+  "refs": [
+   "catalog/V11-3-02/m"
+  ]
+ },
+ {
+  "key": "9d2864fe279c75b4",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Örugg móttaka og varastaður C",
+  "en": "Safe reception and reserve location C",
+  "refs": [
+   "catalog/V11-3-02/n"
+  ]
+ },
+ {
+  "key": "9d7fc71be3bf4439",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Umönnun þegar aðeins einn fullorðinn er heima",
+  "en": "Care when only one adult is at home",
+  "refs": [
+   "catalog/V09-2-01/n"
+  ]
+ },
+ {
+  "key": "9edccb2e591861ca",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Viðhald hitakerfis yfir vetur",
+  "en": "Winter heating system maintenance",
+  "refs": [
+   "catalog/V03-4-03/n"
+  ]
+ },
+ {
+  "key": "9f7bc29a8b0020d7",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Árstíðabundin öryggisyfirferð á dvalarstað",
+  "en": "Seasonal security inspection of the place of stay",
+  "refs": [
+   "catalog/V11-4-01/n"
+  ]
+ },
+ {
+  "key": "9fd5afbbc39a63e9",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Prímus, grill og rafstöð eru aðeins notuð úti. Kolmónoxíðskynjari er viðbótarvörn, ekki leyfi.",
+  "en": "Primus, grill and generator are for outdoor use only. Carbon monoxide detector is an additional protection, not a permit.",
+  "refs": [
+   "catalog/X11-loftun/m"
+  ]
+ },
+ {
+  "key": "a0fb19dd83d2c16a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sýnt verk og þekktur viðgerðartími",
+  "en": "Shown work and known repair times",
+  "refs": [
+   "catalog/V01-4-03/m"
+  ]
+ },
+ {
+  "key": "a208aa9f21955416",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Varðhundur: viðvörunarkerfi sem þarf ekki rafmagn",
+  "en": "Watchdog: an alarm system that does not require electricity",
+  "refs": [
+   "catalog/X15-hundur/n"
+  ]
+ },
+ {
+  "key": "a2340bf65f12b223",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vinnugalli og slitsterkar buxur",
+  "en": "Workwear and durable trousers",
+  "refs": [
+   "catalog/X03-vinnugalli/n"
+  ]
+ },
+ {
+  "key": "a3390ce4ef1b05ad",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vatnsheldir gönguskór",
+  "en": "Waterproof hiking boots",
+  "refs": [
+   "catalog/X03-gonguskor/n"
+  ]
+ },
+ {
+  "key": "a3563ef5bdfd846c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Þungunarpróf og þvagstrimlar",
+  "en": "Pregnancy tests and urine strips",
+  "refs": [
+   "catalog/X05-prof/n"
+  ]
+ },
+ {
+  "key": "a429bfe9448353c4",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lokuð áfyllingarslanga og tappar fyrir hreint vatn",
+  "en": "Closed filling hose and plugs for clean water",
+  "refs": [
+   "catalog/X01-hreinends/n"
+  ]
+ },
+ {
+  "key": "a4594d8618eb2bca",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skrá gerð, ástand, síuendingu og hvaða mengun hún ræður við samkvæmt framleiðanda. Óþekkt efnamengun krefst annarrar öruggrar uppsprettu.",
+  "en": "List type, condition, filter life and what contamination it can handle according to the manufacturer. Unknown chemical contamination requires another safe source.",
+  "refs": [
+   "catalog/V01-2-03/v"
+  ]
+ },
+ {
+  "key": "a4752ca43a2aa2d6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Útfjólublátt ljós fyrir tært vatn",
+  "en": "Ultraviolet light for clear water",
+  "refs": [
+   "catalog/X01-3-06/n"
+  ]
+ },
+ {
+  "key": "a53a49af06bffb1e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Koppur og koppaþjálfun, sem minnkar bleyjuþörfina",
+  "en": "Potties and potty training, which reduce the need for nappies",
+  "refs": [
+   "catalog/X09-koppur/n"
+  ]
+ },
+ {
+  "key": "a5c7c6267bdaf0dc",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Öskufall: verklag fyrir vatnsból og birgðir",
+  "en": "Ash fall: procedures for water sources and supplies",
+  "refs": [
+   "catalog/X01-2-05/n"
+  ]
+ },
+ {
+  "key": "a5fa2092694a2d7b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Notkun ofnsins á klukkustund × klukkustundir á dag. Skráðu hana sem vikunotkun. Geymslumörk á gasi eru í töflunni í Eldvörnum og öryggi.",
+  "en": "Use of the stove per hour × hours per day. Record this as weekly usage. Gas storage limits are in the table in Fire Prevention and Safety.",
+  "refs": [
+   "catalog/X03-gasfordi/m"
+  ]
+ },
+ {
+  "key": "a65eec01d89e8005",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Aðkomuleiðir að A og B þekktar: hvaðan sést, hvað sést ekki og hvar er numið staðar",
+  "en": "Access routes to A and B known: where to see, what not to see and where to stand",
+  "refs": [
+   "catalog/X15-adkomuleidir/n"
+  ]
+ },
+ {
+  "key": "a66614d79d46d8e9",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mörk hópsins skrifuð: hvenær er hörfað, hvenær er varist og hver ræður",
+  "en": "Group boundaries written: when to retreat, when to stand guard and who is in charge",
+  "refs": [
+   "catalog/X15-mork/n"
+  ]
+ },
+ {
+  "key": "a686f3a8f6458348",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vetrarveður getur tafið afhendingu. Bera saman við búnað á dvalarstað og skrá hvaða verk þarfnast fagmanns.",
+  "en": "Winter weather may delay delivery. Compare with equipment at the resort and list which work requires a professional.",
+  "refs": [
+   "catalog/V03-4-02/v"
+  ]
+ },
+ {
+  "key": "a6d643761dd5ea7f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ofkæling og kal: viðbrögð æfð",
+  "en": "Hypothermia and cold: response practiced",
+  "refs": [
+   "catalog/X05-ofkaeling/n"
+  ]
+ },
+ {
+  "key": "a726a2f94ed13c44",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Örverugreining: kólígerlar og E. coli",
+  "en": "Microbiological analysis: coliforms and E. coli",
+  "refs": [
+   "catalog/X01-3-09/n"
+  ]
+ },
+ {
+  "key": "a74bb4ea4c361f64",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Brjóstholsplástur með ventli",
+  "en": "Chest patch with valve",
+  "refs": [
+   "catalog/X05-brjostholsplastur/n"
+  ]
+ },
+ {
+  "key": "a76bce8d4eff8b66",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lítrar á dag: drykkur, matur, hreinlæti og þvottur, hvert fyrir sig",
+  "en": "Liters per day: drink, food, hygiene and laundry, each separately",
+  "refs": [
+   "catalog/X01-2-09/m"
+  ]
+ },
+ {
+  "key": "a7d10a69f87d670b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sækja, forhreinsa, sía, sótthreinsa og mæla. Skrá mínútur, hver leysir af í veikindum og hvað fellur niður annars staðar á meðan. Nýtanlegu lítrarnir fara á atriðið um mæld afköst. Prófa líka þegar einn fullorðinn er með börnin: þá sækir enginn vatn.",
+  "en": "Collect, pre-clean, filter, disinfect and measure. Record minutes, who relieves during illness and what falls off elsewhere in the meantime. The usable litres go to the item about measured performance. Also test when one adult is with the children: then no one collects water.",
+  "refs": [
+   "catalog/X01-3-14/v"
+  ]
+ },
+ {
+  "key": "a7e9dcd91d6560eb",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vatnsdagbók",
+  "en": "Water log",
+  "refs": [
+   "catalog/X01-3-11/n"
+  ]
+ },
+ {
+  "key": "a8f570a1df8e3a72",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Yfirferð þegar búnaður, hús eða árstíð breytist",
+  "en": "Review when equipment, house or season changes",
+  "refs": [
+   "catalog/V11-4-01/m"
+  ]
+ },
+ {
+  "key": "a997a77293774eb8",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Stöðva ferð á B ef móttaka verður óörugg. Æfa að finna nærskjól og koma skýrum skilaboðum til heimilanna án internets.",
+  "en": "Stop travel at B if reception becomes unsafe. Practice finding shelter and getting clear messages to households without internet.",
+  "refs": [
+   "catalog/V11-3-02/v"
+  ]
+ },
+ {
+  "key": "aa322d13e9ac6064",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lyf, eftirlit og tæki geta krafist utanaðkomandi þjónustu. Láta háð þeirri þjónustu standa sýnilegt. Bætiefni eða loforð nágranna uppfylla ekki lyfjaþörf.",
+  "en": "Medicines, monitoring and equipment may require external services. Make the dependence on those services visible. Supplements or promises from neighbours do not meet the need for medicine.",
+  "refs": [
+   "catalog/V05-4-01/v"
+  ]
+ },
+ {
+  "key": "aa5663edc1c8dbe4",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Aðferðir, skammtar og takmörk á einni síðu. Blaðið fylgir prentblöðunum undir Meira. Skrá á það skammt og biðtíma fyrir þær töflur og þann klór sem þú átt.",
+  "en": "Methods, doses and limits on one page. The sheet is included in the printed sheets under More. Record the dose and waiting time for the tablets and chlorine you have.",
+  "refs": [
+   "catalog/X01-2-04/v"
+  ]
+ },
+ {
+  "key": "aa9aa8e11a14c86e",
+  "reasons": [
+   "number-format-or-value"
+  ],
+  "is": "Frystir og kælir: mæld orkunotkun á sólarhring",
+  "en": "Freezer and cooler: measured energy consumption per 24 hours",
+  "refs": [
+   "catalog/X04-frystir/n"
+  ]
+ },
+ {
+  "key": "aabb0eb0fa8eba1f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vetrarvatn og varaleið við mengun",
+  "en": "Winter water and backup route in case of pollution",
+  "refs": [
+   "catalog/V01-4-01/n"
+  ]
+ },
+ {
+  "key": "ab1373fa951327ce",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Flóttaleið við eld má aldrei lokast.",
+  "en": "Fire escape routes must never be blocked.",
+  "refs": [
+   "catalog/X15-gluggar/m"
+  ]
+ },
+ {
+  "key": "ab409f05342fa1f3",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Eitt rými valið til að halda heitu: hurðir lokaðar, teppi fyrir glugga og mottur á gólf",
+  "en": "One space chosen to keep warm: doors closed, blankets for windows and mats on the floor",
+  "refs": [
+   "catalog/X03-eittrymi/n"
+  ]
+ },
+ {
+  "key": "abcfb2a4d5c71bc0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sölt við vökvatapi (ORS)",
+  "en": "Rehydration salts (ORS)",
+  "refs": [
+   "catalog/X05-ors/n"
+  ]
+ },
+ {
+  "key": "ac0a54d2ccd05a8f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Uppkveikja: næfrar, kubbar og spænir",
+  "en": "Ignition: chips, briquettes and shavings",
+  "refs": [
+   "catalog/X03-uppkveikja/n"
+  ]
+ },
+ {
+  "key": "ace3328519324006",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skrá faglegan tengipunkt og varaleið. Umönnun getur stöðvast áður en lyfjabirgðir tæmast. Skrá óleysta þörf í sjálfbærniham.",
+  "en": "Record professional connection point and backup route. Care may stop before the drug supply is depleted. Record unmet need in sustainability mode.",
+  "refs": [
+   "catalog/V05-3-01/v"
+  ]
+ },
+ {
+  "key": "ad2f9959534a7a16",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Samþykkt umönnun fyrir öll börnin á hverri nauðsynlegri vakt",
+  "en": "Agreed care for all children during each necessary shift",
+  "refs": [
+   "catalog/V09-2-01/m"
+  ]
+ },
+ {
+  "key": "ae207c454626239c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Yfirfara t.d. gleraugu, heyrnartækjarafhlöður eða læknisfræðileg hjálpartæki ef þau eru notuð. Prófa raunhæfan varakost ef viðgerð tefst.",
+  "en": "Check e.g. glasses, hearing aid batteries or medical aids if used. Test a viable alternative if repair is delayed.",
+  "refs": [
+   "catalog/V05-3-02/v"
+  ]
+ },
+ {
+  "key": "ae562139846eeadf",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mælt yfir nótt á meðan annað skjól er tiltækt. Segir hve lengi má dvelja og hvaða rými á að halda heitu.",
+  "en": "Recommended overnight while other shelter is available. Tells how long to stay and which space to keep warm.",
+  "refs": [
+   "catalog/X03-hitaferill/m"
+  ]
+ },
+ {
+  "key": "aedfcb309540cacf",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hálstöflur, hóstasaft, nefúði og saltvatn",
+  "en": "Throat lozenges, cough syrup, nasal spray and saline",
+  "refs": [
+   "catalog/X05-kveflyf/n"
+  ]
+ },
+ {
+  "key": "af154eae47a91dae",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Stór matvælahæf geymsla: tunnur eða tankur",
+  "en": "Large food-grade storage: barrels or tank",
+  "refs": [
+   "catalog/X01-3-12/n"
+  ]
+ },
+ {
+  "key": "b006ab1b3a5a842f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Jarðhiti eða heit laug við B: nýting til húshitunar, þvotta og ræktunar",
+  "en": "Geothermal or Hot Pool at B: Use for Heating, Laundry, and Cultivation",
+  "refs": [
+   "catalog/X03-jardhiti/n"
+  ]
+ },
+ {
+  "key": "b0290633c4f275c2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vatnsblað prentað og geymt með búnaðinum",
+  "en": "Water Sheet Printed and Stored with the Equipment",
+  "refs": [
+   "catalog/X01-2-04/n"
+  ]
+ },
+ {
+  "key": "b068e6ca6a774b6f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Flóð, jökulhlaup og sjávarflóð: hættumat fyrir A og B",
+  "en": "Floods, glacial outburst floods and sea floods: risk assessment for A and B",
+  "refs": [
+   "catalog/X11-flod/n"
+  ]
+ },
+ {
+  "key": "b0c44b48900d77f1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Heyrnarhlífar og skotgleraugu",
+  "en": "Hearing protection and shooting glasses",
+  "refs": [
+   "catalog/X14-skothlifar/n"
+  ]
+ },
+ {
+  "key": "b141cfd6d385bb75",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Húfa, lambhúshetta og hálskragi",
+  "en": "Hat, lambskin hood and neck collar",
+  "refs": [
+   "catalog/X03-hofudfot/n"
+  ]
+ },
+ {
+  "key": "b1ba6bb0480a6303",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Eftir atvik: aðhlynning, skráning, tilkynning til yfirvalda og samtal í hópnum",
+  "en": "After the incident: care, registration, notification to authorities and discussion in the group",
+  "refs": [
+   "catalog/X15-eftiratvik/n"
+  ]
+ },
+ {
+  "key": "b1d17d0560ec5974",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mótsstaður ef hópurinn tvístrast, og varastaður",
+  "en": "Meeting place if the group disperses, and backup location",
+  "refs": [
+   "catalog/X15-motsstadur/n"
+  ]
+ },
+ {
+  "key": "b27d1b7471094b86",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fara yfir plástra, umbúðir, hanska og hitamæli. Skrá hvað vantar og hvað þarf að endurnýja. Geyma örugglega frá börnum.",
+  "en": "Check plasters, packaging, gloves and thermometers. Record what is missing and what needs to be replaced. Keep safely out of reach of children.",
+  "refs": [
+   "catalog/V05-1-02/v"
+  ]
+ },
+ {
+  "key": "b284eadadd98a475",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Upplýst hús í myrkvuðu hverfi sýnir hvar rafmagn og birgðir eru.",
+  "en": "A lighted house in a darkened neighborhood shows where electricity and supplies are.",
+  "refs": [
+   "catalog/X15-myrkvun/m"
+  ]
+ },
+ {
+  "key": "b313c3d474223c5c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Um losun og förgun, sjá Hreinlæti.",
+  "en": "For emissions and disposal, see Cleanliness.",
+  "refs": [
+   "catalog/X15-sorp/m"
+  ]
+ },
+ {
+  "key": "b34d46e56ac53bef",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Spelkur, teygjubindi og þríhyrnur",
+  "en": "Braces, elastic bands and triangles",
+  "refs": [
+   "catalog/X05-spelkur/n"
+  ]
+ },
+ {
+  "key": "b3e9286956604187",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Næsta endurmat eða ákveðið atvik sem kallar á tafarlaust mat",
+  "en": "Next reassessment or specific incident that requires immediate assessment",
+  "refs": [
+   "catalog/V11-2-03/m"
+  ]
+ },
+ {
+  "key": "b4151815606d4b00",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Kjötkrókar, kjötsög, úrbeiningarhnífar og hakkavél",
+  "en": "Meat hooks, meat saw, boning knives and mincer",
+  "refs": [
+   "catalog/X14-kjotahold/n"
+  ]
+ },
+ {
+  "key": "b4a9a317d5b6a2b1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Aðeins til vöktunar. Rafeindamið til næturskota eru bönnuð við veiðar.",
+  "en": "For monitoring purposes only. Electronic night shooting targets are prohibited during hunting.",
+  "refs": [
+   "catalog/X15-naetursjon/m"
+  ]
+ },
+ {
+  "key": "b4ae3b4ad3953236",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Aldurshæfur svefn- og útivistarbúnaður á móttökustað",
+  "en": "Age-appropriate sleeping and outdoor equipment at the receiving location",
+  "refs": [
+   "catalog/V09-3-02/n"
+  ]
+ },
+ {
+  "key": "b66d659fe286b6db",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Samkvæmt endingarmerkingu og leiðbeiningum fyrir viðkomandi tæki",
+  "en": "According to the durability label and instructions for the relevant device",
+  "refs": [
+   "catalog/V11-4-02/m"
+  ]
+ },
+ {
+  "key": "b70d780268afe0fd",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Selur: aðeins með sérstöku leyfi Fiskistofu til eigin nytja",
+  "en": "Sells: only with special permission from the Fisheries Agency for personal use",
+  "refs": [
+   "catalog/X14-selrettur/n"
+  ]
+ },
+ {
+  "key": "b744b83821593cc9",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Nýlegar myndir af börnunum á pappír",
+  "en": "Recent photos of the children on paper",
+  "refs": [
+   "catalog/X09-barnamyndir/n"
+  ]
+ },
+ {
+  "key": "b75305e078e5281b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Magn og rými staðfest fyrir tiltekinn stað",
+  "en": "Quantity and space confirmed for a specific location",
+  "refs": [
+   "catalog/V11-2-02/m"
+  ]
+ },
+ {
+  "key": "b8de655eea357704",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Gasskynjari þar sem gas er notað inni",
+  "en": "Gas detector where gas is used indoors",
+  "refs": [
+   "catalog/X11-gasskynjari/n"
+  ]
+ },
+ {
+  "key": "b8e965e9c1120d2d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vindpoki eða neyðarskýli í bíl og tösku",
+  "en": "Windbag or emergency shelter in car and bag",
+  "refs": [
+   "catalog/X03-neydarskyli/n"
+  ]
+ },
+ {
+  "key": "b961973543ff3f36",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Persónubundin samfella þegar flutt er á B",
+  "en": "Personal continuity when moving to B",
+  "refs": [
+   "catalog/V05-3-03/n"
+  ]
+ },
+ {
+  "key": "b9a7945cb0948c5a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mældur hiti í nýttu rými",
+  "en": "Measured temperature in the used space",
+  "refs": [
+   "catalog/V03-1-02/m"
+  ]
+ },
+ {
+  "key": "b9bfec1022d7ff4a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Kræklingur og annar skelfiskur úr fjöru",
+  "en": "Mussels and other shellfish from the sea",
+  "refs": [
+   "catalog/X14-kraeklingur/n"
+  ]
+ },
+ {
+  "key": "ba1c1f12fedb79b0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Aðeins vara sem er merkt til notkunar í drykkjarvatn, með öryggisblaði. EPA lýsir blöndun stofnlausnar úr kornuðum þurrklór. Sterkur oxari: geymist þurr og svalur í lokuðu íláti, fjarri eldsneyti, sýrum og börnum. Blanda aðeins eftir prentuðum leiðbeiningum. Ef merkinguna vantar er önnur aðferð notuð.",
+  "en": "Only products labeled for use in drinking water, with a safety data sheet. EPA describes the mixing of a stock solution of granular dry chlorine. Strong oxidizer: store dry and cool in a closed container, away from fuel, acids and children. Mix only according to printed instructions. If the label is missing, use another method.",
+  "refs": [
+   "catalog/X01-4-04/v"
+  ]
+ },
+ {
+  "key": "ba24e6adceae70a7",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Matvælavottað efni, lok og krani. Geymt í myrkri og frostfrítt. Þrífa og sótthreinsa fyrir áfyllingu og skrá áfyllingardag.",
+  "en": "Food-grade material, lid and tap. Store in the dark and frost-free. Clean and disinfect before refilling and record the refill date.",
+  "refs": [
+   "catalog/X01-3-12/v"
+  ]
+ },
+ {
+  "key": "ba40894e269597c4",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mat: sex á dag á hvert bleyjubarn, talið í mest tvær vikur. Mældu eigin notkun. Lengri tími kallar á taubleyjur. Merktu „Á ekki við“ ef ekkert barn notar bleyjur.",
+  "en": "Estimate: six per day per diapered child, counted for a maximum of two weeks. Measure your own usage. Longer periods call for cloth nappies. Mark “Not applicable” if no child uses nappies.",
+  "refs": [
+   "catalog/X09-einnotableyjur/m"
+  ]
+ },
+ {
+  "key": "bad83e25f506eb00",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Staðfest verk með eiganda eða fagmanni",
+  "en": "Confirmed work with owner or professional",
+  "refs": [
+   "catalog/V03-3-02/m"
+  ]
+ },
+ {
+  "key": "baefee853de78bf1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Bjargsig og eggjataka í björgum: aðeins með vönu fólki og búnaði",
+  "en": "Salvage and egg retrieval in rocks: only with experienced people and equipment",
+  "refs": [
+   "catalog/X14-bjargsig/n"
+  ]
+ },
+ {
+  "key": "bb7657054705090b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sjólag, straumar og veður lesið áður en róið er. Enginn rær einn.",
+  "en": "Read sea conditions, currents and weather before rowing. No one rows alone.",
+  "refs": [
+   "catalog/X14-sjolag/n"
+  ]
+ },
+ {
+  "key": "bc1987de0d320b22",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Stöðvun lífshættulegrar blæðingar: allir fullorðnir hafa æft",
+  "en": "Stopping life-threatening bleeding: all adults have practiced",
+  "refs": [
+   "catalog/X15-blaedingastodvun/n"
+  ]
+ },
+ {
+  "key": "bc24129876bc461e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mældur fjöldi á barn/dag eftir stærð og næturþörf",
+  "en": "Measured number per child/day based on size and nightly need",
+  "refs": [
+   "catalog/V09-1-01/m"
+  ]
+ },
+ {
+  "key": "bc43dc4035b5b3f9",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hvíld, leikur og nám í langri dvöl",
+  "en": "Rest, play and study during long stays",
+  "refs": [
+   "catalog/V09-4-02/n"
+  ]
+ },
+ {
+  "key": "bc76ce27c7f2ae44",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Minkur er ófriðaður.",
+  "en": "Mink is unprotected.",
+  "refs": [
+   "catalog/X14-minkagildrur/m"
+  ]
+ },
+ {
+  "key": "bcae4d5b8a8084c7",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Reglur um opinn eld: kerti í lukt, aldrei án eftirlits og aldrei hjá sofandi fólki",
+  "en": "Open fire rules: candles in lanterns, never unattended and never near sleeping people",
+  "refs": [
+   "catalog/X11-opinneldur/n"
+  ]
+ },
+ {
+  "key": "bcf2cfcd8615e150",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Allt nýtt: lifur, hrogn, hausar, bein í soð, afskurður í fóður og áburð",
+  "en": "All new: liver, roe, heads, bones in broth, trimmings for feed and fertiliser",
+  "refs": [
+   "catalog/X14-fullnyting/n"
+  ]
+ },
+ {
+  "key": "bdac36e116023ebe",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Göngugrind, hjólastóll og bleyjur fyrir fullorðna ef þarf",
+  "en": "Walking frame, wheelchair and adult nappies if needed",
+  "refs": [
+   "catalog/X09-hjalpartaeki/n"
+  ]
+ },
+ {
+  "key": "bdb63d20c7a32b63",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fótstigin eða handknúin saumavél",
+  "en": "Step-up or hand-operated sewing machine",
+  "refs": [
+   "catalog/X03-saumavel/n"
+  ]
+ },
+ {
+  "key": "bdef9fad2819e87d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Varahlutir og rekstrarvörur vatnskerfis",
+  "en": "Water system parts and consumables",
+  "refs": [
+   "catalog/V01-3-02/n"
+  ]
+ },
+ {
+  "key": "be206dcabbd51f97",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Frostvörn lagna þegar hús kólnar: loka inntaki, tæma kerfi og setja frostlög í vatnslása",
+  "en": "Frost protection of pipes when the house cools: close the inlet, drain the system and apply antifreeze water locks",
+  "refs": [
+   "catalog/X03-frostvorn/n"
+  ]
+ },
+ {
+  "key": "be8a10b75eb5f7bb",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Þurrkun og skiptifatnaður",
+  "en": "Drying and changing clothes",
+  "refs": [
+   "catalog/V03-2-02/n"
+  ]
+ },
+ {
+  "key": "bec09972a62363d6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Innlögð eða upptekin manneskja getur ekki samtímis tekið að sér vakt í netinu. Takmarka skráningu við samþykkta hjálp og aðgengi.",
+  "en": "A hospitalized or busy person cannot simultaneously take on a shift in the network. Limit registration to approved help and access.",
+  "refs": [
+   "catalog/V05-4-02/v"
+  ]
+ },
+ {
+  "key": "bf48f5cf5c15d3de",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Veiðiferð skilar engum mat ef kælingin bregst á leiðinni heim.",
+  "en": "A fishing trip will not return any food if the refrigeration fails on the way home.",
+  "refs": [
+   "catalog/X14-aflakassi/m"
+  ]
+ },
+ {
+  "key": "bfc331475c3bddbe",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hver fær nauðsynleg lyf, hjálpartæki eða kæliþörf með sér? Telja við komu, tryggja einkalíf og skrá óleysta læknisþörf.",
+  "en": "Who brings essential medicines, aids or cooling needs with them? Count on arrival, ensure privacy and record unresolved medical needs.",
+  "refs": [
+   "catalog/V05-3-03/v"
+  ]
+ },
+ {
+  "key": "c01c3e97b4aea030",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Tiltekið tímabil og umsaminn aðili",
+  "en": "Specific period and agreed party",
+  "refs": [
+   "catalog/V09-3-01/m"
+  ]
+ },
+ {
+  "key": "c0494d110e12cba6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vatnsjöfnuður mánuð fyrir mánuð",
+  "en": "Water balance month by month",
+  "refs": [
+   "catalog/V01-4-01/m"
+  ]
+ },
+ {
+  "key": "c10171bbbef1b8b0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Þráðlausir hreyfi- og hurðarskynjarar á rafhlöðu",
+  "en": "Wireless motion and door sensors on battery",
+  "refs": [
+   "catalog/X15-hreyfiskynjarar/n"
+  ]
+ },
+ {
+  "key": "c14ce03164e44b07",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hiti á völdum dvalarstað",
+  "en": "Temperature in selected location",
+  "refs": [
+   "catalog/V03-3-01/n"
+  ]
+ },
+ {
+  "key": "c19c686587e799a0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Gervigæsir, flautur og felunet",
+  "en": "Artificial geese, whistles and camouflage nets",
+  "refs": [
+   "catalog/X14-talfuglar/n"
+  ]
+ },
+ {
+  "key": "c209b85c0dd424b4",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vöðlur og vaðskór",
+  "en": "Waders and waders",
+  "refs": [
+   "catalog/X14-vodlur/n"
+  ]
+ },
+ {
+  "key": "c287361fc5196767",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Heilbrigðisfulltrúar leiðbeina um töku vatnssýna og rannsóknarstofan leggur til rétt ílát. Biðja um E. coli, kólígerla, grugg, leiðni, pH og flúor. Skrá dag, árstíð og hvort sýnið er hrávatn eða hreinsað vatn. Ein niðurstaða lýsir einu sýni: mæla aftur eftir leysingar og flóð.",
+  "en": "Health officials provide guidance on taking water samples and the laboratory suggests the right container. Ask for E. coli, coliforms, turbidity, conductivity, pH and fluoride. Record the day, season and whether the sample is raw or treated water. One result describes one sample: measure again after dissolutions and flooding.",
+  "refs": [
+   "catalog/X01-3-01/v"
+  ]
+ },
+ {
+  "key": "c30f4e3dde38f56d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Raunhæf vikuáætlun með viðveru og afleysingu",
+  "en": "Realistic weekly schedule with presence and replacement",
+  "refs": [
+   "catalog/V09-4-02/m"
+  ]
+ },
+ {
+  "key": "c351fe54f066150d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hitaferill hússins mældur: hve hratt kólnar það án hitunar í frosti",
+  "en": "House temperature curve measured: how fast does it cool down without heating in freezing weather",
+  "refs": [
+   "catalog/X03-hitaferill/n"
+  ]
+ },
+ {
+  "key": "c37c06f4fca4667f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fólk sem biður um mat eða hjálp: stefnan ákveðin fyrir fram",
+  "en": "People asking for food or help: the direction is set in advance",
+  "refs": [
+   "catalog/X15-hjalparbeidnir/n"
+  ]
+ },
+ {
+  "key": "c4355216d0b2c7d8",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Gluggar á jarðhæð: öryggisfilma, hlerar eða rimlar sem opnast innan frá",
+  "en": "Ground floor windows: security film, shutters or bars that open from the inside",
+  "refs": [
+   "catalog/X15-gluggar/n"
+  ]
+ },
+ {
+  "key": "c437411ab894675d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Þarfir, afhendingarbil og flutningstími samkvæmt einstaklingsáætlun",
+  "en": "Needs, delivery intervals and transport times according to individual plan",
+  "refs": [
+   "catalog/V05-3-01/m"
+  ]
+ },
+ {
+  "key": "c451244ab4af8742",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ókvarðaður mælir gefur trúverðuga en ranga tölu. Skrá gildistíma.",
+  "en": "An uncalibrated meter gives a credible but incorrect number. Record the expiration date.",
+  "refs": [
+   "catalog/X01-kvaralausn/m"
+  ]
+ },
+ {
+  "key": "c48e0c2dd062ae00",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vetrarsvefnpoki með þægindamörk við −10 °C eða lægra",
+  "en": "Winter sleeping bag with a comfort level of −10 °C or lower",
+  "refs": [
+   "catalog/X03-svefnpoki/n"
+  ]
+ },
+ {
+  "key": "c51e782fd3ba6bd0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Aðskilin ílát fyrir hrávatn og hreinsað vatn",
+  "en": "Separate containers for raw and purified water",
+  "refs": [
+   "catalog/X01-2-08/n"
+  ]
+ },
+ {
+  "key": "c5a28b56491cda1d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Við óbreytta forsendu 12 L/heimili/dag × 14 = 168 L alls",
+  "en": "Assuming 12 L/home/day × 14 = 168 L total",
+  "refs": [
+   "catalog/V01-2-01/m"
+  ]
+ },
+ {
+  "key": "c5a7619355e6fcdf",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Kolmónoxíðviðvörun og öryggi brunabúnaðar",
+  "en": "Carbon monoxide alarm and fire safety",
+  "refs": [
+   "catalog/V11-2-01/n"
+  ]
+ },
+ {
+  "key": "c69c6149d603ed3e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hjartastuðtæki: eigið, eða vitað hvar það næsta er",
+  "en": "Defibrillator: own, or know where the nearest one is",
+  "refs": [
+   "catalog/X05-hjartastudtaeki/n"
+  ]
+ },
+ {
+  "key": "c69cfda949cbfc04",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ending í lítrum og skiptidagur",
+  "en": "Life in litres and replacement date",
+  "refs": [
+   "catalog/X01-3-04/m"
+  ]
+ },
+ {
+  "key": "c6d5272c647e474f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Annar aðili getur sinnt viðhaldi, fundið rétt efni og gripið til óháðrar vatnsleiðar ef dæla bilar.",
+  "en": "Another party can perform maintenance, find the right material and resort to an independent water route if the pump fails.",
+  "refs": [
+   "catalog/V01-4-02/v"
+  ]
+ },
+ {
+  "key": "c7be9e3aff7e6b09",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vatnsþörf heimilisins mæld",
+  "en": "Household water requirement measured",
+  "refs": [
+   "catalog/X01-2-09/n"
+  ]
+ },
+ {
+  "key": "c7cc2c1339f94f52",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lítrar á dag og orka á lítra (kWh eða eldsneyti), mælt",
+  "en": "Liters per day and energy per litre (kWh or fuel), measured",
+  "refs": [
+   "catalog/X01-3-07/m"
+  ]
+ },
+ {
+  "key": "c7cec8193e0cd07f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Telja bara stærð sem passar, skrá blautklúta, handþvott og poka. Aðgreina yngra og eldra barn, líka barn sem er að hætta með bleyju.",
+  "en": "Count only the size that fits, record wet wipes, hand wash and bags. Separate younger and older children, also children who are out of nappies.",
+  "refs": [
+   "catalog/V09-1-01/v"
+  ]
+ },
+ {
+  "key": "c8366f1974e3a2d8",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Björgunarvesti og kastlína við á og vatn",
+  "en": "Life jackets and throw lines for rivers and lakes",
+  "refs": [
+   "catalog/X11-vatnsbjorgun/n"
+  ]
+ },
+ {
+  "key": "c8b0844bd14af557",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Flugnanet á höfuð",
+  "en": "Mosquito net for head",
+  "refs": [
+   "catalog/X03-flugnanet/n"
+  ]
+ },
+ {
+  "key": "c8fd8843ecbe6a17",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ljós og hálkuvarnir á gönguleiðum úti í skammdegi",
+  "en": "Lights and anti-slip on outdoor walking paths in the afternoon",
+  "refs": [
+   "catalog/X11-utilysing/n"
+  ]
+ },
+ {
+  "key": "c93bde9611dabd61",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sótarabursti og stangir, og reykháfur hreinsaður árlega",
+  "en": "Chimney brush and rods, and chimney cleaned annually",
+  "refs": [
+   "catalog/X03-sotun/n"
+  ]
+ },
+ {
+  "key": "c96c481f0ca58cfb",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Gaskútar eru ekki geymdir í kjallara eða öðru rými neðan jarðhæðar. Fara yfir eldsneytisílát, staðsetningu og skilyrði við eiganda og slökkvilið áður en birgðir eru skipulagðar.",
+  "en": "Gas cylinders are not stored in basements or other spaces below ground level. Review fuel containers, location and conditions with the owner and fire department before organizing supplies.",
+  "refs": [
+   "catalog/V11-2-02/v"
+  ]
+ },
+ {
+  "key": "c990484773347d20",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Veiðikort þarf ekki til eggjatöku. Rétturinn fylgir landi og hefð og nær aðeins til þeirra tegunda sem lögin leyfa. Staðfestu tegund, svæði og tíma áður en tekið er.",
+  "en": "A hunting license is not required for egg collection. The right follows the country and tradition and only applies to those species permitted by law. Confirm type, area, and time before taking.",
+  "refs": [
+   "catalog/X14-eggjataka/m"
+  ]
+ },
+ {
+  "key": "cadab418af257adb",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Aðeins úr svæði með gilda vöktun Matvælastofnunar. Niðurstaða gildir mest í 12 daga að sumri og fjórar vikur að vetri. Án vöktunar er óvíst hvort þörungaeitur er í skelinni, og gamla reglan um mánuði með r dugar ekki.",
+  "en": "Only from areas with valid monitoring by the Icelandic Food and Veterinary Authority. The result is valid for a maximum of 12 days in the summer and four weeks in the winter. Without monitoring, it is uncertain whether algal toxins are in the shell, and the old rule of months with an r is not enough.",
+  "refs": [
+   "catalog/X14-kraeklingur/m"
+  ]
+ },
+ {
+  "key": "cb61bfd2d069de9d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mæla við þær aðstæður sem reynir á: frá bóli, gegnum hreinsun og í hreint ílát. Skrá ból, aðferð, dag, aðstæður, rekstrarvörur og hver vann verkið í athugasemd. Staðfesta vatnsgæði, rétt til vatnstöku og aðgengi í frosti. Setja yfirferðardag fyrir vetur: mæling að sumri gildir ekki sjálfkrafa í frosti. Merking án tölu gefur enga daga.",
+  "en": "Measure under the most testing conditions: from the nest, through cleaning and into a clean container. Record the location, method, date, conditions, consumables and who did the work in a note. Confirm water quality, right to draw water and access in frost. Set a review date for winter: measurements in summer are not automatically valid in frost. Marking without a number gives no days.",
+  "refs": [
+   "catalog/V01-3-03/v"
+  ]
+ },
+ {
+  "key": "cb76482c093a1e89",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Geislavá: leiðbeiningar Geislavarna ríkisins prentaðar. Joðtöflur aðeins samkvæmt fyrirmælum þeirra.",
+  "en": "Radiation: printed instructions from the Icelandic Radiation Protection Agency. Iodine tables only according to their instructions.",
+  "refs": [
+   "catalog/X05-geislava/n"
+  ]
+ },
+ {
+  "key": "cbea5ae8ba6eeba8",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Á, sjór og vatn: fullorðinn er alltaf hjá börnum við vatnið",
+  "en": "River, sea and water: an adult is always with children at the water",
+  "refs": [
+   "catalog/X09-arvatn/n"
+  ]
+ },
+ {
+  "key": "cc8b9d687ec23477",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fyrsti kostur er leið á landi. Ís er aðeins farinn ef hann er mældur og traustur, aldrei einn.",
+  "en": "The first option is a land route. Ice is only gone if it is measured and solid, never alone.",
+  "refs": [
+   "catalog/X11-isoryggi/m"
+  ]
+ },
+ {
+  "key": "cd2f29e349b815a1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lítrar á stað og dagar á milli vatnsferða",
+  "en": "Liters per location and days between water trips",
+  "refs": [
+   "catalog/X01-3-12/m"
+  ]
+ },
+ {
+  "key": "cdcdc78555763e83",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lekaprófun á gastengingum með sápuvatni",
+  "en": "Leak testing of gas connections with soapy water",
+  "refs": [
+   "catalog/X11-lekaprof/n"
+  ]
+ },
+ {
+  "key": "ce61eccc11dedda5",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lítrar á ferð og ferðir á dag, prófað að vetri",
+  "en": "Liters per trip and trips per day, tested in winter",
+  "refs": [
+   "catalog/X01-3-13/m"
+  ]
+ },
+ {
+  "key": "cea09588112bc643",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sama ílát og sama birta í hvert sinn",
+  "en": "Same container and same brightness each time",
+  "refs": [
+   "catalog/X01-2-07/m"
+  ]
+ },
+ {
+  "key": "ced9a2acbe8c274f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skotheld vesti og hjálmar: aðeins með leyfi lögreglustjóra",
+  "en": "Bulletproof vests and helmets: only with the permission of the police chief",
+  "refs": [
+   "catalog/X15-skotvesti/n"
+  ]
+ },
+ {
+  "key": "cf73b75c7de8506e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ókunnugir við dyr: talað í gegnum lokaða hurð eða úr fjarlægð, aldrei einn",
+  "en": "Strangers at the Door: Speaking Through a Closed Door or From a Distance, Never Alone",
+  "refs": [
+   "catalog/X15-okunnugir/n"
+  ]
+ },
+ {
+  "key": "cf79138ebdebdcbd",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skóviðgerðir: lím, reimar, innlegg, skóáburður og vatnsvörn",
+  "en": "Shoe Repair: Glue, Laces, Insoles, Shoe Polish, and Waterproofing",
+  "refs": [
+   "catalog/X03-skovidgerdir/n"
+  ]
+ },
+ {
+  "key": "cfd54ebe3445c1e0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Handsjónauki og fjarlægðarmælir",
+  "en": "Handheld binoculars and rangefinder",
+  "refs": [
+   "catalog/X14-sjonauki/n"
+  ]
+ },
+ {
+  "key": "d06476e46292e202",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Prófstrimlar fyrir vatn: klórleif, pH, nítrat og harka",
+  "en": "Water test strips: residual chlorine, pH, nitrate and hardness",
+  "refs": [
+   "catalog/X01-2-06/n"
+  ]
+ },
+ {
+  "key": "d066f09d7fa12340",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Æfa að fara beint út. Geymslukassar eða vatnsbrúsar mega ekki þrengja leiðina. Ákvörðun um rýmingu bíður ekki eftir talningu muna.",
+  "en": "Practice going straight outside. Storage boxes or water bottles must not narrow the path. The decision to evacuate does not wait for a count of items.",
+  "refs": [
+   "catalog/V11-1-02/v"
+  ]
+ },
+ {
+  "key": "d0d1d7a7eb4faa16",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Láta gruggið setjast og hella tæra vatninu ofan af, eða sía í gegnum hreinan klút eða kaffisíu. Grugg stíflar fínar síur og veikir bæði klór og útfjólublátt ljós.",
+  "en": "Let the turbidity settle and pour the clear water off, or filter through a clean cloth or coffee filter. Turbidity clogs fine filters and weakens both chlorine and ultraviolet light.",
+  "refs": [
+   "catalog/X01-2-02/v"
+  ]
+ },
+ {
+  "key": "d1000f38c5f18b9c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vatnstaka prófuð í frosti, með tíma og lítrum, og varaból ef aðkoman er ótrygg",
+  "en": "Water intake tested in frost, with time and litres, and a backup if access is unsafe",
+  "refs": [
+   "catalog/X01-4-07/m"
+  ]
+ },
+ {
+  "key": "d1841b4efcd91dee",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Rafmagn á kæli sannar ekki að hitinn hafi haldist.",
+  "en": "Electricity on a refrigerator does not prove that the temperature has been maintained.",
+  "refs": [
+   "catalog/X05-lyfjakaelimaelir/m"
+  ]
+ },
+ {
+  "key": "d25f7d04679c08f6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sýni hjá rannsóknarstofu á meðan hún starfar, og heimapróf til vara: fjöldi prófa, ræktunarhiti og tími",
+  "en": "Samples at the laboratory while it is working, and home tests as a backup: number of tests, incubation temperature and time",
+  "refs": [
+   "catalog/X01-3-09/m"
+  ]
+ },
+ {
+  "key": "d2984b8a3e4de2db",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Girðing og hlið sem hægja á og sýna hvar komið er inn",
+  "en": "Fence and gate that slows down and shows where you have entered",
+  "refs": [
+   "catalog/X15-girding/n"
+  ]
+ },
+ {
+  "key": "d2afe4da00972fa3",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Köld hengiaðstaða, varin flugum og dýrum",
+  "en": "Cold hanging facilities, protected from flies and animals",
+  "refs": [
+   "catalog/X14-hengiadstada/n"
+  ]
+ },
+ {
+  "key": "d3b15bf85f2eb25a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Söfnunarflötur, ílát og áætlaðir lítrar á viku",
+  "en": "Collection area, containers and estimated litres per week",
+  "refs": [
+   "catalog/X01-3-03/m"
+  ]
+ },
+ {
+  "key": "d3bd705b8c1e2fb2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Eldsneyti á hvern soðinn lítra, mælt",
+  "en": "Fuel per litre boiled, measured",
+  "refs": [
+   "catalog/X01-1-02/m"
+  ]
+ },
+ {
+  "key": "d45324ef5ccf95c6",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Útileikföng, boltar og sleðar",
+  "en": "Outdoor toys, balls and sleds",
+  "refs": [
+   "catalog/X09-utileikfong/n"
+  ]
+ },
+ {
+  "key": "d51f214e90e81b6c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Barnaöryggi á nýjum stað: eldur, vatn, verkfæri, lyf og vopn læst",
+  "en": "Child safety in a new place: fire, water, tools, medicine and weapons locked",
+  "refs": [
+   "catalog/X09-nyrstadur/n"
+  ]
+ },
+ {
+  "key": "d5341ee796f4a882",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lækningajurtir og bætiefni sem hópurinn kann að nota: skrá, geymsla og notkun",
+  "en": "Medicinal herbs and supplements that the group may use: list, storage and use",
+  "refs": [
+   "catalog/X05-laekningajurtir/n"
+  ]
+ },
+ {
+  "key": "d5b35ccd1c0272fd",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sjúkrabörur eða burðardúkur",
+  "en": "Stretchers or stretchers",
+  "refs": [
+   "catalog/X05-sjukraborur/n"
+  ]
+ },
+ {
+  "key": "d60a002e5970e4f2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Veiðikort, með hæfnisprófi og árlegri veiðiskýrslu",
+  "en": "Fishing card, with proficiency test and annual fishing report",
+  "refs": [
+   "catalog/X14-veidikort/n"
+  ]
+ },
+ {
+  "key": "d63f7385009b0ee2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sótthreinsun yfirborða og áhalda með klór: blöndunartafla prentuð",
+  "en": "Disinfection of surfaces and utensils with chlorine: mixing table printed",
+  "refs": [
+   "catalog/X05-yfirbord/n"
+  ]
+ },
+ {
+  "key": "d6d6d946709893c0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Endurskinsvesti og nafnmerkingar í föt",
+  "en": "Reflective vests and name tags on clothes",
+  "refs": [
+   "catalog/X09-endurskinsvesti/n"
+  ]
+ },
+ {
+  "key": "d75c43f0cbde41d2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Nýtileg taska á viðverustað",
+  "en": "Useful bag at the place of presence",
+  "refs": [
+   "catalog/V05-1-02/m"
+  ]
+ },
+ {
+  "key": "d7e82f8f5fa22620",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Bossakrem",
+  "en": "Bossakrem",
+  "refs": [
+   "catalog/X09-bossakrem/n"
+  ]
+ },
+ {
+  "key": "d84d5d1bca91be32",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Meðan lögregla starfar: 112 fyrst, og atvik skráð og tilkynnt",
+  "en": "While the police are working: 112 first, and incidents recorded and reported",
+  "refs": [
+   "catalog/X15-logregla/n"
+  ]
+ },
+ {
+  "key": "d87104ef80842294",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Háfur og rotari",
+  "en": "Hood and rotari",
+  "refs": [
+   "catalog/X14-hafur/n"
+  ]
+ },
+ {
+  "key": "d8ebf5ee8f57545a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Leyfileg geymsla gass og eldsneytis",
+  "en": "Permitted storage of gas and fuel",
+  "refs": [
+   "catalog/V11-2-02/n"
+  ]
+ },
+ {
+  "key": "d9c29a0f7037a500",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sárastrimlar og sáralím",
+  "en": "Wound dressings and wound adhesives",
+  "refs": [
+   "catalog/X05-sarastrimlar/n"
+  ]
+ },
+ {
+  "key": "dac8db0048f0007d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Aðföng, starfsfólk og endurnýjun í veikasta mánuði",
+  "en": "Supplies, personnel and replacement in weakest month",
+  "refs": [
+   "catalog/V03-4-03/m"
+  ]
+ },
+ {
+  "key": "db415e5bf6921ce7",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Suða og sótthreinsun gera vatn með eldsneyti eða eiturefnum ekki öruggt. Olíubrák, framandi lykt eða dauður fiskur ofar í ánni er næg ástæða til að loka bólinu þar til það hefur verið mælt.",
+  "en": "Boiling and disinfection do not make water with fuel or toxins safe. Oil spills, foreign odors or dead fish upriver are sufficient reason to close the well until it has been measured.",
+  "refs": [
+   "catalog/X01-3-08/v"
+  ]
+ },
+ {
+  "key": "db6f52374fae9451",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Samstarf við önnur heimili og bæi um vaktir og viðvaranir á svæðinu",
+  "en": "Cooperation with other homes and towns on watches and warnings in the area",
+  "refs": [
+   "catalog/X15-svaedissamstarf/n"
+  ]
+ },
+ {
+  "key": "dbd208a70efe3fd2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Minnst 3 L á mann á dag til drykkjar (Rauði krossinn). Listinn telur geymt vatn í mest 14 daga. Eftir það þarf vatnsból og prófaða hreinsun.",
+  "en": "At least 3 L per person per day for drinking (Red Cross). The list includes stored water for a maximum of 14 days. After that, a water source and tested purification are required.",
+  "refs": [
+   "catalog/V01-1-01/m"
+  ]
+ },
+ {
+  "key": "dbe9bee5e8e15791",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Veikt barn án læknis: hættumerki á prentuðu blaði, og hvert er leitað",
+  "en": "A sick child without a doctor: danger signs on a printed sheet, and where to look",
+  "refs": [
+   "catalog/X09-haettumerki/n"
+  ]
+ },
+ {
+  "key": "dca3011fe3647a9d",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Veiðitímar og friðanir ársins prentaðar",
+  "en": "Hunting times and the year's holidays printed",
+  "refs": [
+   "catalog/X14-veiditimar/n"
+  ]
+ },
+ {
+  "key": "dcfd5486e90b4b60",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Endurfundakort fyrir hvern umönnunaraðila",
+  "en": "Reunion card for each caregiver",
+  "refs": [
+   "catalog/X15-endurfundakort/n"
+  ]
+ },
+ {
+  "key": "ddba738a4d42e729",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Taubleyjur, hlífar og innlegg",
+  "en": "Diapers, covers and inserts",
+  "refs": [
+   "catalog/X09-taubleyjur/n"
+  ]
+ },
+ {
+  "key": "de594f3789d0c60f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Flutningur frá bóli að húsi: brúsar, vagn eða sleði",
+  "en": "Transportation from shelter to home: canisters, cart or sled",
+  "refs": [
+   "catalog/X01-3-13/n"
+  ]
+ },
+ {
+  "key": "dedeb5a309b219e0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Meðganga og fæðing án sjúkrahúss: ljósmóðir eða læknir í netinu, fæðingarsett og flutningsleið",
+  "en": "Pregnancy and birth without a hospital: midwife or doctor in the network, birthing kit and transportation route",
+  "refs": [
+   "catalog/X05-faeding/n"
+  ]
+ },
+ {
+  "key": "df20c87a67960671",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hljóðfæri og söngbækur",
+  "en": "Musical instruments and songbooks",
+  "refs": [
+   "catalog/X09-tonlist/n"
+  ]
+ },
+ {
+  "key": "df7a4e0a0b958fd0",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Læst geymsla fyrir birgðir, eldsneyti og verkfæri",
+  "en": "Locked storage for supplies, fuel and tools",
+  "refs": [
+   "catalog/X15-laestgeymsla/n"
+  ]
+ },
+ {
+  "key": "dffa03a9f5b32506",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sýnatökuílát frá rannsóknarstofu",
+  "en": "Laboratory sampling container",
+  "refs": [
+   "catalog/X01-synaglos/n"
+  ]
+ },
+ {
+  "key": "e0270860c88500a5",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Tvær aðferðir sem deila hvorki búnaði né eldsneyti, báðar prófaðar",
+  "en": "Two methods that do not share equipment or fuel, both tested",
+  "refs": [
+   "catalog/X01-2-03/m"
+  ]
+ },
+ {
+  "key": "e031bc9517c78b1a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Eggjataka þar sem hefð og réttur er fyrir",
+  "en": "Egg collection where tradition and right exist",
+  "refs": [
+   "catalog/X14-eggjataka/n"
+  ]
+ },
+ {
+  "key": "e046dd54f0fcc7f8",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Áætlun",
+  "en": "Plan",
+  "refs": [
+   "catalog/X01-daeluafl/k",
+   "catalog/V01-2-01/k",
+   "catalog/X01-2-01/k",
+   "catalog/X01-2-03/k"
+  ]
+ },
+ {
+  "key": "e093939c47488165",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Snjóskóflur, ísskafa og sandur eða salt",
+  "en": "Snow shovels, ice scrapers and sand or salt",
+  "refs": [
+   "catalog/X03-snjomokstur/n"
+  ]
+ },
+ {
+  "key": "e09e8ccf6f23ff14",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Slökkvivatn þegar veitan bregst: tunnur og fötur við húsið",
+  "en": "Firefighting water when the water supply fails: barrels and buckets at the house",
+  "refs": [
+   "catalog/X11-slokkvivatn/n"
+  ]
+ },
+ {
+  "key": "e132af7e3b32ef1e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Staðfesta endurnýjun og geymslu við apótek. Útgefinn lyfseðill einn sannar ekki að hægt sé að sækja lyfið þegar vegur eða apótek lokast.",
+  "en": "Confirm refill and storage at the pharmacy. A prescription issued alone does not prove that the medicine can be picked up when the road or pharmacy closes.",
+  "refs": [
+   "catalog/V05-2-01/v"
+  ]
+ },
+ {
+  "key": "e243020ef2d6596a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Taka vatnið úr straumi, undir yfirborði og ofan botns, og ofan við bæ, búfé og veiðistaði. Sogbarki með sigti eða fata á bandi. Jökullitað vatn og vatn í leysingum er gruggugra og þarf forhreinsun.",
+  "en": "Take water from the stream, below the surface and above the bottom, and above the farm, livestock and fishing grounds. Suction tube with a sieve or bucket on a string. Glacier-colored water and water in solutions is turbid and requires pre-cleaning.",
+  "refs": [
+   "catalog/X01-3-02/v"
+  ]
+ },
+ {
+  "key": "e2b73f098cafecc3",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hlífðarbúnaður: vinnuhjálmur, öryggisgleraugu og sterkir hanskar",
+  "en": "Protective equipment: work helmet, safety glasses and strong gloves",
+  "refs": [
+   "catalog/X15-hlifdarbunadur/n"
+  ]
+ },
+ {
+  "key": "e2e72dbb5493ecc9",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lína lögð úr fjöru eða af báti, ef reglur leyfa",
+  "en": "Line laid from the shore or from a boat, if rules allow",
+  "refs": [
+   "catalog/X14-lina/n"
+  ]
+ },
+ {
+  "key": "e2f327ef815d9b7c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hreina leiðin er merkt og aldrei notuð í hrávatn.",
+  "en": "The clean route is marked and never used in rough water.",
+  "refs": [
+   "catalog/X01-hreinends/m"
+  ]
+ },
+ {
+  "key": "e380b8c97dd25ccc",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Velja rými sem hentar hópnum og halda flóttaleið opinni. Allir fullorðnir kunna að lesa mæli og vita hvert má fara ef skjól dugar ekki. Mælir sem geymir lægsta og hæsta hita sýnir hvað gerðist yfir nóttina.",
+  "en": "Choose a space that is suitable for the group and keep an escape route open. All adults can read a thermometer and know where to go if shelter is not enough. A thermometer that records the lowest and highest temperatures shows what happened during the night.",
+  "refs": [
+   "catalog/V03-1-02/v"
+  ]
+ },
+ {
+  "key": "e4a7c31cd5163694",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skrifað verklag og hreint vatn til nokkurra daga í lokuðum ílátum",
+  "en": "Written procedures and clean water for several days in closed containers",
+  "refs": [
+   "catalog/X01-2-05/m"
+  ]
+ },
+ {
+  "key": "e4ccfd11d97a6b9f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Telja mælt, drykkjarhæft vatn heima. Geyma svalt og dimmt, frostvarið. Skrá áfyllingu eða merkingu umbúða.",
+  "en": "Consider measured, potable water at home. Store cool and dark, frost-proof. Record refilling or labeling of containers.",
+  "refs": [
+   "catalog/V01-1-01/v"
+  ]
+ },
+ {
+  "key": "e5011d36ae91f763",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Endurfundir og umönnun við ótryggt ástand",
+  "en": "Reunions and care in precarious conditions",
+  "refs": [
+   "catalog/V09-2-03/n"
+  ]
+ },
+ {
+  "key": "e550a38280088100",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Flúor utan á öskukornum leysist í vatni og sýruhjúpur á nýrri ösku skolast í vatnsból með regni. Loka ílátum, halda ösku og yfirborðsvatni frá bólinu og hreinsa ösku nokkra metra frá því. Suða og klór fjarlægja ekki uppleyst sölt.",
+  "en": "Fluorine on the surface of ash grains dissolves in water and the acid coating on new ash is washed into water sources by rain. Close containers, keep ash and surface water away from the nest and clean ash several meters away from it. Boiling and chlorine do not remove dissolved salts.",
+  "refs": [
+   "catalog/X01-2-05/v"
+  ]
+ },
+ {
+  "key": "e5902f3dd941fa3c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skrá raunverulegar útgönguleiðir í snjó, aðkomu viðbragðsaðila, eldvörn og fagaðila sem sinnir sérbúnaði.",
+  "en": "Record actual exit routes in snow, access for emergency responders, fire protection and professionals handling special equipment.",
+  "refs": [
+   "catalog/V11-4-01/v"
+  ]
+ },
+ {
+  "key": "e5cc42e29e58779a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Venjulegir skammtar á hvert barn/dag",
+  "en": "Normal rations per child/day",
+  "refs": [
+   "catalog/V09-1-02/m"
+  ]
+ },
+ {
+  "key": "e63842b0602638cd",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Engar heimatilbúnar tengingar og ekkert yfirálag á fjöltengi þegar varaafl er í notkun",
+  "en": "No homemade connections and no overloading of multi-connectors when backup power is in use",
+  "refs": [
+   "catalog/X11-rafmagnsbruni/n"
+  ]
+ },
+ {
+  "key": "e682e3c4801b5651",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sótthreinsandi efni á sár: klórhexidín, joðlausn",
+  "en": "Wound disinfectants: chlorhexidine, iodine solution",
+  "refs": [
+   "catalog/X05-sotthreinsandi/n"
+  ]
+ },
+ {
+  "key": "e6e2161fdaa06f54",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Veiðarfæri til nokkurra ára: önglar, línur, netagarn og sökkur",
+  "en": "Fishing gear for several years: fishing rods, lines, netting and sinkers",
+  "refs": [
+   "catalog/X14-veidarfaeralager/n"
+  ]
+ },
+ {
+  "key": "e6fac187d69c2728",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skrá magn í einni einingu, til dæmis m³. Bera reiknaða endingu saman við það sem er eftir í raun að lokinni æfingu.",
+  "en": "Record quantity in one unit, for example m³. Compare the calculated duration with what is actually left after the exercise.",
+  "refs": [
+   "catalog/X03-eldividur/v"
+  ]
+ },
+ {
+  "key": "e747783b53f9936b",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Þekktur ábyrgðaraðili, öruggur áfangastaður og varaheimili",
+  "en": "Known responsible person, safe destination and alternative home",
+  "refs": [
+   "catalog/V09-2-03/m"
+  ]
+ },
+ {
+  "key": "e7b216b12a2f3a73",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fara yfir næturþörf, máltíðir, rólegan leik og hlýjan fatnað. Skrá það sem annað umönnunarfólk þarf til að annast börnin.",
+  "en": "Review night needs, meals, quiet play and warm clothing. List what other caregivers need to care for the children.",
+  "refs": [
+   "catalog/V09-2-02/v"
+  ]
+ },
+ {
+  "key": "e8028d445c257abe",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Matís greinir kólígerla og E. coli í neysluvatni og leggur til dauðhreinsuð sýnaglös. Prófa bæði hrávatnið og hreinsaða vatnið, reglulega og eftir leysingar eða flóð. Hreint próf útilokar hvorki veirur né sníkjudýr og lýsir aðeins því sýni, svo hreinsunin heldur áfram.",
+  "en": "Matís analyzes coliform bacteria and E. coli in drinking water and provides sterile sample tubes. Test both the raw water and the purified water, regularly and after thaws or floods. A clean test does not rule out viruses or parasites and only describes that sample, so the cleaning continues.",
+  "refs": [
+   "catalog/X01-3-09/v"
+  ]
+ },
+ {
+  "key": "e813f3df63217fe7",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Þakviðgerðir: pappi, þakskrúfur, þéttiefni og bárujárn",
+  "en": "Roof repairs: cardboard, roofing screws, sealant and corrugated iron",
+  "refs": [
+   "catalog/X03-thakvidgerdir/n"
+  ]
+ },
+ {
+  "key": "e8400bcc08e47cd2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Skór og stígvél í næstu stærðum",
+  "en": "Shoes and boots in the next sizes",
+  "refs": [
+   "catalog/X09-barnaskor/n"
+  ]
+ },
+ {
+  "key": "e848b5519322d897",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Staðfest framboð yfir hvert tímabil",
+  "en": "Confirmed availability over each period",
+  "refs": [
+   "catalog/V05-4-01/m"
+  ]
+ },
+ {
+  "key": "e8c846fd38e52b6a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lítrar á staðnum. Mældu notkun ofnsins á köldum degi og skráðu hana sem vikunotkun. Þá reiknast hve lengi olían endist.",
+  "en": "Liters on site. Measure the use of the furnace on a cold day and record it as weekly use. Then calculate how long the oil will last.",
+  "refs": [
+   "catalog/X03-steinolia/m"
+  ]
+ },
+ {
+  "key": "e981fb90f2297ea5",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "L sem búnaður afkastar við raunnotkun",
+  "en": "L as equipment yields in real use",
+  "refs": [
+   "catalog/V01-2-03/m"
+  ]
+ },
+ {
+  "key": "e9fc0499bf2058cc",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Heilsublað hvers og eins á pappír: lyf, ofnæmi og blóðflokkur. Geymt hjá viðkomandi, ekki í kerfinu.",
+  "en": "Each person's health record on paper: medication, allergies and blood type. Stored with the person, not in the system.",
+  "refs": [
+   "catalog/X05-heilsublad/n"
+  ]
+ },
+ {
+  "key": "ea46383418ca28b8",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fláning, innanúrtaka og upphenging á fugli og stærri bráð",
+  "en": "Skinning, evisceration and hanging of birds and larger prey",
+  "refs": [
+   "catalog/X14-flaning/n"
+  ]
+ },
+ {
+  "key": "ea68d50670308856",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Steinolíuofn og steinolía",
+  "en": "Kerosene stove and kerosene",
+  "refs": [
+   "catalog/X03-steinoliuofn/n"
+  ]
+ },
+ {
+  "key": "ea7cf962d2e706fa",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hvenær er farið frekar en varist: mörkin ákveðin fyrir fram",
+  "en": "When to err on the side of caution: set limits in advance",
+  "refs": [
+   "catalog/X15-brottfor/n"
+  ]
+ },
+ {
+  "key": "eae189fb3b4dd648",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sama ílát er aldrei notað undir hvort tveggja. Hreinsað vatn er geymt í hreinum, lokuðum ílátum með krana eða þröngum stút svo hendur og ausur fari ekki ofan í það.",
+  "en": "The same container is never used for both. Purified water is stored in clean, closed containers with a tap or narrow spout so that hands and ladles do not get into it.",
+  "refs": [
+   "catalog/X01-2-08/v"
+  ]
+ },
+ {
+  "key": "eb9c8005be079ff1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Flóttaleið af efri hæð: stigi sem er gerður til þess",
+  "en": "Escape route from the upper floor: a staircase made for it",
+  "refs": [
+   "catalog/X11-flottastigi/n"
+  ]
+ },
+ {
+  "key": "ebaa0883a4b83b56",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ræðst af húsinu, börnum og hreyfigetu. Kaðall er ekki flóttaleið fyrir börn. Æft með öllum.",
+  "en": "Depends on the house, children and mobility. A rope is not an escape route for children. Practice with everyone.",
+  "refs": [
+   "catalog/X11-flottastigi/m"
+  ]
+ },
+ {
+  "key": "ebc46bd949483cad",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ganga úr skugga um að búnaðurinn sé á þeim stað þar sem börnin dvelja. Staðfesta hvað má nota hjá móttökuheimilinu.",
+  "en": "Make sure the equipment is in the place where the children are staying. Confirm what can be used at the host home.",
+  "refs": [
+   "catalog/V09-3-02/v"
+  ]
+ },
+ {
+  "key": "ec98a7a854433346",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mat: um 25 stykki á barn duga milli þvotta. Þvottur krefst vatns, hita og þurrkunar: prófa heila lotu.",
+  "en": "Estimate: about 25 pieces per child will be enough between washes. Washing requires water, heat, and drying: try a full cycle.",
+  "refs": [
+   "catalog/X09-taubleyjur/m"
+  ]
+ },
+ {
+  "key": "ecd511054602403c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Minkagildrur",
+  "en": "Mink traps",
+  "refs": [
+   "catalog/X14-minkagildrur/n"
+  ]
+ },
+ {
+  "key": "ecfed4d54a5883df",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Finna varaleið ef tiltekin rafhlaða, viðhaldsþjónusta eða skynjari fæst ekki. Rýming og önnur örugg aðstaða eru hluti áætlunar.",
+  "en": "Find an alternative route if a specific battery, maintenance service, or sensor is not available. Evacuation and other safe facilities are part of the plan.",
+  "refs": [
+   "catalog/V11-4-02/v"
+  ]
+ },
+ {
+  "key": "ed6bdcccff4e8472",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Sett eftir mældri bleytu og þurrktíma",
+  "en": "Placed according to measured wetness and drying time",
+  "refs": [
+   "catalog/V03-2-02/m"
+  ]
+ },
+ {
+  "key": "edaab35c5f9179e7",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Veiðistaðir kortlagðir: hylir, vötn, fjörur og heiðar. Hvað veiðist hvar og hvenær.",
+  "en": "Fishing spots mapped: gullies, lakes, shores and heaths. What is caught where and when.",
+  "refs": [
+   "catalog/X14-veidistadir/n"
+  ]
+ },
+ {
+  "key": "ee515cb7e098fd0f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "D-vítamíndropar fyrir ungbörn",
+  "en": "Vitamin D drops for infants",
+  "refs": [
+   "catalog/X09-dvitamindropar/n"
+  ]
+ },
+ {
+  "key": "ee5da115ab946161",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Veiðiréttur staðfestur: hver á réttinn, er veiðifélag, og hvaða veiðarfæri og tími eru leyfð",
+  "en": "Hunting rights confirmed: who has the right, is the hunting association, and what fishing gear and time are allowed",
+  "refs": [
+   "catalog/X14-veidirettur/n"
+  ]
+ },
+ {
+  "key": "ee736af3bb4cf4f1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Prófa stigann og útganginn með öllum börnunum. Skrá vettlinga, skó, uppáhaldsgrip og skiptiföt í aðgengilegri tösku.",
+  "en": "Test the stairs and exit with all the children. Register mittens, shoes, favorite items and a change of clothes in an accessible bag.",
+  "refs": [
+   "catalog/V09-1-03/v"
+  ]
+ },
+ {
+  "key": "eed5a7857562f7bb",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Viðarskýli, loftað og þurrt",
+  "en": "Wooden shed, ventilated and dry",
+  "refs": [
+   "catalog/X03-vidarskyli/n"
+  ]
+ },
+ {
+  "key": "ef0eb856a7b492de",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vatn fyrir ræktun, dýr og þvott",
+  "en": "Water for crops, animals and washing",
+  "refs": [
+   "catalog/X01-4-08/n"
+  ]
+ },
+ {
+  "key": "ef24d1111a1e81cd",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ból sem yfirborðsvatn kemst ekki í, með staðfestum rétti til nýtingar",
+  "en": "A well that is not accessible to surface water, with a confirmed right of use",
+  "refs": [
+   "catalog/X01-4-01/m"
+  ]
+ },
+ {
+  "key": "ef55a93f27082bd3",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hlífðargleraugu og einnota svuntur",
+  "en": "Safety glasses and disposable aprons",
+  "refs": [
+   "catalog/X05-hlifar/n"
+  ]
+ },
+ {
+  "key": "ef9b46a41827856e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Til dæmis sía og suða, eða sía og töflur. Síun og sótthreinsun saman ná því sem hvor um sig nær ekki: sían tekur sníkjudýrin og sótthreinsunin veirurnar. Tvær leiðir sem nota sömu dælu, sama ból eða sama eldsneyti eru ein leið.",
+  "en": "For example, filter and boil, or filter and tablets. Filtering and disinfection together achieve what neither can: the filter removes the parasites and disinfection the viruses. Two methods that use the same pump, the same boiler or the same fuel are one way.",
+  "refs": [
+   "catalog/X01-2-03/v"
+  ]
+ },
+ {
+  "key": "efbad982f32da667",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Refaveiði utan grenjatíma, þar sem friðun hefur verið aflétt",
+  "en": "Fox hunting outside the rutting season, where protection has been lifted",
+  "refs": [
+   "catalog/X14-refur/n"
+  ]
+ },
+ {
+  "key": "f016d971f63135ae",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Umhirða húsnæðis í kulda",
+  "en": "Cold Housing Care",
+  "refs": [
+   "catalog/V03-3-02/n"
+  ]
+ },
+ {
+  "key": "f0aa63a6b562c378",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Nýtanlegir lítrar á sólarhring sem komast alla leið í hreina geymslu, skráðir á þann stað þar sem mælt var. Greiningin ber töluna saman við dagsþörf hópsins á staðnum.",
+  "en": "Usable litres per day that make it all the way to clean storage, recorded at the location where the measurement was made. The analysis compares the number with the daily needs of the group on site.",
+  "refs": [
+   "catalog/V01-3-03/m"
+  ]
+ },
+ {
+  "key": "f17ffe40f9eec37c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Eitt eintak á hverjum stað þar sem vatn er hreinsað",
+  "en": "One copy at each place where water is purified",
+  "refs": [
+   "catalog/X01-2-04/m"
+  ]
+ },
+ {
+  "key": "f191781d69e7c936",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Stútkönnur, skeiðar og smekkir",
+  "en": "Spout jugs, spoons and bibs",
+  "refs": [
+   "catalog/X09-drykkjarilat/n"
+  ]
+ },
+ {
+  "key": "f3fdf8b305e1a355",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vetraraðgengi að vatni: frostvarið inntak eða vatnstaka frá bakka",
+  "en": "Winter access to water: frost-proof inlet or water intake from a tray",
+  "refs": [
+   "catalog/X01-4-07/n"
+  ]
+ },
+ {
+  "key": "f4ed8662ede097ea",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Prjón, stopp og bætingar",
+  "en": "Knitting, darning and mending",
+  "refs": [
+   "catalog/X03-prjon/n"
+  ]
+ },
+ {
+  "key": "f5a89db4aebd739a",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Silunganet í nokkrum möskvastærðum, þar sem netaveiði er heimil",
+  "en": "Trout nets in several mesh sizes, where net fishing is permitted",
+  "refs": [
+   "catalog/X14-silunganet/n"
+  ]
+ },
+ {
+  "key": "f5ad751a22533350",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Beita sem fæst á staðnum: maðkur, hrogn og fiskbitar",
+  "en": "Bait available on site: maggots, eggs and fish pieces",
+  "refs": [
+   "catalog/X14-beita/n"
+  ]
+ },
+ {
+  "key": "f664271157a8ac39",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Annar hæfur þátttakandi sinnir verkinu á B. Skrá tæki, aðföng og valkost ef aðalleiðin virkar ekki.",
+  "en": "Another qualified participant performs the work on B. List tools, resources, and options if the main route does not work.",
+  "refs": [
+   "catalog/V01-4-03/v"
+  ]
+ },
+ {
+  "key": "f69b3b8bade3842e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Gruggmæling: glær flaska eða gruggrör",
+  "en": "Turbidity measurement: clear bottle or turbidity tube",
+  "refs": [
+   "catalog/X01-2-07/n"
+  ]
+ },
+ {
+  "key": "f6d07c12a61ccde8",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Goggur, blóðgunarhnífur og kör",
+  "en": "Beak, bleeding knife, and basket",
+  "refs": [
+   "catalog/X14-goggur/n"
+  ]
+ },
+ {
+  "key": "f762c04a2114000c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Tannneyðarsett: bráðabirgðafylling, negulolía og vax",
+  "en": "Dental emergency kit: temporary filling, clove oil, and wax",
+  "refs": [
+   "catalog/X05-tannneyd/n"
+  ]
+ },
+ {
+  "key": "f7f5c65fa5e94c83",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Aldraðir og veikir í netinu: þarfir, lyf, hjálpartæki og hver sækir þá",
+  "en": "The elderly and the sick in the network: needs, medications, assistive devices, and who gets them",
+  "refs": [
+   "catalog/X09-aldradir/n"
+  ]
+ },
+ {
+  "key": "f936b8bbbda88d30",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Aðeins eldsneyti sem framleiðandi ofnsins tilgreinir. Geymt í merktum brúsum ætluðum eldsneyti, utan íbúðarrýmis og fjarri hitagjöfum.",
+  "en": "Only fuel specified by the manufacturer of the stove. Stored in marked canisters intended for fuel, outside the living space and away from heat sources.",
+  "refs": [
+   "catalog/X03-steinolia/v"
+  ]
+ },
+ {
+  "key": "f944feef0c9c34f1",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Vörur keyptar og fluttar án þess að vekja athygli",
+  "en": "Goods purchased and transported without attracting attention",
+  "refs": [
+   "catalog/X15-innkaup/n"
+  ]
+ },
+ {
+  "key": "f97a77cba0a4c1b2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hitaflöskur eða hitapokar",
+  "en": "Hot water bottles or hot water bags",
+  "refs": [
+   "catalog/X03-hitaflaska/n"
+  ]
+ },
+ {
+  "key": "f97b6cb53d5ff0f2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Veiðihnífur og brýni",
+  "en": "Hunting knife and sharpener",
+  "refs": [
+   "catalog/X14-veidihnifur/n"
+  ]
+ },
+ {
+  "key": "fa904ec2ba9a08de",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Lyf við niðurgangi og hægðalyf",
+  "en": "Diarrhea medications and laxatives",
+  "refs": [
+   "catalog/X05-meltingarlyf/n"
+  ]
+ },
+ {
+  "key": "fb3c5204a3e36cc3",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Endurmeta skó, hlífðarföt, bleyjur, annan kost og aðlögun að nýjum umönnunaraðila. Endurstaðfesta heimildir þegar börnin stækka.",
+  "en": "Reassess shoes, protective clothing, nappies, alternatives, and adjustment to new caregiver. Reconfirm sources as children grow.",
+  "refs": [
+   "catalog/V09-3-01/v"
+  ]
+ },
+ {
+  "key": "fbf3280ed6c0fa7c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Ef hætta steðjar að færa börnin í skjól, leita hjálpar og staðfesta staðsetningu þeirra. Tímamót í æfingu ein og sér segja ekkert um hættu.",
+  "en": "If danger threatens, move the children to shelter, seek help, and confirm their location. Time points in the exercise alone do not indicate danger.",
+  "refs": [
+   "catalog/V11-2-03/v"
+  ]
+ },
+ {
+  "key": "fbfbefddb635158c",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Fyrst er lesið á merkimiðann: styrkur, hvort varan er ilmefnalaus og hvort hún má fara í drykkjarvatn. CDC gefur 2 dropa í lítra af 5–9% klór, tvöfalt í gruggugu eða mjög köldu vatni, og 30 mínútna bið. Annar styrkur: fylgja merkingu eða nota töflur. Klór dofnar og á að vera yngri en ársgamall. Klór dugar ekki á efnamengun: þá er skipt um ból.",
+  "en": "First, read the label: strength, whether the product is fragrance-free, and whether it can be used in drinking water. CDC recommends 2 drops per litre of 5–9% chlorine, double that in turbid or very cold water, and wait 30 minutes. Other strengths: follow label or use tablets. Chlorine fades and should be less than a year old. Chlorine is not effective against chemical contamination: then change the bottle.",
+  "refs": [
+   "catalog/X01-3-05/v"
+  ]
+ },
+ {
+  "key": "fc435b51449e2661",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Talað við börn um hættu: satt, stutt og án þess að hræða",
+  "en": "Talking to children about danger: truthfully, briefly and without scaring",
+  "refs": [
+   "catalog/X15-samtalvidborn/n"
+  ]
+ },
+ {
+  "key": "fcd87e664d87d503",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Kerra sem þolir möl og snjó",
+  "en": "A stroller that can withstand gravel and snow",
+  "refs": [
+   "catalog/X09-barnakerra/n"
+  ]
+ },
+ {
+  "key": "fcfb30101c497df2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Umönnun yfir vetur með færri tiltækum fullorðnum",
+  "en": "Winter care with fewer available adults",
+  "refs": [
+   "catalog/V05-4-03/n"
+  ]
+ },
+ {
+  "key": "fcfed2c4b8e904b5",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Öflugt vasaljós við rúm hvers fullorðins",
+  "en": "A powerful torch at each adult's bedside",
+  "refs": [
+   "catalog/X15-nattljos/n"
+  ]
+ },
+ {
+  "key": "fd022ef7cc5d8b21",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Tannburstar, tannkrem, tannþráður og flúor",
+  "en": "Toothbrushes, toothpaste, dental floss and fluoride",
+  "refs": [
+   "catalog/X05-tannhirda/n"
+  ]
+ },
+ {
+  "key": "fdc017cde016b3cb",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Yfirbreiðslur",
+  "en": "Covers",
+  "refs": [
+   "catalog/X03-yfirbreidslur/n"
+  ]
+ },
+ {
+  "key": "fdc44d0d80caed4f",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Hlýja í tjaldi eða skála: einangrun og þurr svefnbúnaður fyrst",
+  "en": "Warmth in a tent or cabin: insulation and dry sleeping gear first",
+  "refs": [
+   "catalog/X03-tjaldhitun/n"
+  ]
+ },
+ {
+  "key": "fdef5f84e0f3f36e",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Samþykkt svefnpláss og varmi við áætlaðan fjölda",
+  "en": "Approved sleeping space and warmth for the expected number of people",
+  "refs": [
+   "catalog/V03-3-03/m"
+  ]
+ },
+ {
+  "key": "fe2ab5f180ed1714",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Mannaðar vaktir og tilgreindur aðgangur að aðstoð",
+  "en": "Manned shifts and designated access for assistance",
+  "refs": [
+   "catalog/V05-4-03/m"
+  ]
+ },
+ {
+  "key": "ffbbe1a552bc9dc2",
+  "reasons": [
+   "specialist-read"
+  ],
+  "is": "Landeigandi einn má veiða á eigin landi nema hann leyfi öðrum.",
+  "en": "A landowner alone may fish on his own land unless he allows others.",
+  "refs": [
+   "catalog/X14-landeigendaleyfi/m"
+  ]
+ },
+ {
+  "key": "259e4084458ad6c6",
+  "reasons": [
+   "number-format-or-value"
+  ],
+  "is": "Opna 3 daga listann",
+  "en": "Open the three-day checklist",
+  "refs": [
+   "webpage//"
+  ]
+ }
+]

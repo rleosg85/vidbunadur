@@ -1,18 +1,40 @@
 {
   "snid": "vidbunadur-listauppskrift/1",
-  "efnisutgafa": "2026-12-05.1",
-  "efnisutgafa_dags": "2026-12-05",
+  "efnisutgafa": "2026-12-06.1",
+  "efnisutgafa_dags": "2026-12-06",
+  "fyrri_efnisutgafa": "2026-12-05.1",
+  "breytingar": [
+    {
+      "id": "X01-1-01",
+      "reitir": [
+        "fv",
+        "v"
+      ],
+      "oryggi": false,
+      "skyring": "Fyrirvarinn „Slíkar síur taka ekki veirur.“ vísaði í ekkert þegar hann stóð einn. Nú: flestar ferðasíur taka hvorki veirur né allar bakteríur."
+    },
+    {
+      "id": "X01-1-03",
+      "reitir": [
+        "fv",
+        "v",
+        "lr"
+      ],
+      "oryggi": true,
+      "skyring": "Klórdíoxíð vinnur aðeins að hluta á Cryptosporidium, ekki að fullu. Bætt við: sía fyrst, og ofnæmi fyrir joði."
+    }
+  ],
   "grunnlisti": {
     "utgafa": "v4+775",
     "dags": "2026-12-04",
     "atridi": 910
   },
   "app": {
-    "utgafa": "0.12",
-    "birting": "1796511636-f266",
+    "utgafa": "0.13",
+    "birting": "0.13 í prufu, ekki birt í framleiðslu",
     "slod": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY"
   },
-  "buid_til": "2026-12-05",
+  "buid_til": "2026-12-06",
   "uppruni_skrar": "scripts/export_web.js úr src/seed.js, src/core.js og src/visuals.js",
   "listi": {
     "id": "taskan",
@@ -62,6 +84,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-backpack",
             "lina_skra": "takn/obj-backpack.svg",
@@ -100,6 +123,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-clipboard-list",
             "lina_skra": "takn/obj-clipboard-list.svg",
@@ -124,10 +148,10 @@
           },
           "threp": 1,
           "skyring": "Uppgefin holustærð, hvort hún er algild (absolute), og ending í lítrum samkvæmt framleiðanda",
-          "profun": "Sía með algilda holustærð 1 míkron eða fínni tekur Giardia og Cryptosporidium, og 0,3 míkron eða fínni tekur líka bakteríur. Slíkar síur taka ekki veirur. Blaut sía sem frýs getur skemmst án þess að það sjáist. Prófa heima og sótthreinsa vatnið eftir síun.",
+          "profun": "Sía með algilda holustærð 1 míkron eða fínni tekur Giardia og Cryptosporidium, og 0,3 míkron eða fínni tekur líka bakteríur. Flestar ferðasíur taka hvorki veirur né allar bakteríur. Blaut sía sem frýs getur skemmst án þess að það sjáist. Prófa heima og sótthreinsa vatnið eftir síun.",
           "abending": "",
           "fyrirvarar": [
-            "Slíkar síur taka ekki veirur.",
+            "Flestar ferðasíur taka hvorki veirur né allar bakteríur.",
             "Blaut sía sem frýs getur skemmst án þess að það sjáist.",
             "Prófa heima og sótthreinsa vatnið eftir síun."
           ],
@@ -142,6 +166,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "sub-01-sia",
             "lina_skra": "takn/sub-01-sia.svg",
@@ -193,6 +218,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-ration",
             "lina_skra": "takn/obj-ration.svg",
@@ -239,6 +265,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-blanket",
             "lina_skra": "takn/obj-blanket.svg",
@@ -285,6 +312,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-head-lamp",
             "lina_skra": "takn/obj-head-lamp.svg",
@@ -323,6 +351,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-medcase",
             "lina_skra": "takn/obj-medcase.svg",
@@ -361,6 +390,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-map",
             "lina_skra": "takn/obj-map.svg",
@@ -407,6 +437,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-compass",
             "lina_skra": "takn/obj-compass.svg",
@@ -456,6 +487,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-flag",
             "lina_skra": "takn/obj-flag.svg",
@@ -502,6 +534,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": null,
+          "leidretting": null,
           "takn": {
             "lina": "obj-shopping-bag",
             "lina_skra": "takn/obj-shopping-bag.svg",
@@ -548,6 +581,7 @@
             "Mat verkefnisins"
           ],
           "skilyrdi": "Aðeins ef börn eru í hópnum",
+          "leidretting": null,
           "takn": {
             "lina": "obj-backpack",
             "lina_skra": "takn/obj-backpack.svg",
@@ -570,7 +604,7 @@
         "HFERD"
       ],
       "flokkur": "Erlend stofnun eða alþjóðlegur staðall",
-      "lysing": "Bandaríska sóttvarnastofnunin CDC um vatnshreinsun á ferðalögum: algild holustærð síu ræður því hvað hún tekur, síur taka ekki veirur, fyrst er síað og svo sótthreinsað, og klórdíoxíð virkar aðeins að hluta á Cryptosporidium. Lesið 4. desember 2026.",
+      "lysing": "Bandaríska sóttvarnastofnunin CDC um vatnshreinsun á ferðalögum: algild holustærð síu ræður því hvað hún tekur, flestar ferðasíur taka hvorki veirur né allar bakteríur en öfug osmósa tekur veirur, fyrst er síað og svo sótthreinsað, klórdíoxíð virkar aðeins að hluta á Cryptosporidium og klór og joð illa á sníkjudýrum. Lesið 6. desember 2026.",
       "tenglar": [
         {
           "heiti": "Water Treatment Options When Hiking, Camping, or Traveling",

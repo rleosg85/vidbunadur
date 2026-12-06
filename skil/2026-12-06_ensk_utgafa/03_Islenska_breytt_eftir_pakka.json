@@ -1,0 +1,18 @@
+{
+ "_um": "Reitir í grunnlistanum sem eru aðrir en í source-baseline.json í pakkanum (0.12, 2026-12-05.1), bornir saman með sha256. Reitir sem grunnurinn í pakkanum náði ekki yfir eru ekki taldir hér.",
+ "breytt": [
+  "catalog/X01-1-01/v",
+  "catalog/X01-1-01/fv/0",
+  "catalog/X01-1-03/v",
+  "catalog/X01-1-03/fv/1",
+  "catalog/X01-1-03/fv/2"
+ ],
+ "nytt": [
+  "catalog/X01-1-03/fv/3"
+ ],
+ "annad": [
+  "sources/HFERD/title (heimildartexti CDC um vatnshreinsun á ferðalögum, uppfærður í 0.13)",
+  "efni.v: 2026-12-05.1 → 2026-12-06.1"
+ ],
+ "ensk_thyding": "Allir þessir reitir hafa enska þýðingu yfirfarna af Claude í app/i18n/en/claude/skjair_1.json og skjair_2.json. Vefurinn þarf að taka við nýja textanum (sjá 02_Vefurinn_a_ensku.md)."
+}

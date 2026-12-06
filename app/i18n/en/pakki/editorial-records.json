@@ -1,0 +1,78 @@
+{
+ "X10-heftibyssa": {
+  "name": "Staple gun and hand riveter",
+  "review": "edited"
+ },
+ "X14-skotvopnaleyfi": {
+  "name": "An adult in the group holds a firearms licence",
+  "review": "safety-summary"
+ },
+ "X14-bannadaradferdir": {
+  "name": "Awareness of hunting methods prohibited by law",
+  "review": "safety-summary"
+ },
+ "X14-byssuskapur": {
+  "name": "Approved locked storage with ammunition locked separately",
+  "review": "safety-summary"
+ },
+ "X14-vopnaoryggi": {
+  "name": "Everyone in the household, including children, knows the household firearm safety rules",
+  "review": "edited"
+ },
+ "X14-haglabyssa": {
+  "name": "Hunting equipment record",
+  "review": "editorial-hold"
+ },
+ "X14-haglaskot": {
+  "name": "Hunting ammunition record",
+  "review": "editorial-hold"
+ },
+ "X14-riffill22": {
+  "name": "Licensed rifle record",
+  "review": "editorial-hold"
+ },
+ "X14-riffilskot": {
+  "name": "Rifle ammunition record",
+  "review": "editorial-hold"
+ },
+ "X14-hreinsisett": {
+  "name": "Equipment care record",
+  "review": "editorial-hold"
+ },
+ "X14-byssutaska": {
+  "name": "Secure transport equipment",
+  "review": "editorial-hold"
+ },
+ "X14-skotaefingar": {
+  "name": "Club practice record",
+  "review": "editorial-hold"
+ },
+ "X14-veidiriffill": {
+  "name": "Licensed hunting rifle record",
+  "review": "editorial-hold"
+ },
+ "X15-vopnalog": {
+  "name": "Icelandic weapons law and restrictions on possession",
+  "review": "safety-summary"
+ },
+ "X15-laestfraobornum": {
+  "name": "Firearms, ammunition and dangerous tools are kept locked away from children",
+  "review": "edited"
+ },
+ "X15-leyfi": {
+  "name": "Adults’ firearms licences and hunting cards are current",
+  "review": "safety-summary"
+ },
+ "X15-skapalyklar": {
+  "name": "Only licence holders can access the cabinet and children cannot reach the keys",
+  "review": "safety-summary"
+ },
+ "X15-veidivopn": {
+  "name": "Licensing and safe storage of hunting firearms",
+  "review": "safety-summary"
+ },
+ "X15-skotthjalfun": {
+  "name": "Training and safe handling record",
+  "review": "editorial-hold"
+ }
+}
