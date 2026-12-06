@@ -288,6 +288,11 @@
   /* Skjálesaramerki á atriðum: „Staða: …“ og „Staður: …“ (heiti atriðis er grunnlisti eða skráning notandans) */
   function itemName(x) { var a = tr(x); return str(a) ? a : (isUserText(x) ? x : a); }
   P(/^(Staða|Staður): ([\s\S]+)$/, function (m) { var a = itemName(m[2]); return str(a) ? (m[1] === 'Staða' ? 'Status: ' : 'Place: ') + a : a; });
+  /* Búnaður á stað (core.js): „Prófað á staðnum: FM-útvarp á rafhlöðum, og annað með sveif … til vara.“ Heitið getur innihaldið kommur. */
+  P(/^(Til á staðnum en óprófað|Prófað á staðnum): ([\s\S]+?)\.$/, function (m) {
+    var a = itemName(m[2]), h = tr(m[1] + ':');
+    return str(a) && str(h) ? h + ' ' + a.replace(/\.$/, '') + '.' : (str(a) ? h : a);
+  });
   /* Uppsetning: „Vatn heima þegar rafmagn fer“, „Hiti á „Varahúsið (B)“ þegar rafmagn fer“ */
   P(/^(Vatn|Hiti|Rafmagn eða hleðsla) (heima|á .+?) þegar rafmagn fer$/, function (m) { return t(m[1]) + ' ' + at(m[2]) + ' when the power goes out'; });
   /* Súlur nauðsynja: „Drykkjarvatn: vantar, Varahúsið (B). Ekkert nýtanlegt geymt vatn er á staðnum.“ */
