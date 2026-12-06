@@ -1,0 +1,240 @@
+{
+ "plans": {
+  "p1669f849c4de051b6d5fc45a0103": {
+   "rv": "2026-12-06.1",
+   "at": 1796597587969,
+   "pl": "A",
+   "st": {
+    "start": "2028-01-01",
+    "duration": 7,
+    "unit": "day",
+    "split": false,
+    "cycle": 30,
+    "waterRate": 3,
+    "waterPack": 5,
+    "waterStock": 24,
+    "foodPack": 2000,
+    "foodStock": 0,
+    "dietMargin": 0,
+    "pets": true,
+    "petWater": 0.5,
+    "petFood": 100,
+    "petWaterStock": 1,
+    "petFoodStock": 150,
+    "petPack": 500,
+    "people": [
+     {
+      "age": 35,
+      "unit": "y",
+      "ref": "f",
+      "kcal": "",
+      "milk": ""
+     },
+     {
+      "age": 35,
+      "unit": "y",
+      "ref": "m",
+      "kcal": "",
+      "milk": ""
+     },
+     {
+      "age": 1,
+      "unit": "y",
+      "ref": "avg",
+      "kcal": "",
+      "milk": ""
+     },
+     {
+      "age": 3,
+      "unit": "y",
+      "ref": "avg",
+      "kcal": "",
+      "milk": ""
+     }
+    ],
+    "pantry": [
+     {
+      "name": "Finn Crisp Original hrökkbrauð, 200 g",
+      "energy": 700,
+      "count": 2,
+      "share": 20,
+      "id": "line-1",
+      "catalog": "crisp"
+     }
+    ],
+    "supplies": {
+     "tissue": {
+      "rate": "",
+      "stock": 0,
+      "pack": 1,
+      "limit": ""
+     },
+     "nappies": {
+      "rate": "",
+      "stock": 0,
+      "pack": 1,
+      "limit": ""
+     },
+     "wipes": {
+      "rate": "",
+      "stock": 0,
+      "pack": 1,
+      "limit": ""
+     },
+     "soap": {
+      "rate": "",
+      "stock": 0,
+      "pack": 1,
+      "limit": ""
+     }
+    },
+    "gear": {
+     "lamp": {
+      "stock": 0,
+      "target": ""
+     },
+     "radio": {
+      "stock": 1,
+      "target": ""
+     },
+     "firstaid": {
+      "stock": 0,
+      "target": ""
+     },
+     "opener": {
+      "stock": 0,
+      "target": ""
+     },
+     "power": {
+      "stock": 0,
+      "target": ""
+     }
+    }
+   },
+   "w": "buy",
+   "om": [
+    "line-1",
+    "petWater",
+    "petFood",
+    "lamp",
+    "firstaid",
+    "opener",
+    "power"
+   ],
+   "ch": {},
+   "cf": {},
+   "ec": 0,
+   "u": 1796597592221
+  }
+ },
+ "orders": {
+  "omxcftidx8d5j": {
+   "lines": [
+    {
+     "id": "water",
+     "item": "V01-1-01",
+     "nm": "",
+     "q": 60,
+     "un": "L",
+     "pack": 5,
+     "kind": "water",
+     "kc": 0
+    }
+   ],
+   "st": "opin",
+   "pl": "A",
+   "plan": "p1669f849c4de051b6d5fc45a0103",
+   "at": 1796597592405,
+   "n": "Krónan",
+   "u": 1796597592405
+  },
+  "r1002a9e1225f98": {
+   "o": "omxcftidx8d5j",
+   "ln": "water",
+   "item": "V01-1-01",
+   "plan": "p1669f849c4de051b6d5fc45a0103",
+   "pl": "A",
+   "q": 20,
+   "qo": 20,
+   "un": "L",
+   "at": 1796597593188,
+   "ref": "KR-1001",
+   "u": 1796597593188
+  }
+ },
+ "custom": {
+  "EPdaak6t": {
+   "n": "Finn Crisp Original hrökkbrauð, 200 g",
+   "c": 2,
+   "t": 1,
+   "k": "Birgðir",
+   "m": "",
+   "q": null,
+   "kc": 700,
+   "u": 1796597587970
+  }
+ },
+ "i01": {
+  "V01-1-01": {
+   "o": "n",
+   "p": "n",
+   "pd": null,
+   "q": 44,
+   "un": "L",
+   "pl": "",
+   "nt": "",
+   "rv": null,
+   "u": 1796597593188,
+   "qp": {
+    "A": 44
+   },
+   "ov": 0,
+   "ct": {
+    "A": 1796597587969
+   },
+   "ri": {
+    "r1002a9e1225f98": 20
+   }
+  }
+ },
+ "i02": {
+  "EPdaak6t": {
+   "o": "n",
+   "p": "n",
+   "pd": null,
+   "q": 2,
+   "un": "pakkar",
+   "pl": "",
+   "nt": "",
+   "rv": null,
+   "u": 1796597587970,
+   "qp": {
+    "A": 2
+   },
+   "ov": 0,
+   "ct": {
+    "A": 1796597587969
+   }
+  }
+ },
+ "i07": {
+  "V07-1-01": {
+   "o": "n",
+   "p": "n",
+   "pd": null,
+   "q": 1,
+   "un": "stk.",
+   "pl": "",
+   "nt": "",
+   "rv": null,
+   "u": 1796597587970,
+   "qp": {
+    "A": 1
+   },
+   "ov": 0,
+   "ct": {
+    "A": 1796597587969
+   }
+  }
+ }
+}
