@@ -42,13 +42,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sync[data-s="local"]::before{background:transparent;border:2px solid var(--grjot)}
 .sync[data-s="connecting"]::before,.sync[data-s="saving"]::before{background:var(--raf)}
 .sync[data-s="slow"]::before,.sync[data-s="error"]::before{background:var(--gos)}
-.hz{display:flex;align-items:center;gap:10px;width:100%;order:3}
+.hz{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;width:100%;order:3}
 .hz-l{font-size:14px;color:var(--grjot)}
 .seg-c{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--basalt);border-radius:var(--r);overflow:hidden}
 .seg-c button{appearance:none;border:0;border-left:1.5px solid var(--basalt);background:var(--skel);padding:7px 12px;min-height:38px;font-weight:600;cursor:pointer;white-space:nowrap}
 .seg-c button:first-child{border-left:0}
 .seg-c button[aria-pressed="true"]{background:var(--basalt);color:var(--hrim)}
-.hz .seg-c{display:flex;flex:1;min-width:0;max-width:460px}
+.hz .seg-c{display:flex;flex:1 1 auto;min-width:max-content;max-width:460px}  /* komist þrepin ekki fyrir fer fyrirsögnin í eigin línu, svo ekkert þrep klippist (enska á síma) */
+@media (max-width:359px){.hz .seg-c{min-width:0}.hz .seg-c button{padding:7px 2px;font-size:13px}}
 .hz .seg-c button{flex:1 1 auto;padding:7px 6px}
 
 /* Flipar */

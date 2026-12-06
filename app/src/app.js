@@ -2628,7 +2628,7 @@
       closeBook();
       VB_I18N.set(v); chrome(); paintSaveFail(); S.ui.keepScroll = true; render(); window.scrollTo(0, y);
       if (where) { var b = document.querySelector('#' + where + ' [data-v="' + v + '"]') || document.querySelector('#lang-top [data-v="' + v + '"]'); if (b) b.focus(); }
-      toast(v === 'en' ? 'English selected. Your records are unchanged.' : 'Íslenska valin. Skráningin er óbreytt.');
+      toast(v === 'en' ? 'Enska valin. Skráningin er óbreytt.' : 'Íslenska valin. Skráningin er óbreytt.');   // enska birtist úr þýðingunni, ekki merkt sem óþýdd
     },
     book: function (el) {
       var only = el.dataset.v || '', name = (openPart(only) ? 'opid-blad-' + only : only ? 'gatlisti-' + only : 'vidbunadarbokin') + '-' + stamp() + '.html';
