@@ -292,4 +292,6 @@
     if (!str(a) || !str(b) || !str(d)) return !str(a) ? a : !str(b) ? b : d;
     return a + ': ' + b + (m[6] ? ', ' + place(m[6]) : '') + '. ' + d;
   });
+  /* Síðufótur prentaðra blaða (CSS content): „Yfirferð tvisvar á ári, opið blað, efnisútgáfa 2026-12-06.1“ */
+  P(/^(.+?), (opið blað, )?efnisútgáfa (\S+)$/, function (m) { var a = tr(m[1]); return str(a) ? a + (m[2] ? ', open sheet' : '') + ', content version ' + m[3] : a; });
 })();

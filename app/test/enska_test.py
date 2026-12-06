@@ -201,6 +201,19 @@ with sync_playwright() as p:
         assert not pend and re.search(r'<html[^>]*lang="en"', b), (v, pend[:3])
         if v == '3-dagar': (OUT / 'opid-blad-3-dagar-en.html').write_text(b, encoding='utf-8')
     ok('opnu blöðin fjögur og gátlistablöðin á ensku: sama röð atriða og á íslensku, ekkert óþýtt')
+    # prentað á A4: enska útgáfan tekur jafn margar síður og sú íslenska (texti styttur þar sem þarf, letur aldrei minnkað)
+    pages = {}
+    pp = browser.new_page()
+    for i, v in enumerate(('3-dagar', 'taskan', 'billinn', 'yfirferd', 'tiu', '')):
+        for code in ('is', 'en'):
+            f = OUT / ('sidur-%s-%s.html' % (code, v or 'bok')); f.write_text(part(v, code, 100 + i), encoding='utf-8')
+            pp.goto(f.as_uri()); pp.wait_for_timeout(400)
+            pdf = pp.pdf(format='A4', print_background=True, prefer_css_page_size=True)
+            pages[(v or 'bok', code)] = len(re.findall(rb'/Type\s*/Page[^s]', pdf))
+    pp.close()
+    bad = {k: (pages[(k, 'is')], pages[(k, 'en')]) for k in {x[0] for x in pages} if pages[(k, 'is')] != pages[(k, 'en')]}
+    assert not bad, 'síðufjöldi á ensku er annar en á íslensku: %r' % bad
+    ok('prentað á A4: opnu blöðin, ísskápsblaðið og bókin taka jafn margar síður á ensku og íslensku (%s)' % ', '.join('%s %d' % (k, pages[(k, 'en')]) for k in ('3-dagar', 'taskan', 'billinn', 'yfirferd', 'tiu', 'bok')))
     ok('prentblöð og bók á ensku: sömu blöð og sama röð atriða og á íslensku')
 
     # ---------- 5. Neyðarútgáfan á ensku, án nets ----------

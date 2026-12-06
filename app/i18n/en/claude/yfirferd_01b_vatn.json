@@ -1,5 +1,5 @@
 {
- "_um": "Yfirferð Claude 6. des. 2026: vatn (flokkur 1), seinni hluti. Ritstýrt af Claude, ekki samþykki sérfræðings.",
+ "_um": "Yfirferð Claude 6. des. 2026: vatn (flokkur 1), seinni hluti. Ritstýrt af Claude, ekki samþykki sérfræðings. Vatnstaflan (síur og klórdíoxíðtöflur) samræmd fyrirvörunum við X01-1-01 og X01-1-03, eins og INTEGRATION.md lið 7 biður um.",
  "samthykkt": [
   "a4752ca43a2aa2d6",
   "a726a2f94ed13c44",
@@ -56,6 +56,9 @@
   "d1000f38c5f18b9c": "Water collection tested in frost, with time and litres, and a backup source if access is unsafe",
   "0da78587aad600ad": "The first choice is an intake that does not freeze, or collecting water from a safe bank. Do not go out on the ice unless it has been measured and is solid, never alone and always with a rope and ice cleats. Unsafe ice closes that route, and you switch to the backup source. Empty hoses and filters or keep them indoors so they do not freeze.",
   "1cd52a296923667d": "Litres per day besides drinking water, by season",
-  "9c96010857b26760": "A separate system that does not need full treatment. Work out the water needed for growing by season, and whether the same pump, hose and energy serve both."
+  "9c96010857b26760": "A separate system that does not need full treatment. Work out the water needed for growing by season, and whether the same pump, hose and energy serve both.",
+  "7c716abccb7bd631": "A filter with an absolute pore size of 1 micron or smaller removes Giardia and Cryptosporidium. One of 0.3 microns or smaller also removes bacteria.",
+  "7e7f697a3b3ffa19": "Such filters remove neither viruses nor dissolved chemicals. A nominal pore size tells you less than an absolute one. Filter first, then disinfect.",
+  "b535342dec951224": "Only partly effective against Cryptosporidium. Follow the dosage and contact time on the label."
  }
 }

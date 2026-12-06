@@ -6,7 +6,14 @@
    "fjoldi_okkar": 27,
    "vantar_hja_okkur": [],
    "nytt_hja_okkur": [],
-   "annar_texti": []
+   "annar_texti": [],
+   "annar_fyrirvari": [
+    "V01-1-01",
+    "X01-1-03",
+    "X11-loftun",
+    "V08-1-03"
+   ],
+   "onnur_skyring": []
   },
   "taskan": {
    "sama_rod": true,
@@ -14,7 +21,15 @@
    "fjoldi_okkar": 12,
    "vantar_hja_okkur": [],
    "nytt_hja_okkur": [],
-   "annar_texti": []
+   "annar_texti": [
+    "X08-innihaldslisti",
+    "X07-kort",
+    "X07-merkjataeki"
+   ],
+   "annar_fyrirvari": [
+    "X01-1-01"
+   ],
+   "onnur_skyring": []
   },
   "billinn": {
    "sama_rod": true,
@@ -22,7 +37,13 @@
    "fjoldi_okkar": 11,
    "vantar_hja_okkur": [],
    "nytt_hja_okkur": [],
-   "annar_texti": []
+   "annar_texti": [
+    "X08-bilneydarbunadur"
+   ],
+   "annar_fyrirvari": [
+    "V08-1-03"
+   ],
+   "onnur_skyring": []
   },
   "yfirferd": {
    "sama_rod": true,
@@ -30,7 +51,18 @@
    "fjoldi_okkar": 10,
    "vantar_hja_okkur": [],
    "nytt_hja_okkur": [],
-   "annar_texti": []
+   "annar_texti": [],
+   "annar_fyrirvari": [
+    "y-hiti"
+   ],
+   "onnur_skyring": [
+    "y-vatn",
+    "y-eldur",
+    "y-hiti",
+    "y-taska",
+    "y-blad",
+    "y-aefing"
+   ]
   }
  },
  "bida": [],

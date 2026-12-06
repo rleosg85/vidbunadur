@@ -67,9 +67,14 @@ if (PKG && fs.existsSync(PKG)) {
   pk.lists.forEach(L => {
     const ids = []; (L.groups || []).forEach(g => (g.items || []).forEach(it => ids.push(it.id)));
     const mine = lists[L.slug] || [];
-    const diff = ids.filter(id => ours[id] && ours[id].texti !== (pk.lists.find(x => x.slug === L.slug).groups.flatMap(g => g.items).find(i => i.id === id) || {}).label);
+    const pit = id => L.groups.flatMap(g => g.items).find(i => i.id === id) || {};
+    const diff = ids.filter(id => ours[id] && ours[id].texti !== pit(id).label);
+    // fyrirvarar (cautions) og, á yfirferðarblaðinu, skýring verklags (note): þar sem appið segir það sama í styttra máli
+    const caut = ids.filter(id => ours[id] && (ours[id].fyrirvarar || '') !== (pit(id).cautions || []).join(' | '));
+    const note = L.slug === 'yfirferd' ? ids.filter(id => ours[id] && (ours[id].skyring || '') !== (pit(id).note || '')) : [];
     cmp.listar[L.slug] = { sama_rod: JSON.stringify(ids) === JSON.stringify(mine), fjoldi_pakki: ids.length, fjoldi_okkar: mine.length,
-      vantar_hja_okkur: ids.filter(id => mine.indexOf(id) < 0), nytt_hja_okkur: mine.filter(id => ids.indexOf(id) < 0), annar_texti: diff };
+      vantar_hja_okkur: ids.filter(id => mine.indexOf(id) < 0), nytt_hja_okkur: mine.filter(id => ids.indexOf(id) < 0), annar_texti: diff,
+      annar_fyrirvari: caut, onnur_skyring: note };
   });
 }
 fs.writeFileSync(path.join(OUT, 'samanburdur.json'), JSON.stringify(cmp, null, 1) + '\n');
