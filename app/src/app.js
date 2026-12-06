@@ -82,6 +82,20 @@
   var BASE = {}, IC = { rev: -1 };
   SEED.items.forEach(function (it) { BASE[it.id] = it; });
   function bump() { S.rev = (S.rev || 0) + 1; }
+  /* Texti sem notandinn skráði (nöfn, staðir, athugasemdir, dagbók): enska birtingin lætur hann standa óbreyttan og merkir hann ekki. */
+  var USR = { rev: -1, set: null };
+  function isUserText(s) {
+    if (USR.rev !== S.rev || !USR.set) {
+      var set = {};
+      (function walk(o, depth) {
+        if (o == null || depth > 6) return;
+        if (typeof o === 'string') { var x = o.replace(/\s+/g, ' ').trim(); if (x.length > 1 && /[A-Za-zÁÉÍÓÚÝÞÆÖÐáéíóúýþæöð]/.test(x)) set[x] = 1; return; }
+        if (typeof o === 'object') for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) walk(o[k], depth + 1);
+      })(S.docs, 0);
+      USR.set = set; USR.rev = S.rev;
+    }
+    return Object.prototype.hasOwnProperty.call(USR.set, s);
+  }
   function rebuild() {
     var ed = D('edits'), by = {};
     var list = SEED.items.map(function (it) { var e = live(ed[it.id]); return e ? VB.mergeItem(it, e) : it; }).concat(customItems());
@@ -352,17 +366,28 @@
   /* ---------- Umgjörð ---------- */
   function chrome() {
     var sm = simple(); S.ui.cm = sm ? 1 : 0;
-    var tabs = (sm ? TABS_S : TABS).map(function (v) { return '<a href="#' + v + '" data-view="' + v + '">' + icon(visual.nav[v]) + '<span>' + VIEW_NAMES[v] + '</span>' + (v === 'til' ? '<span class="tabn"></span>' : '') + '</a>'; }).join('');
+    var tabs = (sm ? TABS_S : TABS).map(function (v) { return '<a href="#' + v + '" data-view="' + v + '">' + icon(visual.nav[v]) + '<span data-i18n="view.' + v + '">' + VIEW_NAMES[v] + '</span>' + (v === 'til' ? '<span class="tabn"></span>' : '') + '</a>'; }).join('');
     byId('app').innerHTML = visual.sprite +
       '<header class="bar"><div class="bar-in"><a class="brand" href="#' + (sm ? 'gat' : 'heim') + '">' + BRAND + 'Viðbúnaðarkerfið</a>' +
       '<div class="hz" role="group" aria-label="Þrep"><span class="hz-l">Þrep</span><span class="seg-c">' +
-      VB.TIERS.map(function (t) { return '<button type="button" data-act="hz" data-v="' + t.id + '">' + tierIcon(t.id) + esc(t.n) + '</button>'; }).join('') +
-      '</span></div><a class="sync" id="sync" href="#meira" role="status"></a></div>' +
+      VB.TIERS.map(function (t) { return '<button type="button" data-act="hz" data-v="' + t.id + '">' + tierIcon(t.id) + '<span data-i18n="tier.' + t.id + '">' + esc(t.n) + '</span></button>'; }).join('') +
+      '</span></div>' + langSwitch('lang-top') + '<a class="sync" id="sync" href="#meira" role="status"></a></div>' +
       '<nav class="tabs tabs-top" aria-label="Aðalvalmynd">' + tabs + '</nav><div class="savefail" id="savefail" role="alert" hidden></div></header>' +
       '<main id="main" tabindex="-1"></main>' +
       '<nav class="tabs tabs-bottom" aria-label="Aðalvalmynd">' + tabs + '</nav>' +
       '<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>' +
       '<datalist id="units"><option value="L"><option value="stk."><option value="kg"><option value="máltíðir"><option value="dagar"><option value="Wh"><option value="kWh"><option value="pakkar"><option value="m³"></datalist>';
+  }
+  /* Tungumál birtingar. Heitin standa á eigin máli og eru aldrei þýdd. Valið breytir aðeins birtingu, ekki gögnum. */
+  function langSwitch(id) {
+    var L = window.VB_I18N ? VB_I18N.lang() : 'is';
+    return '<div class="lang" id="' + id + '" role="group" aria-label="Tungumál / Language" translate="no">' +
+      '<button type="button" data-act="lang" data-v="is" lang="is" aria-pressed="' + (L === 'is') + '">Íslenska</button>' +
+      '<button type="button" data-act="lang" data-v="en" lang="en" aria-pressed="' + (L === 'en') + '">English</button></div>';
+  }
+  function langStatus() {
+    var m = (window.VB_I18N && VB_I18N.meta && VB_I18N.meta.fjoldi) || {};
+    return 'Enska þýðingin er í yfirferð. Öryggistexti sem bíður yfirferðar stendur á íslensku með merki. Yfirfarnir strengir: ' + VB.num(m.birt_yfirfarid || 0) + '. Bíða yfirferðar: ' + VB.num(m.bidur_yfirferdar || 0) + '.';
   }
   /* Talan á flipanum Til: listinn sem byggist upp jafnóðum og merkt er við. */
   function paintCount() { var n = haveRows().length; document.querySelectorAll('.tabn').forEach(function (x) { x.textContent = n ? n : ''; }); }
@@ -391,7 +416,7 @@
     render();
   }
   function route() {
-    var v = (location.hash || '').replace('#', '');
+    var v = (location.hash || '').replace('#', '').split(/[?&]/)[0];
     S.view = VIEWS.indexOf(v) >= 0 ? v : (simple() ? 'gat' : 'heim');
     render();
     if (!S.ui.keepScroll) window.scrollTo(0, 0);
@@ -1074,6 +1099,7 @@
       document.body.appendChild(ov);
       var host = ov.querySelector('.bv-host'), root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
       root.innerHTML = '<style>' + b.css + BOOK_SCREEN_CSS + '</style><div class="bkroot" data-efni="' + esc(EFNI_V) + '">' + visual.sprite + b.body + '</div>';
+      if (window.VB_I18N) VB_I18N.apply(root);                                /* skuggarót: fylgist ekki með sjálfkrafa */
       S.ui.bvFocus = from; S.ui.bvZoom = false;
       document.documentElement.classList.add('bv-open');
       fitBook();
@@ -1988,6 +2014,8 @@
       (simple() ? '<li><a href="#heim"><strong>Forsíða alls kerfisins</strong><span>Talning, staðan á hverjum stað og listinn í heild.</span></a></li>' : '') + '<li><a href="#vetur"><strong>Vetur</strong><span>Jöfnuður yfir veturinn: forði, notkun og næsta vertíð.</span></a></li>' +
       '<li><a href="#netid"><strong>Hópur og staðir</strong><span>Hverjir eru í hópnum, dvalarstaðir og fólk sem má leita til.</span></a></li></ul></section>';
     h += cfSection();
+    h += '<section aria-labelledby="h-lang" class="stack" id="lang-sec"><div class="sec-h" style="margin:0"><h2 id="h-lang">Tungumál</h2><p class="hint">Birtingin er á íslensku eða ensku. Skráningin, magnið og útreikningarnir eru þeir sömu á báðum málum. Valið er geymt á þessu tæki.</p></div>' +
+      langSwitch('lang-meira') + (window.VB_I18N && VB_I18N.lang() === 'en' ? '<p class="hint">' + esc(langStatus()) + '</p>' : '') + '</section>';
     h += '<section aria-labelledby="h-d" class="stack"><div class="sec-h" style="margin:0"><h2 id="h-d">Gögn og afrit</h2></div><p class="prose">' + where + ' Skráðu ekki PIN, kortanúmer, lykilorð eða nákvæma felustaði.</p>';
     if (S.sync === 'error') h += '<p><button type="button" class="btn" data-act="retry">Reyna aftur</button></p>';
     h += '<div class="cards">' +
@@ -2029,7 +2057,7 @@
       '<p class="prose">Kerfið telur ekkert tilbúið fyrr en það er merkt staðfest, prófað, sýnt eða æft. Það reiknar hvorki lyfjaskammta né gefur fyrirmæli um rýmingu. Opinber fyrirmæli ganga alltaf fyrir, og gildandi lög ráða því hvað má eiga og gera.</p>' +
       '<p class="prose">Greiningin „Hvað brestur fyrst?“ metur hvern dvalarstað fyrir sig: aðeins það sem er talið og skráð á staðinn telst, og búnaður sem er til en óprófaður er sýndur sem óprófaður. Hún nær til vatns, matar, eldunar, hita, svefnbúnaðar, ljóss, hreinlætis, salernis, bleyja og útvarps. Lyf og heilsa eru ekki reiknuð.</p>' +
       '<p class="prose">Reglurnar eru varfærnar. Það sem er merkt ónothæft telst ekki. Eldsneyti telst aðeins með tæki sem brennir því og er á staðnum. Vatn umfram geymt vatn telst aðeins þegar bólið er staðfest, hreinsun prófuð og afköst mæld á staðnum.</p>' +
-      (visual.credits ? '<p class="prose">' + esc(visual.credits) + '</p><details class="vb-guide"><summary>Leyfistextar fyrir tákn og letur</summary><pre class="lic">' + esc(visual.license) + '</pre></details>' : '') +
+      (visual.credits ? '<p class="prose">' + esc(visual.credits) + '</p><details class="vb-guide"><summary>Leyfistextar fyrir tákn og letur</summary><pre class="lic" translate="no" lang="en">' + esc(visual.license) + '</pre></details>' : '') +
       '<p class="prose">Ekki komið enn: lotur og fyrningardagar á birgðum, deiling milli heimila og bein tenging við Verkin og Æð.</p>' +
       '<div class="row">' + (S.ui.wipeAsk ? '<span>' + (S.sync === 'local' ? 'Eyða öllum færslum á þessu tæki, í þessum vafra? Það verður ekki afturkallað.' : 'Eyða öllum þínum færslum á öllum tækjum? Það verður ekki afturkallað.') + '</span><button type="button" class="btn d" data-act="wipe">Já, eyða öllu</button><button type="button" class="btn" data-act="wipeno">Hætta við</button>'
         : '<button type="button" class="btn d" data-act="wipeask">Eyða öllum gögnum</button>') + '</div></section>';
@@ -2105,12 +2133,15 @@
   }
   function jsonForScript(o) { return JSON.stringify(o).replace(/</g, '\\u003c'); }
   function buildOffline() {
-    return Promise.all([getSource('src-style', 'style.css'), getSource('src-seed', 'seed.js'), getSource('src-core', 'core.js'), getSource('src-app', 'app.js'), getSource('src-visuals', 'visuals.js')]).then(function (s) {
-      var sc = 'script';
-      return '<!DOCTYPE html>\n<html lang="is">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Viðbúnaðarkerfið, neyðarútgáfa ' + stamp() + '</title>\n' +
+    return Promise.all([getSource('src-style', 'style.css'), getSource('src-seed', 'seed.js'), getSource('src-core', 'core.js'), getSource('src-app', 'app.js'), getSource('src-visuals', 'visuals.js'),
+      getSource('src-i18n-en', 'i18n_en.js'), getSource('src-i18n', 'i18n.js'), getSource('src-i18n-m', 'i18n_mynstur.js')]).then(function (s) {
+      var sc = 'script', L = window.VB_I18N ? VB_I18N.lang() : 'is';
+      return '<!DOCTYPE html>\n<html lang="' + L + '" data-mal="' + L + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Viðbúnaðarkerfið, neyðarútgáfa ' + stamp() + '</title>\n' +
         '<style id="src-style">' + s[0] + '</style>\n</head>\n<body>\n<div id="app"></div>\n' +
         '<' + sc + ' id="vb-snapshot" type="application/json">' + jsonForScript(VB.makeBundle(S.docs)) + '</' + sc + '>\n' +
-        '<' + sc + ' id="src-seed">' + s[1] + '</' + sc + '>\n<' + sc + ' id="src-core">' + s[2] + '</' + sc + '>\n<' + sc + ' id="src-visuals">' + s[4] + '</' + sc + '>\n<' + sc + ' id="src-app">' + s[3] + '</' + sc + '>\n</body>\n</html>\n';
+        '<' + sc + ' id="src-seed">' + s[1] + '</' + sc + '>\n<' + sc + ' id="src-core">' + s[2] + '</' + sc + '>\n<' + sc + ' id="src-visuals">' + s[4] + '</' + sc + '>\n' +
+        '<' + sc + ' id="src-i18n-en">' + s[5] + '</' + sc + '>\n<' + sc + ' id="src-i18n">' + s[6] + '</' + sc + '>\n<' + sc + ' id="src-i18n-m">' + s[7] + '</' + sc + '>\n' +
+        '<' + sc + ' id="src-app">' + s[3] + '</' + sc + '>\n</body>\n</html>\n';
     });
   }
   function buildPrint() {
@@ -2282,11 +2313,20 @@
     golist: function () { S.ui.gl = 'threp'; },
     qinfo: function (el) { var id = el.dataset.id; S.ui.qi = S.ui.qi === id ? null : id; render(); var n = byId('ql-' + id), b = n && n.querySelector('.ql-i'); if (b) b.focus({ preventScroll: true }); },
     /* Bókin eða stakur listi: ein HTML-skrá til prentunar. */
+    lang: function (el) {
+      var v = el.dataset.v === 'en' ? 'en' : 'is';
+      if (!window.VB_I18N || VB_I18N.lang() === v) return;
+      var y = window.scrollY, hadFocus = !!(document.activeElement && document.activeElement.closest('.lang')), where = hadFocus ? document.activeElement.closest('.lang').id : null;
+      closeBook();
+      VB_I18N.set(v); chrome(); paintSaveFail(); S.ui.keepScroll = true; render(); window.scrollTo(0, y);
+      if (where) { var b = document.querySelector('#' + where + ' [data-v="' + v + '"]') || document.querySelector('#lang-top [data-v="' + v + '"]'); if (b) b.focus(); }
+      toast(v === 'en' ? 'English selected. Your records are unchanged.' : 'Íslenska valin. Skráningin er óbreytt.');
+    },
     book: function (el) {
       var only = el.dataset.v || '', name = (openPart(only) ? 'opid-blad-' + only : only ? 'gatlisti-' + only : 'vidbunadarbokin') + '-' + stamp() + '.html';
       function onScreen() { S.dl = false; showBook(only, NO_DL).catch(function () { toast('Bókin opnaðist ekki. Reyndu aftur.'); }); if (S.view === 'bok' || S.view === 'gat') softRender(); }
       if (S.dl === false) { onScreen(); return; }
-      buildBook(only).then(function (html) { return saveFile(name, html); })
+      buildBook(only).then(function (html) { return saveFile(name, window.VB_I18N ? VB_I18N.translateHtml(html) : html); })
         .then(function (ok) { if (ok) toast(only ? 'Listinn er sóttur. Opnaðu skrána og prentaðu.' : 'Bókin er sótt. Opnaðu skrána og prentaðu.'); else onScreen(); })
         .catch(function (e) { if (noDownload(e && e.code)) onScreen(); else saveFailed(e); });
     },
@@ -2520,7 +2560,7 @@
         .catch(function (e) { if (e && e.code) saveFailed(e); else toast('Ekki tókst að setja neyðarútgáfuna saman.'); });
     },
     print: function () {
-      saveFile('vidbunadur-prentblod-' + stamp() + '.html', buildPrint())
+      saveFile('vidbunadur-prentblod-' + stamp() + '.html', window.VB_I18N ? VB_I18N.translateHtml(buildPrint()) : buildPrint())
         .then(function (ok) { toast(ok ? 'Prentblöð sótt. Opnaðu skrána og prentaðu.' : 'Niðurhal er ekki í boði hér.'); })
         .catch(saveFailed);
     },
@@ -2786,6 +2826,7 @@
     var snap = byId('vb-snapshot');
     if (snap) { try { S.docs = VB.mergeDocs(S.docs, VB.readBundle(JSON.parse(snap.textContent))).docs; saveLocal(); } catch (e) { /* neyðarútgáfa án gagna */ } }
     runMigrate(); bump();
+    if (window.VB_I18N) { VB_I18N.init(); VB_I18N.userText(isUserText); }
     chrome();
     document.addEventListener('input', function(e) {
       if (e.target.closest('#ab-lab')) {

@@ -1,0 +1,516 @@
+{
+ "build": "manifest.179f33b5a5d3fedb.json",
+ "extractedAt": "2026-12-05",
+ "lists": [
+  {
+   "slug": "3-dagar",
+   "title": "The first three days",
+   "description": "Check the water, food, warmth and information your household will need for the first three days. Start with the first ten items.",
+   "groups": [
+    {
+     "title": "First ten items",
+     "items": [
+      {
+       "id": "V01-1-01",
+       "label": "Drinking water in sealed containers",
+       "note": "The Icelandic Red Cross recommends at least 3 litres per person per day, or at least 9 litres per person for three days.",
+       "source": "https://www.raudikrossinn.is/verkefni/innanlandsverkefni/hamfarir-og-neydaradstod/3-dagar-ertu-klar/",
+       "cautions": [
+        "The checklist counts stored water towards the target for up to 14 days.",
+        "For a longer period, you need a water source and a tested treatment method.",
+        "Store in a cool, dark place protected from frost."
+       ],
+       "condition": null
+      },
+      {
+       "id": "V02-1-01",
+       "label": "Meals you can eat cold",
+       "cautions": [
+        "Record allergies and dates."
+       ],
+       "condition": null
+      },
+      {
+       "id": "V04-1-01",
+       "label": "Head torch or torch with the right batteries",
+       "cautions": [
+        "Keep loose batteries out of children’s reach."
+       ],
+       "condition": null
+      },
+      {
+       "id": "V07-1-01",
+       "label": "Battery-powered FM radio, plus a wind-up or solar radio as backup",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "V03-1-01",
+       "label": "Warm, dry layers, blankets and bedding",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "V05-1-01",
+       "label": "Essential medicines for each person",
+       "cautions": [
+        "Follow the current instructions for each person’s medicines.",
+        "Check storage temperature, expiry dates and that the adults who need the medicines can reach them.",
+        "These are private household details."
+       ],
+       "condition": null
+      },
+      {
+       "id": "V05-1-02",
+       "label": "First aid kit and thermometer",
+       "cautions": [
+        "Store safely out of children’s reach."
+       ],
+       "condition": null
+      },
+      {
+       "id": "V04-1-02",
+       "label": "Power bank, charging cables and adapters",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X02-1-01",
+       "label": "Outdoor cooking equipment: camping stove or gas barbecue, gas cylinder and a way to light it",
+       "note": "Use camping stoves and gas barbecues outdoors only. Follow the manufacturer’s instructions.",
+       "source": "https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html",
+       "cautions": [
+        "Use camping stoves and gas barbecues outdoors only."
+       ],
+       "condition": null
+      },
+      {
+       "id": "V07-1-02",
+       "label": "Printed contact and information sheet",
+       "cautions": [],
+       "condition": null
+      }
+     ]
+    },
+    {
+     "title": "Supplies for three days",
+     "items": [
+      {
+       "id": "X06-salernispappir",
+       "label": "Toilet paper",
+       "note": "App planning estimate: 0.15 rolls per person per day.",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X06-sapa",
+       "label": "Soap for handwashing and bathing",
+       "note": "App planning estimate: 8 g per person per day.",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X06-salernispokar",
+       "label": "Heavy-duty bags for a bucket toilet",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X06-thekjuefni",
+       "label": "Cover material: sawdust, peat, ash or dry soil",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X09-einnotableyjur",
+       "label": "Disposable nappies in the current size and the next size up",
+       "note": "App planning estimate: 6 nappies per day for each child who uses them. Adjust to your actual use.",
+       "cautions": [
+        "Select “Not applicable” if no child uses nappies."
+       ],
+       "condition": "Only if there are children in the group"
+      }
+     ]
+    },
+    {
+     "title": "Equipment and preparations",
+     "items": [
+      {
+       "id": "X01-1-03",
+       "label": "Water purification tablets intended for drinking water",
+       "note": "Follow the instructions on the packaging and your local water supplier’s advice.",
+       "cautions": [
+        "Follow the dosage and contact time on the label.",
+        "Effectiveness against Cryptosporidium depends on the method and product. Check which organisms the product is designed to treat and follow your water supplier’s instructions.",
+        "People who are pregnant or have thyroid conditions should avoid iodine-treated water. No one should drink it for more than a few weeks."
+       ],
+       "condition": null,
+       "source": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html"
+      },
+      {
+       "id": "V02-1-02",
+       "label": "Manual tin opener",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X06-fotusalerni",
+       "label": "Two-bucket toilet with a seat and lid: one bucket for urine and one for faeces",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "V09-1-02",
+       "label": "Familiar food and a drinking cup or bottle for your child",
+       "cautions": [
+        "Include infant formula only if the child uses it.",
+        "If used, prepare and feed it safely, following the mixing instructions."
+       ],
+       "condition": "Only if there are children in the group"
+      },
+      {
+       "id": "X09-nafnmidi",
+       "label": "Each child’s name and contact number on a wristband or a card in their pocket",
+       "note": "The app allows for one card per child.",
+       "cautions": [],
+       "condition": "Only if there are children in the group"
+      },
+      {
+       "id": "V11-1-01",
+       "label": "Smoke alarms, fire blanket and fire extinguisher",
+       "cautions": [
+        "Follow the instructions for the space and the equipment.",
+        "Adults know how to get the children out and call 112."
+       ],
+       "condition": null
+      },
+      {
+       "id": "X11-loftun",
+       "label": "Indoor fuel use: everyone knows which appliances are designed for indoor use and what ventilation they need",
+       "note": "Use camping stoves and outdoor barbecues outside. Ventilation does not make them suitable for indoor use.",
+       "source": "https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html",
+       "cautions": [
+        "Use camping stoves, barbecues and generators outdoors only.",
+        "A carbon monoxide alarm is an extra safeguard. It does not make outdoor equipment safe to use indoors."
+       ],
+       "condition": null
+      },
+      {
+       "id": "V12-1-01",
+       "label": "Cash and a second way to pay",
+       "cautions": [
+        "Keep the amount and storage location in private records only."
+       ],
+       "condition": null
+      },
+      {
+       "id": "V12-1-02",
+       "label": "ID, essential documents and paper copies",
+       "cautions": [
+        "Date the household’s private folder, keep it dry and leave out card numbers and PINs."
+       ],
+       "condition": null
+      },
+      {
+       "id": "V08-1-03",
+       "label": "A roadworthy vehicle with fuel in the tank",
+       "cautions": [
+        "Rule out the vehicle if an unresolved fault or warning affects safety.",
+        "Battery charge alone does not tell you whether the vehicle can make the trip."
+       ],
+       "condition": null
+      },
+      {
+       "id": "V08-1-04",
+       "label": "A go-bag and someone assigned to carry it",
+       "cautions": [
+        "Leave the bag behind if taking it would delay escape from immediate danger."
+       ],
+       "condition": null
+      },
+      {
+       "id": "V04-1-03",
+       "label": "What to do when the power goes out",
+       "cautions": [],
+       "condition": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "taskan",
+   "title": "The go-bag",
+   "description": "Choose what you can carry if you have to leave on foot. Try walking with the bag packed.",
+   "groups": [
+    {
+     "title": "The go-bag",
+     "items": [
+      {
+       "id": "X08-bakpoki",
+       "label": "Backpack, 40 to 65 L",
+       "note": "The bag size is a project guideline. Choose a weight you can carry, including when you also need to carry a child.",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X08-innihaldslisti",
+       "label": "Contents list for each bag: water and filter, food for 72 hours, clothing, shelter, light, first aid supplies, documents and cash",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X01-1-01",
+       "label": "Portable water filter for the go-bag",
+       "cautions": [
+        "Many portable filters do not remove viruses. Check which organisms your filter has been tested against.",
+        "A wet filter can suffer hidden damage if it freezes.",
+        "Test it at home and disinfect water after filtering it."
+       ],
+       "condition": null,
+       "source": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html"
+      },
+      {
+       "id": "X02-neydarskammtar",
+       "label": "Emergency rations or freeze-dried meals for the go-bag and the car",
+       "cautions": [
+        "Pack food the person can eat, along with the water and cooking equipment it needs."
+       ],
+       "condition": null
+      },
+      {
+       "id": "X03-alteppi",
+       "label": "Foil blanket or emergency bivvy bag for each go-bag and car",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X04-hofudljos",
+       "label": "Head torch",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X05-sjukratoskur",
+       "label": "First aid kit in each car and a small kit in each go-bag",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X07-kort",
+       "label": "Paper maps of the region, routes from A to B, walking routes and nautical charts where relevant",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X07-attaviti",
+       "label": "Compass",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X07-merkjataeki",
+       "label": "Whistles, signal lights and flags for backup signalling",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X08-vatnsheldirpokar",
+       "label": "Waterproof bags to keep the contents dry",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X08-barnataska",
+       "label": "Small bag for each child with their name, a contact number and a comfort item",
+       "note": "An adult is responsible for the children’s essentials. Practise together so everyone knows who carries which bag.",
+       "cautions": [],
+       "condition": "Only if there are children in the group"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "billinn",
+   "title": "Car kit",
+   "description": "Check what is in the car and what you would take if you had to leave home. Choose equipment that suits your vehicle and the season.",
+   "groups": [
+    {
+     "title": "Car kit",
+     "items": [
+      {
+       "id": "V08-1-03",
+       "label": "A roadworthy vehicle with fuel in the tank",
+       "cautions": [
+        "Rule out the vehicle if an unresolved fault or warning affects safety.",
+        "Battery charge alone does not tell you whether the vehicle can make the trip."
+       ],
+       "condition": null
+      },
+      {
+       "id": "X08-bilneydarbunadur",
+       "label": "Car emergency kit: blanket, water, food, light, high-visibility vest and warning triangle",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X08-varadekk",
+       "label": "Full-size spare tyre, jack and wheel brace",
+       "note": "Check your vehicle handbook to find the right equipment for your car.",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X08-dekkjavidgerd",
+       "label": "Tyre plug kit and 12 V air pump",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X08-startbanki",
+       "label": "Jump leads or a portable jump starter",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X08-drattartog",
+       "label": "Tow rope and shackles",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X08-bilskofla",
+       "label": "Shovel and traction mats for the car",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X08-bilverkfaeri",
+       "label": "Car tools: spanners, pliers, screwdrivers, tape, wire and cable ties",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X04-bilhledsla",
+       "label": "Charging from the car: USB outlet and a small inverter",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "X08-brusar",
+       "label": "Approved fuel containers",
+       "note": "Check whether you need a container and where you may store it. Follow the container instructions and fire service guidance.",
+       "cautions": [
+        "Use only containers designed for that fuel.",
+        "The amount you may store depends on the premises."
+       ],
+       "condition": null
+      },
+      {
+       "id": "X08-vetrardekk",
+       "label": "Winter tyres and snow chains",
+       "cautions": [],
+       "condition": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "yfirferd",
+   "title": "Twice-yearly review",
+   "description": "Take out this list twice a year. Test your equipment, rotate supplies and go through the household plan together.",
+   "groups": [
+    {
+     "title": "Twice-yearly review",
+     "items": [
+      {
+       "id": "y-vatn",
+       "label": "Water",
+       "note": "Count your water and check the containers. Replace unlabelled water and water past the date on its packaging.",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "y-matur",
+       "label": "Food",
+       "note": "Use the oldest food in your everyday cooking and replace it. Check the dates.",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "y-lyf",
+       "label": "Medicines and first aid kit",
+       "note": "Count the doses of essential medicines and check expiry dates. Replace anything used from the first aid kit.",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "y-ljos",
+       "label": "Lights, radio and charging",
+       "note": "Switch on each light and the radio. Charge the power bank. Replace weak batteries.",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "y-eldur",
+       "label": "Alarms and fire extinguishers",
+       "note": "Test the smoke and carbon monoxide alarms. Check that the extinguisher is in place and its pressure is correct.",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "y-hiti",
+       "label": "Cooking and heating",
+       "note": "Test the camping stove outdoors and the heater according to the manufacturer’s instructions. Inspect hoses and check how much gas is left.",
+       "source": "https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html",
+       "cautions": [
+        "Test the camping stove outdoors and the heater according to the manufacturer’s instructions."
+       ],
+       "condition": null
+      },
+      {
+       "id": "y-bill",
+       "label": "Car kit",
+       "note": "Check seasonal tyres, the emergency kit and the fuel in the tank.",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "y-taska",
+       "label": "Go-bags",
+       "note": "Check clothing against the season and the children’s current sizes. Replace food and water in the bags. Try carrying them.",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "y-blad",
+       "label": "Contact sheet",
+       "note": "Check phone numbers and meeting places. Make sure everyone knows where to find the contact sheet and the household handbook.",
+       "cautions": [],
+       "condition": null
+      },
+      {
+       "id": "y-aefing",
+       "label": "Practice drill",
+       "note": "Spend one evening practising without electricity or running water. Write down what was missing and address it.",
+       "cautions": [],
+       "condition": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "appUrl": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY",
+ "appBuild": "1796511636-f266",
+ "sources": {
+  "app": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY",
+  "redCross": "https://www.raudikrossinn.is/verkefni/innanlandsverkefni/hamfarir-og-neydaradstod/3-dagar-ertu-klar/",
+  "carbonMonoxide": "https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html",
+  "almannavarnir": "https://www.almannavarnir.is/frettir/almannavarnadeild-gefur-ut-baeklinginn-verum-vidbuin/"
+ },
+ "contentVersion": "2026-12-05.1",
+ "locale": "en-GB"
+}
