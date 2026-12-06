@@ -107,6 +107,22 @@ with sync_playwright() as p:
     c.close()
     ok('rofinn Íslenska / English sést í haus á öllum skjám og undir Meira')
 
+    # útlit á ensku: engin hliðarskrun á síma eða tölvu, og ekkert klippist í þrepastikunni eða flipunum
+    for vp in ({'width': 375, 'height': 800}, {'width': 1280, 'height': 900}):
+        c = browser.new_context(locale='en-GB', viewport=vp); pg = c.new_page(); watch(pg, 'utlit-%d' % vp['width'])
+        for mode in ('1', '0'):
+            pg.goto(URL + '#meira'); pg.wait_for_timeout(150)
+            if pg.locator('#mode-row [data-v="%s"]' % mode).count(): pg.locator('#mode-row [data-v="%s"]' % mode).click(); pg.wait_for_timeout(200)
+            for v in ('gat', 'heim', 'listinn', 'til', 'rof', 'netid', 'meira', 'bok'):
+                pg.goto(URL + '#' + v); pg.wait_for_timeout(150)
+                over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                assert over <= 1, 'hliðarskrun á ensku: %s %s %dpx' % (vp['width'], v, over)
+                clip = pg.evaluate("""() => [...document.querySelectorAll('[data-act="hz"], .tabs-top a, #lang-top button')]
+                  .filter(e => e.offsetParent !== null && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim())""")
+                assert not clip, 'klipptur texti á ensku (%s, %s): %r' % (vp['width'], v, clip)
+        c.close()
+    ok('útlit á ensku: engin hliðarskrun á síma eða tölvu og ekkert klippist í þrepastiku, flipum eða tungumálarofa')
+
     # ---------- 2. Skipti halda síðu, stöðu og skráningu óbreyttri ----------
     c = browser.new_context(locale='is-IS', accept_downloads=True); pg = c.new_page(); watch(pg, 'skipti')
     full(pg); load_fixture(pg)

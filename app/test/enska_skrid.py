@@ -21,7 +21,10 @@ SKIP = {'lang', 'vmode', 'wipe', 'wipeask', 'wipeno', 'baldel', 'baldelask', 'pl
 PER_VIEW = 45
 COLLECT = """() => {
   const t = e => e.textContent.replace(/\\s+/g, ' ').trim();
-  return { p: [...document.querySelectorAll('.i18n-p')].map(t), b: [...document.querySelectorAll('.i18n-b')].map(t) };
+  const IS = /[áðéíóúýþæöÁÐÉÍÓÚÝÞÆÖ]/, I = window.VB_I18N, a = [];
+  for (const e of document.querySelectorAll('#app [aria-label], #app [title], #app [placeholder], #app [alt]'))
+    for (const k of ['aria-label', 'title', 'placeholder', 'alt']) { if (e.closest('[translate="no"]')) continue; const v = e.getAttribute(k); if (v && IS.test(v) && !(I && I.isUser(v))) a.push(k + '=' + v); }
+  return { p: [...document.querySelectorAll('.i18n-p')].map(t).concat(a), b: [...document.querySelectorAll('.i18n-b')].map(t) };
 }"""
 bida, lokad, errors = {}, {}, []
 

@@ -158,6 +158,7 @@
   var TIERL = { '72 klst.': '72 hours', '2 vikur': '2 weeks', '3 mánuðir': '3 months', '1 ár+': '1 year or longer' };
   function tierP(x) { return 'the ' + TIERN[x] + ' tier'; }
   function str(x) { return typeof x === 'string'; }
+  function isUserText(x) { return !!(I.isUser && I.isUser(x)); }
   /* Kóðar atriða og auðkenni standa óbreytt: „V01-1-01“, „X02-baunir“, „EP6z3uwhq“ */
   P(/^[VX]\d\d-[\w-]+$/, function (m) { return m[0]; });
   P(/^(?=[A-Za-z0-9_-]*\d)(?=[A-Za-z0-9_-]*[A-Za-z])[A-Za-z0-9_-]{6,}$/, function (m) { return m[0]; });
@@ -277,5 +278,18 @@
   P(new RegExp('^Þrepið ' + TRE + ', ' + N + ' dag(?:ar|ur), staða (\\d{1,2}\\. [^ .]+\\.?(?: \\d{4})?)\\.(?: ([\\s\\S]+))?$'), function (m) {
     var a = m[4] ? tr(m[4]) : ''; if (m[4] && !str(a)) return a;
     return 'The ' + TIERN[m[1]] + ' tier, ' + num(m[2]) + ' ' + pl(m[2], 'day', 'days') + ', status ' + date(m[3]) + '.' + (a ? ' ' + a : '');
+  });
+  /* Skjálesaramerki: „Nánar: Neysluvatn í lokuðum ílátum“ */
+  P(/^Nánar: (.+)$/, function (m) { var a = tr(m[1]); return str(a) ? 'Details: ' + a : (isUserText(m[1]) ? 'Details: ' + m[1] : a); });
+  /* Skjálesaramerki á atriðum: „Staða: …“ og „Staður: …“ (heiti atriðis er grunnlisti eða skráning notandans) */
+  function itemName(x) { var a = tr(x); return str(a) ? a : (isUserText(x) ? x : a); }
+  P(/^(Staða|Staður): ([\s\S]+)$/, function (m) { var a = itemName(m[2]); return str(a) ? (m[1] === 'Staða' ? 'Status: ' : 'Place: ') + a : a; });
+  /* Uppsetning: „Vatn heima þegar rafmagn fer“, „Hiti á „Varahúsið (B)“ þegar rafmagn fer“ */
+  P(/^(Vatn|Hiti|Rafmagn eða hleðsla) (heima|á .+?) þegar rafmagn fer$/, function (m) { return t(m[1]) + ' ' + at(m[2]) + ' when the power goes out'; });
+  /* Súlur nauðsynja: „Drykkjarvatn: vantar, Varahúsið (B). Ekkert nýtanlegt geymt vatn er á staðnum.“ */
+  P(new RegExp('^([^:]+): (vantar|óvíst|óstaðfest|óprófað|þrotið|nær ' + N + ' dögum|dagur ' + N + '|' + N + ' dag(?:ur|ar) eftir)(?:, ' + PL + ')?\\. ([\\s\\S]+)$'), function (m) {
+    var a = tr(m[1]), b = tr(m[2]), d = tr(m[7]);
+    if (!str(a) || !str(b) || !str(d)) return !str(a) ? a : !str(b) ? b : d;
+    return a + ': ' + b + (m[6] ? ', ' + place(m[6]) : '') + '. ' + d;
   });
 })();

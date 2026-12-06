@@ -84,7 +84,7 @@ for f, y in yfir:
             raise SystemExit('ósamræmi í leiðréttingu: %s (%s og %s)' % (is_[:60], leidr[is_][0], f.name))
         leidr[is_] = (f.name, en)
         d[is_] = [en, 0]; reviewed += 1
-for f in sorted(x for x in (E / 'claude').glob('*.json') if not x.name.startswith(('snidmat', 'yfirferd_'))):
+for f in sorted(x for x in (E / 'claude').glob('*.json') if not x.name.startswith(('snidmat', 'yfirferd_', 'samhengi'))):
     for k, v in load(f).items():
         if k.startswith('_'):
             continue
@@ -105,6 +105,11 @@ for typ, x in nav['evidenceByType'].items():
     k['type.' + typ] = x['name']; k['done.' + typ] = x['done']; k['proof.' + typ] = x['proof']
 for t, en in nav['tierLabels'].items():
     k['tier.' + t] = en
+# Samhengi sem Claude stillti: styttri heiti þar sem plássið er lítið (t.d. þrepastikan í haus)
+if (E / 'claude' / 'samhengi.json').exists():
+    for key, en in load(E / 'claude' / 'samhengi.json').items():
+        if not key.startswith('_'):
+            k[key] = en
 units = {u: v for u, v in nav['displayUnits'].items()}
 
 held = sorted(i for i, x in held_rec.items() if x.get('review') == 'editorial-hold')
