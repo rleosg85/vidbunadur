@@ -1,0 +1,95 @@
+{
+ "snid": "vidbunadur-app-utgafa/1",
+ "heiti": "Viðbúnaðarkerfið",
+ "utgafa": "0.13",
+ "stada": "prufa, ekki birt í framleiðslu",
+ "prufuumhverfi": {
+  "slug": "822d243e-4040-4cfe-95b2-4abea9ac84bb",
+  "slod": "https://claude.ai/artifact/H5LPUMPn1ZDjaG7Un2bfPg",
+  "birting": "1796558662-d72c",
+  "aðgangur": "eigandi eingöngu",
+  "keyrsluutgafa": "0.2.100",
+  "getur": [
+   "db",
+   "downloads",
+   "user"
+  ]
+ },
+ "git": {
+  "geymsla": "https://github.com/rleosg85/vidbunadur",
+  "grein": "claude/lota-a-rett-astand",
+  "commit": "dd2e6db4cf4a2434f0c09a1db17123458b210a07",
+  "smid": "cd app && python3 -I scripts/build_visuals.py && python3 -I scripts/build.py && python3 -I scripts/build_proto.py",
+  "merki_tillaga": [
+   "app-v0.13",
+   "efni-2026-12-06.1"
+  ],
+  "merki_a_github": false
+ },
+ "efni": {
+  "efnisutgafa": "2026-12-06.1",
+  "dags": "2026-12-06",
+  "fyrri": "2026-12-05.1",
+  "grunnlisti": "v4+775",
+  "atridi": 910,
+  "breytt": [
+   "X01-1-01",
+   "X01-1-03"
+  ]
+ },
+ "seedSha256": "3f831fde7b6566c6b8f6f48975b0ae976dcdf9bf41830e81fb2664f3daa4dc07",
+ "skrar": {
+  "app.js": {
+   "baeti": 278399,
+   "sha256": "88e0b7833f0420a77fb7ffabf6cca9ad337ff17594386bab6736122a83d4f6c6"
+  },
+  "core.js": {
+   "baeti": 78988,
+   "sha256": "25aa0a01ec1696a5fd43d8ea9eb80ddeee69ec350c2e7189d39f388726b1b45b"
+  },
+  "index.html": {
+   "baeti": 773,
+   "sha256": "0f954cc76f5eaa9ed30a519748d4038c36a7e8a8769337fe7677a4283504991a"
+  },
+  "seed.js": {
+   "baeti": 251851,
+   "sha256": "3f831fde7b6566c6b8f6f48975b0ae976dcdf9bf41830e81fb2664f3daa4dc07"
+  },
+  "style.css": {
+   "baeti": 92885,
+   "sha256": "5934d6931ab14a5f86ef5500822dcc94d846f84ad501cd7fbe192ac6779f024f"
+  },
+  "visuals.js": {
+   "baeti": 914807,
+   "sha256": "2ee6c4aeb2dd123dcfb135530730225800724f05f6d0b12bb446b3c0e64ee025"
+  }
+ },
+ "adrar_skrar": {
+  "standalone.html": {
+   "baeti": 1617311,
+   "sha256": "b80a01e2262a6e6b99a55a6c2c982ec9d20821d65f434ac8c490c78e00c57a58",
+   "hvad": "Neyðarútgáfa: allt appið í einni skrá, opnast án nets."
+  },
+  "samvinna.html": {
+   "baeti": 101136,
+   "sha256": "79b4f3529a267d078fbfe7b3d094d30c5da3384343ad662ff84f6c8095ec56af",
+   "hvad": "Samvinnufrumgerðin, birt sem einkaeintak a122c53c… útgáfa 1796558569-715b."
+  }
+ },
+ "listauppskriftir": {
+  "uppskrift_3-dagar.json": "c108082ff854ca6f398be0318c6578a9a79b5a3b4ff6f2abb5adb8f9fb9279f2",
+  "uppskrift_taskan.json": "7c09ad94d675a2650f8a41bb9ee8bc16a6516b5209e9613df326bae79d6bf5a7",
+  "uppskrift_billinn.json": "053de42ce38da191a29d581669f5454ac9c5f0e9a17d946285aff05f3a915acd",
+  "uppskrift_yfirferd.json": "eeb2eaef5e7aadc5866e9d1566a4227ec64097d4a36da9e240522495b5642410",
+  "listar.csv": "6930e13afab87957df0d4ef9e6f28b653c9f38d6c218525344697008d88b42fe"
+ },
+ "framleidsla": {
+  "utgafa": "0.12",
+  "birting": "1796511636-f266",
+  "slod": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY",
+  "commit": "6c50f2fe24925b246c78a8816ee24daa555257c4",
+  "efnisutgafa": "2026-12-05.1",
+  "obreytt": true,
+  "sannreynt": "2026-12-06: allar sex skrár í birtingu bera sama sha256 og app-utgafa 0.12, og smíð úr 6c50f2f skilar þeim bæti fyrir bæti."
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "utgafa": "0.12",
+ "keyrt": "node app/test/uttekt.test.js <app> --skyrsla",
+ "daemi": [
+  {
+   "id": "W1",
+   "lysing": "36 L nothæfir á A og 36 L merktir ónothæfir á B, fjórir: 36 L og 3 dagar",
+   "stenst": false,
+   "raun": "Expected values to be strictly equal:"
+  },
+  {
+   "id": "W2",
+   "lysing": "36 L aðeins til eldamennsku og þrifa: 0 L til drykkjar, önnur not sér",
+   "stenst": false,
+   "raun": "Expected values to be strictly equal:"
+  },
+  {
+   "id": "W3",
+   "lysing": "Fjórir með 36 L af nothæfu drykkjarvatni: 3 dagar",
+   "stenst": true,
+   "raun": 3
+  },
+  {
+   "id": "W4",
+   "lysing": "168 L, 12 L á dag, ekkert innflæði: fyrsti skortdagur 15",
+   "stenst": true,
+   "raun": 15
+  },
+  {
+   "id": "D1",
+   "lysing": "90 dagar fyrir 2+2: markmið geymds vatns 168 L (14 daga þak)",
+   "stenst": true,
+   "raun": 168
+  },
+  {
+   "id": "M1",
+   "lysing": "Tvær talningar, 3 og 8, með sama tímastimpli: árekstur og sama niðurstaða í báðar áttir",
+   "stenst": false,
+   "raun": "enginn árekstur tilkynntur"
+  },
+  {
+   "id": "W1b",
+   "lysing": "Sama skilgreining í greiningu á stað: A 36 L og 3 dagar, B ekkert nýtanlegt og ónothæfa vatnið nefnt",
+   "stenst": true,
+   "raun": {
+    "A": 36,
+    "B": 0
+   }
+  },
+  {
+   "id": "W4b",
+   "lysing": "90 dagar á A með 168 L og ekkert innflæði: dagur 15 og 76 dagar án vatnsleiðar sagðir í texta",
+   "stenst": false,
+   "raun": "Geymt vatn dugar í 14 daga. Engin vatnsleið er skráð á staðnum: ból, hreinsun og mæld afköst vantar."
+  },
+  {
+   "id": "G1",
+   "lysing": "A á 10, B og C fá hvort sitt tilboð um 8 og samþykkja: frátekið í mesta lagi 10",
+   "stenst": false,
+   "raun": "frátekið 16 af 10"
+  },
+  {
+   "id": "G2",
+   "lysing": "Tveir flutningar á 8 frá stað með 10: enginn staður neikvæður",
+   "stenst": false,
+   "raun": "{\"A\":-6,\"B\":8,\"C\":8}"
+  }
+ ]
+}

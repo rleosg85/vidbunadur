@@ -1,0 +1,30 @@
+{
+  "efnisutgafa": "2026-12-06.1",
+  "listar": {
+    "3-dagar": {
+      "linur": 27,
+      "a_bladi": 27,
+      "sha256_blads": "39e4202c232c9e32de5995f09b2a565543fd9656c3e1a2c0aaded92094554c67",
+      "villur": []
+    },
+    "taskan": {
+      "linur": 12,
+      "a_bladi": 12,
+      "sha256_blads": "9050802b7fb2b6269d281fe5bd1de3e641dda57b446c9201888daa5ed0f3f618",
+      "villur": []
+    },
+    "billinn": {
+      "linur": 11,
+      "a_bladi": 11,
+      "sha256_blads": "6864f16c39bd74b8ac006ed20e7ee8d6f9082d03e7946b775c9772320d645bee",
+      "villur": []
+    },
+    "yfirferd": {
+      "linur": 10,
+      "a_bladi": 10,
+      "sha256_blads": "828e3aa9027dced73d8cd76085c5c461d1dc4e82f4502948c769f60a0f2b45e8",
+      "villur": []
+    }
+  },
+  "pass": true
+}
