@@ -269,7 +269,10 @@ with sync_playwright() as pw:
         page.locator('[data-act="impok"]').click()
         expect(page.locator('#toast')).to_contain_text('Afrit lesið inn')
         assert water_at(page) == 64
-        ok('leið til baka: 0.14.1 les afrit úr 0.15 og vatnið á A er 64 L; áætlun og pantanir bíða í gögnunum')
+        kept = docs(page); saved = json.loads(pathlib.Path(bundle_path).read_text(encoding='utf-8'))['docs']
+        assert 'plans' not in kept and 'orders' not in kept                                # 0.14.1 þekkir þau ekki og geymir ekki á tækinu
+        assert saved.get('plans') and saved.get('orders')                                  # afritið úr 0.15 geymir þau
+        ok('leið til baka: 0.14.1 les afrit úr 0.15 og vatnið á A er 64 L; áætlun og pantanir eru í afritinu en ekki á tækinu í 0.14.1')
         ctx.close()
 
     browser.close()
