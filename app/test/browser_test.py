@@ -72,23 +72,32 @@ window.__downloads = [];
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-    def full_context(base=URL, **kw):
+    def full_context(base=URL, tier=3, **kw):
         """Frá 0.10 opnast nýtt eintak í einfalda viðmótinu. Prófin á öllu kerfinu velja því „Allt kerfið“ undir Meira, eins og notandi gerir,
-        áður en prófið sjálft hefst. Hjálparsíðan er opin á meðan samhengið lifir. Prófin á einfalda viðmótinu (K) nota hreint eintak.
-        (Stillingin er ekki skrifuð í geymsluna úr ræsiskriftu: lestur úr localStorage við upphaf endurhleðslu skilar stundum tómu í þessum vafra.)"""
+        áður en prófið sjálft hefst. Frá 0.14.1 byrjar allt kerfið á 72 klst.; prófin velja þrjá mánuði í stikunni efst, eins og þau miðuðu
+        við áður, nema tier=None (prófið á sjálfgefnu þrepi). Hjálparsíðan er opin á meðan samhengið lifir. Prófin á einfalda viðmótinu (K)
+        nota hreint eintak. (Stillingin er ekki skrifuð í geymsluna úr ræsiskriftu: lestur úr localStorage við upphaf endurhleðslu skilar
+        stundum tómu í þessum vafra.)"""
         c = browser.new_context(**kw)
         t = c.new_page(); t.goto(base + '#meira'); t.locator('#mode-row [data-v="0"]').click()
-        expect(t.locator('.tabs-top a')).to_have_count(7); t.wait_for_timeout(300)
+        expect(t.locator('.tabs-top a')).to_have_count(7)
+        if tier:
+            t.locator('[data-act="hz"][data-v="%d"]' % tier).click()
+            expect(t.locator('[data-act="hz"][data-v="%d"]' % tier)).to_have_attribute('aria-pressed', 'true')
+        t.wait_for_timeout(300)
         return c
 
     # ---------- A. Ein skrá, engin tenging: listinn, staða, vatnsdagar, geymsla ----------
-    ctx = full_context(viewport={'width': 1280, 'height': 900}, locale='is-IS', accept_downloads=True)
+    ctx = full_context(tier=None, viewport={'width': 1280, 'height': 900}, locale='is-IS', accept_downloads=True)   # sjálfgefið þrep prófað hér
     page = ctx.new_page(); watch(page, 'A')
     page.goto(URL)
     # forsíðan er leiðarvísir kerfisins: það sem er, það sem þarf, hvað brestur fyrst, og næsta skref
     expect(page.locator('.tabs-top a')).to_have_text(['Forsíða', 'Til', 'Listinn', 'Staðan', 'Rof', 'Hópur', 'Meira'])
     expect(page.locator('.tabs-top a').first).to_have_attribute('aria-current', 'page')
     expect(page.locator('.lead h1')).to_have_text('Það sem er og það sem þarf')
+    expect(page.locator('.lead-find p').first).to_have_text('Hópurinn er óskráður. Þrepið er 72 klst., 3 dagar.')   # kerfið gefur sér hvorki hóp né lengra þrep
+    expect(page.locator('.lead-find .hint')).to_contain_text('aðrir sem opna síðuna sjá það ekki')
+    expect(page.locator('.lead-find a[href="#netid"]')).to_have_text('Skrá hópinn')          # hópurinn er skráður frá forsíðunni, ekki gefinn
     expect(page.locator('.door')).to_have_count(3)
     expect(page.locator('.door-1 .door-h')).to_have_text('Telja það sem ég á')      # tómt eintak: engin núlltala, heldur fyrsta verkið (V-01)
     expect(page.locator('.door-1 .door-n')).to_have_count(0)
@@ -116,13 +125,13 @@ with sync_playwright() as p:
     expect(page.locator('.gauges .gauge')).to_have_count(15)
     expect(page.locator('.chain .gauge')).to_have_count(7)
     expect(page.locator('#sync')).to_have_text('Vistað á þessu tæki')
-    expect(page.locator('[data-act="hz"][data-v="3"]')).to_have_attribute('aria-pressed', 'true')   # sjálfgefið þrep er þrír mánuðir
-    expect(page.locator('.gauges .gauge .gn').first).to_have_text('0/40')
-    page.locator('[data-act="hz"][data-v="1"]').click()
+    expect(page.locator('[data-act="hz"][data-v="1"]')).to_have_attribute('aria-pressed', 'true')   # sjálfgefið þrep er 72 klst., líka í öllu kerfinu
     expect(page.locator('.gauges .gauge .gn').first).to_have_text('0/5')
+    page.locator('[data-act="hz"][data-v="3"]').click()
+    expect(page.locator('.gauges .gauge .gn').first).to_have_text('0/40')
     page.locator('[data-act="hz"][data-v="4"]').click()
     expect(page.locator('.gauges .gauge .gn').first).to_have_text('0/50')
-    ok('yfirlit: 15 mælar, þrep uppsöfnuð, sjálfgefið þrep þrír mánuðir, ekkert talið tilbúið í byrjun')
+    ok('yfirlit: 15 mælar, þrep uppsöfnuð, sjálfgefið þrep 72 klst., ekkert talið tilbúið í byrjun')
 
     page.locator('.gauges .gauge').first.click()
     expect(page).to_have_url(re.compile('#listinn$'))
@@ -745,6 +754,7 @@ with sync_playwright() as p:
     expect(page.locator('#toast')).to_contain_text('Afrit lesið inn', timeout=15000)
     page.locator('#bk-in').set_input_files(str(plain))
     expect(page.locator('#toast')).to_contain_text('bætti engu við')
+    page.locator('[data-act="hz"][data-v="3"]').click()                          # nýtt tæki byrjar á 72 klst.: þrír mánuðir valdir, eins og á fyrra tækinu
     page.goto(URL + '#listinn')
     page.locator('#f-cat').select_option('1')
     expect(page.locator('#it-V01-1-01 .state')).to_have_text('Til að hluta')
@@ -797,7 +807,7 @@ with sync_playwright() as p:
     page = ctx.new_page(); watch(page, 'F')
     page.goto(URL + '#yfirlit')
     expect(page.locator('#sync')).to_have_text('Vistað')
-    expect(page.locator('.gauges .gauge .gn').first).to_have_text('1/40')
+    expect(page.locator('.gauges .gauge .gn').first).to_have_text('1/5')                # 72 klst. þar til annað er valið
     ok('samstilling: gögn úr einkasvæðinu birtast á nýju tæki')
     page.goto(URL + '#listinn')
     page.locator('#f-cat').select_option('-1')
@@ -846,7 +856,7 @@ with sync_playwright() as p:
     # ---------- Ú. Úttekt 6. desember: drykkjarvatn í gegnum viðmótið (W1, W2, W4, D1) ----------
     ctx = browser.new_context(viewport={'width': 1280, 'height': 900}, locale='is-IS')
     ctx.add_init_script("""if (!localStorage.getItem('vb.cache.v1')) localStorage.setItem('vb.cache.v1', JSON.stringify({ v: 1, docs: {
-      meta: { prefs: { sm: 0, u: 1 }, hh: { ad: 2, ch: 2, u: 1 }, 'pl.B': { n: 'Sumarhús', nt: '', vd: null, dv: 1, u: 1 } },
+      meta: { prefs: { sm: 0, hz: 3, u: 1 }, hh: { ad: 2, ch: 2, u: 1 }, 'pl.B': { n: 'Sumarhús', nt: '', vd: null, dv: 1, u: 1 } },
       i01: { 'V01-1-01': { o: 'h', p: 'n', pd: null, q: 72, un: 'L', pl: '', nt: '', rv: null, qp: { A: 36, B: 36 }, bp: { B: 1 }, u: 2 },
              'V01-2-02': { o: 'h', p: 'n', pd: null, q: 36, un: 'L', pl: '', nt: '', rv: null, qp: { A: 36 }, u: 2 } } } }));""")
     page = ctx.new_page(); watch(page, 'UT')
@@ -1004,6 +1014,7 @@ with sync_playwright() as p:
         'i01': {'V01-1-01': q7({'A': 36}, 'L')}, 'i02': {'X02-hrisgrjon': q7({'A': 46}, 'kg')}}}), encoding='utf-8')
     page.goto(URL + '#meira'); import_backup(page, b7); page.wait_for_timeout(300)
     page.goto(URL + '#heim')
+    page.locator('[data-act="hz"][data-v="3"]').click()                          # þrír mánuðir valdir: stillingin á tækinu er nýrri en sú í afritinu
     assert page.evaluate("document.querySelectorAll('.vb-defs symbol').length") == 329      # 508 heiti, hvert form geymt einu sinni
     expect(page.locator('.ntube')).to_have_count(10)
     expect(page.locator('.ntube .ntube-n')).to_have_text(['Vatn', 'Matur', 'Eldun', 'Hiti', 'Svefn', 'Ljós', 'Hreinlæti', 'Salerni', 'Bleyjur', 'Útvarp'])
@@ -1475,7 +1486,8 @@ with sync_playwright() as p:
     assert page.evaluate("[...document.querySelectorAll('.tabs-top a')].map(a => a.dataset.view)") == ['heim', 'til', 'listinn', 'yfirlit', 'rof', 'netid', 'meira']
     expect(page.locator('.tabs-top .tabn')).to_have_text('3')                     # vatnið, ljósið og veiðistangirnar: það sem hakað var við er talið á flipanum Til
     expect(page).to_have_url(re.compile('#heim$')); expect(page.locator('.brand')).to_have_attribute('href', '#heim')
-    expect(page.locator('[data-act="hz"][data-v="3"]')).to_have_attribute('aria-pressed', 'true')    # allt kerfið á sitt þrep: þrír mánuðir, óháð gátlistunum
+    expect(page.locator('[data-act="hz"][data-v="1"]')).to_have_attribute('aria-pressed', 'true')    # allt kerfið á sitt þrep: 72 klst. þar til annað er valið, óháð gátlistunum
+    expect(page.locator('.lead-find a[href="#netid"]')).to_have_text('Breyta hópi')             # skráður hópur breytist frá forsíðunni
     expect(page.locator('.qdoor')).to_contain_text('Stutta leiðin')               # stutta leiðin er fremst á forsíðu alls kerfisins
     assert stored(page, 'meta', 'prefs')['sm'] == 0
     page.reload()

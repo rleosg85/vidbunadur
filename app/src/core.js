@@ -4,7 +4,7 @@
 
   var APP_ID = 'vidbunadarkerfid';
   var SCHEMA = 1;
-  var VERSION = '0.14';
+  var VERSION = '0.14.1';
 
   var TIERS = [
     { id: 1, n: '72 klst.' },

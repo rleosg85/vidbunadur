@@ -122,10 +122,10 @@
   function catName(c) { var x = cats()[c - 1]; return x ? x.n : ''; }
   function prefs() { return live(D('meta').prefs) || {}; }
   function setPref(k, v) { var p = VB.assign({}, prefs()); p[k] = v; put('meta', 'prefs', p); }
-  /* Sjálfgefið þrep er þrír mánuðir í öllu kerfinu: fyrsta raunprófið er 90 dagar. Einfalda viðmótið á sitt eigið þrep (qz) og byrjar
-     á fyrstu þremur dögunum, líka hjá þeim sem hafa þegar valið lengra þrep í öllu kerfinu. */
+  /* Sjálfgefið þrep er fyrstu þrír dagarnir (72 klst.) í báðum viðmótum. Kerfið gefur sér ekkert um hópinn: notandinn lengir þrepið
+     sjálfur í stikunni efst. Einfalda viðmótið á sitt eigið þrep (qz) og allt kerfið sitt (hz), svo val í öðru breytir ekki hinu. */
   function hzKey() { return simple() ? 'qz' : 'hz'; }
-  function horizon() { var h = VB.num(prefs()[hzKey()]); return h >= 1 && h <= 4 ? h : (simple() ? 1 : 3); }
+  function horizon() { var h = VB.num(prefs()[hzKey()]); return h >= 1 && h <= 4 ? h : 1; }
   function mode() { var m = VB.num(prefs().md); return m >= 1 && m <= 3 ? m : 1; }
   function hhRaw() { return live(D('meta').hh) || {}; }
   /* Einingar í hópnum: heimili eða hópar sem leggjast saman. Geymdar undir valheiti, aldrei nöfnum. */
@@ -463,7 +463,10 @@
     var ns = nx >= 0 ? steps[nx] : null;
     var nextHtml = ns ? '<h2 id="h-leid">Næsta skref: ' + esc(ns.n.charAt(0).toLowerCase() + ns.n.slice(1)) + '</h2><p>' + esc(ns.t) + '</p><div class="row">' + ns.a.replace('class="btn s"', 'class="btn s p"') + '</div>'
       : '<h2 id="h-leid">Skrefunum sex er lokið á þessu þrepi</h2><p>Lengdu þrepið eða æfðu aftur. Yfirferðardagarnir segja til um hvenær næst þarf að prófa.</p>';
-    h += '<section class="lead lead-find"><div><h1>Það sem er og það sem þarf</h1>' + (persons() ? isotype(household()) : '') + '<p>' + esc(persons() ? groupText(household()) : 'Hópurinn er óskráður.') + ' Þrepið er ' + esc(VB.TIERS[hz - 1].n) + ', ' + ctx().days + ' dagar.</p></div>' +
+    /* Hópurinn og þrepið eru alltaf val notandans. Forsíðan segir hvað er skráð og býður breytingu á sama stað. */
+    h += '<section class="lead lead-find"><div><h1>Það sem er og það sem þarf</h1>' + (persons() ? isotype(household()) : '') + '<p>' + esc(persons() ? groupText(household()) : 'Hópurinn er óskráður.') + ' Þrepið er ' + esc(VB.TIERS[hz - 1].n) + ', ' + ctx().days + ' dagar.</p>' +
+      (persons() ? '' : '<p class="hint">Magnið á listunum reiknast af hópnum. Það sem þú skráir er vistað hjá þér, og aðrir sem opna síðuna sjá það ekki.</p>') +
+      '<div class="row"><a class="btn s' + (persons() ? '' : ' p') + '" href="#netid">' + (persons() ? 'Breyta hópi' : 'Skrá hópinn') + '</a></div></div>' +
       '<form class="find" data-form="find" role="search"><label for="find-q">Finna atriði í listanum</label><div class="find-r"><input type="search" id="find-q" name="q" autocomplete="off" placeholder="Til dæmis sía eða rafhlöður"><button class="btn p" type="submit">' + icon('action-search') + 'Leita</button></div></form></section>';
     h += quickDoor();
     h += '<section aria-label="Staðan í þremur spurningum"><div class="doors">' +
