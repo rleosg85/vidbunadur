@@ -168,11 +168,58 @@ t('vatn: 36 L fyrir fjóra eru þrír dagar (3 L á mann á dag)', () => {
   const recs = { 'V01-1-01': Object.assign(VB.applyMark(null, 'v', today, now), { q: 36, un: 'L' }) };
   const w = VB.waterDays(SEED.items, it => recs[it.id] || null, 4, today);
   assert.strictEqual(w.litres, 36); assert.strictEqual(w.perDay, 12); assert.strictEqual(w.days, 3);
+  /* Breytt 0.13 (úttekt W2): vatn til eldamennsku og þrifa telst ekki til drykkjar. Það er sýnt sér sem önnur not. */
   recs['V01-2-02'] = Object.assign(VB.applyMark(null, 'h', today, now), { q: '132', un: 'lítrar' });
-  assert.strictEqual(VB.waterDays(SEED.items, it => recs[it.id] || null, 4, today).days, 14);
+  const w2 = VB.waterDays(SEED.items, it => recs[it.id] || null, 4, today);
+  assert.deepStrictEqual([w2.days, w2.litres, w2.other], [3, 36, 132]);
   recs['V01-2-02'] = Object.assign(VB.applyMark(null, 'm', today, now), { q: 132, un: 'L' });
-  assert.strictEqual(VB.waterDays(SEED.items, it => recs[it.id] || null, 4, today).days, 3, 'magn á atriði sem vantar telst ekki');
+  const w3 = VB.waterDays(SEED.items, it => recs[it.id] || null, 4, today);
+  assert.deepStrictEqual([w3.days, w3.other], [3, 0], 'magn á atriði sem vantar telst ekki heldur til annarra nota');
   assert.strictEqual(VB.waterDays(SEED.items, it => recs[it.id] || null, 0, today).days, null, 'óþekktur fjöldi gefur enga daga');
+});
+
+t('M1: tvær talningar á sama tíma. Báðar geymdar, sama vinnutala í báðar áttir, bæði tæki senda og enda eins', () => {
+  const a = { o: 'h', q: 3, un: 'L', qp: { A: 3 }, u: 100 }, b = { o: 'h', q: 8, un: 'L', qp: { A: 8 }, u: 100 };
+  const L = VB.mergeMap({ x: a }, { x: b }), R = VB.mergeMap({ x: b }, { x: a });
+  assert.deepStrictEqual(L.map.x, R.map.x);
+  assert.deepStrictEqual([L.map.x.q, L.map.x.tv.map(o => o.q)], [3, [3, 8]], 'lægra magnið gildir þar til valið er');
+  assert.deepStrictEqual([L.conflicts, R.conflicts, L.push, R.push], [['x'], ['x'], ['x'], ['x']], 'bæði tæki senda sameinuðu færsluna');
+  // Tækin skiptast aftur á: ekkert breytist og áreksturinn stendur
+  const again = VB.mergeMap(L.map, R.map);
+  assert.deepStrictEqual([again.adopted, again.push, again.conflicts], [[], [], ['x']]);
+  assert.deepStrictEqual(VB.mergeMap(L.map, { x: a }).adopted, [], 'eldri athugun lesin aftur breytir engu');
+  // Þriðja athugun á sama tíma bætist í hópinn
+  const c = { o: 'h', q: 5, un: 'L', qp: { A: 5 }, u: 100 };
+  assert.deepStrictEqual(VB.mergeMap(L.map, { x: c }).map.x.tv.map(o => o.q), [3, 5, 8]);
+  // Úrlausn: ný skráning með nýrri tímastimpil gildir á báðum tækjum
+  const fixed = { o: 'h', q: 8, un: 'L', qp: { A: 8 }, u: 101 };
+  const F1 = VB.mergeMap(L.map, { x: fixed }), F2 = VB.mergeMap({ x: fixed }, R.map);
+  assert.deepStrictEqual([F1.map.x, F2.map.x, F1.conflicts, F2.conflicts], [fixed, fixed, [], []]);
+  assert.deepStrictEqual(VB.conflictsOf({ i01: L.map }).map(x => [x.doc, x.key, x.obs.length]), [['i01', 'x', 2]]);
+  // Röð lykla skiptir ekki máli: sama færsla með lyklum í annarri röð er ekki árekstur
+  assert.deepStrictEqual(VB.mergeMap({ x: { u: 100, q: 3, o: 'h' } }, { x: { o: 'h', q: 3, u: 100 } }).conflicts, []);
+});
+
+t('M1 og leið til baka: árekstur sem eldri útgáfa skrifaði yfir er ekki opinn lengur', () => {
+  const a = { o: 'h', q: 3, u: 100 }, b = { o: 'h', q: 8, u: 100 };
+  const tie = VB.mergeMap({ x: a }, { x: b }).map.x;
+  assert.deepStrictEqual(VB.conflictsOf({ i01: { x: tie } }).length, 1);
+  // 0.12 þekkir ekki tv: hún skrifar færsluna upp á nýtt með nýjum tíma og skilur athuganirnar eftir
+  const stale = Object.assign({}, tie, { q: 5, u: 200 });
+  assert.deepStrictEqual(VB.conflictsOf({ i01: { x: stale } }), [], 'úreltar athuganir eru ekki opinn árekstur');
+  const m = VB.mergeMap({ x: stale }, { x: { o: 'h', q: 5, u: 200 } });
+  assert.deepStrictEqual([m.conflicts, m.map.x.q], [[], 5], 'sameining vekur áreksturinn ekki upp aftur');
+  assert.strictEqual(VB.previewDocs({ i01: {} }, { i01: { x: stale } }).conf, 0);
+});
+
+t('M1: forskoðun á afriti segir hvað bætist við, breytist og stangast á, og breytir engu', () => {
+  const local = { i01: { a: { o: 'h', q: 3, u: 100 }, b: { o: 'h', q: 1, u: 50 } } };
+  const snap = JSON.stringify(local);
+  const p = VB.previewDocs(local, { i01: { a: { o: 'h', q: 8, u: 100 }, b: { o: 'h', q: 2, u: 60 }, c: { o: 'h', q: 4, u: 10 } } });
+  assert.deepStrictEqual(p, { add: 1, upd: 1, res: 0, conf: 1, any: true });
+  assert.strictEqual(JSON.stringify(local), snap);
+  assert.deepStrictEqual(VB.previewDocs(local, local), { add: 0, upd: 0, res: 0, conf: 0, any: false });
+  assert.strictEqual(VB.previewDocs({ i01: { a: { x: 1, u: 200 } } }, { i01: { a: { o: 'h', q: 3, u: 300 } } }).res, 1, 'eydd færsla sem kemur aftur telst endurheimt');
 });
 
 t('vetrarjöfnuður: lokaforði flyst áfram og fyrsti skortur finnst', () => {
@@ -910,11 +957,12 @@ t('útgáfa 0.10: talning lína, og magn í heilum tölum þar sem einingin er s
   // Magnið á fyrstu línunum fyrir tvo fullorðna og tvö börn.
   const amt = (id, t) => VB.quickQty(VB.target(by9(id), ctx10(t), null), VB.unitOf(by9(id), null));
   assert.deepStrictEqual([amt('V01-1-01', 1), amt('V01-1-01', 2), amt('V01-1-01', 4), amt('X06-salernispappir', 1), amt('X06-sapa', 1), amt('X09-einnotableyjur', 1)], ['36 L', '168 L', '168 L', '2 rúllur', '100 g', '36 stk.']);
-  assert.strictEqual(VB.VERSION, '0.12');
+  assert.strictEqual(VB.VERSION, '0.14.1');
 });
 
 t('útgáfa 0.12: efnisútgáfa, fyrirvarar orðréttir og uppruni viðmiða í grunninum', () => {
-  assert.deepStrictEqual(SEED.efni, { v: '2026-12-05.1', d: '2026-12-05', grunnur: 'v4+775' });
+  /* Breytt 0.13: efnisútgáfan er 2026-12-06.1 og vísar í þá fyrri. Sjá prófið á eftir þessu. */
+  assert.deepStrictEqual([SEED.efni.v, SEED.efni.d, SEED.efni.grunnur, SEED.efni.fyrri], ['2026-12-06.1', '2026-12-06', 'v4+775', '2026-12-05.1']);
   const by = id => SEED.items.find(i => i.id === id), codes = new Set(SEED.sources.flatMap(s => s.codes));
   const fv = SEED.items.filter(i => i.fv);
   assert.strictEqual(fv.length, 18);
@@ -931,6 +979,29 @@ t('útgáfa 0.12: efnisútgáfa, fyrirvarar orðréttir og uppruni viðmiða í 
   const nd = SEED.quick.nd;
   assert.strictEqual(new Set(nd.map(x => x.id)).size, nd.length);
   for (const x of nd) { assert.ok(x.n && x.items.length, x.id); for (const id of x.items) assert.ok(by(id), x.id + ' ' + id); }
+});
+
+t('efnisútgáfa 2026-12-06.1: vatnssetningarnar tvær leiðréttar við uppruna, leiðrétting sýnileg og ekkert annað breytt', () => {
+  const by = id => SEED.items.find(i => i.id === id);
+  assert.deepStrictEqual(by('X01-1-01').fv, ['Flestar ferðasíur taka hvorki veirur né allar bakteríur.', 'Blaut sía sem frýs getur skemmst án þess að það sjáist.',
+    'Prófa heima og sótthreinsa vatnið eftir síun.']);
+  assert.deepStrictEqual(by('X01-1-03').fv, ['Fylgja merkingu um skammt og biðtíma.',
+    'Klórdíoxíðtöflur vinna aðeins að hluta á Cryptosporidium og klór- og joðtöflur vinna illa á sníkjudýrum.', 'Sía vatnið fyrst ef hægt er.',
+    'Joð hentar hvorki þunguðum konum, fólki með skjaldkirtilssjúkdóma né fólki með ofnæmi fyrir joði, og enginn ætti að nota það lengur en nokkrar vikur í senn.']);
+  // Eldri setningarnar tvær standa hvergi lengur í atriðum, heimildum eða töflum
+  const all = JSON.stringify([SEED.items, SEED.sources, SEED.ref, SEED.quick]);
+  for (const old of ['Slíkar síur taka ekki veirur.', 'Klórdíoxíðtöflur drepa Cryptosporidium', 'síur taka ekki veirur,']) assert.ok(!all.includes(old), old);
+  // Tafla kerfisins um vatn segir það sama og atriðið: klórdíoxíð aðeins að hluta, joð ekki við ofnæmi
+  const ref = Object.fromEntries(SEED.ref['1'].rows.map(r => [r.n, r]));
+  assert.ok(ref['Klórdíoxíðtöflur'].l.includes('aðeins að hluta á Cryptosporidium') && ref['Joð'].l.includes('joðofnæmi'));
+  // Leiðrétting á öryggistexta er merkt á atriðinu og í breytingaskránni; orðalagsbreyting á síunni er ekki merkt sem öryggisleiðrétting
+  assert.deepStrictEqual([by('X01-1-03').lr.v, !!by('X01-1-01').lr], ['2026-12-06.1', false]);
+  assert.ok(/^Leiðrétt 6\. desember 2026\./.test(by('X01-1-03').lr.t));
+  assert.deepStrictEqual(SEED.efni.breytt.map(b => [b.id, b.ast]), [['X01-1-01', 0], ['X01-1-03', 1]]);
+  assert.deepStrictEqual(SEED.items.filter(i => i.lr).map(i => i.id), ['X01-1-03']);
+  // Auðkenni og fjöldi atriða haldast: eldri hök og athugasemdir fylgja
+  assert.strictEqual(SEED.items.length, 910);
+  assert.strictEqual(SEED.version, 'v4+775');
 });
 
 t('útgáfa 0.12: verk um staði og eitt næsta verk í senn, í röð eftir þrepi', () => {

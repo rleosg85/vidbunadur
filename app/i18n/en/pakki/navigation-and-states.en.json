@@ -1,0 +1,26 @@
+{
+  "locale": "en-GB",
+  "region": "IS",
+  "brand": "Viðbúnaður.is",
+  "views": {"byrja":"Set up your household","gat":"Checklists","bok":"Handbook","heim":"Home","yfirlit":"Household status","listinn":"Full checklist","til":"Inventory","rof":"Disruption","netid":"Group","vetur":"Winter plan","meira":"More"},
+  "status": {"ready":"Ready","have":"Have it, untested","partial":"In progress or partly available","review":"Needs review","gap":"Missing","unknown":"Not reviewed","na":"Not applicable"},
+  "evidenceByType": {
+    "Birgðir":{"name":"Supplies","done":"Verified","proof":"Record the quantity, unit, location and condition. Include the date counted."},
+    "Búnaður":{"name":"Equipment","done":"Tested","proof":"Test it for the intended use and record its output and the supplies it needs."},
+    "Færni":{"name":"Skill","done":"Demonstrated","proof":"Record who fills the role, whether they will be present and when they demonstrated the skill."},
+    "Áætlun":{"name":"Plan","done":"Practised","proof":"Name the person responsible, check the assumptions and keep a copy the group can access. Practise with the people who will carry it out."}
+  },
+  "tierLabels":{"1":"72 hours","2":"2 weeks","3":"3 months","4":"1 year or longer"},
+  "displayUnits":{"L":["L","L"],"kg":["kg","kg"],"m²":["m²","m²"],"m":["m","m"],"stk.":["item","items"],"máltíðir":["meal","meals"],"sett":["set","sets"],"dagskammtar":["daily dose","daily doses"],"pör":["pair","pairs"],"pakkar":["pack","packs"],"rúllur":["roll","rolls"],"leyfi":["licence","licences"],"kort":["card","cards"],"ból":["water source","water sources"],"L á dag":["L per day","L per day"]},
+  "wholeMessages": {
+    "checklistProgress":"{checked} of {total} items ticked.",
+    "daysRemaining":{"one":"{count} day left","other":"{count} days left"},
+    "people":{"one":"{count} person","other":"{count} people"},
+    "supplyDuration":{"one":"{amount} L will last {count} day at {location}.","other":"{amount} L will last {count} days at {location}."},
+    "notYetReceived":"In transit to {destination}. Receipt has not been confirmed.",
+    "quantityReserved":"{quantity} {unit} reserved for {household}.",
+    "unconfirmedOffer":"{household} has offered {quantity} {unit}. No delivery is confirmed.",
+    "backupDesktop":"Download backup","backupRestored":"Backup restored.",
+    "publicTicks":"Your ticks are saved in this browser. They do not transfer automatically to the household app."
+  }
+}

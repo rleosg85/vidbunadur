@@ -1,0 +1,84 @@
+{
+  "snid": "vidbunadur-app-utgafa/1",
+  "heiti": "Viðbúnaðarkerfið",
+  "utgafa": "0.12",
+  "birting": "1796511636-f266",
+  "birt_utc": "2026-12-05T23:00:36Z",
+  "slod": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY",
+  "git": {
+    "geymsla": "https://github.com/rleosg85/vidbunadur",
+    "grein": "main",
+    "commit": "6c50f2fe24925b246c78a8816ee24daa555257c4",
+    "smid": "cd app && python3 -I scripts/build_visuals.py && python3 -I scripts/build.py && python3 -I scripts/build_proto.py",
+    "merki_tillaga": [
+      "app-v0.12",
+      "efni-2026-12-05.1"
+    ],
+    "merki_a_github": false
+  },
+  "efni": {
+    "efnisutgafa": "2026-12-05.1",
+    "dags": "2026-12-05",
+    "grunnlisti": "v4+775",
+    "grunnlisti_dags": "2026-12-04",
+    "atridi": 910,
+    "flokkar": 15
+  },
+  "seedSha256": "569ad3feac518468cfcbbb215a6089d2df2fbd99864da7d9261fd7158bcec6c8",
+  "skrar": {
+    "app.js": {
+      "baeti": 266777,
+      "sha256": "db34f1e6dc9b047c264bb87b93fdc3b83c49d3f3bdf2f01bd522e88f4b35d20f"
+    },
+    "core.js": {
+      "baeti": 72512,
+      "sha256": "f657e965248384c58a2357cc77bc7dedcdc41f5a646e5dc49004b894926b2cfa"
+    },
+    "index.html": {
+      "baeti": 773,
+      "sha256": "0f954cc76f5eaa9ed30a519748d4038c36a7e8a8769337fe7677a4283504991a"
+    },
+    "seed.js": {
+      "baeti": 250737,
+      "sha256": "569ad3feac518468cfcbbb215a6089d2df2fbd99864da7d9261fd7158bcec6c8"
+    },
+    "style.css": {
+      "baeti": 92191,
+      "sha256": "5589aa627ded2340e3f0804d82fcdfcd42a3bf587f1a6bfb97505e70c70117de"
+    },
+    "visuals.js": {
+      "baeti": 914807,
+      "sha256": "2ee6c4aeb2dd123dcfb135530730225800724f05f6d0b12bb446b3c0e64ee025"
+    }
+  },
+  "adrar_skrar": {
+    "standalone.html": {
+      "baeti": 1597405,
+      "sha256": "14b2954724c207822315a9a51738438aa9e95953476042a35d9fa9322a667620",
+      "hvad": "Neyðarútgáfa: allt appið í einni skrá, opnast án nets."
+    }
+  },
+  "listauppskriftir": {
+    "LESTU.md": "ad55a11c2127f904b6b37677c092ad9c6d3785e5876b93b6e889e5f89d755d0d",
+    "listar.csv": "66da0aaea2b236ad24dd9abdd765069cbb6021075ce0de9ad93cfce20f73a58f",
+    "skrar.json": "b3303e0c965b2249f09a6ce0815d2be3e045ab37f47fd8f2991ebf8880dfba22",
+    "takn_og_myndir.csv": "2b4a32b668784f54da4fff4740703e11c4157687aaf9a0f2bcf39ea6c7e46595",
+    "uppskrift_3-dagar.json": "d94caa7a038596984af3ba08da9f108240925fdf0a797dcd5d788bb640e3c031",
+    "uppskrift_billinn.json": "4d8b6d753aa4bb61482844b0af553bcb536a9436e25350c831b5ac48713bb0f6",
+    "uppskrift_taskan.json": "15f1ac274c6406c5c6a4f929694869d8e8520d42dc8db961d26d0c4fd1ac2f11",
+    "uppskrift_yfirferd.json": "930d355711de41e8a5894cb497154123a3f2f1d62f42e6f53a4435f1582b716e"
+  },
+  "fyrri": {
+    "utgafa": "0.11",
+    "birting": "1796481131-0c85",
+    "seedSha256": "34982e49468248a08eb78f51c821899ceb38c61086352e36c251e16cf694baa1"
+  },
+  "samanburdur_vid_fyrri": "Heiti, heimildakóðar og magnreglur allra 59 auðkenna á listunum fjórum eru eins í 0.11 og 0.12 (source-recipe-samanburdur.json). seed.js breyttist vegna efnisútgáfu, fyrirvara og uppruna viðmiða.",
+  "um_manifest_229f": "manifest.229f86211bc1b5cf.json er skrá úr birtingarumhverfi Claude (keyrsla skoðarans sem sýnir síðuna), ekki skrá úr appinu. Hún segir ekkert um efni listanna og getur breyst án þess að appið breytist. Auðkennið sem á að vísa í er birting + commit + efnisútgáfa.",
+  "afleidd_skjol": {
+    "efni-naesta.json": "8a307fcbbdfab77597a88b03c2bd7095a78df5c3a90b39c366d4dad395fe9513",
+    "lists-naesta.json": "09ce7993fe73d1c6405985bdaa458d0c03b0317308f880dea2d18c6cbc861a17",
+    "source-recipe-naesta.json": "bebe7fd6c9342a852c850ec08a32b8c44bad350645baaf03acc8bf99f274e4e4"
+  },
+  "personugogn": "Engin. Grunnlistinn og skrárnar eru almenn gögn."
+}

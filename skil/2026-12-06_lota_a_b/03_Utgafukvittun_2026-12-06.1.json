@@ -1,0 +1,114 @@
+{
+ "example": false,
+ "state": "review",
+ "publicContextContract": "vidbunadur/public-context/1",
+ "countryPack": "IS",
+ "locale": "is",
+ "contentVersion": "2026-12-06.1",
+ "previousContentVersion": "2026-12-05.1",
+ "ruleSet": "0.13",
+ "appCommit": "dd2e6db4cf4a2434f0c09a1db17123458b210a07",
+ "appBranch": "claude/lota-a-rett-astand",
+ "appBuild": "1796558662-d72c",
+ "appBuildEnvironment": "prufa, einkaaðgangur eiganda",
+ "appBuildUrl": "https://claude.ai/artifact/H5LPUMPn1ZDjaG7Un2bfPg",
+ "appRuntimeContract": "0.2.100",
+ "appFiles": {
+  "app.js": "88e0b7833f0420a77fb7ffabf6cca9ad337ff17594386bab6736122a83d4f6c6",
+  "core.js": "25aa0a01ec1696a5fd43d8ea9eb80ddeee69ec350c2e7189d39f388726b1b45b",
+  "index.html": "0f954cc76f5eaa9ed30a519748d4038c36a7e8a8769337fe7677a4283504991a",
+  "seed.js": "3f831fde7b6566c6b8f6f48975b0ae976dcdf9bf41830e81fb2664f3daa4dc07",
+  "style.css": "5934d6931ab14a5f86ef5500822dcc94d846f84ad501cd7fbe192ac6779f024f",
+  "visuals.js": "2ee6c4aeb2dd123dcfb135530730225800724f05f6d0b12bb446b3c0e64ee025"
+ },
+ "productionApp": {
+  "ruleSet": "0.12",
+  "build": "1796511636-f266",
+  "contentVersion": "2026-12-05.1",
+  "unchanged": true,
+  "verifiedOn": "2026-12-06"
+ },
+ "webReviewCommit": null,
+ "webCandidate": null,
+ "sourceLists": [
+  "3-dagar",
+  "taskan",
+  "billinn",
+  "yfirferd"
+ ],
+ "recipeDigests": {
+  "uppskrift_3-dagar.json": "c108082ff854ca6f398be0318c6578a9a79b5a3b4ff6f2abb5adb8f9fb9279f2",
+  "uppskrift_taskan.json": "7c09ad94d675a2650f8a41bb9ee8bc16a6516b5209e9613df326bae79d6bf5a7",
+  "uppskrift_billinn.json": "053de42ce38da191a29d581669f5454ac9c5f0e9a17d946285aff05f3a915acd",
+  "uppskrift_yfirferd.json": "eeb2eaef5e7aadc5866e9d1566a4227ec64097d4a36da9e240522495b5642410"
+ },
+ "appBook": {
+  "source": "Bókin → Opin blöð, sótt með hnöppum appsins í vafraprófi",
+  "files": {
+   "3-dagar": "39e4202c232c9e32de5995f09b2a565543fd9656c3e1a2c0aaded92094554c67",
+   "taskan": "9050802b7fb2b6269d281fe5bd1de3e641dda57b446c9201888daa5ed0f3f618",
+   "billinn": "6864f16c39bd74b8ac006ed20e7ee8d6f9082d03e7946b775c9772320d645bee",
+   "yfirferd": "828e3aa9027dced73d8cd76085c5c461d1dc4e82f4502948c769f60a0f2b45e8"
+  },
+  "rows": {
+   "3-dagar": 27,
+   "taskan": 12,
+   "billinn": 11,
+   "yfirferd": 10
+  },
+  "check": "app/test/samstaeda_bok.py",
+  "pass": true
+ },
+ "corrections": [
+  {
+   "id": "X01-1-01",
+   "safety": false,
+   "fields": [
+    "fv",
+    "v"
+   ],
+   "note": "Fyrirvarinn „Slíkar síur taka ekki veirur.“ vísaði í ekkert þegar hann stóð einn. Nú: flestar ferðasíur taka hvorki veirur né allar bakteríur."
+  },
+  {
+   "id": "X01-1-03",
+   "safety": true,
+   "fields": [
+    "fv",
+    "v",
+    "lr"
+   ],
+   "note": "Klórdíoxíð vinnur aðeins að hluta á Cryptosporidium, ekki að fullu. Bætt við: sía fyrst, og ofnæmi fyrir joði."
+  }
+ ],
+ "editorialExceptionsPending": [],
+ "editorialExceptionsToRemove": [
+  "X01-1-01",
+  "X01-1-03"
+ ],
+ "productionApproval": null,
+ "liveChecksRequired": [
+  "matching shared content digest",
+  "page + app + PDF",
+  "anonymous guest opens PDF",
+  "rollback pair checked"
+ ],
+ "rollback": {
+  "app": {
+   "commit": "6c50f2fe24925b246c78a8816ee24daa555257c4",
+   "build": "1796511636-f266",
+   "verified": "rebuild from the commit reproduces all six live files byte for byte"
+  },
+  "content": {
+   "contentVersion": "2026-12-05.1",
+   "commit": "6c50f2fe24925b246c78a8816ee24daa555257c4",
+   "path": "gogn/listauppskrift"
+  },
+  "householdData": "app/test/afturkollun_test.py: backup from 0.13 with a two-device conflict opens in 0.12, is edited there, and opens again in 0.13"
+ },
+ "prototype": {
+  "slug": "a122c53c-b0b2-4a88-b600-0dfb415cbd55",
+  "version": "1796558569-715b",
+  "previous": "1796511934-c851",
+  "access": "owner"
+ }
+}

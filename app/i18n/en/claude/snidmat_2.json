@@ -1,0 +1,13 @@
+{
+ "_um": "Sniðmát Claude 6. des. 2026 fyrir kvikar setningar sem skriðið og prófanir fundu. # = tala; {0} = fyrsta tala; {0:eintala|fleirtala}.",
+ "# atriði bíða yfirferðar á þessu þrepi.": "{0} {0:item awaits|items await} review in this tier.",
+ "# atriði bíður yfirferðar á þessu þrepi.": "{0} {0:item awaits|items await} review in this tier.",
+ "Merkja # óyfirfarin sem vantar": "Mark {0} unreviewed as missing",
+ "# atriði voru merkt sem vantar.": "{0} {0:item was|items were} marked as missing.",
+ "# atriði er óstaðsett og telst því hvergi í greiningunni. Setja á": "{0} {0:item has|items have} no place and so {0:counts|count} nowhere in the analysis. Assign to",
+ "# atriði eru óstaðsett og teljast því hvergi í greiningunni. Setja á": "{0} {0:item has|items have} no place and so {0:counts|count} nowhere in the analysis. Assign to",
+ "Geymt vatn og staðfest innflæði duga í # daga: skortur á #. degi.": "Stored water and confirmed inflow last {0} {0:day|days}: shortage on day {1}.",
+ "Geymt vatn og staðfest innflæði duga í # dag: skortur á #. degi.": "Stored water and confirmed inflow last {0} {0:day|days}: shortage on day {1}.",
+ "Hve lengi hver þeirra dugar af # dögum, á þeim stað þar sem hún stendur verst.": "How long each one lasts out of {0} {0:day|days}, at the place where it is weakest.",
+ "Hve lengi hver þeirra dugar af # dögum.": "How long each one lasts out of {0} {0:day|days}."
+}

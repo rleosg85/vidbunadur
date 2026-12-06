@@ -114,6 +114,8 @@ import edits_v10
 n_new += edits_v10.apply(items, ref, sources, extra)
 import edits_v12
 n_new += edits_v12.apply(items, ref, sources, extra)
+import edits_v13
+n_new += edits_v13.apply(items, ref, sources, extra)
 items.sort(key=lambda it: (it["c"], it["t"], it["ix"]))
 for nd in extra["needs"]:
     for key in ("all", "alt"):

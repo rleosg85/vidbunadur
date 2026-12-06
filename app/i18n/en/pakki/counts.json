@@ -1,0 +1,23 @@
+{
+ "publicHtml": 9,
+ "publicLists": 4,
+ "publicRows": 60,
+ "publicIds": 59,
+ "catalogRecords": 910,
+ "withEnglishNames": 901,
+ "specialistHolds": 9,
+ "safetySummaries": 7,
+ "categories": 15,
+ "scenarios": 15,
+ "uiReferences": 2089,
+ "moduleReferences": 664,
+ "memory": 3593,
+ "translationStatus": {
+  "edited": 543,
+  "verbatim": 26,
+  "machine-draft": 3024
+ },
+ "numericChecksToReview": 13,
+ "placeholderMismatches": 0,
+ "specialistStringsToReview": 593
+}

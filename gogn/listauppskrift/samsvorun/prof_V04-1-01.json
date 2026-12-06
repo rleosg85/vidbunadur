@@ -1,7 +1,7 @@
 {
   "id": "OP-02",
   "atridi": "V04-1-01",
-  "efnisutgafa": "2026-12-05.1",
+  "efnisutgafa": "2026-12-06.1",
   "nuverandi": {
     "listi": "3-dagar",
     "kafli": "fyrst",
@@ -15,7 +15,7 @@
   },
   "prof": [
     "Opna þriggja daga listann á vefnum (HTML), í prentskránni (PDF) og í appinu. Línan V04-1-01 er sú þriðja í öllum þremur, með sama texta og sömu efnisútgáfu.",
-    "Í HTML ber línan eigindið data-id=\"V04-1-01\" og síðan eigindið data-efni=\"2026-12-05.1\". PDF ber efnisútgáfuna á hverri síðu.",
+    "Í HTML ber línan eigindið data-id=\"V04-1-01\" og síðan eigindið data-efni=\"2026-12-06.1\". PDF ber efnisútgáfuna á hverri síðu.",
     "Prófútgáfa efnis breytir texta línunnar, t.d. í „Höfuðljós eða vasaljós, og rafhlöður sem passa“, og fær nýtt efnisnúmer. Auðkennið helst.",
     "Í appinu: heimili sem hafði hakað við V04-1-01 fyrir breytinguna hefur enn hakað eftir hana. Breytingin býr ekki til neina staðfestingu á rafhlöðum og breytir ekki merkingunni.",
     "Fyrirvarinn „Geyma lausar rafhlöður þar sem börn ná ekki til.“ stendur í öllum þremur birtingum."

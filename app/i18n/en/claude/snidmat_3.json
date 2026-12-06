@@ -1,0 +1,19 @@
+{
+ "_um": "Sniðmát Claude 6. des. 2026, úr skriði á ensku.",
+ "# af # tilbúin": "{0} of {1} ready",
+ "# dagar eftir": "{0} {0:day|days} left",
+ "# dagur eftir": "{0} {0:day|days} left",
+ "nær # dögum": "reaches {0} {0:day|days}",
+ "Dagsþörf, # L á mann": "Daily need, {0} L per person",
+ "# atriði eru óyfirfarin á þessu þrepi, svo það segir lítið enn.": "{0} {0:item has|items have} not been reviewed in this tier, so it says little yet.",
+ "# atriði er óyfirfarið á þessu þrepi, svo það segir lítið enn.": "{0} {0:item has|items have} not been reviewed in this tier, so it says little yet.",
+ "# atriði í birgðum og búnaði vantar eða er til að hluta.": "{0} {0:item|items} in supplies and equipment {0:is|are} missing or partly on hand.",
+ "# atriði í birgðum og búnaði vantar eða eru til að hluta.": "{0} {0:item|items} in supplies and equipment {0:is|are} missing or partly on hand.",
+ "# atriði eru óyfirfarin og koma ekki fram á innkaupalista fyrr en búið er að telja.": "{0} {0:item has|items have} not been reviewed and {0:does|do} not appear on shopping lists until counted.",
+ "# atriði er óyfirfarið og kemur ekki fram á innkaupalista fyrr en búið er að telja.": "{0} {0:item has|items have} not been reviewed and {0:does|do} not appear on shopping lists until counted.",
+ "Talinn geymslumatur dugar út þrepið miðað við # kcal á fullorðinn á dag.": "Counted stored food lasts the whole tier, based on {0} kcal per adult per day.",
+ "Á þessu þrepi eru aðeins tilbúnar máltíðir á listanum: # kcal ef viðmiðið er fyllt, eða # kcal á fullorðinn á dag í # daga.": "In this tier, only ready meals are on the list: {0} kcal if the target is met, or {1} kcal per adult per day for {2} {2:day|days}.",
+ "Á þessu þrepi eru aðeins tilbúnar máltíðir á listanum: # kcal ef viðmiðið er fyllt, eða # kcal á fullorðinn á dag í # dag.": "In this tier, only ready meals are on the list: {0} kcal if the target is met, or {1} kcal per adult per day for {2} {2:day|days}.",
+ "Haltu áfram í gátlistunum, eitt tímabil í einu. Ekkert þarf að telja nákvæmlega: magnið er viðmið fyrir # manns.": "Carry on through the checklists, one period at a time. Nothing needs exact counting: the quantity is a target for {0} {0:person|people}.",
+ "Haltu áfram í gátlistunum, eitt tímabil í einu. Ekkert þarf að telja nákvæmlega: magnið er viðmið fyrir # mann.": "Carry on through the checklists, one period at a time. Nothing needs exact counting: the quantity is a target for {0} {0:person|people}."
+}
