@@ -749,6 +749,10 @@
   var BOOK_PARTS = [['tiu', 'Tíu atriði fyrst'], ['t1', 'Fyrstu þrír dagarnir'], ['t2', 'Tvær vikur'], ['t3', 'Þrír mánuðir'], ['t4', 'Ár og lengur'], ['birgdir', 'Birgðirnar'],
     ['taska', 'Burðartaskan og bíllinn'], ['yfir', 'Yfirferð tvisvar á ári'], ['rof', 'Þegar rafmagn fer'], ['folk', 'Fólkið okkar og fundarstaðir']];
   var BOOK_REFS = ['1', '2', '11', '14', '15'];
+  /* Opin blöð: almennu gátlistarnir fjórir með sömu auðkennum og slóðum og á viðbúnaður.is. */
+  var OPEN_PARTS = [['3-dagar', 'Fyrstu þrír dagarnir'], ['taskan', 'Burðartaskan'], ['billinn', 'Bíllinn'], ['yfirferd', 'Yfirferð tvisvar á ári']];
+  function openPart(v) { return OPEN_PARTS.filter(function (x) { return x[0] === v; })[0] || null; }
+  function baseById(id) { return BASE[id] || null; }
   var EFNI_V = (SEED.efni || {}).v || 'óskráð';
   var TIER_PIC = ['water', 'camp-stove', 'firewood', 'seeds'];
   var TIER_SHORT = ['3 dagar', '2 vikur', '3 mánuðir', '1 ár'];
@@ -783,6 +787,9 @@
       '<p class="prose" id="bk-for">' + esc(bookFor()) + '</p>' +
       '<p class="hint">Í bókinni eru sextán blöð: forsíða með leiðbeiningum, tíu atriði fyrst, aðgerðablað þegar rafmagn fer, blað um fólkið og fundarstaðina, gátlistar fyrir þrepin fjögur, birgðirnar fyrir öll tímabilin á einu blaði, burðartaskan og bíllinn, yfirferð tvisvar á ári, og töflur um vatn, mat, gas og bruna innandyra, veiðar og lög.</p>' +
       '<h3 class="q-h">Stök blöð</h3><div class="row">' + BOOK_PARTS.map(function (x) { return '<button type="button" class="btn s" data-act="' + (dl ? 'book' : 'bookview') + '" data-v="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div></section>';
+    h += '<section class="stack" aria-labelledby="h-bo" id="bk-open"><div class="sec-h" style="margin:0"><h2 id="h-bo">Opin blöð</h2><p class="hint">Gátlistarnir fjórir eins og á viðbúnaður.is: sami texti, sama röð og efnisútgáfa ' + esc(EFNI_V) +
+      '. Án haka, án fjölda, án breytinga þinna og án persónuupplýsinga, svo prenta má þau fyrir hvern sem er. Línur um börn standa með skilyrði sínu.</p></div>' +
+      '<div class="row">' + OPEN_PARTS.map(function (x) { return '<button type="button" class="btn s" data-act="' + (dl ? 'book' : 'bookview') + '" data-v="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div></section>';
     h += '<section class="stack" aria-labelledby="h-bm"><div class="sec-h" style="margin:0"><h2 id="h-bm">Fyrir hverja er prentað?</h2><p class="hint">Magnið á listunum reiknast af fjöldanum. Prentaðu eina bók fyrir allan hópinn, eða eina fyrir hvert heimili.</p></div>' +
       '<div class="fields"><div class="f"><label for="bk-ad">Fullorðnir</label><input type="number" inputmode="numeric" min="0" id="bk-ad" data-chg="bk" data-f="ad" value="' + o.ad + '"></div>' +
       '<div class="f"><label for="bk-ch">Börn</label><input type="number" inputmode="numeric" min="0" id="bk-ch" data-chg="bk" data-f="ch" value="' + o.ch + '"></div></div>' +
@@ -818,14 +825,16 @@
     /* Fyrirvarar: setningar úr texta atriðis um öryggi, skilyrði eða einkagögn. Orðréttar, á sama blaði og línan. */
     var fvs = [];
     function fvReset() { fvs = []; return ''; }
-    function fvText(it) { return (it.fv || []).map(function (x) { return /[.!?]$/.test(x) ? x : x + '.'; }).join(' '); }
+    function fvPlain(it) { return (it.fv || []).map(function (x) { return /[.!?]$/.test(x) ? x : x + '.'; }).join(' '); }
+    /* Leiðrétting á öryggistexta (lr) stendur með fyrirvörunum hvar sem atriðið er prentað. */
+    function fvText(it) { return fvPlain(it) + (it.lr ? ' ' + it.lr.t : ''); }
     /* Í birgðatöflum stendur fyrirvarinn í reit vörunnar: taflan er þétt og blaðið fyllt. */
     function fvInline(it) { return it && it.fv && it.fv.length ? '<span class="fvi">' + esc(fvText(it)) + '</span>' : ''; }
     function fvMark(it) { if (!it || !it.fv || !it.fv.length) return ''; fvs.push(it); return '<sup class="fvm">' + fvs.length + '</sup>'; }
     function fvBlock() {
       if (!fvs.length) return '';
       var h = '<div class="fvb"><h2>Fyrirvarar</h2><ol class="fvl">' + fvs.map(function (it, i) {
-        return '<li data-fv="' + esc(it.id) + '"><b>' + (i + 1) + '</b>' + esc(it.fv.map(function (x) { return /[.!?]$/.test(x) ? x : x + '.'; }).join(' ')) + '</li>';
+        return '<li data-fv="' + esc(it.id) + '"><b>' + (i + 1) + '</b>' + esc(fvText(it)) + '</li>';
       }).join('') + '</ol></div>';
       fvs = []; return h;
     }
@@ -900,14 +909,39 @@
         '<div class="hd hd2">' + pic('transport', 'hp') + '<div><h1>Bíllinn</h1></div></div>' + gearList(VB.quickList(QK.car, itemById, c), c, true) +
         (n || o.marks ? '<p class="sm">' + (n ? 'Magnið er fyrir ' + folkN + '.' : '') + legend() + '</p>' : '') + fvBlock() + '</section>';
     }
-    function review() {
+    function review(lines) {
       var cols = 4, hd = '', bx = '', notes = '';
       for (var i = 0; i < cols; i++) { hd += '<th class="rd"><span class="fill"></span></th>'; bx += '<td class="rd">' + box('off') + '</td>'; }
-      for (var j = 0; j < 3; j++) notes += '<div class="ln"></div>';
+      for (var j = 0; j < (lines || 3); j++) notes += '<div class="ln"></div>';
       return '<section class="pg">' + head('tools', 'Yfirferð tvisvar á ári', 'Vor og haust. Skrifið dagsetninguna efst í dálkinn og hakið við hverja línu. Ein yfirferð heldur öllu við.') +
         '<table class="cl rv"><thead><tr><th></th><th>Dagsetning</th>' + hd + '</tr></thead><tbody>' + QK.review.map(function (x) {
-          return '<tr><td class="art">' + (pic(visual.cat(x.c)[1], 'bp') || sectionIcon(x.c)) + '</td><td class="nm"><strong>' + esc(x.n) + '</strong><br>' + esc(x.d) + '</td>' + bx + '</tr>';
+          return '<tr data-id="' + esc(x.id) + '"><td class="art">' + (pic(visual.cat(x.c)[1], 'bp') || sectionIcon(x.c)) + '</td><td class="nm"><strong>' + esc(x.n) + '</strong><br>' + esc(x.d) + '</td>' + bx + '</tr>';
         }).join('') + '</tbody></table><div class="nl"><h2>Það sem þarf að bæta fyrir næstu yfirferð</h2>' + notes + '</div></section>';
+    }
+    /* Opin blöð: almennu gátlistarnir eins og á viðbúnaður.is. Grunnlistinn eins og hann er gefinn út, ekki breytingar notandans:
+       engin hök, enginn fjöldi og engar persónuupplýsingar. Barnalínur standa með skilyrði sínu. Röð og texti eru þau sömu og í
+       listauppskriftinni, og hver lína ber auðkenni sitt (data-id) svo bera megi blaðið saman við vef og prentskjal. */
+    function openRow(it, hint) {
+      var kids = !VB.quickList([it.id], baseById, { ad: 1, ch: 0 }).length, fv = withFv(hint || '', it);
+      return '<li data-id="' + esc(it.id) + '">' + box('off') + '<span class="oa">' + art(it) + '</span><span class="ot"><strong>' + esc(it.n) + '</strong>' +
+        (it.q ? '<span>' + esc(dot(VB.targetText(it))) + '</span>' : '') + (kids ? '<span class="oc">Aðeins ef börn eru í hópnum.</span>' : '') +
+        (fv ? '<span>' + esc(fv) + '</span>' : '') + (it.lr ? '<span class="olr">' + esc(it.lr.t) + '</span>' : '') + '</span></li>';
+    }
+    function openUl(list, hint) { return '<ul class="ol">' + list.map(function (it) { return openRow(it, hint && hint[it.id]); }).join('') + '</ul>'; }
+    function openMeta(qty) {
+      return '<p class="ometa">Opið blað með sama texta og sömu röð og á viðbúnaður.is. Efnisútgáfa ' + esc(EFNI_V) + ', prentað ' + esc(fmtDate(td)) + ' úr Viðbúnaðarkerfinu ' + VB.VERSION +
+        '.' + (qty ? ' Hvert heimili reiknar sitt magn af viðmiðinu á mann.' : '') + ' Opinber fyrirmæli ganga alltaf fyrir. Neyðarnúmer: 112.</p>';
+    }
+    function openSheet(slug) {
+      var c = { days: 3 };
+      if (slug === 'yfirferd') return review(2).replace(/<\/section>$/, openMeta(false) + '</section>');
+      if (slug === 'taskan') return '<section class="pg">' + head('backpack', 'Burðartaskan', 'Ein taska á hvern fullorðinn, tilbúin við útganginn.') + openUl(VB.quickList(QK.bag, baseById, c)) + openMeta(true) + '</section>';
+      if (slug === 'billinn') return '<section class="pg">' + head('transport', 'Bíllinn', '') + openUl(VB.quickList(QK.car, baseById, c)) + openMeta(true) + '</section>';
+      var L = VB.quickLines(QK, baseById, 1, c), hint = {};
+      (QK.first || []).forEach(function (x) { hint[x.id] = x.h; });
+      return '<section class="pg">' + head(TIER_PIC[0], TIER_LONG[0], TIER_LEDE[0]) +
+        '<h2>Tíu atriði fyrst</h2><p class="oi">Það sem skiptir mestu. Byrjaðu hér ef tíminn er naumur.</p>' + openUl(L.first, hint) +
+        '<h2>Birgðir í ' + dayWord(c.days) + '</h2>' + openUl(L.stock) + '<h2>Búnaður og ráðstafanir</h2>' + openUl(L.gear) + openMeta(true) + '</section>';
     }
     function sheet() {
       return '<section class="pg">' + head('power', 'Þegar rafmagn fer', '') +
@@ -949,8 +983,9 @@
         '<p class="cv-meta">' + grp + 'Prentað ' + esc(fmtDate(td)) + ' úr Viðbúnaðarkerfinu ' + VB.VERSION + ', efnisútgáfa ' + esc(EFNI_V) + '. Nýjasta útgáfan: viðbúnaður.is.</p>' +
         '<p class="cv-meta">Opinber fyrirmæli ganga alltaf fyrir þessari bók. Neyðarnúmer: 112.</p></section>';
     }
-    var body = '', title = 'Viðbúnaðarbókin', m = /^t([1-4])$/.exec(only || '');
-    if (m) { body = tier(+m[1], true); title = TIER_LONG[+m[1] - 1]; }
+    var body = '', title = 'Viðbúnaðarbókin', m = /^t([1-4])$/.exec(only || ''), op = openPart(only);
+    if (op) { body = openSheet(op[0]); title = op[1] + ', opið blað'; }
+    else if (m) { body = tier(+m[1], true); title = TIER_LONG[+m[1] - 1]; }
     else if (only === 'tiu') { body = ten(); title = 'Tíu atriði fyrst'; }
     else if (only === 'birgdir') { body = stockAll(); title = 'Birgðirnar'; }
     else if (only === 'taska' || only === 'bill') { body = bagcar(); title = 'Burðartaskan og bíllinn'; }
@@ -961,7 +996,7 @@
     return getSource('src-style', 'style.css').then(function (css) { return (String(css).match(/@font-face\s*\{[^}]*\}/g) || []).join(''); }, function () { return ''; }).then(function (font) {
       var ff = '"Atkinson Hyperlegible Next",Arial,Helvetica,sans-serif';
       var css = [
-        '@page{size:A4;margin:14mm 14mm 17mm;@bottom-left{content:"Viðbúnaðarbókin, efnisútgáfa ' + EFNI_V + '";font:9pt ' + ff + ';color:#555}@bottom-right{content:counter(page);font:9pt ' + ff + ';color:#555}}',
+        '@page{size:A4;margin:14mm 14mm 17mm;@bottom-left{content:"' + (op ? op[1] + ', opið blað' : 'Viðbúnaðarbókin') + ', efnisútgáfa ' + EFNI_V + '";font:9pt ' + ff + ';color:#555}@bottom-right{content:counter(page);font:9pt ' + ff + ';color:#555}}',
         '*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#fff;color:#111;font:11pt/1.4 ' + ff + ';font-variant-numeric:tabular-nums}',
         'h1{font-size:24pt;line-height:1.1;font-weight:800;letter-spacing:-.01em;margin:0}h2{font-size:13pt;font-weight:700;margin:5mm 0 1.5mm;break-after:avoid}p{margin:0 0 2mm}',
         '.pg{break-after:page}.pg:last-of-type{break-after:auto}',
@@ -992,6 +1027,11 @@
         '.scw{display:flex;align-items:center;gap:1.6mm}.scw .box{width:4.4mm;height:4.4mm;border-width:1pt}.scw span{font-size:8.5pt;line-height:1.15}.scw b{font-size:10.5pt}',
         '.rv .rd{width:17mm;text-align:center}.rv thead .fill{width:14mm}.rv td{padding:1.7mm 1.5mm}.rv .nm{font-size:10pt}.rv .nm strong{font-size:11pt}.nl{break-inside:avoid;margin-top:5mm}.nl h2{margin-top:0}.nl .ln{height:9.5mm}',
         '.warn{border:1.4pt solid #BF3A1C;border-left-width:5pt;padding:2.5mm 3.5mm;margin:0 0 3mm}',
+        /* opin blöð */
+        '.ol{list-style:none;margin:0 0 1mm;padding:0;border-top:.9pt solid #111}.ol li{display:flex;align-items:flex-start;gap:3mm;padding:1.5mm 0;border-bottom:.5pt solid #8a9499;break-inside:avoid}',
+        '.ol .box{margin-top:.7mm}.oa{flex:none;width:7.5mm;height:7.5mm;display:grid;place-items:center}.ot{flex:1;min-width:0;line-height:1.3}.ot strong{display:block;font-size:11pt}',
+        '.ot span{display:block;font-size:9.5pt;line-height:1.28;color:#333;margin-top:.4mm}.ot .oc{color:#111;font-weight:700}.ot .olr{color:#111;border-left:2pt solid #BF3A1C;padding-left:2mm}',
+        '.oi{font-size:10pt;color:#333;margin:0 0 1.5mm}.ometa{font-size:9pt;color:#333;margin-top:4mm}',
         '.g2,.g3{display:grid;gap:3mm 6mm;margin:3mm 0}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:2fr 1fr 1fr}.ln{border-bottom:.8pt solid #111;height:12mm;font-size:8.5pt;color:#333}',
         '.st{padding:0;margin:3mm 0;list-style:none}.st li{display:flex;gap:3.5mm;margin:0 0 3.2mm;break-inside:avoid}.st .box{margin-top:.6mm}',
         '.fm th,.fm td{border:.6pt solid #111;padding:1.5mm 2mm}.fm th{background:#e9eeec;font-size:9.5pt}.fm tr.blank td{height:10.5mm}',
@@ -1416,7 +1456,7 @@
   }
   /* Lýsingin efst í nánari upplýsingum. Teiknuð upp á nýtt þegar eigið viðmið eða vikunotkun breytist. */
   function specHtml(it) {
-    var raw = rawRec(it) || VB.blankRec(), id = esc(it.id), h = '<dl class="spec">';
+    var raw = rawRec(it) || VB.blankRec(), id = esc(it.id), h = '<dl class="spec">' + (it.lr ? '<div class="lr"><dt>Leiðrétting</dt><dd>' + esc(it.lr.t) + '</dd></div>' : '');
     var un = VB.unitOf(it, raw), T = VB.target(it, ctx(), raw), own = raw.tq != null && raw.tq !== '', wk = VB.num(raw.wk) > 0;
     var mine = own ? 'Þitt viðmið: ' + esc(dot(VB.fmtQty(VB.num(raw.tq)) + ' ' + un)) : wk ? 'Úr vikunotkun ykkar, ' + esc(VB.fmtQty(VB.num(raw.wk)) + ' ' + un) + ' á viku' + (VB.sepUses(raw) > 1 ? ' í hvort um sig' : '') + ': ' + esc(VB.fmtQty(T) + ' ' + un) + ' á þessu þrepi.' : '';
     if (it.q) h += '<div><dt>Viðmið um magn</dt><dd>' + esc(dot(VB.targetText(it))) + ' ' + (it.q[1] === 'ed' ? 'Barn telst ' + esc(VB.fmtQty(VB.childFactor(ctx()))) + ' af fullorðnum. ' : '') +
@@ -2243,7 +2283,7 @@
     qinfo: function (el) { var id = el.dataset.id; S.ui.qi = S.ui.qi === id ? null : id; render(); var n = byId('ql-' + id), b = n && n.querySelector('.ql-i'); if (b) b.focus({ preventScroll: true }); },
     /* Bókin eða stakur listi: ein HTML-skrá til prentunar. */
     book: function (el) {
-      var only = el.dataset.v || '', name = (only ? 'gatlisti-' + only : 'vidbunadarbokin') + '-' + stamp() + '.html';
+      var only = el.dataset.v || '', name = (openPart(only) ? 'opid-blad-' + only : only ? 'gatlisti-' + only : 'vidbunadarbokin') + '-' + stamp() + '.html';
       function onScreen() { S.dl = false; showBook(only, NO_DL).catch(function () { toast('Bókin opnaðist ekki. Reyndu aftur.'); }); if (S.view === 'bok' || S.view === 'gat') softRender(); }
       if (S.dl === false) { onScreen(); return; }
       buildBook(only).then(function (html) { return saveFile(name, html); })

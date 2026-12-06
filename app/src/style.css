@@ -700,3 +700,4 @@ html.bv-open{overflow:hidden}
 .cfb{display:flex;gap:8px;align-items:flex-start}.cfb .ic{flex:none}
 .cfl{list-style:none;padding:0;margin:0;display:grid;gap:12px}.cfl .cf ol{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}.cfl .cf ol li{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .imp-p{border:1.5px solid currentColor;border-radius:8px;padding:10px 12px;margin-top:10px}
+.spec .lr{border-left:4px solid var(--gos);padding-left:.6rem}.spec .lr dt{color:var(--gos)}

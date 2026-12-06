@@ -945,11 +945,12 @@ t('útgáfa 0.10: talning lína, og magn í heilum tölum þar sem einingin er s
   // Magnið á fyrstu línunum fyrir tvo fullorðna og tvö börn.
   const amt = (id, t) => VB.quickQty(VB.target(by9(id), ctx10(t), null), VB.unitOf(by9(id), null));
   assert.deepStrictEqual([amt('V01-1-01', 1), amt('V01-1-01', 2), amt('V01-1-01', 4), amt('X06-salernispappir', 1), amt('X06-sapa', 1), amt('X09-einnotableyjur', 1)], ['36 L', '168 L', '168 L', '2 rúllur', '100 g', '36 stk.']);
-  assert.strictEqual(VB.VERSION, '0.12');
+  assert.strictEqual(VB.VERSION, '0.13');
 });
 
 t('útgáfa 0.12: efnisútgáfa, fyrirvarar orðréttir og uppruni viðmiða í grunninum', () => {
-  assert.deepStrictEqual(SEED.efni, { v: '2026-12-05.1', d: '2026-12-05', grunnur: 'v4+775' });
+  /* Breytt 0.13: efnisútgáfan er 2026-12-06.1 og vísar í þá fyrri. Sjá prófið á eftir þessu. */
+  assert.deepStrictEqual([SEED.efni.v, SEED.efni.d, SEED.efni.grunnur, SEED.efni.fyrri], ['2026-12-06.1', '2026-12-06', 'v4+775', '2026-12-05.1']);
   const by = id => SEED.items.find(i => i.id === id), codes = new Set(SEED.sources.flatMap(s => s.codes));
   const fv = SEED.items.filter(i => i.fv);
   assert.strictEqual(fv.length, 18);
@@ -966,6 +967,29 @@ t('útgáfa 0.12: efnisútgáfa, fyrirvarar orðréttir og uppruni viðmiða í 
   const nd = SEED.quick.nd;
   assert.strictEqual(new Set(nd.map(x => x.id)).size, nd.length);
   for (const x of nd) { assert.ok(x.n && x.items.length, x.id); for (const id of x.items) assert.ok(by(id), x.id + ' ' + id); }
+});
+
+t('efnisútgáfa 2026-12-06.1: vatnssetningarnar tvær leiðréttar við uppruna, leiðrétting sýnileg og ekkert annað breytt', () => {
+  const by = id => SEED.items.find(i => i.id === id);
+  assert.deepStrictEqual(by('X01-1-01').fv, ['Flestar ferðasíur taka hvorki veirur né allar bakteríur.', 'Blaut sía sem frýs getur skemmst án þess að það sjáist.',
+    'Prófa heima og sótthreinsa vatnið eftir síun.']);
+  assert.deepStrictEqual(by('X01-1-03').fv, ['Fylgja merkingu um skammt og biðtíma.',
+    'Klórdíoxíðtöflur vinna aðeins að hluta á Cryptosporidium og klór- og joðtöflur vinna illa á sníkjudýrum.', 'Sía vatnið fyrst ef hægt er.',
+    'Joð hentar hvorki þunguðum konum, fólki með skjaldkirtilssjúkdóma né fólki með ofnæmi fyrir joði, og enginn ætti að nota það lengur en nokkrar vikur í senn.']);
+  // Eldri setningarnar tvær standa hvergi lengur í atriðum, heimildum eða töflum
+  const all = JSON.stringify([SEED.items, SEED.sources, SEED.ref, SEED.quick]);
+  for (const old of ['Slíkar síur taka ekki veirur.', 'Klórdíoxíðtöflur drepa Cryptosporidium', 'síur taka ekki veirur,']) assert.ok(!all.includes(old), old);
+  // Tafla kerfisins um vatn segir það sama og atriðið: klórdíoxíð aðeins að hluta, joð ekki við ofnæmi
+  const ref = Object.fromEntries(SEED.ref['1'].rows.map(r => [r.n, r]));
+  assert.ok(ref['Klórdíoxíðtöflur'].l.includes('aðeins að hluta á Cryptosporidium') && ref['Joð'].l.includes('joðofnæmi'));
+  // Leiðrétting á öryggistexta er merkt á atriðinu og í breytingaskránni; orðalagsbreyting á síunni er ekki merkt sem öryggisleiðrétting
+  assert.deepStrictEqual([by('X01-1-03').lr.v, !!by('X01-1-01').lr], ['2026-12-06.1', false]);
+  assert.ok(/^Leiðrétt 6\. desember 2026\./.test(by('X01-1-03').lr.t));
+  assert.deepStrictEqual(SEED.efni.breytt.map(b => [b.id, b.ast]), [['X01-1-01', 0], ['X01-1-03', 1]]);
+  assert.deepStrictEqual(SEED.items.filter(i => i.lr).map(i => i.id), ['X01-1-03']);
+  // Auðkenni og fjöldi atriða haldast: eldri hök og athugasemdir fylgja
+  assert.strictEqual(SEED.items.length, 910);
+  assert.strictEqual(SEED.version, 'v4+775');
 });
 
 t('útgáfa 0.12: verk um staði og eitt næsta verk í senn, í röð eftir þrepi', () => {

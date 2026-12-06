@@ -2,7 +2,24 @@
 
 Hér eru gátlistarnir sem vefurinn birtir: þriggja daga listinn, burðartaskan, bíllinn og yfirferðin. Þeir eru smíðaðir úr sama grunnlista og appið notar og bera sömu auðkenni og sömu efnisútgáfu. Vefurinn þarf hvorki reikning né Claude til að birta þá eða prenta.
 
-Efnisútgáfa `2026-12-05.1`. App 0.12, birting `1796511636-f266`.
+Efnisútgáfa `2026-12-06.1`, smíðuð úr app 0.13 á rýnigreininni `claude/lota-a-rett-astand`. App 0.13 er í prufu og ekki birt í framleiðslu: þar keyrir enn 0.12 með efnisútgáfu `2026-12-05.1`. Hvorugt lagið birtir `2026-12-06.1` fyrr en eigandinn samþykkir bæði saman.
+
+## Breytingar frá 2026-12-05.1
+
+Tvær vatnssetningar eru leiðréttar í grunnlistanum sjálfum, svo vefurinn getur fellt niður undantekningarnar tvær og samanburðurinn staðist orðrétt. Heimild: CDC, *Water Treatment Options When Hiking, Camping or Traveling* (kóði `HFERD`). Auðkennin haldast, svo eldri hök og útprentanir má rekja.
+
+| Auðkenni | Listi | Eldri fyrirvari | Nýr fyrirvari |
+|---|---|---|---|
+| `X01-1-01` | taskan | Slíkar síur taka ekki veirur. | Flestar ferðasíur taka hvorki veirur né allar bakteríur. |
+| `X01-1-03` | 3-dagar | Klórdíoxíðtöflur drepa Cryptosporidium ef rétt er notað, klór- og joðtöflur ekki. | Klórdíoxíðtöflur vinna aðeins að hluta á Cryptosporidium og klór- og joðtöflur vinna illa á sníkjudýrum. |
+| `X01-1-03` | 3-dagar | (enginn) | Sía vatnið fyrst ef hægt er. |
+| `X01-1-03` | 3-dagar | Joð hentar hvorki þunguðum konum né fólki með skjaldkirtilssjúkdóma og ekki lengur en nokkrar vikur. | Joð hentar hvorki þunguðum konum, fólki með skjaldkirtilssjúkdóma né fólki með ofnæmi fyrir joði, og enginn ætti að nota það lengur en nokkrar vikur í senn. |
+
+Hinir fyrirvararnir á báðum línum eru óbreyttir. `X01-1-03` ber líka **leiðréttingu á öryggistexta** (`leidretting`), sem á að sjást á línunni á vefnum, í prentskránni og í appinu:
+
+> Leiðrétt 6. desember 2026. Eldri texti sagði að klórdíoxíðtöflur dræpu Cryptosporidium ef rétt væri notað. Þær vinna aðeins að hluta á því sníkjudýri, svo sía þarf vatnið fyrst ef hægt er.
+
+Ekkert annað breyttist í línunum. Í `heimildir` breyttist lýsing `HFERD`. Efst bættust við `fyrri_efnisutgafa` og `breytingar`.
 
 ## Skrárnar í `listauppskrift/`
 
@@ -30,6 +47,8 @@ Efst í skránni:
 |---|---|
 | `snid` | `vidbunadur-listauppskrift/1`. Breytist ef reitir breytast. |
 | `efnisutgafa`, `efnisutgafa_dags` | Efnisútgáfan og dagsetning hennar. Sama númer stendur í appinu og bókinni. |
+| `fyrri_efnisutgafa` | Útgáfan sem þessi tekur við af. |
+| `breytingar` | Breytt atriði frá fyrri útgáfu: `id`, `reitir`, `oryggi` (satt ef breytingin varðar öryggi) og `skyring`. |
 | `grunnlisti` | Útgáfa grunnlistans, dagsetning og fjöldi atriða. |
 | `app` | Útgáfa appsins, birting og slóð. |
 | `listi` | `id`, `heiti`, `slod_tillaga` (t.d. `/gatlistar/3-dagar`), `threp`, `dagar` og `lysing`. |
@@ -52,6 +71,7 @@ Efst í skránni:
 | `vidmid` | Talan á bak við magnið, eða `null`. `texti` er viðmiðið í orðum. `magn`, `eining` og `a` (á mann, á fullorðinn, á barn, á heimili, á dag) eru talan sjálf. `hamark_daga` er hámark daga sem talið er. `heimild` og `uppruni` segja hvaðan talan kemur, og `Mat` merkir mat verkefnisins. |
 | `heimildir`, `uppruni` | Heimildakóðar línunnar og flokkur uppruna þeirra. |
 | `skilyrdi` | `Aðeins ef börn eru í hópnum`, eða `null`. |
+| `leidretting` | `null`, eða leiðrétting á öryggistexta: `efnisutgafa`, `dags` og `texti`. Textinn á að standa á línunni. |
 | `takn` | `lina` og `lina_skra`: táknið. `mynd` og `mynd_skra`: myndin, þar sem hún er til. Uppruni beggja fylgir. |
 | `magn_daemi` | Magn fyrir 1+0, 2+0, 2+2 og 4+3 (fullorðnir + börn) á þessu tímabili. `null`: línan á ekki við. Tómt: ekkert tölulegt viðmið. |
 
@@ -62,7 +82,7 @@ Flokkun heimilda eftir uppruna (Almannavarnir, opinber stofnun á Íslandi, lög
 Í HTML-síðu listans:
 
 1. Hver lína ber eigindið `data-id` með auðkenni atriðisins.
-2. Efnisútgáfan stendur á síðunni, annaðhvort í eigindinu `data-efni` (á hvaða staki sem er) eða sem textinn „Efnisútgáfa 2026-12-05.1“.
+2. Efnisútgáfan stendur á síðunni, annaðhvort í eigindinu `data-efni` (á hvaða staki sem er) eða sem textinn „Efnisútgáfa 2026-12-06.1“.
 3. Texti línunnar stendur orðréttur innan línunnar.
 4. Hver fyrirvari stendur orðréttur, annaðhvort innan línunnar eða í staki á sömu síðu sem ber `data-fv` með auðkenni línunnar, til dæmis neðanmáls.
 5. Engin lína er á síðunni sem er ekki í uppskriftinni. Línur með `skilyrdi` mega falla út.
@@ -82,7 +102,11 @@ A4-skráin á að opnast án reiknings og án spurninga. Á hverri síðu þarf 
 
 ## Bók appsins til samanburðar
 
-Prentbók appsins ber sömu auðkenni (`data-id`) og sömu efnisútgáfu (`data-efni` og fótur hverrar síðu). Þriggja daga blað hennar stenst samsvörunarprófið við `uppskrift_3-dagar.json`, líka með `--born`. Röðin er önnur, því birgðataflan kemur á undan búnaðinum. Þetta er prófað í `test/browser_test.py`.
+Frá 0.13 eru í appinu fjögur **opin blöð** (Bókin → Opin blöð): gátlistarnir fjórir með sama texta og sömu röð og hér, án haka, án fjölda, án breytinga notandans og án persónuupplýsinga. Línur um börn standa með skilyrði sínu. Hver lína ber `data-id`, síðan ber `data-efni`, og fótur hverrar prentaðrar síðu segir efnisútgáfuna.
+
+Þessi blöð eru appbókin í samanburðinum (`--book`): `test/browser_test.py` sækir þau með hnöppunum í appinu og vistar sem `3-dagar.html`, `taskan.html`, `billinn.html` og `yfirferd.html`. `test/samstaeda_bok.py` ber þau saman við uppskriftirnar hér: fingrafar, röð, efnisútgáfu, heiti, fyrirvara, skilyrði og leiðréttingu. Hrátt sýnishorn í `samsvorun/` telst ekki appbók.
+
+Prentbók appsins í heild ber sömu auðkenni og efnisútgáfu, en röðin þar er önnur, því birgðataflan kemur á undan búnaðinum.
 
 ## Ekki hér
 

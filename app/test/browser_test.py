@@ -5,6 +5,8 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 URL = (ROOT / 'dist/standalone.html').as_uri()
 OUT = ROOT / 'test/out'
+_seed_txt = (ROOT / 'src/seed.js').read_text(encoding='utf-8')
+EV = json.JSONDecoder().raw_decode(_seed_txt[_seed_txt.index('{', _seed_txt.index('window.VB_SEED')):])[0]['efni']['v']   # efnisútgáfan sem prófin miða við (0.13: lesin úr grunninum)
 OUT.mkdir(exist_ok=True)
 errors, passed = [], []
 
@@ -1111,7 +1113,7 @@ with sync_playwright() as p:
     page.locator('summary', has_text='Leyfistextar fyrir tákn og letur').click()
     expect(page.locator('.lic')).to_contain_text('ISC License'); expect(page.locator('.lic')).to_contain_text('SIL OPEN FONT LICENSE')
     expect(page.locator('main')).to_contain_text('Lucide')
-    expect(page.locator('main')).to_contain_text('Útgáfa 0.12')
+    expect(page.locator('main')).to_contain_text('Útgáfa 0.13')
     expect(page.locator('.colophon .brand-m')).to_be_visible()
     ok('meira: uppruni og leyfi tákna, mynda og leturs fylgja kerfinu')
     ctx.close()
@@ -1495,7 +1497,7 @@ with sync_playwright() as p:
     expect(page.locator('.lead h1')).to_have_text('Bókin')
     expect(page.locator('#bk-ad')).to_have_value('2'); expect(page.locator('#bk-ch')).to_have_value('2')
     expect(page.locator('#bk-m')).to_be_checked(); expect(page.locator('#bk-m')).to_be_enabled()
-    expect(page.locator('[data-act="book"]')).to_have_count(11)
+    expect(page.locator('[data-act="book"]')).to_have_count(15)                   # 0.13: 11 og fjögur opin blöð
     with page.expect_download() as d: page.locator('[data-act="book"][data-v=""]').click()
     assert re.match(r'^vidbunadarbokin-\d{4}-\d{2}-\d{2}\.html$', d.value.suggested_filename), d.value.suggested_filename
     expect(page.locator('#toast')).to_have_text('Bókin er sótt. Opnaðu skrána og prentaðu.')
@@ -1537,6 +1539,35 @@ with sync_playwright() as p:
     with page.expect_download() as d: page.locator('.q-foot [data-act="book"]').click()
     assert re.match(r'^gatlisti-t2-', d.value.suggested_filename)
     ok('0.10: stök blöð og bók fyrir annað heimili: magnið fylgir fjöldanum, hökin fylgja aðeins eigin hópi')
+
+    # ---------- Ó. Útgáfa 0.13: opin blöð. Gátlistarnir fjórir úr raunverulegri prentbirtingu appsins, bornir saman við listauppskriftina ----------
+    import samstaeda_bok
+    page.goto(URL + '#listinn'); page.locator('#f-cat').select_option('1')
+    page.locator('#it-X01-1-03 [data-act="edit"]').click(); commit(page, '#en-X01-1-03', 'Micropur-töflur í bakpokanum')   # breyting notandans á ekki að fara á opið blað
+    expect(page.locator('#d-X01-1-03 .spec .lr')).to_contain_text('Leiðrétt 6. desember 2026.')                             # leiðréttingin sést á atriðinu sjálfu
+    page.goto(URL + '#bok')
+    expect(page.locator('#bk-open [data-act="book"]')).to_have_count(4)
+    expect(page.locator('#bk-open .hint')).to_contain_text('efnisútgáfa ' + page.evaluate('VB_SEED.efni.v'))
+    BOK = OUT / 'appbok'; BOK.mkdir(exist_ok=True)
+    for slug in ['3-dagar', 'taskan', 'billinn', 'yfirferd']:
+        with page.expect_download() as d: page.locator(f'#bk-open [data-act="book"][data-v="{slug}"]').click()
+        assert re.match(r'^opid-blad-' + slug + r'-\d{4}-\d{2}-\d{2}\.html$', d.value.suggested_filename), d.value.suggested_filename
+        d.value.save_as(BOK / (slug + '.html'))
+    expect(page.locator('#toast')).to_have_text('Listinn er sóttur. Opnaðu skrána og prentaðu.')
+    rep = samstaeda_bok.run(ROOT.parent / 'gogn' / 'listauppskrift', BOK)
+    (OUT / 'samstaeda-appbok.json').write_text(json.dumps(rep, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    assert rep['pass'], json.dumps(rep, ensure_ascii=False)[:2000]
+    assert [rep['listar'][x]['a_bladi'] for x in ['3-dagar', 'taskan', 'billinn', 'yfirferd']] == [27, 12, 11, 10]
+    s3 = (BOK / '3-dagar.html').read_text(encoding='utf-8')
+    assert 'Micropur' not in s3 and 'class="box on"' not in s3 and 'class="box part"' not in s3 and 'manns' not in s3    # engin breyting notandans, engin hök og enginn fjöldi
+    assert s3.count('Aðeins ef börn eru í hópnum.') == 3 and 'Leiðrétt 6. desember 2026.' in s3                    # þrjár barnalínur standa með skilyrði sínu, leiðréttingin fylgir
+    assert '<title>Fyrstu þrír dagarnir, opið blað, ' in s3 and 'Efnisútgáfa ' + page.evaluate('VB_SEED.efni.v') in s3
+    bp = ctx.new_page(); watch(bp, 'Ó-opid'); bp.goto((BOK / '3-dagar.html').as_uri())
+    assert bp.evaluate("document.querySelectorAll('.pg').length") == 1 and bp.evaluate("document.querySelectorAll('[data-id]').length") == 27
+    assert bp.evaluate("[...document.querySelectorAll('.vb-p')].filter(e => getComputedStyle(e).backgroundImage === 'none').length") == 0
+    assert bp.evaluate("[...document.querySelectorAll('use')].filter(u => !document.querySelector(u.getAttribute('href'))).length") == 0
+    bp.close()
+    ok('0.13: opin blöð úr prentbirtingu appsins standast samanburð við listauppskriftina (röð, efnisútgáfa, texti, fyrirvarar, skilyrði), án haka, fjölda og breytinga notandans')
     ctx.close()
 
     ctx = browser.new_context(viewport={'width': 390, 'height': 844}, locale='is-IS', device_scale_factor=2)
@@ -1589,7 +1620,7 @@ with sync_playwright() as p:
     page.locator('#ql-V01-1-01 input').click()
     page.goto(URL + '#bok')
     expect(page.locator('#h-bs')).to_have_text('Sækja eða skoða')
-    expect(page.locator('[data-act="book"]')).to_have_count(11); expect(page.locator('[data-act="bookview"]')).to_have_count(1)
+    expect(page.locator('[data-act="book"]')).to_have_count(15); expect(page.locator('[data-act="bookview"]')).to_have_count(1)   # 0.13: fjögur opin blöð bættust við
     page.locator('[data-act="bookview"]').click()                                                            # bókin á skjánum: sömu sextán blöð og í skránni
     expect(page.locator('#bookview')).to_be_visible()
     expect(page.locator('#bookview')).to_have_attribute('role', 'dialog'); expect(page.locator('#bookview')).to_have_attribute('aria-modal', 'true')
@@ -1616,7 +1647,7 @@ with sync_playwright() as p:
     expect(page.locator('#bookview')).to_have_count(0)
     with page.expect_download() as d: page.locator('[data-act="book"][data-v=""]').click()                   # og skráin er óbreytt
     html = pathlib.Path(d.value.path()).read_text(encoding='utf-8')
-    assert html.count('<section class="pg') == 16 and 'onclick="window.print()"' in html and '@font-face' in html and 'úr Viðbúnaðarkerfinu 0.12, efnisútgáfa 2026-12-05.1.' in html
+    assert html.count('<section class="pg') == 16 and 'onclick="window.print()"' in html and '@font-face' in html and 'úr Viðbúnaðarkerfinu 0.13, efnisútgáfa ' + EV + '.' in html
     ok('0.11: bókin opnast á skjánum í lokuðu tré, með hökum, myndum og lyklaborði, og skráin er óbreytt')
     ctx.close()
 
@@ -1648,7 +1679,7 @@ with sync_playwright() as p:
     page.locator('#bookview [data-act="bookclose"]').click()
     page.goto(URL + '#bok')
     expect(page.locator('#h-bs')).to_have_text('Skoða'); expect(page.locator('#bk-nodl')).to_contain_text('gestum sem opna síðuna af deilitengli')
-    expect(page.locator('[data-act="book"]')).to_have_count(0); expect(page.locator('[data-act="bookview"]')).to_have_count(11)
+    expect(page.locator('[data-act="book"]')).to_have_count(0); expect(page.locator('[data-act="bookview"]')).to_have_count(15)   # 0.13: og opnu blöðin á skjánum
     expect(page.locator('.lead')).not_to_contain_text('sótt sem ein skrá')
     page.locator('[data-act="bookview"][data-v=""]').click()
     assert shadow(page, "r.querySelectorAll('.pg').length") == 16
@@ -1855,9 +1886,10 @@ with sync_playwright() as p:
 
     # OP-02, appið: texti V04-1-01 breytist í nýrri efnisútgáfu. Eldra hak helst og breytingin býr ekki til staðfestingu á rafhlöðum.
     src = (ROOT / 'dist/standalone.html').read_text(encoding='utf-8')
-    assert src.count('Höfuðljós eða vasaljós og réttar rafhlöður') == 1 and src.count('"v":"2026-12-05.1"') == 1
+    efni_at = '"efni": {"v":"' + EV + '"'                                                                       # 0.13: aðeins efnisútgáfan sjálf, ekki merking leiðréttingar á atriði
+    assert src.count('Höfuðljós eða vasaljós og réttar rafhlöður') == 1 and src.count(efni_at) == 1
     (OUT / 'efnisbreyting.html').write_text(src.replace('Höfuðljós eða vasaljós og réttar rafhlöður', 'Höfuðljós eða vasaljós, og rafhlöður sem passa')
-                                            .replace('"v":"2026-12-05.1"', '"v":"2026-12-05.2-prof"'), encoding='utf-8')
+                                            .replace(efni_at, '"efni": {"v":"' + EV + '-prof"'), encoding='utf-8')
     URL2 = (OUT / 'efnisbreyting.html').as_uri()
     ctx = browser.new_context(viewport={'width': 1280, 'height': 900}, locale='is-IS')
     page = ctx.new_page(); watch(page, 'M-OP02')
@@ -1870,7 +1902,7 @@ with sync_playwright() as p:
     expect(page.locator('#ql-V04-1-01')).to_have_attribute('data-st', 'on')                                      # eldra hak helst
     page.wait_for_timeout(300)
     assert docs_of(page)['i04']['V04-1-01'] == before, 'orðalagsbreyting skrifar ekkert á færsluna, og engin staðfesting verður til'
-    page.goto(URL2 + '#meira'); expect(page.locator('#ver')).to_contain_text('Efnisútgáfa 2026-12-05.2-prof.')
+    page.goto(URL2 + '#meira'); expect(page.locator('#ver')).to_contain_text('Efnisútgáfa ' + EV + '-prof.')
     ok('0.12 (OP-02): ný efnisútgáfa breytir texta V04-1-01; eldra hak helst og færslan er óbreytt, svo engin staðfesting verður til')
     ctx.close()
 
@@ -1887,7 +1919,7 @@ with sync_playwright() as p:
     r = subprocess.run([sys.executable, '-I', str(ROOT / 'scripts/profa_samsvorun.py'), str(vef / 'uppskrift_3-dagar.json'), str(t1), '--born'], capture_output=True, text=True)
     assert r.returncode == 0 and 'Stenst.' in r.stdout, r.stdout
     h = t1.read_text(encoding='utf-8')
-    assert 'data-efni="2026-12-05.1"' in h and h.count('data-fv=') == 15 and '<h2>Fyrirvarar</h2>' in h
+    assert 'data-efni="' + EV + '"' in h and h.count('data-fv=') == 15 and '<h2>Fyrirvarar</h2>' in h
     with page.expect_download() as dl: page.locator('[data-act="book"][data-v="tiu"]').click()
     tiu = pathlib.Path(dl.value.path()).read_text(encoding='utf-8'); i = tiu.find('data-id="V04-1-01"')
     assert i > 0 and 'Geyma lausar rafhlöður þar sem börn ná ekki til.' in tiu[i:tiu.find('</li>', i)]           # á blaðinu „Tíu atriði fyrst“ stendur fyrirvarinn í línunni

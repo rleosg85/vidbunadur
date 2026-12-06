@@ -1,12 +1,12 @@
 {
-  "efnisutgafa": "2026-12-05.1",
-  "buid_til": "2026-12-05",
+  "efnisutgafa": "2026-12-06.1",
+  "buid_til": "2026-12-06",
   "sha256": {
-    "uppskrift_3-dagar.json": "d94caa7a038596984af3ba08da9f108240925fdf0a797dcd5d788bb640e3c031",
-    "uppskrift_taskan.json": "15f1ac274c6406c5c6a4f929694869d8e8520d42dc8db961d26d0c4fd1ac2f11",
-    "uppskrift_billinn.json": "4d8b6d753aa4bb61482844b0af553bcb536a9436e25350c831b5ac48713bb0f6",
-    "uppskrift_yfirferd.json": "930d355711de41e8a5894cb497154123a3f2f1d62f42e6f53a4435f1582b716e",
-    "listar.csv": "66da0aaea2b236ad24dd9abdd765069cbb6021075ce0de9ad93cfce20f73a58f",
+    "uppskrift_3-dagar.json": "c108082ff854ca6f398be0318c6578a9a79b5a3b4ff6f2abb5adb8f9fb9279f2",
+    "uppskrift_taskan.json": "7c09ad94d675a2650f8a41bb9ee8bc16a6516b5209e9613df326bae79d6bf5a7",
+    "uppskrift_billinn.json": "053de42ce38da191a29d581669f5454ac9c5f0e9a17d946285aff05f3a915acd",
+    "uppskrift_yfirferd.json": "eeb2eaef5e7aadc5866e9d1566a4227ec64097d4a36da9e240522495b5642410",
+    "listar.csv": "6930e13afab87957df0d4ef9e6f28b653c9f38d6c218525344697008d88b42fe",
     "takn/obj-alarm-smoke.svg": "305dc40f06b86359840513975ca9eda622be1c896d3c45fb31bfd8db2fe2d074",
     "takn/obj-backpack.svg": "05f12f50992ababd1b67420f5fbe301270da06cc83aad251d15da5ec6eef70d6",
     "takn/obj-blanket.svg": "e2010d3cd18868ce8ec35a8647dcf597646c1771623586ac019b695a5c9bc687",
@@ -71,9 +71,9 @@
     "myndir/water.webp": "d37c06c87cc23c143c3255e47c561a07d8e63d097991fc44360a85daea9da241",
     "takn/LUCIDE_LICENSE.txt": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
     "takn_og_myndir.csv": "2b4a32b668784f54da4fff4740703e11c4157687aaf9a0f2bcf39ea6c7e46595",
-    "samsvorun/vaent_magn.json": "977ee07bb741cfd77017b9a883fac640d5287f0dc7bf38e8b0f290b07a4f3aae",
-    "samsvorun/prof_V04-1-01.json": "c981637c6f351f420cb4876c1eabfb2bbf4796135609a21ffc2a669d794348c2",
+    "samsvorun/vaent_magn.json": "d8a15d06d6490a5c9dac762b34142dc08d2c1ff36823dfc462f6894ad6c1923d",
+    "samsvorun/prof_V04-1-01.json": "8995536bf081aaf7bbeea0b2babc78207efbc78a551fa78ae8c42e65fb0c9f51",
     "samsvorun/profa_samsvorun.py": "0061d1fafc7c21ab37d15e97a6cb4ead753f73c3bd60f1b332d31425eda2166a",
-    "samsvorun/synishorn_3dagar.html": "716aee34f5146fb671093161dec71dd625a6a15050d1b50f0259f28d09b72da0"
+    "samsvorun/synishorn_3dagar.html": "7f3ed0623dde048ca7ac9010825632ea7442208659603ccb764f575fedbdbe66"
   }
 }

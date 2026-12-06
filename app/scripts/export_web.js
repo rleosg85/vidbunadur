@@ -93,6 +93,7 @@ function atridi(it, rod, kafli, dagar, abending) {
     skyring: it.m || '', profun: it.v || '', abending: abending || '', fyrirvarar: fv.slice(), vidmid: vidmid,
     heimildir: (it.s || []).slice(), uppruni: uppr,
     skilyrdi: keep(it, { ad: 1, ch: 0 }) ? null : 'Aðeins ef börn eru í hópnum',
+    leidretting: it.lr ? { efnisutgafa: it.lr.v, dags: it.lr.d, texti: it.lr.t } : null,
     takn: takn(it), magn_daemi: magn
   };
 }
@@ -124,7 +125,7 @@ const LISTAR = [];
     lysing: 'Vor og haust. Ein yfirferð heldur öllu við.',
     kaflar: [{ id: 'yfirferd', heiti: 'Yfirferð tvisvar á ári', inngangur: 'Skrifið dagsetninguna efst í dálkinn og hakið við hverja línu.',
       atridi: QK.review.map(r => ({ rod: ++rod, kafli: 'yfirferd', id: r.id, texti: r.n, tegund: 'Verklag', flokkur: { id: r.c, heiti: SEED.cats[r.c - 1].n },
-        skyring: r.d, fyrirvarar: (r.fv || []).slice(), vidmid: null, heimildir: ['Mat'], uppruni: ['Mat verkefnisins'], skilyrdi: null,
+        skyring: r.d, fyrirvarar: (r.fv || []).slice(), vidmid: null, heimildir: ['Mat'], uppruni: ['Mat verkefnisins'], skilyrdi: null, leidretting: null,
         takn: (function () { const k = V.cat(r.c); const m = /#vb-([a-z0-9-]+)"/.exec(V.icon(k[0])); const lina = m[1]; taknNotud[lina] = 1;
           const o = { lina: lina, lina_skra: 'takn/' + lina + '.svg', lina_uppruni: (uppruni[lina] || ['óþekkt'])[0] };
           if (k[1] && V.picture(k[1])) { myndirNotadar[k[1]] = 1; o.mynd = k[1]; o.mynd_skra = 'myndir/' + k[1] + '.webp';
@@ -141,6 +142,11 @@ assert(APP.indexOf("Birgðir í ' + dayWord(c.days)") >= 0, 'fyrirsögn birgða 
 LISTAR.forEach(l => l.kaflar.forEach(k => k.atridi.forEach(a => a.fyrirvarar.forEach(s => {
   assert((a.skyring + ' ' + (a.profun || '')).indexOf(s) >= 0, 'fyrirvari ekki í texta: ' + a.id);
 }))));
+const aLista = {}; LISTAR.forEach(l => l.kaflar.forEach(k => k.atridi.forEach(a => { aLista[a.id] = a; })));
+(EFNI.breytt || []).forEach(b => {
+  assert(aLista[b.id], 'breytt atriði er ekki á listunum: ' + b.id);
+  assert(!b.ast === !aLista[b.id].leidretting, 'leiðrétting á öryggistexta á að vera merkt á línunni: ' + b.id);
+});
 const n3 = LISTAR[0].kaflar.reduce((n, k) => n + k.atridi.length, 0);
 assert(n3 === 27, 'þriggja daga listinn á að vera 27 línur, er ' + n3);
 
@@ -148,7 +154,8 @@ assert(n3 === 27, 'þriggja daga listinn á að vera 27 línur, er ' + n3);
 function mkdir(p) { fs.mkdirSync(p, { recursive: true }); }
 mkdir(OUT); mkdir(path.join(OUT, 'takn')); mkdir(path.join(OUT, 'myndir')); mkdir(path.join(OUT, 'samsvorun'));
 const haus = {
-  snid: 'vidbunadur-listauppskrift/1', efnisutgafa: EFNI.v, efnisutgafa_dags: EFNI.d,
+  snid: 'vidbunadur-listauppskrift/1', efnisutgafa: EFNI.v, efnisutgafa_dags: EFNI.d, fyrri_efnisutgafa: EFNI.fyrri || null,
+  breytingar: (EFNI.breytt || []).map(b => ({ id: b.id, reitir: b.reitir.slice(), oryggi: !!b.ast, skyring: b.skyring })),
   grunnlisti: { utgafa: SEED.version, dags: SEED.date, atridi: SEED.items.length },
   app: { utgafa: VB.VERSION, birting: BIRT, slod: 'https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY' },
   buid_til: DAGS, uppruni_skrar: 'scripts/export_web.js úr src/seed.js, src/core.js og src/visuals.js'
@@ -169,14 +176,14 @@ LISTAR.forEach(l => {
 /* Ein CSV-skrá með öllum línum, fyrir töflureikni. */
 function csvCell(v) { v = v == null ? '' : String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
 const cols = ['listi', 'kafli', 'rod', 'id', 'texti', 'tegund', 'flokkur', 'threp', 'vidmid', 'vidmid_heimild', 'vidmid_uppruni', 'hamark_daga', 'fyrirvarar',
-  'skyring', 'profun', 'abending', 'heimildir', 'uppruni', 'skilyrdi', 'takn', 'mynd'].concat(DAEMI.map(d => 'magn_' + d[0])).concat(['efnisutgafa']);
+  'skyring', 'profun', 'abending', 'heimildir', 'uppruni', 'skilyrdi', 'takn', 'mynd'].concat(DAEMI.map(d => 'magn_' + d[0])).concat(['efnisutgafa', 'leidretting']);
 const rows = [cols.join(',')];
 LISTAR.forEach(l => l.kaflar.forEach(k => k.atridi.forEach(a => {
   const r = { listi: l.id, kafli: k.id, rod: a.rod, id: a.id, texti: a.texti, tegund: a.tegund, flokkur: a.flokkur.heiti, threp: a.threp == null ? '' : a.threp,
     vidmid: a.vidmid ? a.vidmid.texti : '', vidmid_heimild: a.vidmid ? a.vidmid.heimild : '', vidmid_uppruni: a.vidmid ? a.vidmid.uppruni : '',
     hamark_daga: a.vidmid && a.vidmid.hamark_daga ? a.vidmid.hamark_daga : '', fyrirvarar: a.fyrirvarar.join(' | '), skyring: a.skyring, profun: a.profun || '',
     abending: a.abending || '', heimildir: a.heimildir.join(' '), uppruni: a.uppruni.join(', '), skilyrdi: a.skilyrdi || '', takn: a.takn.lina, mynd: a.takn.mynd || '',
-    efnisutgafa: EFNI.v };
+    efnisutgafa: EFNI.v, leidretting: a.leidretting ? a.leidretting.texti : '' };
   DAEMI.forEach(d => { r['magn_' + d[0]] = a.magn_daemi ? (a.magn_daemi[d[0]] == null ? 'á ekki við' : a.magn_daemi[d[0]]) : ''; });
   rows.push(cols.map(c => csvCell(r[c])).join(','));
 })));
