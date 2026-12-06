@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="is"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birgðareiknivél heimilisins · Viðbúnaður.is</title><meta name="description" content="Áætlaðu vatn, mat og heimilisbirgðir eftir aldri, fjölda og tímabili. Dragðu frá það sem þú átt og vistaðu innkaupalistann.">
+<style>
+:root{--ink:#183832;--muted:#46665c;--green:#13594c;--mint:#cceada;--paper:#f5f8f4;--line:#d4ded4;--white:#fff;font:16px/1.52 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);color-scheme:light}*{box-sizing:border-box}body{margin:0}header{background:var(--ink);color:#fff}a{color:var(--green);text-underline-offset:3px}.wrap{max-width:1230px;width:calc(100% - 54px);margin:auto}.mast{display:flex;min-height:58px;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:1.24rem;font-weight:760;letter-spacing:-.055em}.mast a{color:#e0f5e8;font-size:.88rem}.hero{padding:31px 0 23px}.hero h1{font-size:clamp(2.1rem,4.4vw,3.85rem);letter-spacing:-.065em;line-height:1.04}.hero p{max-width:760px;color:var(--muted);margin-top:10px}.layout{display:grid;grid-template-columns:minmax(275px,.72fr) minmax(0,1.58fr);gap:20px;align-items:start;padding-bottom:25px}h1,h2,h3,p{margin:0}h2{font-size:1.4rem;letter-spacing:-.035em}h3{font-size:1.1rem;letter-spacing:-.02em}section.panel,details.panel,.result{background:white;border:1px solid var(--line);border-radius:14px;margin-bottom:13px;padding:19px 20px}.panel>h2,.panel h3{margin-bottom:8px}.panel p+p{margin-top:9px}.muted,.subtitle{color:var(--muted)}.small,.subtitle{font-size:.89rem}.subtitle{margin:3px 0 12px}.pair,.trio,.grid{display:grid;gap:10px;align-items:end}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}.stack>*+*{margin-top:10px}label.field{display:flex;flex-direction:column;gap:4px;font-size:.89rem;font-weight:630;min-width:0}.checkbox{display:flex;align-items:flex-start;gap:8px;font-size:.92rem;margin:12px 0 5px}.checkbox input{accent-color:var(--green);width:18px;height:18px;flex-shrink:0}.btn,button,input,select{font:inherit}input:not([type=checkbox]),select{min-width:0;width:100%;color:var(--ink);background:#fcfdfb;border:1px solid #a9baad;border-radius:7px;padding:8px;font-size:.97rem}input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cc862d;outline-offset:2px}button,.btn{background:#fff;color:var(--green);border:1px solid #b8c9bb;padding:7px 11px;border-radius:7px;cursor:pointer;text-decoration:none;font-size:.9rem;font-weight:660}button:hover,.btn:hover{background:#e6f1e7}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#164b40}button:disabled{opacity:.5;cursor:default}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.person,.editrow{border-top:1px solid var(--line);padding:12px 0}.person:first-child{border-top:0}.person:last-child,.editrow:last-child{padding-bottom:0}.personhead,.rowhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}.subtle{font-size:.86rem;padding:4px 8px;background:#f7f9f5}.n{font-variant-numeric:tabular-nums}details summary{font-weight:700;color:var(--green);cursor:pointer}details[open]>summary{margin-bottom:12px}details details summary{font-size:.88rem}details details[open]>summary{margin-bottom:7px}.advanced{margin-top:8px}.remove{border:0;background:transparent;font-size:.82rem;padding:4px;color:#52685d}.summary{background:#16483d;color:#fff;border-radius:14px;padding:21px 22px;margin-bottom:13px}.summary p{color:#daede1;font-size:.9rem}.metrics{display:grid;grid-template-columns: .64fr 1fr 1.4fr;margin-top:16px}.metric{border-left:1px solid #5a8073;padding:0 12px}.metric:first-child{border:0;padding-left:0}.metric span,.metric b{display:block}.metric span{font-size:.8rem;color:#d6e9da}.metric b{font-size:clamp(1.25rem,2.6vw,2.2rem);line-height:1.3;letter-spacing:-.045em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.tableWrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;white-space:normal}th{color:var(--muted);font-size:.78rem;font-weight:700}td:last-child{font-weight:650}td small{display:block;font-size:.76rem;color:var(--muted);font-weight:400}.notice{background:#edf4e9;border-left:3px solid #658775;padding:9px 13px;margin:10px 0;font-size:.9rem}.warn{background:#fff3d9;border-color:#ae7727}.sectionLink{font-size:.84rem;font-weight:600}.editrow h3{margin-bottom:6px}.error{margin-bottom:12px;padding:13px 16px;border:1px solid #a55b39;background:#fff3dc;border-radius:8px}.hide,[hidden]{display:none!important}.sources{margin:0 0 28px;font-size:.86rem}.sources p{margin:7px 0}.foot{padding:0 0 25px;font-size:.84rem;color:var(--muted)}.printOnly{display:none}.lite{font-size:.85rem;color:var(--muted);margin:8px 0}.actions a{display:inline-flex;align-items:center}
+@media(max-width:850px){.layout{grid-template-columns:minmax(255px,.8fr) minmax(0,1.3fr);gap:12px}.wrap{width:calc(100% - 26px)}.panel,.result,section.panel,details.panel{padding:15px}.metric{padding:0 8px}.trio{grid-template-columns:repeat(auto-fit,minmax(114px,1fr))}}
+@media(max-width:670px){.layout{display:flex;flex-direction:column}.layout>*{width:100%}.hero{padding:22px 0 16px}.summary{padding:16px}.metrics{grid-template-columns:.59fr 1fr 1.25fr}.mast{min-height:49px}.tableWrap{margin:0 -3px}.toolbar{margin-bottom:4px}.hero p{font-size:.94rem}}
+@media print{@page{margin:14mm}body{color:#111;background:white;font-size:10pt}header,.hero p,.inputs,.toolbar,.sources,.foot,.sectionLink,details.panel{display:none!important}.wrap{width:100%}.hero{padding:0 0 12px}.hero h1{font-size:22pt}.layout{display:block}.summary{border:1px solid #bbb;color:#111;background:white}.summary p,.metric span{color:#333}.metric b{font-size:16pt}.result{break-inside:auto}.printOnly{display:block}.tableWrap{overflow:visible}tr{break-inside:avoid}th,td{white-space:normal}.result h2{break-after:avoid}}
+.quick{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 1rem}.quick button[aria-pressed=true]{background:var(--green);color:white}.pack-line{display:flex;align-items:flex-start;gap:.75rem;border-top:1px solid var(--line);padding:.65rem 0}.pack-line small{display:block;color:var(--muted)}.brand[href]{color:white;text-decoration:none}.itemNote{font-size:.9rem;margin:.45rem 0}.collection{padding:1rem;background:#e9f2ea;border-radius:12px;margin-bottom:1rem}.collection p{margin:.4rem 0}.homeLink{color:white}.pack-line a{font-size:.9rem}.pack-line input{margin-top:.35rem}@media print{.pack-tools,.transfer,.noPrint,#choosePack{display:none!important}.pack-line:has(input:not(:checked)){display:none}}</style></head>
+<body><header><div class="wrap mast"><a class="brand" href="https://viðbúnaður.is/">Viðbúnaður.is</a><a href="#nidurstada">Skoða birgðalista</a></div></header>
+<main class="wrap"><div class="hero"><h1>Birgðareiknivél heimilisins</h1><p>Skráðu heimilisfólkið og veldu hversu lengi birgðirnar eiga að endast. Sjáðu heildarþörfina og hvað vantar eftir að það sem þú átt hefur verið dregið frá.</p></div>
+<div class="layout"><aside class="inputs"><section class="panel"><h2>Flýtival</h2><div class="quick" id="quickDays"><button data-days="3">3 dagar</button><button data-days="7">7 dagar</button><button data-days="30">30 dagar</button><button id="customDays">Annað tímabil</button></div><div class="quick" id="profiles"><button data-home="1">Einn fullorðinn</button><button data-home="2">Tveir fullorðnir</button><button data-home="family">Fjölskylda með börn</button><button id="customPeople">Mitt heimili</button></div><p class="subtitle">Breyttu aldursdæmum undir Heimilisfólk. Í fjölskylduvali skráir þú aldur barnanna.</p><button id="weekKit">Velja sjö daga heimilispakka</button></section>
+<section class="panel"><h2>Tímabil</h2><div class="stack"><div class="pair"><label class="field">Lengd<input id="duration" type="number" min="1" step="1"></label><label class="field">Eining<select id="unit"><option value="day">Dagar</option><option value="week">Vikur</option><option value="month">Mánuðir</option><option value="year">Ár</option></select></label></div>
+<label class="field">Fyrsti dagur<input type="date" id="start"></label></div>
+<label class="checkbox"><input type="checkbox" id="split">Skipta innkaupum í lotur</label>
+<label class="field" id="cycleField" hidden>Dagar í fyrstu lotu<input type="number" min="1" id="cycle"></label></section>
+<section class="panel"><h2>Heimilisfólk</h2><p class="subtitle">Aldur við upphaf tímabilsins. Nafn er óþarft.</p><div id="people"></div><div class="actions"><button id="addPerson" class="primary">Bæta við einstaklingi</button></div></section>
+<details class="panel" id="settings"><summary>Vatn, matarorka og birgðir</summary><div class="stack"><div class="pair"><label class="field">Vatn, L á mann á dag<input id="waterRate" type="number" min="3" step="any"></label><label class="field">Drykkjarvatn tiltækt á þessum stað, L<input id="waterStock" type="number" min="0" step="any"></label></div>
+<p class="lite">Teldu aðeins drykkjarhæft vatn sem þú kemst að. Ílát sem á eftir að fylla og vatn sem er á öðrum stað teljast sérstaklega.</p><label class="field">Lítrar í hverri vatnspakkningu<input id="waterPack" type="number" min=".01" step="any"></label>
+<label class="field">Önnur matarorka til heima, kcal<input id="foodStock" type="number" min="0" step="any"></label><p class="small muted">Slepptu vörum sem þú skráir líka undir „Matarvörur heimilisins“.</p>
+<div class="pair"><label class="field">kcal í matarpakka<input id="foodPack" type="number" min="1"></label><label class="field">Auka matarforði, %<input id="dietMargin" type="number" min="0" max="100"></label></div></div></details>
+<details class="panel" id="pantryEdit"><summary>Matarvörur heimilisins</summary><p class="subtitle">Lestu kcal í heilli pakkningu af umbúðunum. Ef aðeins er gefið upp gildi á 100 g, margfaldaðu það með nettóþyngd í grömmum og deildu með 100.</p><div class="collection"><h3>Matvörur fyrir heimilið</h3><p>Veldu vöru til að fylla út pakkastærð og orku. Skráðu birgðir og þann hluta matarkaupanna sem þú vilt verja í vöruna. Veldu það sem heimilið borðar venjulega og yfirfarðu ofnæmismerkingar á umbúðum.</p><label class="field">Matarvara<select id="catalog"></select></label><p class="itemNote" id="catalogInfo"></p><button id="fromCatalog">Bæta þessari vöru við</button></div><div id="pantry"></div><button id="addFood">Bæta við matarvöru</button><p class="lite">„Hlutur af innkaupum“ skiptir orkunni sem vantar milli vara. Afgang má fylla með öðrum mat.</p></details>
+<details class="panel"><summary>Rekstrarvörur og bleyjur</summary><p class="subtitle">Skráðu raunnotkun alls heimilisins. Auður reitur sleppir vörunni. Með „Notkun í daga“ má stytta tímann, t.d. ef barn hættir með bleyju.</p><div id="supplyInputs"></div></details>
+<details class="panel"><summary>Fjölnota búnaður</summary><p class="subtitle">Breyttu tillögunni eða dragðu frá það sem þegar er til.</p><div id="gearInputs"></div></details>
+<details class="panel"><summary>Gæludýr</summary><label class="checkbox"><input id="pets" type="checkbox">Reikna fóður og vatn fyrir dýrin</label><div id="petFields" hidden><p class="subtitle">Skráðu heildarnotkun allra dýra. Teldu hverja vatnsbirgð aðeins einu sinni.</p><div class="pair"><label class="field">Vatn á dag, L<input id="petWater" type="number" min="0" step="any"></label><label class="field">Vatn frátekið fyrir dýr, L<input id="petWaterStock" type="number" min="0" step="any"></label><label class="field">Fóður á dag, g<input id="petFood" type="number" min="0" step="any"></label><label class="field">Fóður til, g<input id="petFoodStock" type="number" min="0" step="any"></label><label class="field">Fóðurpakkning, g<input id="petPack" type="number" min="1" step="any"></label></div></div></details></aside><div id="nidurstada"><div role="alert" id="error" class="error" hidden></div><div id="results"></div>
+<section class="result" id="packageArea"><h2>Heimilispakkinn þinn</h2><p class="subtitle">Veldu það sem vantar í næstu innkaup. Það sem er þegar til færist sjálfkrafa af listanum.</p><button id="choosePack" class="primary">Setja það sem vantar í pakka</button><div id="packageContents" hidden><label class="field noPrint">Vatn fyrir heimilisfólk<select id="waterChoice"><option value="buy">Kaupa drykkjarvatn</option><option value="fill">Fylla í drykkjarvatnsílát heima</option></select></label><div id="packageRows"></div><div class="pack-tools"><button id="packCsv">Sækja valinn innkaupalista</button><p class="lite">Listinn nýtist við eigin innkaup. Verð og afhending ráðast hjá hverri verslun. Sameiginleg afgreiðsla pakkans er í undirbúningi.</p></div></div></section><section class="result transfer"><h2>Geyma áætlunina</h2><p class="subtitle">Sæktu áætlunina í skrá og opnaðu hana aftur hér. Hún geymir aldur, birgðir og pakkaval. Þú velur hvar hún er vistuð.</p><div class="actions"><button id="savePlan">Sækja áætlun</button><label class="field">Opna vistaða áætlun<input type="file" id="loadPlan" accept=".json,application/json"></label></div><p id="planMessage" role="status"></p><p class="lite">Sjálfvirkur innflutningur skrárinnar í viðbúnaðarkerfið er í undirbúningi. Skráðu magn í kerfið þegar vörurnar berast.</p><a href="https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY" rel="noreferrer">Opna viðbúnaðarkerfið</a></section><div class="toolbar actions"><button id="csv" class="primary">Sækja birgðalista (.csv)</button><button id="print">Prenta eða vista PDF</button><button id="offline">Sækja reiknivél án nets</button></div></div></div>
+<details class="sources panel"><summary>Heimildir og reikniforsendur</summary>
+<p><b>Vatn.</b> Rauði krossinn á Íslandi miðar við að lágmarki 3 lítra á mann á dag í þriggja daga viðbúnaði. Reiknivélin framreiknar valið magn yfir tímabilið. Áætla þarf viðbótarvatn vegna hreinlætis, gæludýra og sérstakra aðstæðna. <a href="https://www.raudikrossinn.is/verkefni/innanlandsverkefni/hamfarir-og-neydaradstod/3-dagar-ertu-klar/">Ertu klár?</a></p>
+<p><b>Matur.</b> Dagleg matarorka fyrir 1 árs og eldri byggist á töflum 6 og 7 í viðauka 4 við norrænu næringarráðleggingarnar 2023. Fyrir fullorðna er notað miðlungs hreyfistig, PAL 1,6. Ótilgreint viðmið frá 11 ára aldri er reiknað sem meðaltal kvenna- og karlaviðmiða. Eigin tala yfirskrifar viðmiðið frá eins árs aldri. Orkusamanburður einn segir lítið um fjölbreytni, næringargildi, ofnæmi eða geymsluþol. <a href="https://pub.norden.org/nord2023-003/appendix.html">NNR 2023, viðauki 4</a>.</p>
+<p><b>Ungbörn.</b> Fyrsta árið er talið sérstaklega í barnadögum. Tilbúin ungbarnamjólk reiknast eingöngu út frá skráðri venjulegri notkun. Annað fæði barnsins þarf að skipuleggja sérstaklega. Vatnstalan er birgðaviðmið heimilisins. Hún lýsir ekki drykkjarskammti ungbarns. <a href="https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/faqs.html">CDC um næringu ungbarna í neyð</a>.</p>
+<p><b>Tímabil.</b> Vika er sjö dagar. Mánuðir og ár fylgja almanaki, með styttingu að síðasta degi mánaðar þegar þarf. Skráður aldur telst nákvæmur á upphafsdegi. Nýr aldursflokkur tekur gildi þegar áætluðum aldursmörkum er náð. Fyrir meiri nákvæmni má skrá aldur í heilum mánuðum.</p>
+<p><b>Innkaup.</b> Pakkafjöldi er námundaður upp eftir að birgðir hafa verið dregnar frá. Viðmiðunarpakkinn með 2.000 kcal er reiknieining sem má breyta eftir umbúðum. Magn búnaðar er breytanleg ritstjórnartillaga. Geymsluþol, raunhæfa áfyllingu, lyf og sérþarfir þarf að meta sérstaklega fyrir langt tímabil.</p></details>
+<p class="foot">Útreikningurinn fer fram í vafranum. Innslegnar upplýsingar eru aðeins í þessari opnu síðu. Sæktu birgðalistann til að halda niðurstöðunni.</p>
+</main><script id="model">'use strict';
+// Dates are whole UTC calendar days; intervals include the start and exclude the end.
+const dayMs = 86400000;
+function utcDate(y,m,d) {
+  const t = new Date(0);
+  t.setUTCFullYear(y,m,d);
+  return t;
+}
+function addMonths(d, n) {
+  const first = utcDate(d.getUTCFullYear(),d.getUTCMonth()+n,1);
+  const last = utcDate(first.getUTCFullYear(),first.getUTCMonth()+1,0);
+  return utcDate(first.getUTCFullYear(),first.getUTCMonth(),Math.min(d.getUTCDate(),last.getUTCDate()));
+}
+function after(d,n,unit) {
+  return unit==='month'||unit==='year' ? addMonths(d,n*(unit==='year'?12:1)) : new Date(+d+n*(unit==='week'?7:1)*dayMs);
+}
+function isoDate(d) {return d.toISOString().slice(0,10);}
+function daysIn(a,b) {return Math.round((b-a)/dayMs);}
+const ageBands = [
+  {from:0}, {from:1,f:1099,m:1099}, {from:4,f:1506,m:1506}, {from:7,f:1864,m:1864},
+  {from:11,f:2199,m:2510}, {from:15,f:2414,m:3035}, {from:18,f:2247,m:2820},
+  {from:25,f:2151,m:2701}, {from:51,f:1984,m:2462}, {from:71,f:1960,m:2414}
+];
+function reference(band,ref) {
+  if(!band.from) return 0;
+  return ref==='f'?band.f:ref==='m'?band.m:(band.f+band.m)/2;
+}
+function ageMonths(p) {return Number(p.age)*(p.unit==='y'?12:1);}
+function personUse(p,start,end) {
+  const months=ageMonths(p);
+  let energy=0, infantDays=0, transitions=0;
+  for(let i=0;i<ageBands.length;i++) {
+    const band=ageBands[i],next=ageBands[i+1];
+    const left=band.from*12<=months?start:addMonths(start,band.from*12-months);
+    const right=!next?end:next.from*12<=months?start:addMonths(start,next.from*12-months);
+    const days=Math.max(0,daysIn(left<start?start:left,right>end?end:right));
+    if(!days)continue;
+    transitions++;
+    if(band.from===0) infantDays+=days;
+    else energy+=days*(p.kcal===''?reference(band,p.ref):Number(p.kcal));
+  }
+  return {energy,infantDays,transitions:Math.max(0,transitions-1)};
+}
+function selectedSupplies() {
+  return [
+    {id:'tissue',name:'Salernispappír',unit:'rúllur',inputUnit:'rúllur',period:7},
+    {id:'nappies',name:'Bleyjur',unit:'stk.',inputUnit:'stk.',period:1},
+    {id:'wipes',name:'Blautþurrkur',unit:'stk.',inputUnit:'stk.',period:1},
+    {id:'soap',name:'Sápa',unit:'stk.',inputUnit:'stk.',period:30}
+  ];
+}
+const durable=[
+  {id:'lamp',name:'Höfuðljós',note:'Eitt á hvern 12 ára og eldri við upphaf, minnst eitt á heimilið.'},
+  {id:'radio',name:'Rafhlöðuknúið FM-útvarp',note:'Eitt á heimilið.'},
+  {id:'firstaid',name:'Skyndihjálpartaska',note:'Ein á heimilið. Yfirfarið innihald og fyrningar.'},
+  {id:'opener',name:'Handvirkur dósaopnari',note:'Einn á heimilið.'},
+  {id:'power',name:'Hleðslubanki með snúru',note:'Einn á heimilið. Athugið afkastagetu og tengi.'}
+];
+function initialState(today) {
+  return {start:today,duration:3,unit:'day',split:false,cycle:30,waterRate:3,waterPack:5,waterStock:0,
+    foodPack:2000,foodStock:0,dietMargin:0,pets:false,petWater:'',petFood:'',petWaterStock:0,petFoodStock:0,petPack:1000,
+    people:[{age:35,unit:'y',ref:'avg',kcal:'',milk:''}],
+    pantry:[],supplies:Object.fromEntries(selectedSupplies().map(r=>[r.id,{rate:'',stock:0,pack:1,limit:''}])),
+    gear:Object.fromEntries(durable.map(r=>[r.id,{stock:0,target:''}]))};
+}
+function numberOK(value,min,max,integer=false) {
+  if(value===''||value===null||typeof value==='boolean')return false;
+  const n=Number(value);return Number.isFinite(n)&&n>=min&&n<=max&&(!integer||Number.isInteger(n));
+}
+function validState(s) {
+  const start=new Date(s.start+'T00:00:00Z');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(s.start)||!Number.isFinite(+start)||isoDate(start)!==s.start)return 'Veldu gilda upphafsdagsetningu.';
+  if(!numberOK(s.duration,1,3660000,true)||!['day','week','month','year'].includes(s.unit))return 'Sláðu inn heilt tímabil sem er að minnsta kosti ein eining.';
+  const end=after(start,Number(s.duration),s.unit);
+  if(!Number.isFinite(+end)||end.getUTCFullYear()>9999)return 'Tímabilið nær út fyrir studd almanaksár.';
+  if(s.split&&!numberOK(s.cycle,1,3660000,true))return 'Lengd innkaupalotu þarf að vera heiltala daga, a.m.k. einn dagur.';
+  if(!s.people.length)return 'Bættu við a.m.k. einum heimilismanni.';
+  if(s.pets&&(!numberOK(s.petWater,0,10000)||!numberOK(s.petFood,0,1000000)||!numberOK(s.petWaterStock,0,1e9)||!numberOK(s.petFoodStock,0,1e10)||!numberOK(s.petPack,1,1e8)))return 'Skráðu daglega notkun, birgðir og fóðurpakkningu fyrir gæludýr.';
+  for(const [i,p] of s.people.entries()){
+    if(!['y','mo'].includes(p.unit)||!numberOK(p.age,0,p.unit==='y'?120:1451,true))return 'Athugaðu aldur hjá einstaklingi '+(i+1)+'.';
+    if(!['avg','f','m'].includes(p.ref)||(p.kcal!==''&&!numberOK(p.kcal,1,30000)))return 'Athugaðu matarorku hjá einstaklingi '+(i+1)+'.';
+    if(ageMonths(p)<12&&p.milk!==''&&!numberOK(p.milk,0,10000))return 'Athugaðu skráða mjólkurnotkun hjá einstaklingi '+(i+1)+'.';
+  }
+  if(!numberOK(s.waterRate,3,1000)||!numberOK(s.waterPack,0.01,1e7)||!numberOK(s.foodPack,1,1e9)||!numberOK(s.dietMargin,0,100))return 'Athugaðu vatn, orkuforða og pakkastærðir í reikniforsendum.';
+  if(!numberOK(s.waterStock,0,1e12)||!numberOK(s.foodStock,0,1e12))return 'Skráðu birgðir sem núll eða jákvæða tölu.';
+  for(const f of s.pantry)if(!numberOK(f.count,0,1e7)||!numberOK(f.energy,1,1e8)||!numberOK(f.share,0,100))return 'Athugaðu fjölda, orku og innkaupahlutfall hverrar matarpakkningar.';
+  if(s.pantry.reduce((sum,f)=>sum+Number(f.share),0)>100.000001)return 'Hlutföll matarkaupa mega samanlagt mest vera 100%.';
+  for(const r of selectedSupplies()){
+    const q=s.supplies[r.id];
+    if((q.rate!==''&&!numberOK(q.rate,0,1e6))||!numberOK(q.stock,0,1e10)||!numberOK(q.pack,1,1e6,true)||(q.limit!==''&&!numberOK(q.limit,0,3660000,true)))return 'Athugaðu notkun, birgðir og pakkastærð fyrir '+r.name.toLowerCase()+'.';
+  }
+  for(const r of durable){const q=s.gear[r.id];if(!numberOK(q.stock,0,1e6,true)||(q.target!==''&&!numberOK(q.target,0,1e6,true)))return 'Athugaðu fjölda fyrir '+r.name.toLowerCase()+'.';}
+  return '';
+}
+function windowUse(s,start,end){
+  let energy=0,infantDays=0,milk=0,unknownMilkDays=0,transitions=0;
+  for(const p of s.people){
+    const u=personUse(p,start,end);energy+=u.energy;infantDays+=u.infantDays;transitions+=u.transitions;
+    if(p.milk==='')unknownMilkDays+=u.infantDays;else milk+=u.infantDays*Number(p.milk);
+  }
+  return {energy:Math.ceil(energy*(100+Number(s.dietMargin))/100),infantDays,milk,unknownMilkDays,transitions,water:daysIn(start,end)*s.people.length*Number(s.waterRate)};
+}
+function packCount(amount, pack) {
+  const ratio=amount/pack;
+  if(ratio<=0)return 0;
+  const nearest=Math.round(ratio);
+  const tolerance=Math.abs(ratio)*Number.EPSILON*4;
+  return Math.max(1,Math.abs(ratio-nearest)<=tolerance?nearest:Math.ceil(ratio));
+}
+function stockRow(id,name,unit,total,lot,own,pack) {
+  const shortage=Math.max(0,lot-own),remaining=Math.max(0,total-own);
+  return {id,name,unit,total,lot,own,shortage,remaining,pack,packages:packCount(shortage,pack)};
+}
+function calculate(s) {
+  const error=validState(s);
+  if(error)return {error};
+  const start=new Date(s.start+'T00:00:00Z'),end=after(start,Number(s.duration),s.unit),days=daysIn(start,end);
+  const lotDays=s.split?Math.min(days,Number(s.cycle)):days,lotEnd=after(start,lotDays,'day');
+  const total=windowUse(s,start,end),lot=windowUse(s,start,lotEnd);
+  const pantry=s.pantry.reduce((n,p)=>n+Number(p.count)*Number(p.energy),0),foodOwned=Number(s.foodStock)+pantry;
+  const rows=[
+    stockRow('water','Vatnsbirgðir','L',total.water,lot.water,Number(s.waterStock),Number(s.waterPack)),
+    stockRow('food','Matarorka, 1 árs og eldri','kcal',total.energy,lot.energy,foodOwned,Number(s.foodPack))
+  ];
+  const supplies=[];
+  for(const r of selectedSupplies()){
+    const q=s.supplies[r.id];if(q.rate==='')continue;
+    const limit=q.limit===''?days:Number(q.limit);
+    supplies.push(stockRow(r.id,r.name,r.unit,Math.ceil(Math.min(days,limit)*Number(q.rate)/r.period),Math.ceil(Math.min(lotDays,limit)*Number(q.rate)/r.period),Number(q.stock),Number(q.pack)));
+  }
+  const gear=durable.map(r=>{
+    const q=s.gear[r.id], base=r.id==='lamp'?Math.max(1,s.people.filter(p=>ageMonths(p)>=144).length):1;
+    const target=q.target===''?base:Number(q.target);
+    return stockRow(r.id,r.name,'stk.',target,target,Number(q.stock),1);
+  });
+  const foods=s.pantry.filter(p=>Number(p.share)>0).map(p=>({name:p.name.trim()||'Matarvara',share:Number(p.share),packages:packCount(rows[1].shortage*Number(p.share)/100,Number(p.energy))}));
+  const petRows=s.pets?[
+    stockRow('petWater','Vatn fyrir gæludýr','L',days*s.petWater,lotDays*s.petWater,Number(s.petWaterStock),Number(s.waterPack)),
+    stockRow('petFood','Venjulegt fóður','g',days*s.petFood,lotDays*s.petFood,Number(s.petFoodStock),Number(s.petPack))
+  ]:[];
+  return {start,end,days,lotDays,total,lot,rows,supplies,gear,pantry,foods,petRows};
+}
+</script><script id="ui">const foodCatalog = [
+  {id:'oats',name:'AXA hafragrjón, 750 g',energy:2752.5,share:30,note:'Fylgdu leiðbeiningum um vatn og eldun á umbúðum.',source:'https://www.axa.se/produkter/gryn/havregryn-i-pase/'},
+  {id:'crisp',name:'Finn Crisp Original hrökkbrauð, 200 g',energy:700,share:20,note:'Tilbúið til neyslu. Inniheldur rúg.',source:'https://www.finncrisp.com/products/thins/original-thin-200g/',shop:'https://kronan.is/vara/02100141-finn-crisp-original'},
+  {id:'beans',name:'Heinz bakaðar baunir í tómatsósu, 415 g',energy:323.7,share:15,note:'Miðað við alla dósina með sósu. Athugaðu hvort dósaopnari er til.',source:'https://media.supplychain.nhs.uk/media/documents/AJQ045/Marketing/90301_AJQ045%2022.01.24%20Heinz.pdf'},
+  {id:'fish',name:'ORA túnfiskur í chili, 185 g',energy:497.65,share:6,note:'Miðað við alla dósina með sósu. Inniheldur fisk.',source:'https://ora.is/voruflokkar/hafid/',shop:'https://kronan.is/vara/100227462-ora-tunfiskur-i-chillisosu'},
+  {id:'fruit',name:'Ella’s Kitchen eplamauk, 70 g',energy:35,share:1,note:'Tilbúið til neyslu. Veldu það magn sem heimilið notar venjulega.',source:'https://www.tesco.ie/shop/en-IE/products/271028386'},
+  {id:'meal',name:'John West túnfisk- og baunasalat, 220 g',energy:334,share:28,note:'Tilbúin köld máltíð. Inniheldur fisk.',source:'https://www.john-west.co.uk/products/range/on-the-go-protein-salad/'}
+];
+
+const el=id=>document.getElementById(id);
+const htmlText=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>new Intl.NumberFormat('is-IS',{maximumFractionDigits:2}).format(n);
+const dayName=d=>new Intl.DateTimeFormat('is-IS',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(d);
+const today=new Date();
+const state=initialState(isoDate(utcDate(today.getFullYear(),today.getMonth(),today.getDate())));
+const offlineHtml='<!doctype html>\n'+document.documentElement.outerHTML;
+const topFields=['start','duration','unit','split','cycle','waterRate','waterStock','waterPack','foodPack','foodStock','dietMargin','pets','petWater','petWaterStock','petFood','petFoodStock','petPack'];
+const checkedField=id=>id==='split'||id==='pets';
+let packOpen=false, waterChoice='buy', omitted=new Set(), itemCounter=0;
+const input=(key,value,label,opts={})=>'<label class="field">'+htmlText(label)+'<input data-key="'+key+'" type="'+(opts.text?'text':'number')+'" '+(opts.text?'maxlength="70"':'min="'+(opts.min??0)+'" step="'+(opts.step??'any')+'"')+' value="'+htmlText(value)+'" '+(opts.ph?'placeholder="'+htmlText(opts.ph)+'"':'')+'></label>';
+function sel(key,value,label,items){
+  return '<label class="field">'+label+'<select data-key="'+key+'">'+items.map(([k,n])=>'<option value="'+k+'"'+(k===value?' selected':'')+'>'+n+'</option>').join('')+'</select></label>';
+}
+function personFields(p,i){
+  const id='people.'+i+'.';
+  return '<div class="person" data-person="'+i+'"><div class="personhead"><b>Einstaklingur '+(i+1)+'</b><button class="remove" data-remove-person="'+i+'" aria-label="Fjarlægja einstakling '+(i+1)+'">Fjarlægja</button></div><div class="pair">'+input(id+'age',p.age,'Aldur',{step:1})+sel(id+'unit',p.unit,'Eining',[['y','Ár'],['mo','Mánuðir']])+'</div><div class="infantField"'+(ageMonths(p)<12?'':' hidden')+'>'+input(id+'milk',p.milk,'Tilbúin ungbarnamjólk, venjuleg ml á dag',{ph:'0 ef á ekki við'})+'</div><details class="advanced"><summary>Viðmið fyrir matarorku</summary><div class="stack">'+sel(id+'ref',p.ref,'Frá 11 ára aldri',[['avg','Meðaltal viðmiða'],['f','Kvennaviðmið'],['m','Karlaviðmið']])+input(id+'kcal',p.kcal,'Eigin viðmið, kcal á dag frá 1 árs aldri',{min:1,ph:'Nota aldursviðmið'})+'</div></details></div>';
+}
+function renderPeople(){el('people').innerHTML=state.people.map(personFields).join('');}
+function renderPantry(){
+  el('pantry').innerHTML=state.pantry.map((p,i)=>{
+    const id='pantry.'+i+'.';
+    return '<div class="editrow"><div class="rowhead"><b>Vara '+(i+1)+'</b><button class="remove" data-remove-food="'+i+'">Fjarlægja</button></div><div class="stack">'+input(id+'name',p.name,'Heiti / stærð pakkningar',{text:true,ph:'T.d. hafragrjón, 500 g'})+'<div class="pair">'+input(id+'energy',p.energy,'kcal í pakkningu',{min:1})+input(id+'count',p.count,'Pakkningar til')+'</div>'+input(id+'share',p.share,'Hlutur af orkunni sem vantar, %')+'</div></div>';
+  }).join('');
+}
+function renderEditors(){
+  renderPeople();renderPantry();
+  el('supplyInputs').innerHTML=selectedSupplies().map(r=>{
+    const id='supplies.'+r.id+'.', q=state.supplies[r.id];
+    const when=r.period===1?' á dag':r.period===7?' á viku':' á 30 dögum';
+    return '<div class="editrow"><h3>'+r.name+'</h3><div class="pair">'+input(id+'rate',q.rate,r.inputUnit+when,{ph:'Raunnotkun'})+input(id+'stock',q.stock,'Til heima, '+r.unit)+input(id+'pack',q.pack,'Einingar í pakka',{min:1,step:1})+input(id+'limit',q.limit,'Notkun í daga',{step:1,ph:'Allt tímabilið'})+'</div></div>';
+  }).join('');
+  el('gearInputs').innerHTML=durable.map(r=>{
+    const id='gear.'+r.id+'.',q=state.gear[r.id];
+    return '<div class="editrow"><h3>'+r.name+'</h3><p class="subtitle">'+r.note+'</p><div class="pair">'+input(id+'target',q.target,'Æskilegur fjöldi',{step:1,ph:'Sjálfgefið'})+input(id+'stock',q.stock,'Til heima',{step:1})+'</div></div>';
+  }).join('');
+}
+function saveFile(body,name,type){
+  const u=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a');a.href=u;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+}
+function rowTable(rows,hasLot,showPack=true){
+  return '<div class="tableWrap"><table><thead><tr><th>Birgðir</th><th>Þörf alls</th>'+(hasLot?'<th>Fyrsta lota</th>':'')+'<th>Til heima</th><th>Vantar nú</th>'+(showPack?'<th>Pakkar¹</th>':'')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td>'+htmlText(r.name)+'<small>'+r.unit+'</small></td><td>'+fmt(r.total)+'</td>'+(hasLot?'<td>'+fmt(r.lot)+'</td>':'')+'<td>'+fmt(r.own)+'</td><td>'+fmt(r.shortage)+'</td>'+(showPack?'<td>'+fmt(r.packages)+'</td>':'')+'</tr>').join('')+'</tbody></table></div>';
+}
+function cohortLabel(p,i){return 'Einstaklingur '+(i+1)+' ('+fmt(Number(p.age))+(p.unit==='y'?' ára':' mán.')+')';}
+function update(){
+  el('cycleField').hidden=!state.split;
+  const m=calculate(state),err=!!m.error;
+  el('petFields').hidden=!state.pets;
+  el('packageArea').hidden=err;
+  el('savePlan').disabled=err;
+  for(const b of el('quickDays').querySelectorAll('[data-days]'))b.setAttribute('aria-pressed',String(state.unit==='day'&&Number(state.duration)===Number(b.dataset.days)));
+  el('error').hidden=!err;el('error').textContent=m.error||'';
+  el('results').hidden=err;el('csv').disabled=err;el('print').disabled=err;
+  if(err){el('results').replaceChildren();return;}
+  const hasLot=m.lotDays<m.days;
+  const span=dayName(m.start)+' – '+dayName(new Date(+m.end-dayMs));
+  const share=m.foods.reduce((s,f)=>s+f.share,0);
+  const foodList=m.foods.length?'<h3 style="margin-top:15px">Matarkaup eftir eigin skiptingu</h3><div class="tableWrap"><table><thead><tr><th>Matarvara</th><th>Hlutfall</th><th>Pakkar nú</th></tr></thead><tbody>'+m.foods.map(f=>'<tr><td>'+htmlText(f.name)+'</td><td>'+fmt(f.share)+'%</td><td>'+fmt(f.packages)+'</td></tr>').join('')+'</tbody></table></div><p class="lite">'+fmt(100-share)+'% af orkunni sem vantar er óúthlutað. Þessi skipting er önnur framsetning á matarlínunni hér að ofan.</p>':'';
+  const infant=m.total.infantDays?'<div class="notice warn"><b>Fæði barna yngri en eins árs</b><br>'+fmt(m.total.infantDays)+' barnadagar á tímabilinu'+(hasLot?' og '+fmt(m.lot.infantDays)+' í fyrstu lotu':'')+'. Matarorkutalan sleppir þessum dögum. '+(m.total.unknownMilkDays===m.total.infantDays?'Mjólkurmagn hefur ekki verið skráð.':('Skráð notkun tilbúinnar ungbarnamjólkur er '+fmt(m.total.milk/1000)+' L alls'+(hasLot?' og '+fmt(m.lot.milk/1000)+' L í lotunni':'')+'. '+(m.total.unknownMilkDays?'Notkun vantar fyrir '+fmt(m.total.unknownMilkDays)+' barnadaga.':'')))+' Áætlaðu annað fæði ungbarnsins út frá daglegri notkun. Vatnsmagnið er fyrir birgðahald heimilisins.</div>':'';
+  const calendarInfo=m.total.transitions?'<p class="lite">Aldursviðmið breytist á tímabilinu. Hver dagur reiknast samkvæmt áætluðum aldri þann dag.</p>':'';
+  const long=m.days>30?'<p class="notice">Fyrir '+fmt(m.days)+' daga sýnir heildartalan áætlaða notkun. Veldu innkaupalotu sem samræmist aðgangi að öruggu vatni, geymslurými, geymsluþoli og raunhæfri endurnýjun.</p>':'';
+  const groupBreakdown=state.people.map((p,i)=>{const v=personUse(p,m.start,m.end);return '<tr><td>'+cohortLabel(p,i)+'</td><td>'+fmt(v.energy)+'</td><td>'+fmt(v.infantDays)+'</td></tr>';}).join('');
+  el('results').innerHTML='<section class="summary"><h2>Heildarþörf heimilisins</h2><p>'+span+' · '+fmt(state.people.length)+' á heimilinu</p><div class="metrics"><div class="metric"><span>Dagar</span><b>'+fmt(m.days)+'</b></div><div class="metric"><span>Vatn, lítrar</span><b>'+fmt(m.total.water)+'</b></div><div class="metric"><span>Matarorka frá 1 árs, kcal</span><b>'+fmt(m.total.energy)+'</b></div></div></section><section class="result"><h2>Vatn og matur</h2><p class="subtitle">'+(hasLot?'Innkaup nú miðast við fyrstu '+fmt(m.lotDays)+' dagana.':'Innkaup miðast við allt tímabilið.')+'</p>'+rowTable(m.rows,hasLot)+'<p class="lite">¹ Vatnspakkning '+fmt(Number(state.waterPack))+' L. Viðmiðunarmatarpakki '+fmt(Number(state.foodPack))+' kcal. Pakkar námundast upp.</p>'+foodList+infant+long+'<details class="advanced"><summary>Matarorka eftir einstaklingi</summary><div class="tableWrap"><table><thead><tr><th>Aldur við upphaf</th><th>kcal án aukaforða</th><th>Ungbarnadagar</th></tr></thead><tbody>'+groupBreakdown+'</tbody></table></div>'+calendarInfo+'</details></section><section class="result"><h2>Rekstrarvörur</h2>'+ (m.supplies.length?rowTable(m.supplies,hasLot)+'<p class="lite">¹ Miðað við pakkastærðir sem þið skráið fyrir hverja vöru.</p>':'<p class="muted">Sláðu inn vikulega notkun á salernispappír eða daglega bleyjunotkun til að fá magn og pakkafjölda.</p>')+'</section><section class="result"><h2>Fjölnota búnaður</h2><p class="subtitle">Ein tillaga fyrir heimilið. Tímalengdin margfaldar ekki fjöldann.</p>'+rowTable(m.gear,false,false)+'</section>';
+  if(m.petRows.length)el('results').insertAdjacentHTML('beforeend','<section class="result"><h2>Gæludýr</h2>'+rowTable(m.petRows,hasLot)+'</section>');
+  if(packOpen)renderPack(m);
+}
+function exportCsv(){
+ const m=calculate(state);if(m.error)return;
+ const lines=[['Viðbúnaður.is','Birgðareiknivél'],['Fyrsti dagur',isoDate(m.start)],['Síðasti dagur meðtalinn',isoDate(new Date(+m.end-dayMs))],['Dagar',m.days],['Dagar í fyrstu lotu',m.lotDays],['Vatn á mann á dag (L)',state.waterRate],['Auka matarforði (%)',state.dietMargin],[],['Einstaklingur','Aldur','Aldurseining','Orkuviðmið','Eigin kcal á dag','kcal tímabils án aukaforða','Ungbarnadagar','Venjuleg tilbúin mjólk (ml/dag)']];
+ state.people.forEach((p,i)=>{const u=personUse(p,m.start,m.end);lines.push([i+1,p.age,p.unit==='y'?'ár':'mánuðir',{avg:'meðaltal',f:'kvennaviðmið',m:'karlaviðmið'}[p.ref],p.kcal,u.energy,u.infantDays,p.milk]);});
+ lines.push([],['Vara','Eining','Þörf alls','Þörf í lotu','Til heima','Vantar á allt tímabilið','Vantar í lotu','Stærð pakkningar','Pakkar í lotu']);
+ [...m.rows,...m.supplies,...m.petRows,...m.gear].forEach(r=>lines.push([r.name,r.unit,r.total,r.lot,r.own,r.remaining,r.shortage,r.pack,r.packages]));
+ if(m.total.infantDays)lines.push([],['Skráð tilbúin ungbarnamjólk (L)',m.total.milk/1000],['Í fyrstu lotu (L)',m.lot.milk/1000],['Barnadagar án mjólkurskráningar',m.total.unknownMilkDays],['Skipuleggja þarf annað ungbarnamataræði sérstaklega.']);
+ if(state.pantry.length){lines.push([],['Matarvara','Pakkningar til','kcal á pakkningu','% af matarkaupum','Pakkar í lotu']);state.pantry.forEach(f=>lines.push([f.name,f.count,f.energy,f.share,Math.ceil(Number((m.rows[1].shortage*Number(f.share)/100/Number(f.energy)).toFixed(9)))]));}
+ lines.push([],['Vatnsviðmið','Rauði krossinn á Íslandi: 3 dagar – ertu klár?'],['Orkuviðmið','NNR 2023, viðauki 4, töflur 6 og 7. Einstaklingar yngri en árs teljast sérstaklega.']);
+ const quote=v=>{let t=String(v??'');if(/^[\s]*[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';};
+ saveFile('\uFEFF'+lines.map(row=>row.map(quote).join(';')).join('\r\n'),'Vidbunadur_birgdir_'+state.start+'.csv','text/csv;charset=utf-8');
+}
+for(const id of topFields){
+ const control=el(id);if(checkedField(id))control.checked=state[id];else control.value=state[id];
+ control.addEventListener('input',()=>{state[id]=checkedField(id)?control.checked:control.value;update();});
+}
+document.querySelector('.inputs').addEventListener('input',e=>{
+ const k=e.target.dataset.key;if(!k)return;
+ const [list,key,field]=k.split('.');state[list][key][field]=e.target.value;
+ if(list==='people'&&(field==='unit'||field==='age')) e.target.closest('.person').querySelector('.infantField').hidden=!(state.people[key].age!==''&&ageMonths(state.people[key])<12);
+ update();
+});
+el('addPerson').addEventListener('click',()=>{state.people.push({age:'',unit:'y',ref:'avg',kcal:'',milk:''});renderPeople();update();el('people').lastElementChild.querySelector('input').focus();});
+el('people').addEventListener('click',e=>{const i=e.target.dataset.removePerson;if(i===undefined)return;state.people.splice(Number(i),1);renderPeople();update();});
+el('addFood').addEventListener('click',()=>{state.pantry.push({name:'',energy:'',count:0,share:0});renderPantry();update();el('pantry').lastElementChild.querySelector('input').focus();});
+el('pantry').addEventListener('click',e=>{const i=e.target.dataset.removeFood;if(i===undefined)return;state.pantry.splice(Number(i),1);renderPantry();update();});
+el('csv').addEventListener('click',exportCsv);el('print').addEventListener('click',()=>window.print());el('offline').addEventListener('click',()=>saveFile(offlineHtml,'Vidbunadur_birgdareiknivel.html','text/html;charset=utf-8'));
+
+function syncControls(){
+  for(const key of topFields){
+    if(checkedField(key))el(key).checked=state[key];else el(key).value=state[key];
+  }
+  el('waterChoice').value=waterChoice;
+  el('packageContents').hidden=!packOpen;
+  renderEditors();update();
+}
+function newPerson(age){return {age,unit:'y',ref:'avg',kcal:'',milk:''};}
+function chooseDays(n){state.unit='day';state.duration=n;syncControls();}
+el('quickDays').addEventListener('click',e=>{if(e.target.dataset.days)chooseDays(Number(e.target.dataset.days));});
+el('customDays').addEventListener('click',()=>el('duration').focus());
+el('profiles').addEventListener('click',e=>{
+  const kind=e.target.dataset.home;if(!kind)return;
+  state.people=kind==='1'?[newPerson(35)]:[newPerson(35),newPerson(35)];
+  if(kind==='family')state.people.push(newPerson(''));
+  renderPeople();update();
+  if(kind==='family')el('people').lastElementChild.querySelector('input').focus();
+});
+el('customPeople').addEventListener('click',()=>el('people').querySelector('input')?.focus());
+function newId(){return 'line-'+(++itemCounter);}
+function ensureIds(){for(const item of state.pantry)if(!item.id)item.id=newId();}
+function addCatalog(item,share){
+  const existing=state.pantry.find(f=>f.catalog===item.id);
+  if(existing)return;
+  state.pantry.push({id:newId(),catalog:item.id,name:item.name,energy:item.energy,count:0,share});
+}
+el('catalog').innerHTML=foodCatalog.map(x=>'<option value="'+x.id+'">'+htmlText(x.name)+'</option>').join('');
+function catalogInfo(){
+  const item=foodCatalog.find(x=>x.id===el('catalog').value)||foodCatalog[0];
+  el('catalogInfo').innerHTML=htmlText(item.note)+' '+fmt(item.energy)+' kcal í pakkningu. <a href="'+item.source+'" target="_blank" rel="noreferrer">Vörulýsing</a>';
+  el('fromCatalog').disabled=state.pantry.some(p=>p.catalog===item.id);
+}
+el('catalog').addEventListener('change',catalogInfo);
+el('fromCatalog').addEventListener('click',()=>{
+  const item=foodCatalog.find(x=>x.id===el('catalog').value)||foodCatalog[0];
+  addCatalog(item,0);renderPantry();update();catalogInfo();
+});
+el('pantry').addEventListener('click',catalogInfo);
+el('weekKit').addEventListener('click',()=>{
+  if(state.people.some(p=>p.age==='')){update();el('error').scrollIntoView({block:'center'});return;}
+  const room=Math.max(0,100-state.pantry.reduce((sum,p)=>sum+Number(p.share||0),0));
+  const missing=foodCatalog.filter(item=>!state.pantry.some(p=>p.catalog===item.id));
+  const suggested=missing.reduce((sum,item)=>sum+item.share,0);
+  for(const item of missing)addCatalog(item,Math.floor(item.share*Math.min(1,room/(suggested||1))*100)/100);
+  packOpen=true;state.split=false;chooseDays(7);catalogInfo();
+  if(!el('error').hidden){el('error').scrollIntoView({block:'center'});return;}
+  el('packageArea').scrollIntoView({block:'start'});
+});
+function shoppingRows(m){
+  ensureIds();
+  const names={water:waterChoice==='fill'?'Fylla drykkjarvatnsílát heima':'Drykkjarvatn til kaupa'};
+  const row=r=>({id:r.id,name:names[r.id]||r.name,qty:r.packages,
+    detail:r.id==='water'&&waterChoice==='fill'?fmt(r.shortage)+' L vantar. Miðað við '+fmt(r.pack)+' L ílát. Athugaðu hvaða tóm ílát eru til.':fmt(r.shortage)+' '+r.unit+' vantar · '+fmt(r.pack)+' '+r.unit+' í pakkningu'});
+  const result=[row(m.rows[0])];
+  const foodGap=m.rows[1].shortage;
+  let covered=0;
+  for(const f of state.pantry){
+    if(!Number(f.share)||!foodGap)continue;
+    const qty=packCount(foodGap*Number(f.share)/100,Number(f.energy));
+    covered+=qty*Number(f.energy);
+    const product=foodCatalog.find(x=>x.id===f.catalog);
+    result.push({id:f.id,name:f.name||'Matarvara',qty,detail:fmt(f.energy)+' kcal í pakkningu',shop:product&&f.name===product.name&&Number(f.energy)===product.energy?product.shop:null});
+  }
+  const rest=Math.max(0,foodGap-covered);
+  if(rest)result.push({id:'food-rest',name:'Annar matur að eigin vali',qty:Math.ceil(rest),detail:'kcal sem eftir er að velja. Má bæta við matvörum undir „Matarvörur heimilisins“.',unit:'kcal'});
+  if(m.lot.milk>0)result.push({id:'milk',name:'Tilbúin ungbarnamjólk',qty:m.lot.milk/1000,unit:'L',detail:'Venjuleg notkun í lotunni. Dragðu eigin mjólkurbirgðir frá við innkaup.'});
+  return result.concat(m.supplies.map(row),m.petRows.map(row),m.gear.map(row)).filter(r=>r.qty>0);
+}
+function renderPack(m){
+  const items=shoppingRows(m);
+  el('packageContents').hidden=!packOpen;
+  el('packCsv').disabled=!items.some(r=>!omitted.has(r.id));
+  const note=(m.lot.unknownMilkDays?'<p class="notice">Dagleg ungbarnamjólk hefur ekki verið skráð fyrir alla ungbarnadaga. Yfirfarðu fæði barnsins sérstaklega.</p>':'')+'<p class="lite">Þú getur breytt hlutföllum matarvara og skipt þeim út. Atriði sem þú afvelur falla út af innkaupalistanum. Reiknuð heimilisþörf helst sýnileg fyrir ofan.</p>';
+  el('packageRows').innerHTML=note+(items.length?items.map(r=>'<div class="pack-line"><input type="checkbox" id="pick-'+htmlText(r.id)+'" data-pick="'+htmlText(r.id)+'" '+(omitted.has(r.id)?'':'checked')+'><div><label for="pick-'+htmlText(r.id)+'"><b>'+htmlText(r.name)+'</b> · '+fmt(r.qty)+' '+(r.unit||'stk.')+'</label><small>'+htmlText(r.detail)+'</small>'+(r.shop?'<a href="'+r.shop+'" target="_blank" rel="noreferrer">Vörusíða hjá Krónunni</a>':'')+'</div></div>').join(''):'<p class="notice">Skráðar birgðir ná markmiðinu fyrir alla reiknaða liði í þessari lotu.</p>');
+}
+el('choosePack').addEventListener('click',()=>{packOpen=true;update();el('packageContents').scrollIntoView({block:'nearest'});});
+el('waterChoice').addEventListener('change',()=>{waterChoice=el('waterChoice').value;update();});
+el('packageRows').addEventListener('change',e=>{
+  const id=e.target.dataset.pick;if(!id)return;
+  if(e.target.checked)omitted.delete(id);else omitted.add(id);
+  const m=calculate(state);if(!m.error)el('packCsv').disabled=!shoppingRows(m).some(r=>!omitted.has(r.id));
+});
+function csvCell(value){let s=String(value??'');if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+el('packCsv').addEventListener('click',()=>{
+  const m=calculate(state);if(m.error)return;
+  const rows=[['Heimilispakki','Fyrsti dagur',state.start,'Dagar í fyrstu lotu',m.lotDays],['Vara','Magn','Eining','Skýring']];
+  for(const r of shoppingRows(m))if(!omitted.has(r.id))rows.push([r.name,r.qty,r.unit||'stk.',r.detail]);
+  saveFile('\uFEFF'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n'),'Vidbunadur_innkaupalisti.csv','text/csv;charset=utf-8');
+});
+function planFile(){
+  ensureIds();
+  return {format:'vidbunadur-heimilisaaetlun',version:1,reglur:'2026-12-06.1',plan:state,selection:{open:packOpen,water:waterChoice,omitted:[...omitted]}};
+}
+function readPlan(doc){
+  if(!doc||doc.format!=='vidbunadur-heimilisaaetlun'||doc.version!==1||!doc.plan)throw Error('Veldu gilda áætlunarskrá úr þessari reiknivél.');
+  const p=doc.plan,s=initialState(p.start);
+  function scalar(v){if(!['string','number'].includes(typeof v)||String(v).length>100)throw Error('Ógilt gildi í skrá.');return v;}
+  for(const key of topFields){
+    if(checkedField(key)){if(typeof p[key]!=='boolean')throw Error('Ógild stilling.');s[key]=p[key];}
+    else s[key]=scalar(p[key]);
+  }
+  if(!Array.isArray(p.people)||p.people.length>500||!Array.isArray(p.pantry)||p.pantry.length>1000)throw Error('Ógildur fjöldi lína.');
+  const pick=(o,keys)=>Object.fromEntries(keys.map(k=>[k,scalar(o[k])]));
+  s.people=p.people.map(o=>pick(o,['age','unit','ref','kcal','milk']));
+  const ids=new Set();
+  s.pantry=p.pantry.map(o=>{
+    const item=pick(o,['name','energy','count','share']);if(typeof item.name!=='string'||!/^line-[0-9]{1,9}$/.test(o.id)||ids.has(o.id))throw Error('Ógild matarlína.');
+    ids.add(o.id);item.id=o.id;
+    if(foodCatalog.some(f=>f.id===o.catalog))item.catalog=o.catalog;
+    return item;
+  });
+  for(const r of selectedSupplies())s.supplies[r.id]=pick(p.supplies[r.id],['rate','stock','pack','limit']);
+  for(const r of durable)s.gear[r.id]=pick(p.gear[r.id],['stock','target']);
+  const error=validState(s);if(error)throw Error(error);
+  const sel=doc.selection;
+  if(!sel||!['buy','fill'].includes(sel.water)||!Array.isArray(sel.omitted)||sel.omitted.some(v=>typeof v!=='string'||v.length>50))throw Error('Ógilt pakkaval.');
+  return {state:s,waterChoice:sel.water,packOpen:sel.open===true,omitted:new Set(sel.omitted)};
+}
+el('savePlan').addEventListener('click',()=>{if(!calculate(state).error)saveFile(JSON.stringify(planFile(),null,2),'Vidbunadur_aaetlun.json','application/json');});
+el('loadPlan').addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    if(file.size>1000000)throw Error('Áætlunarskráin er of stór.');
+    const loaded=readPlan(JSON.parse(await file.text()));
+    Object.assign(state,loaded.state);packOpen=loaded.packOpen;waterChoice=loaded.waterChoice;omitted=loaded.omitted;
+    itemCounter=Math.max(0,...state.pantry.map(p=>Number(p.id.slice(5))));syncControls();catalogInfo();
+    el('planMessage').textContent='Áætlunin er opin. Birgðir í skránni komu í stað fyrri gilda á þessari síðu.';
+  }catch{el('planMessage').textContent='Ekki tókst að opna áætlunina. Veldu gilda JSON-skrá úr reiknivélinni.';}
+  e.target.value='';
+});
+catalogInfo();syncControls();
+if(new URLSearchParams(window.location.search).get('pakki')==='7')el('weekKit').click();
+</script></body></html>
