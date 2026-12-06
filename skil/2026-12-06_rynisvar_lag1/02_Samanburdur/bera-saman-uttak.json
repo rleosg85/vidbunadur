@@ -1,0 +1,266 @@
+{
+  "previous": {
+    "release": "2026.12.05.3",
+    "build": "manifest.229f86211bc1b5cf.json",
+    "date": "2026-12-05"
+  },
+  "next": {
+    "release": "tillaga-eftir-2026.12.05.3",
+    "build": "1796511636-f266",
+    "date": "2026-12-05"
+  },
+  "changes": [
+    {
+      "key": [
+        "list",
+        "3-dagar",
+        "group",
+        "Tíu atriði fyrst",
+        "item",
+        "V01-1-01",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": "Rauði krossinn miðar við minnst 3 lítra á mann á dag, eða minnst 9 lítra á mann fyrir þrjá daga.",
+      "after": "Rauði krossinn miðar við minnst 3 lítra á mann á dag, eða minnst 9 lítra á mann fyrir þrjá daga. Geymt vatn er fyrir fyrstu dagana. Í lengra rofi þarf vatnsból og prófaða hreinsun."
+    },
+    {
+      "key": [
+        "list",
+        "3-dagar",
+        "group",
+        "Tíu atriði fyrst",
+        "item",
+        "V04-1-01",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "Geymdu lausar rafhlöður þar sem börn ná ekki til."
+    },
+    {
+      "key": [
+        "list",
+        "3-dagar",
+        "group",
+        "Tíu atriði fyrst",
+        "item",
+        "V05-1-01",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "Samkvæmt gildandi fyrirmælum hvers og eins. Athugaðu geymsluhita og fyrningu. Upplýsingar um lyf eru einkamál heimilisins."
+    },
+    {
+      "key": [
+        "list",
+        "3-dagar",
+        "group",
+        "Tíu atriði fyrst",
+        "item",
+        "V05-1-02",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "Geymdu þar sem börn ná ekki til."
+    },
+    {
+      "key": [
+        "list",
+        "3-dagar",
+        "group",
+        "Búnaður og ráðstafanir",
+        "item",
+        "X01-1-03",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": "Fylgdu leiðbeiningum á umbúðum og tilmælum vatnsveitu um vatnið á þínu svæði.",
+      "after": "Fylgdu leiðbeiningum á umbúðum og tilmælum vatnsveitu um vatnið á þínu svæði. Klórdíoxíðtöflur vinna á Cryptosporidium ef leiðbeiningum er fylgt, klór- og joðtöflur ekki. Joð hentar hvorki þunguðum konum, fólki með skjaldkirtilssjúkdóm né fólki með joðofnæmi, og ekki lengur en nokkrar vikur í senn."
+    },
+    {
+      "key": [
+        "list",
+        "3-dagar",
+        "group",
+        "Búnaður og ráðstafanir",
+        "item",
+        "X01-1-03",
+        "source"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "https://www.cdc.gov/water-emergency/about/"
+    },
+    {
+      "key": [
+        "list",
+        "3-dagar",
+        "group",
+        "Búnaður og ráðstafanir",
+        "item",
+        "V09-1-02",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "Formúla aðeins ef barnið notar hana. Sé hún notuð þarf örugga gjöf og rétta blöndun samkvæmt leiðbeiningum."
+    },
+    {
+      "key": [
+        "list",
+        "3-dagar",
+        "group",
+        "Búnaður og ráðstafanir",
+        "item",
+        "V09-1-02",
+        "source"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/faqs.html"
+    },
+    {
+      "key": [
+        "list",
+        "3-dagar",
+        "group",
+        "Búnaður og ráðstafanir",
+        "item",
+        "V11-1-01",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "Fylgdu leiðbeiningum um búnaðinn og rýmið. Allir fullorðnir kunna að koma börnunum út og hringja í 112."
+    },
+    {
+      "key": [
+        "list",
+        "3-dagar",
+        "group",
+        "Búnaður og ráðstafanir",
+        "item",
+        "X11-loftun",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": "Prímus og útigrill á að nota utandyra. Loftræsting gerir þau ekki hæf til notkunar inni.",
+      "after": "Prímus, útigrill og rafstöð á að nota utandyra. Loftræsting gerir þau ekki hæf til notkunar inni og kolmónoxíðskynjari er viðbótarvörn, ekki leyfi."
+    },
+    {
+      "key": [
+        "list",
+        "3-dagar",
+        "group",
+        "Búnaður og ráðstafanir",
+        "item",
+        "V12-1-01",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "Skrifaðu hvorki upphæð né geymslustað á listann."
+    },
+    {
+      "key": [
+        "list",
+        "3-dagar",
+        "group",
+        "Búnaður og ráðstafanir",
+        "item",
+        "V12-1-02",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "Geymdu þurrt og merktu dagsetningu. Kortanúmer og PIN eiga hvorki heima í möppunni né á listanum."
+    },
+    {
+      "key": [
+        "list",
+        "3-dagar",
+        "group",
+        "Búnaður og ráðstafanir",
+        "item",
+        "V08-1-03",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "Bíll með óleysta bilun eða viðvörun sem skerðir öryggi telst ekki ökuhæfur. Hleðslustaða ein segir ekki til um hve langt bíllinn kemst."
+    },
+    {
+      "key": [
+        "list",
+        "3-dagar",
+        "group",
+        "Búnaður og ráðstafanir",
+        "item",
+        "V08-1-04",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "Við beina hættu er farið strax, líka án töskunnar."
+    },
+    {
+      "key": [
+        "list",
+        "taskan",
+        "group",
+        "Í töskuna",
+        "item",
+        "X01-1-01",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "Ferðasíur taka ekki veirur, svo sótthreinsa þarf vatnið eftir síun. Blaut sía sem frýs getur skemmst án þess að það sjáist. Prófaðu síuna heima."
+    },
+    {
+      "key": [
+        "list",
+        "taskan",
+        "group",
+        "Í töskuna",
+        "item",
+        "X01-1-01",
+        "source"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "https://www.cdc.gov/water-emergency/about/"
+    },
+    {
+      "key": [
+        "list",
+        "taskan",
+        "group",
+        "Í töskuna",
+        "item",
+        "X02-neydarskammtar",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "Veldu mat sem hver og einn getur borðað og hafðu með vatnið og eldunina sem máltíðin þarf."
+    },
+    {
+      "key": [
+        "list",
+        "billinn",
+        "group",
+        "Í bílinn",
+        "item",
+        "V08-1-03",
+        "note"
+      ],
+      "kind": "breytt",
+      "before": null,
+      "after": "Bíll með óleysta bilun eða viðvörun sem skerðir öryggi telst ekki ökuhæfur. Hleðslustaða ein segir ekki til um hve langt bíllinn kemst."
+    }
+  ]
+}

@@ -1,0 +1,659 @@
+{
+  "appUrl": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY",
+  "build": "1796511636-f266",
+  "manifest": "app-utgafa.json",
+  "publicSeedDate": "2026-12-04",
+  "publicDataVersion": "v4+775",
+  "seedSha256": "569ad3feac518468cfcbbb215a6089d2df2fbd99864da7d9261fd7158bcec6c8",
+  "efnisutgafa": "2026-12-05.1",
+  "selection": [
+    {
+      "slug": "3-dagar",
+      "groups": [
+        {
+          "title": "Tíu atriði fyrst",
+          "ids": [
+            "V01-1-01",
+            "V02-1-01",
+            "V04-1-01",
+            "V07-1-01",
+            "V03-1-01",
+            "V05-1-01",
+            "V05-1-02",
+            "V04-1-02",
+            "X02-1-01",
+            "V07-1-02"
+          ]
+        },
+        {
+          "title": "Birgðir í 3 daga",
+          "ids": [
+            "X06-salernispappir",
+            "X06-sapa",
+            "X06-salernispokar",
+            "X06-thekjuefni",
+            "X09-einnotableyjur"
+          ]
+        },
+        {
+          "title": "Búnaður og ráðstafanir",
+          "ids": [
+            "X01-1-03",
+            "V02-1-02",
+            "X06-fotusalerni",
+            "V09-1-02",
+            "X09-nafnmidi",
+            "V11-1-01",
+            "X11-loftun",
+            "V12-1-01",
+            "V12-1-02",
+            "V08-1-03",
+            "V08-1-04",
+            "V04-1-03"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "taskan",
+      "groups": [
+        {
+          "title": "Í töskuna",
+          "ids": [
+            "X08-bakpoki",
+            "X08-innihaldslisti",
+            "X01-1-01",
+            "X02-neydarskammtar",
+            "X03-alteppi",
+            "X04-hofudljos",
+            "X05-sjukratoskur",
+            "X07-kort",
+            "X07-attaviti",
+            "X07-merkjataeki",
+            "X08-vatnsheldirpokar",
+            "X08-barnataska"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "billinn",
+      "groups": [
+        {
+          "title": "Í bílinn",
+          "ids": [
+            "V08-1-03",
+            "X08-bilneydarbunadur",
+            "X08-varadekk",
+            "X08-dekkjavidgerd",
+            "X08-startbanki",
+            "X08-drattartog",
+            "X08-bilskofla",
+            "X08-bilverkfaeri",
+            "X04-bilhledsla",
+            "X08-brusar",
+            "X08-vetrardekk"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "yfirferd",
+      "groups": [
+        {
+          "title": "Yfirferð heimilisins",
+          "ids": [
+            "y-vatn",
+            "y-matur",
+            "y-lyf",
+            "y-ljos",
+            "y-eldur",
+            "y-hiti",
+            "y-bill",
+            "y-taska",
+            "y-blad",
+            "y-aefing"
+          ]
+        }
+      ]
+    }
+  ],
+  "items": {
+    "V01-1-01": {
+      "label": "Neysluvatn í lokuðum ílátum",
+      "sourceCodes": [
+        "AV",
+        "RK",
+        "Mat"
+      ],
+      "quantityRule": [
+        3,
+        "pd",
+        "L",
+        0,
+        14
+      ]
+    },
+    "V02-1-01": {
+      "label": "Máltíðir sem má borða kaldar",
+      "sourceCodes": [
+        "AV",
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "V04-1-01": {
+      "label": "Höfuðljós eða vasaljós og réttar rafhlöður",
+      "sourceCodes": [
+        "AV",
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "V07-1-01": {
+      "label": "FM-útvarp á rafhlöðum, og annað með sveif eða sólarhleðslu til vara",
+      "sourceCodes": [
+        "AV",
+        "RUV",
+        "Mat"
+      ],
+      "quantityRule": [
+        2,
+        "h",
+        "stk."
+      ]
+    },
+    "V03-1-01": {
+      "label": "Þurr hlý lög, teppi og svefnbúnaður",
+      "sourceCodes": [
+        "AV",
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "V05-1-01": {
+      "label": "Persónubundin nauðsynleg lyf",
+      "sourceCodes": [
+        "AV",
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "V05-1-02": {
+      "label": "Skyndihjálpartaska og hitamælir",
+      "sourceCodes": [
+        "AV",
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "V04-1-02": {
+      "label": "Hleðslubanki, hleðslusnúrur og millistykki",
+      "sourceCodes": [
+        "AV",
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "X02-1-01": {
+      "label": "Eldunarbúnaður: prímus eða gasgrill, gaskútur og eldfæri",
+      "sourceCodes": [
+        "AV",
+        "RK",
+        "CO"
+      ],
+      "quantityRule": null
+    },
+    "V07-1-02": {
+      "label": "Prentað tengiliða- og upplýsingablað",
+      "sourceCodes": [
+        "AV",
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "X06-salernispappir": {
+      "label": "Salernispappír",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        0.15,
+        "pd",
+        "rúllur"
+      ]
+    },
+    "X06-sapa": {
+      "label": "Sápa til handþvotta og baða",
+      "sourceCodes": [
+        "SPHERE"
+      ],
+      "quantityRule": [
+        0.008,
+        "pd",
+        "kg"
+      ]
+    },
+    "X06-salernispokar": {
+      "label": "Sterkir pokar í salernisfötu",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        2,
+        "hd",
+        "stk."
+      ]
+    },
+    "X06-thekjuefni": {
+      "label": "Þekjuefni: sag, mómold, aska eða þurr mold",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        0.5,
+        "hd",
+        "L"
+      ]
+    },
+    "X09-einnotableyjur": {
+      "label": "Einnota bleyjur í núverandi og næstu stærð",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        6,
+        "bd",
+        "stk.",
+        0,
+        14
+      ]
+    },
+    "X01-1-03": {
+      "label": "Sótthreinsitöflur ætlaðar drykkjarvatni",
+      "sourceCodes": [
+        "VAT"
+      ],
+      "quantityRule": null
+    },
+    "V02-1-02": {
+      "label": "Handvirkur dósaopnari",
+      "sourceCodes": [
+        "AV",
+        "Mat"
+      ],
+      "quantityRule": [
+        2,
+        "h",
+        "stk."
+      ]
+    },
+    "X06-fotusalerni": {
+      "label": "Tveggja fötu salerni með setu og loki: önnur fatan fyrir þvag, hin fyrir saur",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "h",
+        "sett"
+      ]
+    },
+    "V09-1-02": {
+      "label": "Kunnuglegur matur og drykkjarílát barns",
+      "sourceCodes": [
+        "AV",
+        "BARN",
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "X09-nafnmidi": {
+      "label": "Nafn og símanúmer á hverju barni, á armbandi eða miða í vasa",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "b",
+        "stk."
+      ]
+    },
+    "V11-1-01": {
+      "label": "Reykskynjarar, eldvarnarteppi og slökkvitæki",
+      "sourceCodes": [
+        "ELDVAR",
+        "AV",
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "X11-loftun": {
+      "label": "Bruni innandyra: aðeins tæki sem eru gerð til þess, og loftun. Regla sem allir kunna",
+      "sourceCodes": [
+        "CO"
+      ],
+      "quantityRule": null
+    },
+    "V12-1-01": {
+      "label": "Reiðufé og önnur greiðsluleið",
+      "sourceCodes": [
+        "AV",
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "V12-1-02": {
+      "label": "Skilríki, nauðsynleg skjöl og pappírsafrit",
+      "sourceCodes": [
+        "AV",
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "V08-1-03": {
+      "label": "Ökuhæfur bíll og eldsneyti í tanki",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "V08-1-04": {
+      "label": "Burðartaska með tilgreindum burðarmanni",
+      "sourceCodes": [
+        "RYM",
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "V04-1-03": {
+      "label": "Aðgerðablað þegar rafmagn fer",
+      "sourceCodes": [
+        "AV",
+        "RUV",
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "X08-bakpoki": {
+      "label": "Bakpoki, 40 til 65 L",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "a",
+        "stk."
+      ]
+    },
+    "X08-innihaldslisti": {
+      "label": "Innihaldslisti í hverri tösku: vatn og sía, matur í 72 klst., föt, skjól, ljós, sjúkrabúnaður, skjöl og reiðufé",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "X01-1-01": {
+      "label": "Ferðasía í burðartösku",
+      "sourceCodes": [
+        "VAT",
+        "HFERD",
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "X02-neydarskammtar": {
+      "label": "Neyðarskammtar eða frostþurrkaðar máltíðir í burðartösku og bíl",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        9,
+        "p",
+        "máltíðir"
+      ]
+    },
+    "X03-alteppi": {
+      "label": "Álteppi eða neyðarpoki í hverja tösku og bíl",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "p",
+        "stk."
+      ]
+    },
+    "X04-hofudljos": {
+      "label": "Höfuðljós",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "a",
+        "stk."
+      ]
+    },
+    "X05-sjukratoskur": {
+      "label": "Sjúkrataska í hverjum bíl og lítil í hverri burðartösku",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "X07-kort": {
+      "label": "Prentuð kort: landshluti, leiðir A–B, gönguleiðir og sjókort ef við á",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "X07-attaviti": {
+      "label": "Áttaviti",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "a",
+        "stk."
+      ]
+    },
+    "X07-merkjataeki": {
+      "label": "Flautur, ljósmerki og fánar sem varaleið",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "p",
+        "stk."
+      ]
+    },
+    "X08-vatnsheldirpokar": {
+      "label": "Vatnsheldir pokar í töskur",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        2,
+        "p",
+        "stk."
+      ]
+    },
+    "X08-barnataska": {
+      "label": "Lítil taska fyrir hvert barn með nafni, símanúmeri og huggunarhlut",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "b",
+        "stk."
+      ]
+    },
+    "X08-bilneydarbunadur": {
+      "label": "Neyðarbúnaður í bíl: teppi, vatn, matur, ljós, vesti og viðvörunarþríhyrningur",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "X08-varadekk": {
+      "label": "Varadekk í fullri stærð, tjakkur og felgulykill",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "h",
+        "sett"
+      ]
+    },
+    "X08-dekkjavidgerd": {
+      "label": "Dekkjatappasett og 12 V loftdæla",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "h",
+        "sett"
+      ]
+    },
+    "X08-startbanki": {
+      "label": "Startkaplar eða startbanki",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "h",
+        "stk."
+      ]
+    },
+    "X08-drattartog": {
+      "label": "Dráttartóg og sjakklar",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "h",
+        "sett"
+      ]
+    },
+    "X08-bilskofla": {
+      "label": "Skófla og gripmottur í bíl",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "h",
+        "sett"
+      ]
+    },
+    "X08-bilverkfaeri": {
+      "label": "Verkfæri í bíl: lyklar, tangir, skrúfjárn, límband, vír og benslabönd",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "h",
+        "sett"
+      ]
+    },
+    "X04-bilhledsla": {
+      "label": "Hleðsla úr bíl: USB-tengi og lítill inverter",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        1,
+        "h",
+        "stk."
+      ]
+    },
+    "X08-brusar": {
+      "label": "Viðurkenndir eldsneytisbrúsar",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": [
+        2,
+        "h",
+        "stk."
+      ]
+    },
+    "X08-vetrardekk": {
+      "label": "Vetrardekk og snjókeðjur",
+      "sourceCodes": [
+        "Mat"
+      ],
+      "quantityRule": null
+    },
+    "y-vatn": {
+      "label": "Vatn",
+      "sourceCodes": [],
+      "quantityRule": null,
+      "publicReviewNote": "Telja vatnið og skoða ílátin. Skipta um vatn sem er ómerkt eða komið fram yfir merkingu umbúða."
+    },
+    "y-matur": {
+      "label": "Matur",
+      "sourceCodes": [],
+      "quantityRule": null,
+      "publicReviewNote": "Nota það elsta í daglegri matargerð og kaupa nýtt í staðinn. Skoða dagsetningar."
+    },
+    "y-lyf": {
+      "label": "Lyf og sjúkrakassi",
+      "sourceCodes": [],
+      "quantityRule": null,
+      "publicReviewNote": "Telja skammta af nauðsynlegum lyfjum og skoða fyrningu. Fylla á það sem hefur verið notað úr sjúkrakassanum."
+    },
+    "y-ljos": {
+      "label": "Ljós, útvarp og hleðsla",
+      "sourceCodes": [],
+      "quantityRule": null,
+      "publicReviewNote": "Kveikja á hverju ljósi og á útvarpinu. Hlaða hleðslubanka. Skipta um rafhlöður sem eru orðnar slappar."
+    },
+    "y-eldur": {
+      "label": "Skynjarar og slökkvitæki",
+      "sourceCodes": [],
+      "quantityRule": null,
+      "publicReviewNote": "Prófa reykskynjara og kolmónoxíðskynjara. Slökkvitæki á sínum stað og þrýstingur í lagi."
+    },
+    "y-hiti": {
+      "label": "Eldun og hiti",
+      "sourceCodes": [],
+      "quantityRule": null,
+      "publicReviewNote": "Kveikja á prímus og ofni eftir leiðbeiningum framleiðanda, prímus aðeins úti. Skoða slöngur og telja gas."
+    },
+    "y-bill": {
+      "label": "Bíllinn",
+      "sourceCodes": [],
+      "quantityRule": null,
+      "publicReviewNote": "Dekk eftir árstíð, neyðarbúnaður í bílnum og eldsneyti á tanki."
+    },
+    "y-taska": {
+      "label": "Burðartöskur",
+      "sourceCodes": [],
+      "quantityRule": null,
+      "publicReviewNote": "Föt eftir árstíð og stærð barna. Endurnýja mat og vatn í töskunum. Prófa að bera þær."
+    },
+    "y-blad": {
+      "label": "Tengiliðablaðið",
+      "sourceCodes": [],
+      "quantityRule": null,
+      "publicReviewNote": "Símanúmer og fundarstaðir réttir. Allir vita hvar blaðið og bókin eru."
+    },
+    "y-aefing": {
+      "label": "Æfing",
+      "sourceCodes": [],
+      "quantityRule": null,
+      "publicReviewNote": "Ein kvöldstund án rafmagns og rennandi vatns. Skrifa niður hvað vantaði og bæta úr því."
+    }
+  }
+}

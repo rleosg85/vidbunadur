@@ -1,0 +1,14 @@
+{
+  "fyrri": {
+    "build": "1796481131-0c85",
+    "seedSha256": "34982e49468248a08eb78f51c821899ceb38c61086352e36c251e16cf694baa1",
+    "publicDataVersion": "v4+775"
+  },
+  "naesta": {
+    "build": "1796511636-f266",
+    "seedSha256": "569ad3feac518468cfcbbb215a6089d2df2fbd99864da7d9261fd7158bcec6c8",
+    "publicDataVersion": "v4+775",
+    "efnisutgafa": "2026-12-05.1"
+  },
+  "frabrigdi": []
+}
