@@ -55,6 +55,7 @@ header p{color:var(--grjot);max-width:68ch;margin-top:8px}
 .units{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:230px}
 .u{aspect-ratio:1;border-radius:2px;border:1.5px solid var(--sjor);background:var(--sjor)}
 .u.res{background:repeating-linear-gradient(135deg,var(--raf) 0 3px,transparent 3px 6px);border-color:var(--raf-ink)}
+.u.pend{background:transparent;border:1.5px solid var(--raf-ink)}
 .u.cond{background:transparent;border:1.5px dashed var(--sjor)}
 .u.shut{background:transparent;border:1.5px solid var(--lina);position:relative}
 .u.shut::after{content:"";position:absolute;inset:45% -1px auto;border-top:1.5px solid var(--grjot)}
@@ -120,18 +121,19 @@ pre.pv{white-space:pre-wrap;font:15px/1.5 var(--font);background:var(--hrim);bor
       return '<li data-r="' + esc(x.res) + '">' + esc(x.id) + ': ' + esc(TYPE[x.type] || x.type) + ' (' + esc(HH[x.by] || x.by) + '), ' + esc(x.res) + (x.why ? ', ' + esc(x.why) : '') + '</li>';
     }).join('') + '</ol>';
   }
-  var TYPE = { offer: 'tilboð', accept: 'samþykki', route: 'leið', deliver: 'afhending', request: 'beiðni', resolve: 'úrlausn', book: 'bókun', move: 'flutningur', receive: 'móttaka', leave: 'úrsögn' };
-  var KEY = '<div class="key"><span><i class="u"></i>Eigið</span><span><i class="u res"></i>Frátekið fyrir aðra</span><span><i class="u cond"></i>Skilyrt aðgengi</span><span><i class="u shut"></i>Leið lokuð</span><span><i class="u maybe"></i>Möguleiki, óstaðfest</span></div>';
+  var TYPE = { offer: 'tilboð', accept: 'samþykki', route: 'leið', deliver: 'afhending', request: 'beiðni', resolve: 'úrlausn', book: 'bókun', move: 'flutningur', receive: 'móttaka', withdraw: 'afturköllun', leave: 'úrsögn' };
+  var KEY = '<div class="key"><span><i class="u"></i>Eigið</span><span><i class="u res"></i>Frátekið fyrir aðra</span><span><i class="u pend"></i>Í boði, bíður svars</span><span><i class="u cond"></i>Skilyrt aðgengi</span><span><i class="u shut"></i>Leið lokuð</span><span><i class="u maybe"></i>Möguleiki, óstaðfest</span></div>';
 
   /* Það sem eitt heimili sér af vöru. Tölur annarra heimila birtast aldrei hér. */
   function household(s, who, item, unit, extra) {
     var v = V.ledgerView(s, who, item), h = '<section class="pane' + (v.member ? '' : ' out') + '" aria-label="Það sem ' + esc(HH[who]) + ' sér"><h3>' + esc(HH[who]) + '<small>' + (v.member ? 'í hópnum' : v.left != null ? 'sagði sig úr hópnum' : 'utan hóps') + '</small></h3>';
     if (!v.member) return h + '<p class="empty">' + (v.note ? esc(v.note) : 'Engar upplýsingar um hópinn, tilboð hans eða birgðir.') + '</p>' + (extra || '') + '</section>';
     var inn = v.offers.filter(function (o) { return o.dir === 'inn'; }), out = v.offers.filter(function (o) { return o.dir === 'út'; });
-    h += units([[v.lausar, ''], [v.fratekid, 'res'], [v.skilyrt, 'cond'], [v.lokad, 'shut'], [v.ostadfest, 'maybe']]);
-    h += vals([['Eigið', v.eigid + ' ' + unit], v.fratekid ? ['Þar af frátekið fyrir aðra', v.fratekid + ' ' + unit] : null, ['Laust til eigin nota', v.lausar + ' ' + unit],
+    h += units([[v.lausar, ''], [v.fratekid, 'res'], [v.bodid, 'pend'], [v.skilyrt, 'cond'], [v.lokad, 'shut'], [v.ostadfest, 'maybe']]);
+    h += vals([['Eigið', v.eigid + ' ' + unit], v.fratekid ? ['Þar af frátekið fyrir aðra', v.fratekid + ' ' + unit] : null, v.bodid ? ['Þar af í boði, bíður svars', v.bodid + ' ' + unit] : null, ['Laust til eigin nota', v.lausar + ' ' + unit],
       inn.length ? ['Skilyrt aðgengi frá hópi', v.skilyrt + ' ' + unit] : null, v.lokad ? ['Leiðin lokuð, ekki aðgengilegt', v.lokad + ' ' + unit] : null,
       inn.length ? ['Möguleiki, óstaðfest', v.ostadfest + ' ' + unit] : null]);
+    if (v.yfirlofad) h += '<p class="msg bad">Lofað er ' + v.yfirlofad + ' ' + esc(unit) + ' umfram það sem er til eftir síðustu talningu. Afturkallaðu eða minnkaðu loforð.</p>';
     out.forEach(function (o) {
       var to = o.to === '*' ? 'hópsins' : HHG[o.to];
       h += '<p class="msg">Tilboð til ' + esc(to) + ': ' + o.qty + ' ' + esc(unit) + ', ' + esc(o.st) + (o.route === 'lokuð' ? ', leiðin lokuð' : '') + '.</p>';
@@ -222,6 +224,26 @@ pre.pv{white-space:pre-wrap;font:15px/1.5 var(--font);background:var(--hrim);bor
             : '<p class="empty">Engin gögn hópsins á tækinu eftir tengingu kl. ' + esc(st.dB.synced) + '. Prentuð blöð eru áfram hjá B.</p>') + '</section>';
         return '<div class="panes">' + household(st.s, 'A', 'vatn', 'stk.', rev ? '<p class="msg bad">' + (rev === 1 ? 'Eitt samkomulag bíður' : rev + ' samkomulög bíða') + ' nýrrar ákvörðunar: B sagði sig úr hópnum. Frátekið losnar ekki sjálfkrafa.</p>' : '') +
           household(st.s, 'B', 'vatn', 'stk.') + devPane + '</div>' + KEY + logList(st.s);
+      } },
+    { id: 'afturkollun', tab: 'Afturköllun og tvítekið loforð', h: 'Sama loforð af tveimur tækjum, síðan afturkallað', d: 'Heimili A á 40 vatnsbrúsa og notar síma og spjaldtölvu. Bæði eru án nets þegar loforðið er skráð. B á 6 brúsa og þarf 18.',
+      init: function () { var st = { s: V.ledgerNew({ hh: HH, members: ['A', 'B'] }) }; ap(st, { id: 'a0', type: 'stock', by: 'A', item: 'vatn', qty: 40, t: 1 }); ap(st, { id: 'b0', type: 'stock', by: 'B', item: 'vatn', qty: 6, t: 1 }); st.d1 = V.deviceNew(st.s, 'A', '08:00'); st.d2 = V.deviceNew(st.s, 'A', '08:00'); return st; },
+      steps: [
+        { n: 'Sama loforð skráð á báðum tækjum', d: '10 til B á símanum og aftur á spjaldtölvunni, bæði án nets. Ekkert hefur tekið gildi.', act: function (st) { st.d1 = V.deviceDo(st.d1, { id: 'A1-1', type: 'offer', by: 'A', to: 'B', oid: 'o-A1', item: 'vatn', unit: 'stk.', qty: 10, t: 2 }); st.d2 = V.deviceDo(st.d2, { id: 'A2-1', type: 'offer', by: 'A', to: 'B', oid: 'o-A2', item: 'vatn', unit: 'stk.', qty: 10, t: 3 }); } },
+        { n: 'Síminn nær sambandi', d: 'Loforðið tekur gildi og 10 brúsar eru teknir frá strax, áður en B svarar.', act: function (st) { var r = V.deviceSync(st.s, st.d1, '09:05'); st.s = r.ledger; st.d1 = r.device; } },
+        { n: 'B samþykkir', d: 'B hefur skilyrt aðgengi að 10. Þekja B er áfram 6: skilyrt aðgengi telst ekki fyrr en afhent er.', act: function (st) { ap(st, { id: 'b1', type: 'accept', by: 'B', oid: 'o-A1', t: 4 }); } },
+        { n: 'Spjaldtölvan nær sambandi', d: 'Sama loforðið berst aftur með öðru auðkenni og er hafnað sem tvítekið. Áfram eru aðeins 10 frátekin.', act: function (st) { var r = V.deviceSync(st.s, st.d2, '09:40'); st.s = r.ledger; st.d2 = r.device; } },
+        { n: 'Leiðin lokast og A afturkallar', d: 'Afhending næst ekki. A afturkallar loforðið. B sér það, og ekkert er lengur frátekið.', act: function (st) { ap(st, { id: 'a2', type: 'route', by: 'A', oid: 'o-A1', open: false, t: 5 }); ap(st, { id: 'a3', type: 'withdraw', by: 'A', oid: 'o-A1', t: 6 }); } }
+      ],
+      view: function (st) {
+        function dev(d, name) {
+          var p = V.devicePending(d);
+          return '<p class="msg' + (p.length ? '' : ' ok') + '">' + esc(name) + ': síðast staðfest kl. ' + esc(d.synced) + '.' + (p.length ? ' Bíður sambands: ' + p.map(function (x) { return 'loforð um ' + x.qty + ' stk.'; }).join(', ') + '.' : '') + '</p>';
+        }
+        var k = V.ledgerCoverage(st.s, 'B', 'vatn', 18);
+        var cov = '<p class="msg' + (k.vantar ? ' bad' : ' ok') + '">Þekja miðað við 18 stk.: ' + k.telst + ' teljast, ' + k.vantar + ' vantar.' + (k.telst_ekki.skilyrt || k.telst_ekki.ostadfest || k.telst_ekki.lokad ? ' Teljast ekki: ' + [k.telst_ekki.skilyrt ? 'skilyrt ' + k.telst_ekki.skilyrt : '', k.telst_ekki.ostadfest ? 'óstaðfest ' + k.telst_ekki.ostadfest : '', k.telst_ekki.lokad ? 'leið lokuð ' + k.telst_ekki.lokad : ''].filter(Boolean).join(', ') + '.' : '') + '</p>';
+        var dup = st.s.log.filter(function (x) { return x.id === 'A2-1'; })[0];
+        return '<div class="panes">' + household(st.s, 'A', 'vatn', 'stk.', dev(st.d1, 'Sími A') + dev(st.d2, 'Spjaldtölva A') + (dup ? '<p class="msg bad">Spjaldtölvan: ' + esc(dup.res) + ', ' + esc(dup.why) + '.</p>' : '')) + household(st.s, 'B', 'vatn', 'stk.', cov) + household(st.s, 'C', 'vatn', 'stk.') + '</div>' + KEY +
+          '<div class="audit"><strong>Prófsýn</strong><span>Heild hópsins:</span><b>' + V.ledgerAudit(st.s, 'vatn') + ' stk.</b><span>Tilboð A í bókhaldinu: ' + Object.keys(st.s.offers).length + '. Tvítekið loforð býr ekki til annað.</span></div>' + logList(st.s);
       } },
     { id: 'aed', tab: 'Æð: kynning og drög', h: 'Frá eigin hópi yfir í Æð', d: 'Heimili býður tvær klukkustundir í smáviðgerðir og óskar eftir flutningi á búnaði. Fyrst er leitað samkomulags í eigin hópi.', aed: true }
   ];

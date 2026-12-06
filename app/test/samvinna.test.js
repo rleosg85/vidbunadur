@@ -129,25 +129,123 @@ t('OP-09: úrsögn. Aðgangur að nýjum gögnum fellur niður, óafgreitt fer �
   assert.strictEqual(ap(s, { id: 'b4', type: 'request', by: 'B', oid: 'g2', qty: 1, t: 81 }).log.pop().why, 'ekkert opið hóptilboð');
 });
 
-t('handahófsraðir: heild hópsins helst, úthlutun fer aldrei yfir tilboð og frátekið aldrei yfir eign', () => {
+t('OP-11: afturköllun og afþökkun fram að afhendingu. Frátekið losnar, afhending er ekki afturkölluð', () => {
+  let s = V.ledgerNew({ hh: HH, members: ['A', 'B', 'C'] });
+  s = ap(s, { id: 'a0', type: 'stock', by: 'A', item: 'vatn', qty: 40, t: 1 });
+  const v = who => V.ledgerView(s, who, 'vatn');
+  s = ap(s, { id: 'a1', type: 'offer', by: 'A', to: 'B', oid: 'o1', item: 'vatn', qty: 10, t: 2 });
+  assert.deepStrictEqual([v('A').lausar, v('A').bodid, v('A').fratekid], [30, 10, 0], 'tilboðið tekur magnið frá strax');
+  s = ap(s, { id: 'b1', type: 'accept', by: 'B', oid: 'o1', t: 3 });
+  assert.deepStrictEqual([v('A').lausar, v('A').fratekid, v('B').skilyrt], [30, 10, 10]);
+  assert.strictEqual(ap(s, { id: 'c1', type: 'withdraw', by: 'C', oid: 'o1', t: 4 }).log.pop().why, 'aðeins gefandi eða viðtakandi getur afturkallað');
+  s = ap(s, { id: 'a2', type: 'withdraw', by: 'A', oid: 'o1', t: 5 });
+  assert.deepStrictEqual([s.offers.o1.st, v('A').lausar, v('A').fratekid, v('B').skilyrt, v('B').offers[0].st], ['afturkallað', 40, 0, 0, 'afturkallað'], 'B sér afturköllunina og telur ekkert');
+  assert.strictEqual(ap(s, { id: 'a3', type: 'deliver', by: 'A', oid: 'o1', both: true, t: 6 }).log.pop().why, 'ekkert samþykkt til afhendingar');
+  assert.strictEqual(ap(s, { id: 'a2b', type: 'withdraw', by: 'A', oid: 'o1', t: 6 }).log.pop().why, 'þegar afturkallað');
+  assert.strictEqual(JSON.stringify(ap(s, { id: 'a2', type: 'withdraw', by: 'A', oid: 'o1', t: 7 })), JSON.stringify(s), 'endursending breytir engu');
+  // Viðtakandi afþakkar: magnið losnar hjá gefanda.
+  s = ap(s, { id: 'a4', type: 'offer', by: 'A', to: 'B', oid: 'o2', item: 'vatn', qty: 5, t: 8 });
+  s = ap(s, { id: 'b2', type: 'withdraw', by: 'B', oid: 'o2', t: 9 });
+  assert.deepStrictEqual([s.offers.o2.st, v('A').lausar], ['afþakkað', 40]);
+  // Hóptilboð: afturköllun lokar úthlutunum og opnum úrlausnum, en afhent stendur.
+  s = ap(s, { id: 'a5', type: 'offer', by: 'A', to: '*', oid: 'g1', item: 'vatn', qty: 6, t: 10 });
+  s = ap(s, { id: 'b3', type: 'request', by: 'B', oid: 'g1', qty: 4, t: 11 });
+  s = ap(s, { id: 'c2', type: 'request', by: 'C', oid: 'g1', qty: 4, t: 12 });
+  s = ap(s, { id: 'a6', type: 'deliver', by: 'A', oid: 'g1', to: 'B', both: true, t: 13 });
+  s = ap(s, { id: 'a7', type: 'withdraw', by: 'A', oid: 'g1', t: 14 });
+  assert.deepStrictEqual([s.offers.g1.alloc.B.st, s.offers.g1.issues[0].st, v('A').eigid, v('A').lausar, v('B').eigid], ['afhent', 'lokað: tilboðið var afturkallað', 36, 36, 4]);
+  assert.strictEqual(ap(s, { id: 'a8', type: 'withdraw', by: 'A', oid: 'g1', t: 15 }).log.pop().why, 'þegar afturkallað');
+  assert.strictEqual(V.ledgerTotal(s, 'vatn'), 40);
+});
+
+t('OP-12: tvítekið loforð eftir sambandsrof. Sömu 10 af 40 eru aðeins tekin frá einu sinni', () => {
+  let s = V.ledgerNew({ hh: HH, members: ['A', 'B'] });
+  s = ap(s, { id: 'a0', type: 'stock', by: 'A', item: 'vatn', qty: 40, t: 1 });
+  // Bæði tæki heimilis A eru án nets og á báðum er sama loforðið skráð: 10 til B.
+  let d1 = V.deviceNew(s, 'A', 100), d2 = V.deviceNew(s, 'A', 100), dB;
+  d1 = V.deviceDo(d1, { id: 'A1-1', type: 'offer', by: 'A', to: 'B', oid: 'o-A1', item: 'vatn', qty: 10, t: 101 });
+  d2 = V.deviceDo(d2, { id: 'A2-1', type: 'offer', by: 'A', to: 'B', oid: 'o-A2', item: 'vatn', qty: 10, t: 102 });
+  let r = V.deviceSync(s, d1, 110); s = r.ledger; d1 = r.device;
+  dB = V.deviceNew(s, 'B', 111);
+  dB = V.deviceDo(dB, { id: 'B-1', type: 'accept', by: 'B', oid: 'o-A1', t: 112 });   // B samþykkir án nets
+  r = V.deviceSync(s, d2, 120); s = r.ledger; d2 = r.device;                            // seinna tækið tengist
+  assert.strictEqual(s.log.filter(x => x.id === 'A2-1')[0].res, 'árekstur');
+  assert.ok(s.log.filter(x => x.id === 'A2-1')[0].why.includes('o-A1'), 'áreksturinn vísar í fyrra loforðið');
+  r = V.deviceSync(s, dB, 130); s = r.ledger; dB = r.device;
+  r = V.deviceSync(s, V.deviceDo(dB, { id: 'B-1', type: 'accept', by: 'B', oid: 'o-A1', t: 112 }), 131); s = r.ledger;   // endursent
+  const vA = V.ledgerView(s, 'A', 'vatn'), vB = V.ledgerView(s, 'B', 'vatn');
+  assert.deepStrictEqual([vA.eigid, vA.fratekid, vA.bodid, vA.lausar, vB.skilyrt, Object.keys(s.offers).length, V.ledgerAudit(s, 'vatn')], [40, 10, 0, 30, 10, 1, 40]);
+  // Sé annað loforð ætlunin, er það merkt sem viðbót.
+  s = ap(s, { id: 'A2-2', type: 'offer', by: 'A', to: 'B', oid: 'o-A3', item: 'vatn', qty: 10, vidbot: true, t: 140 });
+  assert.deepStrictEqual([s.offers['o-A3'].st, V.ledgerView(s, 'A', 'vatn').lausar], ['tilboð', 20]);
+  // Tvö tilboð til ólíkra heimila geta ekki lofað meiru en er til (villa sem fannst í 0.12).
+  let t2 = V.ledgerNew({ hh: HH, members: ['A', 'B', 'C'] });
+  t2 = ap(t2, { id: 'x0', type: 'stock', by: 'A', item: 'vatn', qty: 40 });
+  t2 = ap(t2, { id: 'x1', type: 'offer', by: 'A', to: 'B', oid: 'p1', item: 'vatn', qty: 30 });
+  assert.strictEqual(ap(t2, { id: 'x2', type: 'offer', by: 'A', to: 'C', oid: 'p2', item: 'vatn', qty: 30 }).log.pop().why, 'ekki nóg laust');
+  // Ný talning sem er lægri en lofað var: frekari samþykki og afhending umfram eign er hafnað.
+  t2 = ap(t2, { id: 'x3', type: 'stock', by: 'A', item: 'vatn', qty: 20 });
+  assert.deepStrictEqual([V.ledgerView(t2, 'A', 'vatn').yfirlofad, V.ledgerView(t2, 'A', 'vatn').lausar], [10, 0]);
+  assert.strictEqual(ap(t2, { id: 'x4', type: 'accept', by: 'B', oid: 'p1' }).log.pop().res, 'árekstur');
+});
+
+t('OP-13: þekja telur aðeins eigið og laust magn. Skilyrt, óstaðfest og lokað sést en telst ekki', () => {
+  let s = V.ledgerNew({ hh: HH, members: ['A', 'B', 'C'] });
+  s = ap(s, { id: 'a0', type: 'stock', by: 'A', item: 'vatn', qty: 40, t: 1 });
+  s = ap(s, { id: 'b0', type: 'stock', by: 'B', item: 'vatn', qty: 6, t: 1 });
+  s = ap(s, { id: 'a1', type: 'offer', by: 'A', to: 'B', oid: 'o1', item: 'vatn', qty: 10, t: 2 });
+  let k = V.ledgerCoverage(s, 'B', 'vatn', 18);
+  assert.deepStrictEqual([k.telst, k.vantar, k.telst_ekki.ostadfest], [6, 12, 10], 'tilboð er möguleiki, ekki þekja');
+  s = ap(s, { id: 'b1', type: 'accept', by: 'B', oid: 'o1', t: 3 });
+  k = V.ledgerCoverage(s, 'B', 'vatn', 18);
+  assert.deepStrictEqual([k.telst, k.vantar, k.telst_ekki.skilyrt], [6, 12, 10], 'samþykkt með opna leið er skilyrt, ekki þekja');
+  s = ap(s, { id: 'a2', type: 'route', by: 'A', oid: 'o1', open: false, t: 4 });
+  assert.deepStrictEqual([V.ledgerCoverage(s, 'B', 'vatn', 18).telst_ekki.lokad, V.ledgerCoverage(s, 'B', 'vatn', 18).telst], [10, 6]);
+  // Aðgerð sem bíður á tæki án nets breytir ekki þekju fyrr en hún hefur tekið gildi.
+  let dB = V.deviceDo(V.deviceNew(s, 'B', 5), { id: 'b2', type: 'stock', by: 'B', item: 'vatn', qty: 12, t: 5 });
+  assert.strictEqual(V.ledgerCoverage(dB.copy, 'B', 'vatn', 18).telst, 6);
+  s = ap(s, { id: 'b3', type: 'route', by: 'B', oid: 'o1', open: true, t: 6 });
+  s = ap(s, { id: 'a3', type: 'deliver', by: 'A', oid: 'o1', both: true, t: 7 });
+  k = V.ledgerCoverage(s, 'B', 'vatn', 18);
+  assert.deepStrictEqual([k.telst, k.vantar, k.hlutfall], [16, 2, 0.89], 'afhent er eigið og telst');
+  const kA = V.ledgerCoverage(s, 'A', 'vatn', 18);
+  assert.deepStrictEqual([kA.telst, kA.vantar], [30, 0]);
+  assert.deepStrictEqual(V.ledgerCoverage(s, 'Z', 'vatn', 18), { member: false });
+});
+
+t('OP-14: annað heimili sér hvorki staði, fólk, bókanir né heildarmagn. Gervidæmi með börnum', () => {
+  let s = V.ledgerNew({ hh: HH, members: ['A', 'B'] });
+  s = ap(s, { id: 'a0', type: 'stock', by: 'A', item: 'bleyjur', qty: 120, t: 1 });
+  s = ap(s, { id: 'p1', type: 'place', by: 'A', place: 'Sumarhús við vatnið', item: 'bleyjur', qty: 60 });
+  s = ap(s, { id: 'k1', type: 'book', by: 'A', bid: 'bk1', res: ['bíll'], from: 9, to: 12, task: 'Sækja börnin í leikskóla', cat: 'fólksbíll' });
+  s = ap(s, { id: 'a1', type: 'offer', by: 'A', to: 'B', oid: 'o1', item: 'bleyjur', unit: 'stk.', qty: 20, t: 2 });
+  const seen = JSON.stringify(V.ledgerView(s, 'B', 'bleyjur'));
+  assert.ok(!/120|60|Sumarhús|leikskóla|bíll/.test(seen), 'B sér aðeins framlagið: ' + seen);
+  assert.deepStrictEqual(Object.keys(V.ledgerView(s, 'B', 'bleyjur')).sort(), ['adgengilegt', 'bodid', 'eigid', 'fratekid', 'lausar', 'lokad', 'member', 'offers', 'ostadfest', 'skilyrt', 'yfirlofad']);
+  assert.strictEqual(V.bookingsOf(s, 'B').length, 0, 'bókanir A sjást ekki hjá B');
+  assert.ok(!/nafn|kennitala|aldur|heimilisfang/i.test(JSON.stringify(s.offers)), 'tilboð bera engin persónugögn');
+});
+
+t('handahófsraðir: heild hópsins helst, úthlutun fer aldrei yfir tilboð, ekkert lofast umfram eign og engin eign fer undir núll', () => {
   let seed = 7; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % k; };
   const who = ['A', 'B', 'C'];
-  for (let run = 0; run < 300; run++) {
+  for (let run = 0; run < 1000; run++) {
     let s = V.ledgerNew({ hh: HH, members: ['A', 'B', 'C'] }), id = 0;
-    s = ap(s, { id: 's0', type: 'stock', by: 'A', item: 'x', qty: 40 }); s = ap(s, { id: 's1', type: 'stock', by: 'B', item: 'x', qty: 5 });
-    const offers = [];
-    for (let k = 0; k < 25; k++) {
-      const by = who[rnd(3)], typ = ['offer', 'accept', 'route', 'deliver', 'request', 'resolve', 'leave'][rnd(7)], oid = offers.length ? offers[rnd(offers.length)] : 'none';
-      const op = { id: 'r' + (id++), type: typ, by: by, oid: typ === 'offer' ? 'o' + id : oid, item: 'x', qty: 1 + rnd(12), to: rnd(2) ? '*' : who[rnd(3)], open: !!rnd(2), both: !!rnd(2) };
+    s = ap(s, { id: 's0', type: 'stock', by: 'A', item: 'x', qty: 12 + rnd(30) }); s = ap(s, { id: 's1', type: 'stock', by: 'B', item: 'x', qty: 5 });
+    const start = V.ledgerTotal(s, 'x'), offers = [];
+    for (let k = 0; k < 40; k++) {
+      const by = who[rnd(3)], typ = ['offer', 'accept', 'route', 'deliver', 'request', 'resolve', 'withdraw', 'leave'][rnd(8)], oid = offers.length ? offers[rnd(offers.length)] : 'none';
+      const op = { id: 'r' + (id++), type: typ, by: by, oid: typ === 'offer' ? 'o' + id : oid, item: 'x', qty: 1 + rnd(12), to: rnd(2) ? '*' : who[rnd(3)], open: !!rnd(2), both: !!rnd(2), vidbot: !rnd(3) };
       if (typ === 'leave' && rnd(4)) continue;
       s = ap(s, op); if (typ === 'offer' && s.offers[op.oid]) offers.push(op.oid);
-      assert.strictEqual(V.ledgerTotal(s, 'x'), 45, 'engin aðgerð býr til einingar eða eyðir þeim');
-      assert.ok(V.ledgerAudit(s, 'x') <= 45);
+      assert.strictEqual(V.ledgerTotal(s, 'x'), start, 'engin aðgerð býr til einingar eða eyðir þeim');
+      assert.ok(V.ledgerAudit(s, 'x') <= start);
+      for (const h of who) assert.ok((s.own[h] && s.own[h].x || 0) >= 0, 'eign undir núlli hjá ' + h);
       for (const o of Object.values(s.offers)) {
         const sum = Object.values(o.alloc).reduce((t2, a) => t2 + a.qty, 0);
         assert.ok(sum <= o.qty, 'úthlutun yfir tilboð');
       }
-      for (const h of who) { const v = V.ledgerView(s, h, 'x'); if (v.member) assert.ok(v.lausar >= 0, 'frátekið yfir eign hjá ' + h); }
+      for (const h of who) { const v = V.ledgerView(s, h, 'x'); if (v.member) assert.ok(v.fratekid + v.bodid <= v.eigid && v.yfirlofad === 0, 'lofað umfram eign hjá ' + h); }
     }
   }
 });

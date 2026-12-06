@@ -1,4 +1,4 @@
-/* Samvinna heimila: staðbundin frumgerð (útgáfa 0.12).
+/* Samvinna heimila: staðbundin frumgerð (útgáfa 0.13, drög).
    Bókhald aðgerða þar sem hver aðgerð ber einkvæmt auðkenni og tekur gildi einu sinni. Ekkert hér er sent eða vistað,
    og engin aðgerð sækir neitt á net. Raunverulegir hópar þurfa aðskilda reikninga og aðgangsstýringu sem hefur ekki verið
    prófuð: þetta er sýnidæmi með tilbúnum heimilum, til að prófa reglurnar áður en hópar verða að veruleika.
@@ -6,6 +6,10 @@
    Reglur:
    - Heimili sér eigið heildarmagn. Annað heimili sér aðeins það sem því var boðið. Sá sem er utan hóps sér ekkert.
    - Tilboð gefur möguleika, ekki aðgengi. Samþykkt tilboð með opna leið gefur skilyrt aðgengi. Afhending færir eign.
+   - Sömu einingar lofast aðeins einu sinni: tilboð tekur magnið frá um leið og það er gert. Sams konar tilboð til sama
+     viðtakanda á meðan annað er opið er hafnað nema það sé merkt sem viðbót (tvítekið loforð af tveimur tækjum).
+   - Gefandi getur afturkallað tilboð og viðtakandi afþakkað það fram að afhendingu. Afhending er ekki afturkölluð.
+   - Þekja telur aðeins það sem heimilið á sjálft og hefur ekki lofað öðrum. Skilyrt aðgengi frá öðrum sést en telst ekki.
    - Heild hópsins breytist aldrei við tilboð, samþykki, lokaða leið eða afhendingu: ekkert er talið tvisvar.
    - Aðgerð án sambands bíður staðfestingar og telst ekki til öruggrar þekju. Endursending sömu aðgerðar breytir engu.
    - Úthlutun úr tilboði fer aldrei yfir boðið magn. Umframbeiðni fær sýnilega úrlausn.
@@ -17,7 +21,7 @@
   else root.VBS = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var OPEN = ['tilboð', 'samþykkt'];
+  var OPEN = ['tilboð', 'samþykkt'], LIVE = ['staðfest', 'til endurskoðunar'];
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function n(x) { x = Number(x); return isFinite(x) ? x : 0; }
   function get(m, a, b) { return (m[a] && m[a][b]) || 0; }
@@ -31,14 +35,28 @@
     return s;
   }
   function note(s, op, res, why) { s.log.push({ id: op.id, type: op.type, by: op.by, t: op.t || 0, res: res, why: why || '' }); return s; }
-  function reservedBy(s, who, item) {
-    var r = 0;
+  /* Það sem heimili hefur lofað öðrum af vöru: frátekið (samþykkt eða úthlutað) og í boði (bíður svars). */
+  function locked(s, who, item) {
+    var r = { fratekid: 0, bodid: 0 };
     Object.keys(s.offers).forEach(function (k) {
       var o = s.offers[k]; if (o.from !== who || o.item !== item) return;
-      if (o.to !== '*') { if (o.st === 'samþykkt' || o.st === 'til endurskoðunar') r += o.qty; }
-      else Object.keys(o.alloc).forEach(function (h) { var a = o.alloc[h]; if (a.st === 'staðfest' || a.st === 'til endurskoðunar') r += a.qty; });
+      if (o.to !== '*') {
+        if (o.st === 'samþykkt' || o.st === 'til endurskoðunar') r.fratekid += o.qty;
+        else if (o.st === 'tilboð') r.bodid += o.qty;
+        return;
+      }
+      var live = 0, done = 0;
+      Object.keys(o.alloc).forEach(function (h) { var a = o.alloc[h]; if (LIVE.indexOf(a.st) >= 0) live += a.qty; else if (a.st === 'afhent') done += a.qty; });
+      r.fratekid += live;
+      if (o.st === 'tilboð') r.bodid += Math.max(0, o.qty - live - done);
     });
     return r;
+  }
+  function reservedBy(s, who, item) { var l = locked(s, who, item); return l.fratekid + l.bodid; }
+  function openTwin(s, op) {
+    return Object.keys(s.offers).map(function (k) { return s.offers[k]; }).filter(function (o) {
+      return o.from === op.by && o.to === op.to && o.item === op.item && (o.st === 'tilboð' || o.st === 'samþykkt');
+    })[0];
   }
   function allocTotal(o) { return Object.keys(o.alloc).reduce(function (t, h) { var a = o.alloc[h]; return t + (a.st === 'staðfest' || a.st === 'afhent' || a.st === 'til endurskoðunar' ? a.qty : 0); }, 0); }
   function overlaps(a, b) { return a.from < b.to && b.from < a.to; }
@@ -55,12 +73,15 @@
       case 'offer':
         if (!s.members[by]) return note(s, op, 'hafnað', 'utan hóps');
         if (op.to !== '*' && !s.members[op.to]) return note(s, op, 'hafnað', 'viðtakandi er ekki í hópnum');
-        if (q <= 0 || q > get(s.own, by, op.item) - reservedBy(s, by, op.item)) return note(s, op, 'hafnað', 'ekki nóg laust');
+        var laust = get(s.own, by, op.item) - reservedBy(s, by, op.item), twin = openTwin(s, op);
+        if (q <= 0 || q > laust) return note(s, op, 'hafnað', 'ekki nóg laust');
+        if (twin && !op.vidbot) return note(s, op, 'árekstur', 'sams konar tilboð er þegar opið (' + twin.oid + '): staðfestu viðbót ef þetta er nýtt loforð');
         s.offers[op.oid] = { oid: op.oid, from: by, to: op.to, item: op.item, unit: op.unit || '', qty: q, st: 'tilboð', route: 'opin', alloc: {}, issues: [], t: n(op.t), rd: op.rd || '' };
         return note(s, op, 'skráð');
       case 'accept':
         o = s.offers[op.oid];
         if (!o || o.to !== by || o.st !== 'tilboð') return note(s, op, 'hafnað', 'ekkert opið tilboð til þessa heimilis');
+        if (get(s.own, o.from, o.item) < reservedBy(s, o.from, o.item)) return note(s, op, 'árekstur', 'gefandi á ekki lengur nóg til: tilboðið bíður nýrrar talningar');
         o.st = 'samþykkt'; return note(s, op, 'skráð');
       case 'route':
         o = s.offers[op.oid];
@@ -71,6 +92,7 @@
         if (!o || (o.to === '*' ? (o.alloc[op.to] || {}).st !== 'staðfest' : o.st !== 'samþykkt')) return note(s, op, 'hafnað', 'ekkert samþykkt til afhendingar');
         if (o.route !== 'opin') return note(s, op, 'hafnað', 'leiðin er lokuð');
         if (!op.both) return note(s, op, 'hafnað', 'bæði heimili staðfesta eignayfirfærslu');
+        if (get(s.own, o.from, o.item) < qty) return note(s, op, 'hafnað', 'ekki nóg til hjá gefanda');
         add(s.own, o.from, o.item, -qty); add(s.own, to, o.item, qty);
         if (o.to === '*') o.alloc[op.to].st = 'afhent'; else o.st = 'afhent';
         return note(s, op, 'skráð');
@@ -107,6 +129,20 @@
         if (!m || m.st !== 'áætlað') return note(s, op, 'hafnað', 'enginn flutningur á leiðinni');
         add(s.at, m.from, m.item, -m.qty); add(s.at, m.to, m.item, m.qty); m.st = 'móttekið';
         return note(s, op, 'skráð');
+      case 'withdraw':
+        o = s.offers[op.oid];
+        if (!o) return note(s, op, 'hafnað', 'ekkert tilboð');
+        if (o.st === 'afhent') return note(s, op, 'hafnað', 'þegar afhent: afhending er ekki afturkölluð');
+        if (o.st === 'afturkallað' || o.st === 'afþakkað') return note(s, op, 'hafnað', 'þegar ' + o.st);
+        if (by === o.from) {
+          o.st = 'afturkallað'; o.wd = { by: by, t: n(op.t) };
+          Object.keys(o.alloc).forEach(function (h) { if (LIVE.indexOf(o.alloc[h].st) >= 0) o.alloc[h].st = 'afturkallað'; });
+          o.issues.forEach(function (x) { if (x.st === 'til úrlausnar') x.st = 'lokað: tilboðið var afturkallað'; });
+          return note(s, op, 'skráð');
+        }
+        if (o.to === by) { o.st = 'afþakkað'; o.wd = { by: by, t: n(op.t) }; return note(s, op, 'skráð'); }
+        if (o.to === '*' && o.alloc[by] && LIVE.indexOf(o.alloc[by].st) >= 0) { o.alloc[by].st = 'afþakkað'; return note(s, op, 'skráð'); }
+        return note(s, op, 'hafnað', 'aðeins gefandi eða viðtakandi getur afturkallað');
       case 'leave':
         if (!s.members[by]) return note(s, op, 'hafnað', 'ekki í hópnum');
         s.members[by] = false; s.left[by] = n(op.t);
@@ -124,7 +160,8 @@
   function hasLeft(s, who) { return Object.prototype.hasOwnProperty.call(s.left, who); }
   function ledgerView(s, who, item) {
     if (!s.members[who]) return hasLeft(s, who) ? { member: false, left: s.left[who], note: 'Aðgangur að nýjum gögnum hópsins féll niður við úrsögn. Eldri afrit og prentuð blöð eru ekki afturkölluð.' } : { member: false };
-    var eigid = get(s.own, who, item), fr = reservedBy(s, who, item), v = { member: true, eigid: eigid, lausar: eigid - fr, fratekid: fr, ostadfest: 0, skilyrt: 0, lokad: 0, adgengilegt: 0, offers: [] };
+    var eigid = get(s.own, who, item), l = locked(s, who, item), fr = l.fratekid + l.bodid;
+    var v = { member: true, eigid: eigid, lausar: Math.max(0, eigid - fr), fratekid: l.fratekid, bodid: l.bodid, yfirlofad: Math.max(0, fr - eigid), ostadfest: 0, skilyrt: 0, lokad: 0, adgengilegt: 0, offers: [] };
     Object.keys(s.offers).forEach(function (k) {
       var o = s.offers[k]; if (o.item !== item) return;
       var mine = o.from === who, forMe = o.to === who || (o.to === '*' && o.from !== who);
@@ -139,6 +176,15 @@
     });
     v.adgengilegt = v.skilyrt;
     return v;
+  }
+  /* Þekja eins heimilis á vöru miðað við þörf. Aðeins eigið og laust magn telst. Skilyrt aðgengi, óstaðfest tilboð,
+     lokaðar leiðir og aðgerðir sem bíða á tæki sjást en teljast ekki. */
+  function ledgerCoverage(s, who, item, need) {
+    var v = ledgerView(s, who, item), thorf = Math.max(0, n(need));
+    if (!v.member) return { member: false };
+    var t = Math.min(v.lausar, thorf);
+    return { member: true, thorf: thorf, telst: v.lausar, hlutfall: thorf ? Math.round(t / thorf * 100) / 100 : 1, vantar: Math.max(0, thorf - v.lausar),
+      telst_ekki: { skilyrt: v.skilyrt, ostadfest: v.ostadfest, lokad: v.lokad, lofad_odrum: v.fratekid + v.bodid } };
   }
   /* Prófsýn: heild hópsins á vöru, það sem núverandi heimili hópsins eiga. Ekkert heimili sér hana; hún sannar að ekkert telst tvisvar. */
   function ledgerAudit(s, item) {
@@ -184,7 +230,7 @@
   /* Hætt við: drögin hverfa og ekkert verður til. */
   function aedCancel(drafts) { return { drafts: [], created: { adild: 0, birting: 0, uthlutun: 0 }, removed: (drafts || []).length }; }
 
-  return { ledgerNew: ledgerNew, ledgerApply: ledgerApply, ledgerView: ledgerView, ledgerAudit: ledgerAudit, ledgerTotal: ledgerTotal, placeView: placeView, bookingsOf: bookingsOf,
+  return { ledgerNew: ledgerNew, ledgerApply: ledgerApply, ledgerView: ledgerView, ledgerCoverage: ledgerCoverage, ledgerAudit: ledgerAudit, ledgerTotal: ledgerTotal, placeView: placeView, bookingsOf: bookingsOf,
     deviceNew: deviceNew, deviceDo: deviceDo, devicePending: devicePending, deviceSync: deviceSync,
     AED: AED, AED_FIELDS: AED_FIELDS, aedDraft: aedDraft, aedPreview: aedPreview, aedCancel: aedCancel };
 });

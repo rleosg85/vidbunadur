@@ -1934,7 +1934,7 @@
       '<p class="prose">Reglurnar eru varfærnar. Það sem er merkt ónothæft telst ekki. Eldsneyti telst aðeins með tæki sem brennir því og er á staðnum. Vatn umfram geymt vatn telst aðeins þegar bólið er staðfest, hreinsun prófuð og afköst mæld á staðnum.</p>' +
       (visual.credits ? '<p class="prose">' + esc(visual.credits) + '</p><details class="vb-guide"><summary>Leyfistextar fyrir tákn og letur</summary><pre class="lic">' + esc(visual.license) + '</pre></details>' : '') +
       '<p class="prose">Ekki komið enn: lotur og fyrningardagar á birgðum, deiling milli heimila og bein tenging við Verkin og Æð.</p>' +
-      '<div class="row">' + (S.ui.wipeAsk ? '<span>Eyða öllum þínum færslum á öllum tækjum? Það verður ekki afturkallað.</span><button type="button" class="btn d" data-act="wipe">Já, eyða öllu</button><button type="button" class="btn" data-act="wipeno">Hætta við</button>'
+      '<div class="row">' + (S.ui.wipeAsk ? '<span>' + (S.sync === 'local' ? 'Eyða öllum færslum á þessu tæki, í þessum vafra? Það verður ekki afturkallað.' : 'Eyða öllum þínum færslum á öllum tækjum? Það verður ekki afturkallað.') + '</span><button type="button" class="btn d" data-act="wipe">Já, eyða öllu</button><button type="button" class="btn" data-act="wipeno">Hætta við</button>'
         : '<button type="button" class="btn d" data-act="wipeask">Eyða öllum gögnum</button>') + '</div></section>';
     return h;
   }

@@ -1539,6 +1539,9 @@ with sync_playwright() as p:
     page.locator('#ql-V04-1-01 input').click()
     expect(page.locator('#ql-V04-1-01')).to_have_attribute('data-st', 'on')
     expect(page.locator('#sync')).to_have_text('Vistað á þessu tæki')                                         # engin villa: gögnin eru á tækinu
+    page.goto(URL + '#meira'); page.locator('[data-act="wipeask"]').click()                                   # gestur: eyðing nær aðeins til tækisins
+    expect(page.locator('[data-act="wipe"]').locator('xpath=..')).to_contain_text('Eyða öllum færslum á þessu tæki, í þessum vafra?')
+    page.locator('[data-act="wipeno"]').click(); page.goto(URL + '#gat')
     expect(page.locator('.q-foot [data-act="bookview"]')).to_have_text('Skoða þennan lista á skjánum')
     expect(page.locator('.q-foot [data-act="book"]')).to_have_count(0)
     page.locator('.q-foot [data-act="bookview"]').click()
@@ -1863,8 +1866,27 @@ with sync_playwright() as p:
     expect(page.locator('pre.pv')).to_have_text('Tegund: Þjónusta, tilboð\nLýsing: Smáviðgerðir á heimili\nMagn eða tími: 2 klst.\nSvæði: Höfuðborgarsvæðið\nSkilmálar: Skipti eftir samkomulagi')
     expect(page.locator('button', has_text='Afhenda Æð')).to_be_disabled()
     page.locator('[data-a="cancel"]').click(); expect(page.locator('.msg.ok')).to_contain_text('ekkert var stofnað')
+    # 0.13 (drög): sama loforð af tveimur tækjum án nets, síðan afturkallað. Sömu 10 af 40 teknar frá einu sinni.
+    page.locator('.tab', has_text='Afturköllun').click(); page.locator('#next').click()
+    assert vals('Heimili A') == {'Eigið': '40 stk.', 'Laust til eigin nota': '40 stk.'}, vals('Heimili A')
+    expect(page.locator('[aria-label="Það sem Heimili A sér"] .msg')).to_have_count(2)
+    page.locator('#next').click()                                                                            # síminn tengist
+    assert vals('Heimili A') == {'Eigið': '40 stk.', 'Þar af í boði, bíður svars': '10 stk.', 'Laust til eigin nota': '30 stk.'}, vals('Heimili A')
+    page.locator('#next').click()                                                                            # B samþykkir
+    assert vals('Heimili A')['Þar af frátekið fyrir aðra'] == '10 stk.' and vals('Heimili B')['Skilyrt aðgengi frá hópi'] == '10 stk.'
+    expect(page.locator('[aria-label="Það sem Heimili B sér"]')).to_contain_text('Þekja miðað við 18 stk.: 6 teljast, 12 vantar. Teljast ekki: skilyrt 10.')
+    page.locator('#next').click()                                                                            # spjaldtölvan tengist
+    assert vals('Heimili A')['Laust til eigin nota'] == '30 stk.' and vals('Heimili A')['Þar af frátekið fyrir aðra'] == '10 stk.'
+    expect(page.locator('[aria-label="Það sem Heimili A sér"]')).to_contain_text('Spjaldtölvan: árekstur, sams konar tilboð er þegar opið (o-A1)')
+    expect(page.locator('.audit')).to_contain_text('Tilboð A í bókhaldinu: 1.')
+    page.locator('#next').click()                                                                            # leiðin lokast og A afturkallar
+    assert vals('Heimili A') == {'Eigið': '40 stk.', 'Laust til eigin nota': '40 stk.'}, vals('Heimili A')
+    expect(page.locator('[aria-label="Það sem Heimili B sér"]')).to_contain_text('Frá Heimili A: 10 stk., afturkallað, leiðin lokuð.')
+    expect(page.locator('[aria-label="Það sem Heimili B sér"]')).to_contain_text('Þekja miðað við 18 stk.: 6 teljast, 12 vantar.')
+    expect(page.locator('.audit b')).to_have_text('46 stk.')                                                 # 40 hjá A og 6 hjá B, óbreytt allan tímann
     assert net == [], net
     ok('0.12: samvinnufrumgerðin sýnir A, B og þann sem er utan hóps hvert sitt, heildin helst 40 og ekkert er sent')
+    ok('0.13 (drög): tvítekið loforð af tveimur tækjum tekur aðeins 10 af 40 frá, afturköllun sést hjá B og þekja telur aðeins eigið og laust')
     ctx.close()
 
 
