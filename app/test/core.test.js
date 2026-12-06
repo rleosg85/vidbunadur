@@ -957,7 +957,7 @@ t('útgáfa 0.10: talning lína, og magn í heilum tölum þar sem einingin er s
   // Magnið á fyrstu línunum fyrir tvo fullorðna og tvö börn.
   const amt = (id, t) => VB.quickQty(VB.target(by9(id), ctx10(t), null), VB.unitOf(by9(id), null));
   assert.deepStrictEqual([amt('V01-1-01', 1), amt('V01-1-01', 2), amt('V01-1-01', 4), amt('X06-salernispappir', 1), amt('X06-sapa', 1), amt('X09-einnotableyjur', 1)], ['36 L', '168 L', '168 L', '2 rúllur', '100 g', '36 stk.']);
-  assert.strictEqual(VB.VERSION, '0.13');
+  assert.strictEqual(VB.VERSION, '0.14');
 });
 
 t('útgáfa 0.12: efnisútgáfa, fyrirvarar orðréttir og uppruni viðmiða í grunninum', () => {

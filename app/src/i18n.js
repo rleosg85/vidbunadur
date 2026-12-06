@@ -172,8 +172,10 @@
   function translateHtml(html) {
     if (lang !== 'en' || !window.DOMParser) return html;
     var doc = new DOMParser().parseFromString(html, 'text/html');
-    apply(doc.body); doc.title = t(doc.title);
+    /* Skjalið er merkt á íslensku; merkingin er færð á ensku áður en þýtt er, annars teldist allt skráð á íslensku og stæði óþýtt. */
     doc.documentElement.setAttribute('lang', 'en');
+    if (doc.body && doc.body.getAttribute('lang') === 'is') doc.body.setAttribute('lang', 'en');
+    apply(doc.body); doc.title = t(doc.title);
     Array.prototype.forEach.call(doc.querySelectorAll('style'), function (st) {
       st.textContent = st.textContent.replace(/content:"([^"]*)"/g, function (all, s) { var x = tr(s); return typeof x === 'string' ? 'content:"' + x.replace(/"/g, '') + '"' : all; });
     });
@@ -183,7 +185,12 @@
   /* ---------- Tölur, dagsetningar og einingar á ensku ---------- */
   var MON = { 'jan': 'Jan', 'feb': 'Feb', 'mar': 'Mar', 'apr': 'Apr', 'maí': 'May', 'jún': 'Jun', 'júl': 'Jul', 'ágú': 'Aug', 'sep': 'Sep', 'okt': 'Oct', 'nóv': 'Nov', 'des': 'Dec' };
   var MONL = { 'janúar': 'January', 'febrúar': 'February', 'mars': 'March', 'apríl': 'April', 'maí': 'May', 'júní': 'June', 'júlí': 'July', 'ágúst': 'August', 'september': 'September', 'október': 'October', 'nóvember': 'November', 'desember': 'December' };
-  function num(s) { return String(s).replace(/(\d)\.(\d{3})(?!\d)/g, '$1,$2').replace(/(\d),(\d)/g, '$1.$2'); }
+  /* Íslenskt talnasnið yfir á enskt í einni umferð: punktur á undan þremur síðustu tölustöfum er þúsundaskil (2.100 → 2,100), komma er tugabrot (0,7 → 0.7). */
+  function num(s) {
+    return String(s).replace(/\d+(?:[.,]\d+)*/g, function (x) {
+      return x.replace(/[.,]/g, function (c, i) { return c === ',' ? '.' : (/^\d{3}(?!\d)/.test(x.slice(i + 1)) ? ',' : '.'); });
+    });
+  }
   function date(s) {
     return String(s).replace(/(\d{1,2})\. (janúar|febrúar|mars|apríl|maí|júní|júlí|ágúst|september|október|nóvember|desember)( \d{4})?/g, function (a, d, m, y) { return d + ' ' + MONL[m] + (y || ''); })
       .replace(/(\d{1,2})\. (jan|feb|mar|apr|maí|jún|júl|ágú|sep|okt|nóv|des)\.?( \d{4})?/g, function (a, d, m, y) { return d + ' ' + MON[m] + (y || ''); })

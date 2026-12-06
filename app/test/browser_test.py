@@ -7,6 +7,7 @@ URL = (ROOT / 'dist/standalone.html').as_uri()
 OUT = ROOT / 'test/out'
 _seed_txt = (ROOT / 'src/seed.js').read_text(encoding='utf-8')
 EV = json.JSONDecoder().raw_decode(_seed_txt[_seed_txt.index('{', _seed_txt.index('window.VB_SEED')):])[0]['efni']['v']   # efnisútgáfan sem prófin miða við (0.13: lesin úr grunninum)
+APPV = re.search(r"var VERSION = '([^']+)'", (ROOT / 'src/core.js').read_text(encoding='utf-8')).group(1)   # útgáfa appsins, lesin úr kóðanum (0.14)
 OUT.mkdir(exist_ok=True)
 errors, passed = [], []
 
@@ -1113,7 +1114,7 @@ with sync_playwright() as p:
     page.locator('summary', has_text='Leyfistextar fyrir tákn og letur').click()
     expect(page.locator('.lic')).to_contain_text('ISC License'); expect(page.locator('.lic')).to_contain_text('SIL OPEN FONT LICENSE')
     expect(page.locator('main')).to_contain_text('Lucide')
-    expect(page.locator('main')).to_contain_text('Útgáfa 0.13')
+    expect(page.locator('main')).to_contain_text('Útgáfa ' + APPV)
     expect(page.locator('.colophon .brand-m')).to_be_visible()
     ok('meira: uppruni og leyfi tákna, mynda og leturs fylgja kerfinu')
     ctx.close()
@@ -1647,7 +1648,7 @@ with sync_playwright() as p:
     expect(page.locator('#bookview')).to_have_count(0)
     with page.expect_download() as d: page.locator('[data-act="book"][data-v=""]').click()                   # og skráin er óbreytt
     html = pathlib.Path(d.value.path()).read_text(encoding='utf-8')
-    assert html.count('<section class="pg') == 16 and 'onclick="window.print()"' in html and '@font-face' in html and 'úr Viðbúnaðarkerfinu 0.13, efnisútgáfa ' + EV + '.' in html
+    assert html.count('<section class="pg') == 16 and 'onclick="window.print()"' in html and '@font-face' in html and 'úr Viðbúnaðarkerfinu ' + APPV + ', efnisútgáfa ' + EV + '.' in html
     ok('0.11: bókin opnast á skjánum í lokuðu tré, með hökum, myndum og lyklaborði, og skráin er óbreytt')
     ctx.close()
 
@@ -1887,7 +1888,7 @@ with sync_playwright() as p:
     # OP-02, appið: texti V04-1-01 breytist í nýrri efnisútgáfu. Eldra hak helst og breytingin býr ekki til staðfestingu á rafhlöðum.
     src = (ROOT / 'dist/standalone.html').read_text(encoding='utf-8')
     efni_at = '"efni": {"v":"' + EV + '"'                                                                       # 0.13: aðeins efnisútgáfan sjálf, ekki merking leiðréttingar á atriði
-    assert src.count('Höfuðljós eða vasaljós og réttar rafhlöður') == 1 and src.count(efni_at) == 1
+    assert src.count('Höfuðljós eða vasaljós og réttar rafhlöður') == 2 and src.count(efni_at) == 1           # 0.14: einu sinni í grunninum og einu sinni sem lykill enska textans
     (OUT / 'efnisbreyting.html').write_text(src.replace('Höfuðljós eða vasaljós og réttar rafhlöður', 'Höfuðljós eða vasaljós, og rafhlöður sem passa')
                                             .replace(efni_at, '"efni": {"v":"' + EV + '-prof"'), encoding='utf-8')
     URL2 = (OUT / 'efnisbreyting.html').as_uri()

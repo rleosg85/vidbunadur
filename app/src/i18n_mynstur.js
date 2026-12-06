@@ -28,10 +28,17 @@
   P(new RegExp('^' + N + ' (' + UNITS + ')(?: á (mann|fullorðinn|barn|heimili))?( á dag)?(?:, talið í mest ' + N + ' daga)?(\\.)?$'), function (m) {
     return q(m[1], m[2]) + (m[3] ? ' ' + PER[m[3]] : '') + (m[4] ? ' per day' : '') + (m[5] ? ', counted for up to ' + num(m[5]) + ' ' + pl(m[5], 'day', 'days') : '') + end(m[6]);
   });
-  P(new RegExp('^Viðmið ' + N + ' (' + UNITS + ')\\.?$'), function (m) { return 'Target ' + q(m[1], m[2]); });
-  P(new RegExp('^Talið ' + N + ' (' + UNITS + '), viðmið ' + N + '$'), function (m) { return 'Counted ' + q(m[1], m[2]) + ', target ' + num(m[3]); });
-  P(new RegExp('^Talið ' + N + ' af ' + N + ' (' + UNITS + '), vantar ' + N + ' upp á viðmið$'), function (m) {
-    return 'Counted ' + num(m[1]) + ' of ' + q(m[2], m[3]) + ', ' + num(m[4]) + ' short of the target';
+  /* Magn á opnu atriði (qtyText í app.js), öll afbrigði:
+     „Viðmið 42 L[, hakað við fyrir 3 daga]“ og „Talið 10[ af 42][ L][, nýtanlegt 8][, viðmið 42 | , vantar 32 upp á viðmið][, 5 á leiðinni]“.
+     Eining sem er ekki í töflunni er skráning notandans og stendur óbreytt. */
+  var UX = '(' + UNITS + '|[^,\\d][^,]*?)';
+  P(new RegExp('^Viðmið ' + N + '(?: ' + UX + ')?(?:, hakað við fyrir ' + N + ' (?:dag|daga))?\\.?$'), function (m) {
+    return 'Target ' + (m[2] ? q(m[1], m[2]) : num(m[1])) + (m[3] != null ? ', ticked for ' + num(m[3]) + ' ' + pl(m[3], 'day', 'days') : '');
+  });
+  P(new RegExp('^Talið ' + N + '(?: af ' + N + ')?(?: ' + UX + ')?(?:, nýtanlegt ' + N + ')?(?:, viðmið ' + N + '|, vantar ' + N + ' upp á viðmið)?(?:, ' + N + ' á leiðinni)?$'), function (m) {
+    var w = m[3], head = m[2] != null ? num(m[1]) + ' of ' + (w ? q(m[2], w) : num(m[2])) : (w ? q(m[1], w) : num(m[1]));
+    return 'Counted ' + head + (m[4] != null ? ', usable ' + num(m[4]) : '') + (m[5] != null ? ', target ' + num(m[5]) : '') +
+      (m[6] != null ? ', ' + num(m[6]) + ' short of the target' : '') + (m[7] != null ? ', ' + num(m[7]) + ' in transit' : '');
   });
   /* Staðir með magni: „Heimili (A) 2 stk., Varahúsið (B) 9 stk.“ – heiti staða eru skráning notandans og standa óbreytt */
   P(new RegExp('^(.+? \\([A-ZÁÉÍÓÚÝÞÆÖ0-9]{1,3}\\)) ' + N + ' (' + UNITS + ')(, .+)?$'), function (m) {
@@ -79,7 +86,7 @@
   P(/^Virkja mitt viðbúnaðarkerfi, skref (\d+) af (\d+)$/, function (m) { return 'Set up your household, step ' + m[1] + ' of ' + m[2]; });
 
   /* Þrep inni í setningu */
-  var TIERN = { '72 klst.': '72-hour', '2 vikur': 'two-week', '3 mánuðir': 'three-month', '1 ár+': 'one-year-plus' };
+  var TIERN = { '72 klst.': '72-hour', '2 vikur': '2-week', '3 mánuðir': '3-month', '1 ár+': '1-year-plus' };   /* tölustafir eins og í heitum þrepa */
   var T = '(72 klst\\.|2 vikur|3 mánuðir|1 ár\\+)';
   P(new RegExp('^Þrepið ' + T + ' nær líka yfir þau sem á undan koma\\.$'), function (m) { return 'The ' + TIERN[m[1]] + ' tier also covers the tiers before it.'; });
   P(new RegExp('^Þrepið ' + T + '\\.?$'), function (m) { return 'The ' + TIERN[m[1]] + ' tier.'; });
@@ -145,4 +152,130 @@
   P(/^[A-ZÁÉÍÓÚÝÞÆÖ]{2,8}(?:, [A-ZÁÉÍÓÚÝÞÆÖ]{2,8})*$/, function (m) { return m[0]; });
   /* Heimildir: „Titill, KÓÐI“ og listar titla */
   P(/^(.+), ([A-ZÁÉÍÓÚÝÞÆÖ]{2,8})$/, function (m) { var a = tr(m[1]); return typeof a === 'string' ? a + ', ' + m[2] : null; });
+
+  /* ---------- 0.14: kvikar setningar sem skrið á ensku fann (test/enska_skrid.py) ---------- */
+  var TRE = '(72 klst\\.|2 vikur|3 mánuðir|1 ár\\+)';
+  var TIERL = { '72 klst.': '72 hours', '2 vikur': '2 weeks', '3 mánuðir': '3 months', '1 ár+': '1 year or longer' };
+  function tierP(x) { return 'the ' + TIERN[x] + ' tier'; }
+  function str(x) { return typeof x === 'string'; }
+  /* Kóðar atriða og auðkenni standa óbreytt: „V01-1-01“, „X02-baunir“, „EP6z3uwhq“ */
+  P(/^[VX]\d\d-[\w-]+$/, function (m) { return m[0]; });
+  P(/^(?=[A-Za-z0-9_-]*\d)(?=[A-Za-z0-9_-]*[A-Za-z])[A-Za-z0-9_-]{6,}$/, function (m) { return m[0]; });
+  /* Talning í listanum og á forsíðu */
+  P(new RegExp('^' + N + ' af ' + N + ' atriðum á þrepinu ' + TRE + '(\\.? Áætlanir og færni eru merktar í hinum hamnum\\.)?$'), function (m) {
+    return num(m[1]) + ' of ' + num(m[2]) + ' ' + pl(m[2], 'item', 'items') + ' in ' + tierP(m[3]) + (m[4] ? '. Plans and skills are marked in the other mode.' : '');
+  });
+  P(new RegExp('^' + N + ' atriði í ' + N + ' flokkum á þrepinu ' + TRE + '\\.? Veldu flokk eða leitaðu\\.$'), function (m) {
+    return num(m[1]) + ' ' + pl(m[1], 'item', 'items') + ' in ' + num(m[2]) + ' ' + pl(m[2], 'category', 'categories') + ' in ' + tierP(m[3]) + '. Choose a category or search.';
+  });
+  P(new RegExp('^' + N + ' af ' + N + ' atriðum yfirfarin á þrepinu ' + TRE + '\\.?(?: Næsti flokkur: (.+?), ' + N + ' óyfirfari[ðn]\\.)?$'), function (m) {
+    return num(m[1]) + ' of ' + num(m[2]) + ' items reviewed in ' + tierP(m[3]) + '.' + (m[4] ? ' Next category: ' + t(m[4]) + ', ' + num(m[5]) + ' not reviewed.' : '');
+  });
+  P(new RegExp('^Atriðið er nú á þrepinu ' + TRE + ' og sést þegar það þrep er valið\\.$'), function (m) {
+    return 'The item is now in ' + tierP(m[1]) + ' and shows when that tier is selected.';
+  });
+  P(new RegExp('^Miðað við þrepið ' + TRE + '\\.? Fjöldi í hópnum er óskráður, svo viðmið á mann reiknast ekki\\.$'), function (m) {
+    return 'Based on ' + tierP(m[1]) + '. The number of people in the group is not recorded, so per-person targets are not calculated.';
+  });
+  P(new RegExp('^Eitt úrbótaverk fyrir hverja þörf sem vantar eða er til að hluta á þrepinu ' + TRE + ', og sérstakt verk fyrir prófun eða yfirferð\\. ([\\s\\S]+)$'), function (m) {
+    var r = tr(m[2]); return str(r) ? 'One improvement task for each need that is missing or only partly met in ' + tierP(m[1]) + ', and a separate task for testing or review. ' + r : r;
+  });
+  P(new RegExp('^([\\s\\S]*?) ?Þrepið er ' + TRE + ', ' + N + ' dag(?:ar|ur)\\.$'), function (m) {
+    var a = m[1] ? tr(m[1]) : ''; if (m[1] && !str(a)) return a;
+    return (a ? a + ' ' : '') + 'The tier is ' + TIERL[m[2]] + ', ' + num(m[3]) + ' ' + pl(m[3], 'day', 'days') + '.';
+  });
+  /* Hópurinn í orðum (groupText í app.js) */
+  P(new RegExp('^Alls ' + N + ' (?:fullorðinn|fullorðnir) og ' + N + ' (?:barn|börn)(?: í ' + N + ' einingu(?:m)?)?\\.$'), function (m) {
+    return 'In total ' + num(m[1]) + ' ' + pl(m[1], 'adult', 'adults') + ' and ' + num(m[2]) + ' ' + pl(m[2], 'child', 'children') + (m[3] ? ' in ' + num(m[3]) + ' ' + pl(m[3], 'unit', 'units') : '') + '.';
+  });
+  P(new RegExp('^' + N + ' (?:fullorðinn þarf|fullorðnir þurfa) aðstoð\\.$'), function (m) { return num(m[1]) + ' ' + pl(m[1], 'adult needs', 'adults need') + ' help.'; });
+  P(new RegExp('^Þá (?:ber|bera) ' + N + ' (?:fullorðinn|fullorðnir) verkin og ' + N + ' (?:þarf|þurfa) umönnun\\.$'), function (m) {
+    return 'Then ' + num(m[1]) + ' ' + pl(m[1], 'adult carries', 'adults carry') + ' the work and ' + num(m[2]) + ' ' + pl(m[2], 'needs', 'need') + ' care.';
+  });
+  P(new RegExp('^Laus pláss fyrir ' + N + ' (?:fullorðinn|fullorðna), (ekki )?talin með í birgðum\\.$'), function (m) {
+    return 'Free space for ' + num(m[1]) + ' ' + pl(m[1], 'adult', 'adults') + ', ' + (m[2] ? 'not ' : '') + 'counted in supplies.';
+  });
+  /* Yfirlit flokks: „Vatn: 3 af 12 tilbúin, 2 göt, 5 óyfirfarin. Opna í listanum.“ og „3 af 12 tilbúin“ */
+  P(new RegExp('^(?:(.+?): )?' + N + ' af ' + N + ' tilbúin(?:, ' + N + ' (?:gat|göt))?(?:, ' + N + ' óyfirfarin)?(\\. Opna í listanum\\.)?$'), function (m) {
+    return (m[1] ? t(m[1]) + ': ' : '') + num(m[2]) + ' of ' + num(m[3]) + ' ready' + (m[4] ? ', ' + num(m[4]) + ' ' + pl(m[4], 'gap', 'gaps') : '') +
+      (m[5] ? ', ' + num(m[5]) + ' not reviewed' : '') + (m[6] ? '. Open in the list.' : '');
+  });
+  /* Verk: „Fara yfir Vatn: 5 atriði óyfirfarin“ */
+  P(new RegExp('^Fara yfir (.+?): ' + N + ' atriði óyfirfari[ðn]$'), function (m) {
+    return 'Review ' + t(m[1]) + ': ' + num(m[2]) + ' ' + pl(m[2], 'item', 'items') + ' not reviewed';
+  });
+  P(new RegExp('^' + N + ' verk núna(?: af ' + N + ')?\\. Fyrst: (.+)\\.$'), function (m) {
+    var a = tr(m[3]); return str(a) ? num(m[1]) + ' ' + pl(m[1], 'task', 'tasks') + ' now' + (m[2] ? ' of ' + num(m[2]) : '') + '. First: ' + a + '.' : a;
+  });
+  /* Magn með hópnum: „3 L á mann á dag, talið í mest 14 daga. Fyrir hópinn á þessu þrepi: 168 L.“ */
+  P(/^([\s\S]+?)\.? Fyrir hópinn á þessu þrepi: (.+)$/, function (m) {
+    var a = tr(m[1].replace(/ stk$/, ' stk.') + '.'), b = tr(m[2]);
+    if (!str(a) || !str(b)) return !str(a) ? a : b;
+    return a.replace(/\.$/, '') + '. For the group in this tier: ' + b + (/[.!?]$/.test(b) ? '' : '.');
+  });
+  P(/^Viðmið (\d[\s\S]*)$/, function (m) { var a = tr(m[1]); return str(a) ? 'Target ' + a : a; });
+  /* Reitir með einingu: „Magn (L)“, „Mitt viðmið (kg)“ */
+  P(/^(Magn|Mitt viðmið|Notkun okkar á viku|Talið, eftir stöðum) \((.+)\)$/, function (m) {
+    var x = UEN[m[2]]; return t(m[1]) + ' (' + (x ? x[1] : m[2]) + ')';
+  });
+  /* Staðir: „Heimili (A) (3)“, „Þegar rafmagn fer: Varahúsið (B)“, „Heimili (A), miðað við …“ */
+  var PL = '(.+? \\([A-ZÁÉÍÓÚÝÞÆÖ0-9]{1,3}\\))';
+  function place(x) { var a = t(x); return str(a) ? a : x; }
+  P(new RegExp('^' + PL + ' \\(' + N + '\\)$'), function (m) { return place(m[1]) + ' (' + num(m[2]) + ')'; });
+  P(new RegExp('^Þegar rafmagn fer: ' + PL + '$'), function (m) { return 'When the power goes out: ' + place(m[1]); });
+  P(new RegExp('^' + PL + ', miðað við það sem var talið þar fyrir rofið\\. Dagarnir sem liðnir eru dragast frá\\.$'), function (m) {
+    return place(m[1]) + ', based on what was counted there before the disruption. The days that have passed are subtracted.';
+  });
+  /* Verk um athugun á stað (OUTAGE_Q í core.js): %s er „heima“, „á B“ eða „á „heiti““ */
+  function at(x) { return x === 'heima' ? 'at home' : 'at ' + x.slice(2).replace(/^„(.*)“$/, '“$1”'); }
+  var AT = '(heima|á .+?)';
+  [['Staðfestu hvaða vatn er aðgengilegt %s þegar rafmagn fer', 'Confirm what water is available %s when the power goes out'],
+   ['Prófaðu vatnið %s án rafmagns', 'Test the water supply %s without power'],
+   ['Ákveddu hvaðan vatn kemur %s þegar rafmagn fer', 'Decide where water will come from %s when the power goes out'],
+   ['Staðfestu hvaða hiti er %s þegar rafmagn fer', 'Confirm what heating there is %s when the power goes out'],
+   ['Prófaðu upphitun %s án rafmagns', 'Test heating %s without power'],
+   ['Ákveddu hvernig fólki er haldið heitu %s án rafmagns', 'Decide how people will be kept warm %s without power'],
+   ['Staðfestu hvort rafmagn eða hleðsla fæst %s í rofi', 'Confirm whether power or charging is available %s during a disruption'],
+   ['Prófaðu varaafl eða hleðslu %s', 'Test backup power or charging %s']].forEach(function (x) {
+    var re = new RegExp('^' + x[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('%s', AT) + '(\\.)?$');
+    P(re, function (m) { return x[1].replace('%s', at(m[1])) + end(m[2]); });
+  });
+  /* Rof í gangi: „Hófst sun. 6. des. kl. 14:05. Liðið:“ og lengdin „2 dagar 3 klst. 5 mín.“ */
+  P(/^Hófst (.+?)\. Liðið:$/, function (m) { return 'Started ' + date(m[1]) + '. Elapsed:'; });
+  P(new RegExp('^(?:' + N + ' (?:dagur|dagar))?(?: ?' + N + ' klst\\.)?(?: ?' + N + ' mín\\.)?$'), function (m) {
+    if (m[1] == null && m[2] == null && m[3] == null) return null;
+    var o = []; if (m[1] != null) o.push(num(m[1]) + ' ' + pl(m[1], 'day', 'days')); if (m[2] != null) o.push(num(m[2]) + ' h'); if (m[3] != null) o.push(num(m[3]) + ' min');
+    return o.join(' ');
+  });
+  P(/^Tilbúið, staðfest (.+)$/, function (m) { return 'Ready, confirmed ' + date(m[1]); });
+  P(/^Til, en ekki skráð á stað: (.+?)\.?$/, function (m) {
+    var a = tr(m[1]); if (str(a)) return 'On hand, but not assigned to a place: ' + a.replace(/\.$/, '') + '.';
+    var parts = m[1].split(', '), out = [];
+    for (var i = 0; i < parts.length; i++) { var x = tr(parts[i]); if (!str(x)) return x; out.push(x); }
+    return 'On hand, but not assigned to a place: ' + out.join(', ') + '.';
+  });
+  /* Listi af þekktum heitum, t.d. heimildir: „Almannavarnir, Rauði krossinn, Mat, ekki opinbert viðmið.“ */
+  P(/^((?:[^,.]+, )+[^,.]+)\.?$/, function (m) {
+    var s = m[1].replace('Mat, ekki opinbert viðmið', 'Mat§ ekki opinbert viðmið'), parts = s.split(', '), out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var k = parts[i].replace('§', ','), x = tr(k);
+      if (!str(x)) return null;
+      out.push(x);
+    }
+    return out.join(', ') + (/\.$/.test(m[0]) ? '.' : '');
+  });
+  P(/^(.+), opið blað$/, function (m) { var a = tr(m[1]); return str(a) ? a + ', open sheet' : a; });
+  /* Prentblöð og bók: „Tíu atriði fyrst. Prentað úr Viðbúnaðarkerfinu 6. des. 2026. Veldu A4 í prentglugganum.“ */
+  P(/^(?:(.+?)\. )?Prentað úr Viðbúnaðarkerfinu (.+?)\.(?: Veldu A4 í prentglugganum\.)?$/, function (m) {
+    var a = m[1] ? tr(m[1]) : ''; if (m[1] && !str(a)) return a;
+    return (a ? a.replace(/\.$/, '') + '. ' : '') + 'Printed from the preparedness app on ' + date(m[2]) + '.' + (/Veldu A4/.test(m[0]) ? ' Choose A4 in the print dialogue.' : '');
+  });
+  /* Svör á prentblöðum: „Já. …“ / „Nei. …“ */
+  P(/^(Já|Nei)\. ([\s\S]+)$/, function (m) { var a = tr(m[2]); return str(a) ? (m[1] === 'Já' ? 'Yes' : 'No') + '. ' + a : a; });
+  /* Prentblöð: „Listinn, staða 6. des. 2026“ og „Þrepið 3 mánuðir, 90 dagar, staða 6. des. 2026. …“ */
+  P(/^Listinn, staða (.+)$/, function (m) { return 'Full checklist, status ' + date(m[1]); });
+  P(new RegExp('^Þrepið ' + TRE + ', ' + N + ' dag(?:ar|ur), staða (\\d{1,2}\\. [^ .]+\\.?(?: \\d{4})?)\\.(?: ([\\s\\S]+))?$'), function (m) {
+    var a = m[4] ? tr(m[4]) : ''; if (m[4] && !str(a)) return a;
+    return 'The ' + TIERN[m[1]] + ' tier, ' + num(m[2]) + ' ' + pl(m[2], 'day', 'days') + ', status ' + date(m[3]) + '.' + (a ? ' ' + a : '');
+  });
 })();

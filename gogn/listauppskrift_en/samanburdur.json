@@ -1,0 +1,38 @@
+{
+ "listar": {
+  "3-dagar": {
+   "sama_rod": true,
+   "fjoldi_pakki": 27,
+   "fjoldi_okkar": 27,
+   "vantar_hja_okkur": [],
+   "nytt_hja_okkur": [],
+   "annar_texti": []
+  },
+  "taskan": {
+   "sama_rod": true,
+   "fjoldi_pakki": 12,
+   "fjoldi_okkar": 12,
+   "vantar_hja_okkur": [],
+   "nytt_hja_okkur": [],
+   "annar_texti": []
+  },
+  "billinn": {
+   "sama_rod": true,
+   "fjoldi_pakki": 11,
+   "fjoldi_okkar": 11,
+   "vantar_hja_okkur": [],
+   "nytt_hja_okkur": [],
+   "annar_texti": []
+  },
+  "yfirferd": {
+   "sama_rod": true,
+   "fjoldi_pakki": 10,
+   "fjoldi_okkar": 10,
+   "vantar_hja_okkur": [],
+   "nytt_hja_okkur": [],
+   "annar_texti": []
+  }
+ },
+ "bida": [],
+ "haldid": []
+}

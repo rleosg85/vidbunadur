@@ -67,7 +67,24 @@ for f in sorted((E / 'claude').glob('snidmat*.json')):
     for k, v in load(f).items():
         if not k.startswith('_'):
             tpl[k] = v
-for f in sorted(x for x in (E / 'claude').glob('*.json') if not x.name.startswith('snidmat')):
+# Yfirferð Claude á vélþýðingum: {"samthykkt": [lyklar þýðingaminnis], "leidrett": {lykill eða íslenska: enska}}
+key_en = {r['key']: r['en'] for r in tm}
+# Samþykki fyrst, síðan leiðréttingar, svo leiðrétting gangi alltaf fyrir samþykki sama strengs í annarri skrá.
+yfir = [(f, load(f)) for f in sorted((E / 'claude').glob('yfirferd_*.json'))]
+for f, y in yfir:
+    for key in y.get('samthykkt', []):
+        if key not in by_key:
+            raise SystemExit('óþekktur lykill í %s: %s' % (f.name, key))
+        d[by_key[key]] = [key_en[key], 0]; reviewed += 1
+leidr = {}
+for f, y in yfir:
+    for k, en in y.get('leidrett', {}).items():
+        is_ = by_key.get(k, norm(k))
+        if is_ in leidr and leidr[is_][1] != en:
+            raise SystemExit('ósamræmi í leiðréttingu: %s (%s og %s)' % (is_[:60], leidr[is_][0], f.name))
+        leidr[is_] = (f.name, en)
+        d[is_] = [en, 0]; reviewed += 1
+for f in sorted(x for x in (E / 'claude').glob('*.json') if not x.name.startswith(('snidmat', 'yfirferd_'))):
     for k, v in load(f).items():
         if k.startswith('_'):
             continue
