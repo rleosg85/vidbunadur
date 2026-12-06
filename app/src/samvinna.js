@@ -120,15 +120,32 @@
         });
         s.books[op.bid] = { bid: op.bid, by: by, res: (op.res || []).slice(), from: op.from, to: op.to, task: op.task, cat: op.cat || '', st: clash.length ? 'árekstur' : 'staðfest', why: clash };
         return note(s, op, clash.length ? 'árekstur' : 'skráð', clash.join('; '));
+      /* Flutningur milli staða (úttekt G2): áætlun tekur magnið frá á upphafsstað, brottför færir það á leiðina og
+         móttaka á áfangastaðinn. Enginn staður fer undir núll og sama magn verður ekki sent í tvær ferðir. */
       case 'move':
-        if (get(s.at, op.from, op.item) < q) return note(s, op, 'hafnað', 'ekki nóg á staðnum');
+        if (s.moves[op.mid]) return note(s, op, 'hafnað', 'flutningur með þessu auðkenni er þegar til');
+        if (q <= 0 || q > freeAt(s, op.from, op.item)) return note(s, op, 'hafnað', 'ekki nóg á staðnum utan annarra flutninga');
         s.moves[op.mid] = { mid: op.mid, by: by, item: op.item, qty: q, from: op.from, to: op.to, cat: op.cat || '', st: 'áætlað' };
+        return note(s, op, 'skráð');
+      case 'depart':
+        m = s.moves[op.mid];
+        if (!m || m.st !== 'áætlað') return note(s, op, 'hafnað', 'enginn áætlaður flutningur');
+        if (get(s.at, m.from, m.item) < m.qty) return note(s, op, 'hafnað', 'ekki nóg á upphafsstað');
+        add(s.at, m.from, m.item, -m.qty); m.st = 'á leiðinni';
         return note(s, op, 'skráð');
       case 'receive':
         m = s.moves[op.mid];
-        if (!m || m.st !== 'áætlað') return note(s, op, 'hafnað', 'enginn flutningur á leiðinni');
-        add(s.at, m.from, m.item, -m.qty); add(s.at, m.to, m.item, m.qty); m.st = 'móttekið';
+        if (!m || (m.st !== 'áætlað' && m.st !== 'á leiðinni')) return note(s, op, 'hafnað', 'enginn flutningur á leiðinni');
+        if (m.st === 'áætlað') {                                   /* móttaka án skráðrar brottfarar: brottför og móttaka í einu */
+          if (get(s.at, m.from, m.item) < m.qty) return note(s, op, 'hafnað', 'ekki nóg á upphafsstað');
+          add(s.at, m.from, m.item, -m.qty);
+        }
+        add(s.at, m.to, m.item, m.qty); m.st = 'móttekið';
         return note(s, op, 'skráð');
+      case 'unmove':
+        m = s.moves[op.mid];
+        if (!m || m.st !== 'áætlað') return note(s, op, 'hafnað', 'aðeins áætlaður flutningur er felldur niður');
+        m.st = 'hætt við'; return note(s, op, 'skráð');
       case 'withdraw':
         o = s.offers[op.oid];
         if (!o) return note(s, op, 'hafnað', 'ekkert tilboð');
@@ -193,10 +210,30 @@
   }
   /* Allar einingar í bókhaldinu, líka hjá þeim sem hafa sagt sig úr hópnum: engin aðgerð býr til einingar eða eyðir þeim. */
   function ledgerTotal(s, item) { return Object.keys(s.own).reduce(function (t, h) { return t + get(s.own, h, item); }, 0); }
+  /* Það sem er á stað og ekki frátekið í áætlaða ferð. */
+  function freeAt(s, place, item) {
+    var r = get(s.at, place, item);
+    Object.keys(s.moves).forEach(function (k) { var m = s.moves[k]; if (m.from === place && m.item === item && m.st === 'áætlað') r -= m.qty; });
+    return r;
+  }
+  /* Staður: á staðnum (líka það sem er frátekið í ferð), frátekið í ferð, laust, og það sem er á leið hingað (áætlað eða farið af stað). */
   function placeView(s, place, item) {
-    var onWay = 0;
-    Object.keys(s.moves).forEach(function (k) { var m = s.moves[k]; if (m.to === place && m.item === item && m.st === 'áætlað') onWay += m.qty; });
-    return { a_stadnum: get(s.at, place, item), a_leidinni: onWay };
+    var onWay = 0, out = 0, gone = 0;
+    Object.keys(s.moves).forEach(function (k) {
+      var m = s.moves[k]; if (m.item !== item) return;
+      if (m.to === place && (m.st === 'áætlað' || m.st === 'á leiðinni')) onWay += m.qty;
+      if (m.from === place && m.st === 'áætlað') out += m.qty;
+      if (m.from === place && m.st === 'á leiðinni') gone += m.qty;
+    });
+    var here = get(s.at, place, item);
+    return { a_stadnum: here, a_leidinni: onWay, fratekid_i_ferd: out, laust: Math.max(0, here - out), yfirfratekid: Math.max(0, out - here), farid_af_stad: gone };
+  }
+  /* Prófsýn: allt magn vöru á stöðum og á leiðinni. Flutningur breytir engu um það. */
+  function placeTotal(s, item) {
+    var t = 0;
+    Object.keys(s.at).forEach(function (p) { t += get(s.at, p, item); });
+    Object.keys(s.moves).forEach(function (k) { var m = s.moves[k]; if (m.item === item && m.st === 'á leiðinni') t += m.qty; });
+    return t;
   }
   function bookingsOf(s, who) { return Object.keys(s.books).map(function (k) { return s.books[k]; }).filter(function (b) { return b.by === who; }); }
 
@@ -230,7 +267,7 @@
   /* Hætt við: drögin hverfa og ekkert verður til. */
   function aedCancel(drafts) { return { drafts: [], created: { adild: 0, birting: 0, uthlutun: 0 }, removed: (drafts || []).length }; }
 
-  return { ledgerNew: ledgerNew, ledgerApply: ledgerApply, ledgerView: ledgerView, ledgerCoverage: ledgerCoverage, ledgerAudit: ledgerAudit, ledgerTotal: ledgerTotal, placeView: placeView, bookingsOf: bookingsOf,
+  return { ledgerNew: ledgerNew, ledgerApply: ledgerApply, ledgerView: ledgerView, ledgerCoverage: ledgerCoverage, ledgerAudit: ledgerAudit, ledgerTotal: ledgerTotal, placeView: placeView, placeTotal: placeTotal, bookingsOf: bookingsOf,
     deviceNew: deviceNew, deviceDo: deviceDo, devicePending: devicePending, deviceSync: deviceSync,
     AED: AED, AED_FIELDS: AED_FIELDS, aedDraft: aedDraft, aedPreview: aedPreview, aedCancel: aedCancel };
 });

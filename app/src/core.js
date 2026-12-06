@@ -227,20 +227,53 @@
 
   function isLitre(un) { return /^(l|ltr|lítr|litr)/i.test(String(un || '').trim()); }
 
-  /* Vatnsdagar: skráðir lítrar í vatnsflokki deilt með 3 L á mann á dag (lágmarksviðmið Rauða krossins). */
-  function waterDays(items, recOf, persons, today) {
-    var litres = 0;
+  /* ---------- Nothæft drykkjarvatn ----------
+     Ein skilgreining fyrir yfirlit, greiningu á hverjum stað, bók og áætlun (úttekt 6. desember, W1 og W2).
+     Aðeins forði drykkjarvatns telst: sjálfgefið forði þarfarinnar „vatn“ í grunnlistanum (DRINK_STORE).
+     Magn sem er merkt ónothæft þar sem það er telst ekki, og vatn til annarra nota (eldamennsku, þrifa) telst ekki til drykkjar.
+     Hvort tveggja er áfram á skrá og er skilað sér: bad, badPlaces og other. Með opts.place er aðeins einn staður talinn. */
+  var DRINK_STORE = ['V01-1-01'];
+  /* Það sem tekur við þegar viðmið er talið í takmarkaðan fjölda daga (q[4]) en þrepið er lengra (úttekt D1). */
+  var CAP_NEXT = { 'V01-1-01': 'staðfesta vatnsleið: ból, hreinsun og mæld afköst', 'X09-einnotableyjur': 'aðra lausn, til dæmis taubleyjur' };
+  function capNote(it, ctx) {
+    var q = it && it.q, H = num(ctx && ctx.days) || HORIZON_DAYS[0];
+    if (!q || q[3] || !q[4] || H <= q[4]) return '';
+    return 'Markmið fyrir ' + q[4] + ' daga. Dagana ' + (q[4] + 1) + ' til ' + H + ' þarf ' + (CAP_NEXT[it.id] || 'aðra leið') + '.';
+  }
+  function drinkWater(items, recOf, opts) {
+    var store = (opts && opts.store) || DRINK_STORE, P = opts && opts.place;
+    var out = { litres: 0, places: {}, bad: 0, badPlaces: {}, badNames: [], other: 0, otherNames: [], counted: false, gap: false };
     for (var i = 0; i < items.length; i++) {
-      var it = items[i];
-      if (it.c !== 1 || it.k !== 'Birgðir') continue;
-      var r = recOf(it);
-      if (!r || r.q == null || !isLitre(r.un)) continue;
-      var st = statusOf(r, today);
-      if (st === 'gap' || st === 'unknown' || st === 'na') continue;
-      litres += num(r.q);
+      var it = items[i], r = recOf(it); if (!r) continue;
+      var mk = markOf(r), q = qtyOf(r), pq, k, v;
+      if (mk === 'x') continue;
+      if (store.indexOf(it.id) < 0) {
+        if (it.c !== 1 || it.k !== 'Birgðir' || q == null || mk === 'm' || mk === 'u' || !isLitre(r.un || unitOf(it, r))) continue;
+        pq = placeQty(r); v = 0;
+        for (k in pq) if (has(pq, k) && (!P || k === P) && !badAt(r, k)) v += num(pq[k]);
+        if (v > 0) { out.other += v; out.otherNames.push(it.n); }
+        continue;
+      }
+      if (q == null) { if (mk === 'm' || mk === 'u') out.gap = true; continue; }
+      out.counted = true; pq = placeQty(r);
+      for (k in pq) if (has(pq, k)) {
+        v = num(pq[k]); if (!(v > 0) || (P && k !== P)) continue;
+        if (badAt(r, k)) { out.bad += v; out.badPlaces[k] = (out.badPlaces[k] || 0) + v; if (out.badNames.indexOf(it.n) < 0) out.badNames.push(it.n); }
+        else { out.litres += v; out.places[k] = (out.places[k] || 0) + v; }
+      }
     }
-    var perDay = 3 * num(persons);
-    return { litres: litres, perDay: perDay, days: perDay > 0 ? litres / perDay : null };
+    function r3(x) { return Math.round(x * 1000) / 1000; }
+    out.litres = r3(out.litres); out.bad = r3(out.bad); out.other = r3(out.other);
+    for (var a in out.places) if (has(out.places, a)) out.places[a] = r3(out.places[a]);
+    for (var b in out.badPlaces) if (has(out.badPlaces, b)) out.badPlaces[b] = r3(out.badPlaces[b]);
+    return out;
+  }
+  /* Vatnsdagar: nothæfir lítrar af drykkjarvatni deilt með 3 L á mann á dag (lágmarksviðmið Rauða krossins).
+     Án opts.place er það sem er nothæft á öllum stöðum lagt saman; places segir hve mikið er á hverjum stað. */
+  function waterDays(items, recOf, persons, today, opts) {
+    var dw = drinkWater(items, recOf, opts), perDay = WATER_L * num(persons), out = { perDay: perDay, days: perDay > 0 ? dw.litres / perDay : null };
+    for (var k in dw) if (has(dw, k)) out[k] = dw[k];
+    return out;
   }
 
   /* Keðjan innan flokks: staða hvers undirflokks á völdu þrepi. Veikasti hlekkurinn ræður. */
@@ -780,16 +813,16 @@
     }
 
     function water(d, row) {
-      var lit = 0, counted = false, gap = false, bad = [], need = WATER_L * persons, rank = null, names = [];
-      (d.store || []).forEach(function (id) {
-        var it = byId[id]; if (!it) return;
-        var raw = rawOf(it), mk = markAt(it);
-        if (mk === 'x') return;
-        if (qtyOf(raw) != null) { counted = true; lit += usableAt(raw, P); if (badAt(raw, P) && atPlace(raw, P) > 0) bad.push(it.n); }
-        else if (mk === 'm' || mk === 'u') gap = true;
-      });
+      var need = WATER_L * persons, rank = null, names = [];
+      /* Sama skilgreining og í yfirlitinu: drinkWater á þessum eina stað. */
+      var dw = drinkWater(items, function (it) { return effRec(it, rawOf(it), ctx); }, { store: d.store, place: P });
+      var lit = dw.litres, counted = dw.counted, gap = dw.gap, bad = dw.badNames;
       var sd = counted ? lit / need : (gap ? 0 : null), bn = badNote(bad);
       var stored = sd == null ? 'Geymt vatn er ótalið.' : sd >= H ? 'Geymt vatn dugar út þrepið.' : sd > 0 ? 'Geymt vatn dugar í ' + dayWord(Math.floor(sd)) + '.' : 'Ekkert nýtanlegt geymt vatn er á staðnum.';
+      /* Fyrsti dagur án vatns og dagarnir sem eftir eru af þrepinu, þegar ekkert staðfest innflæði er (úttekt W4). */
+      var rest = '';
+      if (sd != null && sd > 0 && sd < H) { var fs = Math.floor(sd) + 1, left = H - Math.floor(sd); rest = ' Fyrsti dagur án drykkjarvatns er dagur ' + fs + '. Dagana ' + fs + ' til ' + H + ' (' + dayWord(left) + ') þarf staðfesta vatnsleið.'; }
+      row.w0 = { firstShort: sd != null && sd < H ? Math.floor(sd) + 1 : null, other: dw.other };
       row.w = { stock: counted ? lit : null, need: need, inflow: 0 };
       if (sd != null && sd >= H) { row.st = 'ok'; row.days = sd; row.t = stored + bn; return; }
       items.forEach(function (it) {
@@ -824,11 +857,11 @@
       var would = (rank >= 1 && src.rank >= 1 && c > 0 && cr >= 1) ? bal(c) : null;
       if (would != null && would >= H) {
         row.st = 'untested'; row.days = would;
-        row.t = stored + ' Vatnsleið er skráð á staðnum og gæti dugað út þrepið, ' + fmtQty(c) + ' L á dag, en hún er óstaðfest.' + (rank === 2 ? '' : mTxt) + sTxt + cTxt + bn;
+        row.t = stored + rest + ' Vatnsleið er skráð á staðnum og gæti dugað út þrepið, ' + fmtQty(c) + ' L á dag, en hún er óstaðfest.' + (rank === 2 ? '' : mTxt) + sTxt + cTxt + bn;
         return;
       }
       var none = !(rank === 2 || rank === 1 || rank === -2) && !(src.rank === 2 || src.rank === 1 || src.rank === -2) && !(c > 0);
-      row.t = stored + (none ? ' Engin vatnsleið er skráð á staðnum: ból, hreinsun og mæld afköst vantar.' : mTxt + sTxt + cTxt) + bn;
+      row.t = stored + rest + (none ? ' Engin vatnsleið er skráð á staðnum: ból, hreinsun og mæld afköst vantar.' : mTxt + sTxt + cTxt) + bn;
       if (sd == null) return;
       row.days = sd; row.st = sd > 0 ? 'short' : 'none';
     }
@@ -1086,31 +1119,82 @@
   }
 
   /* ---------- Sameining gagna ----------
-     Færsla með nýrri tímastimpil vinnur. Sama skrá lesin inn tvisvar breytir engu. */
+     Færsla með nýrri tímastimpil vinnur. Sama skrá lesin inn tvisvar breytir engu.
+     Sami tímastimpill en ólík gögn (úttekt M1): tvær athuganir skráðar á sama tíma á tveimur tækjum. Báðar eru geymdar í tv
+     þar til notandi velur. Vinnugildið er það varfærnasta, lægsta magnið, og annars það fyrsta í fastri röð. Niðurstaðan er sú
+     sama í hvora átt sem lesið er, og hún er send áfram svo bæði tæki endi eins. Ný skráning á tækinu leysir áreksturinn. */
+  function stableKey(o) {
+    if (o === null || typeof o !== 'object') return JSON.stringify(o === undefined ? null : o);
+    if (Array.isArray(o)) return '[' + o.map(stableKey).join(',') + ']';
+    return '{' + Object.keys(o).sort().map(function (k) { return JSON.stringify(k) + ':' + stableKey(o[k]); }).join(',') + '}';
+  }
+  function bareObs(r) { var o = assign({}, r); delete o.tv; return o; }
+  function obsOf(r) { return r && r.tv && r.tv.length ? r.tv.map(bareObs) : [bareObs(r)]; }
+  function tieMerge(l, r) {
+    var obs = [], seen = {};
+    obsOf(l).concat(obsOf(r)).forEach(function (o) { var k = stableKey(o); if (!seen[k]) { seen[k] = 1; obs.push(o); } });
+    if (obs.length < 2) return obs[0];
+    obs.sort(function (a, b) {
+      var qa = qtyOf(a), qb = qtyOf(b); qa = qa == null ? Infinity : qa; qb = qb == null ? Infinity : qb;
+      if (qa !== qb) return qa - qb;
+      var ka = stableKey(a), kb = stableKey(b); return ka < kb ? -1 : ka > kb ? 1 : 0;
+    });
+    return assign({}, obs[0], { tv: obs });
+  }
   function mergeMap(local, remote) {
-    var out = {}, adopted = [], push = [], k;
+    var out = {}, adopted = [], push = [], conflicts = [], k;
     local = local || {}; remote = remote || {};
     for (k in local) if (has(local, k)) out[k] = local[k];
     for (k in remote) if (has(remote, k)) {
-      var r = remote[k];
+      var r = remote[k], l = out[k];
       if (!r || typeof r !== 'object') continue;
-      if (!out[k] || num(r.u) > num(out[k].u)) { out[k] = r; adopted.push(k); }
+      if (!l || num(r.u) > num(l.u)) { out[k] = r; adopted.push(k); continue; }
+      if (num(r.u) === num(l.u) && stableKey(r) !== stableKey(l)) {
+        var m = tieMerge(l, r);
+        if (stableKey(m) !== stableKey(l)) { out[k] = m; adopted.push(k); }
+      }
     }
     for (k in out) if (has(out, k)) {
-      if (!has(remote, k) || !remote[k] || num(out[k].u) > num(remote[k].u)) push.push(k);
+      var o = out[k], rr = has(remote, k) ? remote[k] : null;
+      if (!rr || num(o.u) > num(rr.u) || (num(o.u) === num(rr.u) && stableKey(o) !== stableKey(rr))) push.push(k);
+      if (o && o.tv && o.tv.length > 1) conflicts.push(k);
     }
-    return { map: out, adopted: adopted, push: push };
+    return { map: out, adopted: adopted, push: push, conflicts: conflicts };
   }
 
   function mergeDocs(localDocs, remoteDocs) {
-    var out = {}, changed = 0, k;
+    var out = {}, changed = 0, conflicts = [], k;
     localDocs = localDocs || {}; remoteDocs = remoteDocs || {};
     for (k in localDocs) if (has(localDocs, k)) out[k] = localDocs[k];
     for (k in remoteDocs) if (has(remoteDocs, k)) {
       var m = mergeMap(out[k], remoteDocs[k]);
       out[k] = m.map; changed += m.adopted.length;
+      m.conflicts.forEach(function (key) { conflicts.push({ doc: k, key: key }); });
     }
-    return { docs: out, changed: changed };
+    return { docs: out, changed: changed, conflicts: conflicts };
+  }
+  /* Opnir árekstrar í öllum skjölum: {doc, key, obs}. */
+  function conflictsOf(docs) {
+    var out = [];
+    for (var d in docs) if (has(docs, d)) for (var k in docs[d]) if (has(docs[d], k)) {
+      var r = docs[d][k]; if (r && r.tv && r.tv.length > 1) out.push({ doc: d, key: k, obs: r.tv.map(bareObs) });
+    }
+    return out;
+  }
+  /* Forskoðun á afriti áður en það er lesið inn: hve margt bætist við, breytist eða stangast á. Breytir engu. */
+  function previewDocs(localDocs, incoming) {
+    var add = 0, upd = 0, res = 0, conf = 0;
+    for (var d in incoming) if (has(incoming, d)) {
+      var loc = (localDocs || {})[d] || {}, m = mergeMap(loc, incoming[d]);
+      m.adopted.forEach(function (k) {
+        var x = m.map[k];
+        if (x && x.tv && x.tv.length > 1) conf++;
+        else if (!loc[k]) add++;
+        else if (loc[k].x && x && !x.x) res++;
+        else upd++;
+      });
+    }
+    return { add: add, upd: upd, res: res, conf: conf, any: add + upd + res + conf > 0 };
   }
 
   function makeBundle(docs, when) {
@@ -1200,7 +1284,7 @@
     MODES: MODES, STEPS: STEPS, WORKS: WORKS, MONTHS: MONTHS, DOC_IDS: DOC_IDS,
     itemDocId: itemDocId, has: has, num: num, pad2: pad2, ymd: ymd, assign: assign, plural: plural, fmtNum: fmtNum,
     blankRec: blankRec, markOf: markOf, statusOf: statusOf, applyMark: applyMark,
-    summarize: summarize, attention: attention, isLitre: isLitre, waterDays: waterDays, balance: balance,
+    summarize: summarize, attention: attention, isLitre: isLitre, waterDays: waterDays, drinkWater: drinkWater, DRINK_STORE: DRINK_STORE, capNote: capNote, balance: balance,
     chain: chain, methods: methods, METHODS: METHODS, NCATS: NCATS, HORIZON_DAYS: HORIZON_DAYS, KCAL_DAY: KCAL_DAY,
     fmtQty: fmtQty, target: target, targetText: targetText, unitOf: unitOf, placeQty: placeQty, placesOf: placesOf, qtyOf: qtyOf, setPlaceQty: setPlaceQty,
     effRec: effRec, compare: compare, shortfalls: shortfalls, foodDays: foodDays, kcalOf: kcalOf, csv: csv,
@@ -1213,7 +1297,7 @@
     atPlace: atPlace, presence: presence, needsAt: needsAt, needParts: needParts, firstFail: firstFail, needOrder: needOrder,
     migrate: migrate, catOfId: catOfId, parseCsv: parseCsv, readLayer: readLayer, applyLayer: applyLayer, ownId: ownId,
     moveOut: moveOut, moveIn: moveIn, inTransit: inTransit,
-    mergeMap: mergeMap, mergeDocs: mergeDocs, makeBundle: makeBundle, readBundle: readBundle,
+    mergeMap: mergeMap, mergeDocs: mergeDocs, conflictsOf: conflictsOf, previewDocs: previewDocs, stableKey: stableKey, makeBundle: makeBundle, readBundle: readBundle,
     encryptText: encryptText, decryptText: decryptText, tasks: tasks
   };
   root.VB = VB;

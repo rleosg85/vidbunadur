@@ -22,6 +22,13 @@ def open_extra(page, iid):
     if d.evaluate('e => !e.open'): d.locator('summary').click()
     expect(d).to_have_attribute('open', '')
 
+def import_backup(page, path):
+    """0.13: innlestur afrits sýnir fyrst forskoðun. Ef afritið bætir einhverju við er „Lesa inn“ valið, annars kemur skilaboðið beint."""
+    page.locator('#bk-in').set_input_files(str(path))
+    page.wait_for_function("() => document.querySelector('[data-act=\"impok\"]') || /bætti engu|ekki gilt|Afritið er/.test((document.querySelector('#toast') || {}).textContent || '')")
+    if page.locator('[data-act="impok"]').count():
+        page.locator('[data-act="impok"]').click()
+
 def commit(page, sel, value):
     """Skrifar í reit og lætur change-atburðinn skila sér."""
     loc = page.locator(sel)
@@ -159,7 +166,7 @@ with sync_playwright() as p:
     expect(a_water).to_have_class(re.compile('n-short'))
     expect(a_water.locator('.need-n')).to_have_text('Drykkjarvatn')
     expect(a_water.locator('.need-d')).to_have_text('dagur 4')            # 36 L ÷ 12 L á dag = 3 dagar, þrýtur á fjórða degi
-    expect(a_water.locator('.need-t')).to_contain_text('Geymt vatn dugar í 3 daga. Engin vatnsleið er skráð á staðnum: ból, hreinsun og mæld afköst vantar.')
+    expect(a_water.locator('.need-t')).to_contain_text('Geymt vatn dugar í 3 daga. Fyrsti dagur án drykkjarvatns er dagur 4. Dagana 4 til 365 (362 daga) þarf staðfesta vatnsleið. Engin vatnsleið er skráð á staðnum: ból, hreinsun og mæld afköst vantar.')   # breytt 0.13 (úttekt W4)
     expect(page.locator('.need-p').nth(1).locator('.need').first).to_have_class(re.compile('n-none'))
     expect(page.locator('.need-p').first.locator('.need.n-unknown')).to_have_count(9)
     expect(page.locator('.fact .big-i').first).to_have_text('3 daga')
@@ -714,6 +721,8 @@ with sync_playwright() as p:
     expect(page.locator('#toast')).to_contain_text('bætti engu við')
     page.locator('#bk-rs').check()
     page.locator('#bk-in').set_input_files(str(plain))
+    expect(page.locator('#imp-preview')).to_contain_text('eyddar færslur endurheimtast')     # 0.13: forskoðun áður en nokkuð er lesið inn
+    page.locator('[data-act="impok"]').click()
     expect(page.locator('#toast')).to_contain_text('Afrit lesið inn')
     page.goto(URL + '#yfirlit')
     expect(page.locator('.fact .big-i').first).to_have_text('3 daga')
@@ -729,6 +738,7 @@ with sync_playwright() as p:
     page.locator('#bk-ip').fill('rangt'); page.locator('[data-act="decrypt"]').click()
     expect(page.locator('#toast')).to_contain_text('Rangt lykilorð')
     page.locator('#bk-ip').fill('leyniorð 42'); page.locator('[data-act="decrypt"]').click()
+    expect(page.locator('[data-act="impok"]')).to_be_visible(timeout=15000); page.locator('[data-act="impok"]').click()
     expect(page.locator('#toast')).to_contain_text('Afrit lesið inn', timeout=15000)
     page.locator('#bk-in').set_input_files(str(plain))
     expect(page.locator('#toast')).to_contain_text('bætti engu við')
@@ -830,6 +840,86 @@ with sync_playwright() as p:
     ok('samstilling: breytingar sem biðu í vafranum fara upp við tengingu')
     ctx.close()
 
+    # ---------- Ú. Úttekt 6. desember: drykkjarvatn í gegnum viðmótið (W1, W2, W4, D1) ----------
+    ctx = browser.new_context(viewport={'width': 1280, 'height': 900}, locale='is-IS')
+    ctx.add_init_script("""if (!localStorage.getItem('vb.cache.v1')) localStorage.setItem('vb.cache.v1', JSON.stringify({ v: 1, docs: {
+      meta: { prefs: { sm: 0, u: 1 }, hh: { ad: 2, ch: 2, u: 1 }, 'pl.B': { n: 'Sumarhús', nt: '', vd: null, dv: 1, u: 1 } },
+      i01: { 'V01-1-01': { o: 'h', p: 'n', pd: null, q: 72, un: 'L', pl: '', nt: '', rv: null, qp: { A: 36, B: 36 }, bp: { B: 1 }, u: 2 },
+             'V01-2-02': { o: 'h', p: 'n', pd: null, q: 36, un: 'L', pl: '', nt: '', rv: null, qp: { A: 36 }, u: 2 } } } }));""")
+    page = ctx.new_page(); watch(page, 'UT')
+    page.goto(URL + '#yfirlit')
+    expect(page.locator('#water-days')).to_contain_text('Hver staður er metinn eins og allir dveldu þar')
+    expect(page.locator('.fact ul.wd li')).to_have_count(1)                                   # aðeins A hefur nothæft drykkjarvatn
+    expect(page.locator('.fact ul.wd li').first).to_have_text('Heimili (A): 36 L duga í 3 daga')
+    expect(page.locator('.fact', has_text='Vatn: frá bóli að glasi')).to_contain_text('Ekki talið, merkt ónothæft: Sumarhús (B) 36 L.')
+    expect(page.locator('.fact', has_text='Vatn: frá bóli að glasi')).to_contain_text('Ekki talið til drykkjar: 36 L til annarra nota')
+    assert '72 L' not in page.locator('.fact', has_text='Vatn: frá bóli að glasi').inner_text()
+    ok('0.13 (úttekt W1/W2): yfirlitið telur 36 L og 3 daga á A, ónothæfa vatnið á B og vatn til annarra nota eru nefnd en ekki talin')
+    # Sama skilgreining í greiningunni á hverjum stað, á sömu síðu
+    nb = page.locator('#need-B-vatn .need-t'); expect(nb).to_contain_text('Ekkert nýtanlegt geymt vatn er á staðnum.'); expect(nb).to_contain_text('Merkt ónothæft og ekki talið með')
+    expect(page.locator('#need-A-vatn .need-t')).to_contain_text('Geymt vatn dugar í 3 daga.')
+    ok('0.13 (úttekt W1): greiningin á A og B notar sömu skilgreiningu og yfirlitið')
+    ctx.close()
+    # 90 dagar: 168 L á A, ekkert innflæði. Dagur 15 og 76 dagar sagðir; markmiðið merkt 14 daga þaki á listanum
+    ctx = browser.new_context(viewport={'width': 1280, 'height': 900}, locale='is-IS')
+    ctx.add_init_script("""if (!localStorage.getItem('vb.cache.v1')) localStorage.setItem('vb.cache.v1', JSON.stringify({ v: 1, docs: {
+      meta: { prefs: { sm: 0, u: 1, hz: 3, qz: 3 }, hh: { ad: 2, ch: 2, u: 1 } },
+      i01: { 'V01-1-01': { o: 'h', p: 'n', pd: null, q: 168, un: 'L', pl: '', nt: '', rv: null, qp: { A: 168 }, u: 2 } } } }));""")
+    page = ctx.new_page(); watch(page, 'UT90')
+    page.goto(URL + '#yfirlit'); page.wait_for_timeout(200)
+    expect(page.locator('#need-A-vatn .need-t')).to_contain_text('Fyrsti dagur án drykkjarvatns er dagur 15. Dagana 15 til 90 (76 daga) þarf staðfesta vatnsleið.')
+    page.goto(URL + '#gat'); page.wait_for_timeout(200)
+    expect(page.locator('#ql-V01-1-01 .ql-q')).to_contain_text('168 L')
+    expect(page.locator('#ql-V01-1-01 .ql-cap')).to_have_text('Markmið fyrir 14 daga. Dagana 15 til 90 þarf staðfesta vatnsleið: ból, hreinsun og mæld afköst.')
+    ok('0.13 (úttekt W4/D1): 90 daga áætlunin segir fyrsta skortdag, dagana sem eftir eru og hvers vegna markmiðið er 14 dagar')
+    ctx.close()
+
+    # ---------- Ú2. Tvær talningar á sama tíma (úttekt M1): samstilling, val og forskoðun afrits ----------
+    ctx = browser.new_context(viewport={'width': 1280, 'height': 900}, locale='is-IS')
+    ctx.add_init_script(MOCK + r"""
+      window.__db.docs['data/users/u_test/i01'] = { r: { 'V01-1-01': JSON.stringify({ o: 'h', p: 'n', pd: null, q: 8, un: 'L', pl: '', nt: '', rv: null, qp: { A: 8 }, u: 100 }) } };
+      window.__db.docs['data/users/u_test/meta'] = { r: { prefs: JSON.stringify({ sm: 0, u: 1 }), hh: JSON.stringify({ ad: 1, ch: 0, u: 1 }) } };
+      if (!localStorage.getItem('vb.cache.v1')) localStorage.setItem('vb.cache.v1', JSON.stringify({ v: 1, docs: {
+        i01: { 'V01-1-01': { o: 'h', p: 'n', pd: null, q: 3, un: 'L', pl: '', nt: '', rv: null, qp: { A: 3 }, u: 100 } } } }));
+    """)
+    page = ctx.new_page(); watch(page, 'M1')
+    page.goto(URL + '#yfirlit')
+    expect(page.locator('#cf-banner')).to_contain_text('Tvö tæki skráðu ólíkt á sama tíma: 1 færsla. Lægra magnið gildir þar til þú velur.')
+    expect(page.locator('.fact ul.wd li').first).to_have_text('Heimili (A): 3 L duga í 1 dag')          # lægra magnið gildir á meðan
+    page.wait_for_function("() => /\\\"tv\\\"/.test(window.__db.docs['data/users/u_test/i01'].r['V01-1-01'])")   # sameinaða færslan er send áfram
+    remote = page.evaluate("JSON.parse(window.__db.docs['data/users/u_test/i01'].r['V01-1-01'])")
+    assert [o['q'] for o in remote['tv']] == [3, 8] and remote['q'] == 3, remote
+    page.goto(URL + '#meira')
+    opts = page.locator('#cf-sec .cf ol > li')
+    expect(opts).to_have_count(2)
+    expect(opts.nth(0)).to_contain_text('Heimili (A) 3 L'); expect(opts.nth(1)).to_contain_text('Heimili (A) 8 L')
+    opts.nth(1).locator('[data-act="cfpick"]').click()
+    expect(page.locator('#cf-sec')).to_have_count(0)
+    page.wait_for_function("() => { var r = JSON.parse(window.__db.docs['data/users/u_test/i01'].r['V01-1-01']); return r.q === 8 && !r.tv && r.u > 100; }")
+    page.goto(URL + '#yfirlit'); expect(page.locator('#cf-banner')).to_have_count(0)
+    expect(page.locator('.fact ul.wd li').first).to_have_text('Heimili (A): 8 L duga í 2 daga')
+    ok('0.13 (úttekt M1): tvær talningar á sama tíma sjást sem ósamræmi, lægra magnið gildir, báðar fara í einkasvæðið og valið gildir á öllum tækjum')
+    ctx.close()
+    # Afrit með ósamræmi: forskoðun segir frá því áður en lesið er inn, og hætt við breytir engu
+    tmp_cf = OUT / '13-afrit-annad-taeki.json'
+    tmp_cf.write_text(json.dumps({'app': 'vidbunadarkerfid', 'schema': 1, 'at': '2026-12-06T10:00:00Z', 'docs': {
+        'i01': {'V01-1-01': {'o': 'h', 'p': 'n', 'pd': None, 'q': 8, 'un': 'L', 'pl': '', 'nt': '', 'rv': None, 'qp': {'A': 8}, 'u': 100}}}}), encoding='utf-8')
+    ctx = browser.new_context(viewport={'width': 1280, 'height': 900}, locale='is-IS')
+    ctx.add_init_script("""if (!localStorage.getItem('vb.cache.v1')) localStorage.setItem('vb.cache.v1', JSON.stringify({ v: 1, docs: {
+      meta: { prefs: { sm: 0, u: 1 } },
+      i01: { 'V01-1-01': { o: 'h', p: 'n', pd: null, q: 3, un: 'L', pl: '', nt: '', rv: null, qp: { A: 3 }, u: 100 } } } }));""")
+    page = ctx.new_page(); watch(page, 'M1b')
+    page.goto(URL + '#meira')
+    page.locator('#bk-in').set_input_files(str(tmp_cf))
+    expect(page.locator('#imp-preview')).to_contain_text('1 færsla stangast á við það sem er á tækinu. Báðar útgáfur verða geymdar þar til þú velur.')
+    page.locator('[data-act="impno"]').click(); expect(page.locator('#toast')).to_contain_text('Ekkert var lesið inn')
+    assert 'tv' not in json.loads(page.evaluate("localStorage.getItem('vb.cache.v1')"))['docs']['i01']['V01-1-01']
+    page.locator('#bk-in').set_input_files(str(tmp_cf)); page.locator('[data-act="impok"]').click()
+    expect(page.locator('#toast')).to_contain_text('Ósamræmi bíður vals: 1.')
+    expect(page.locator('#cf-sec .cf ol > li')).to_have_count(2)
+    ok('0.13 (úttekt M1): forskoðun afrits segir frá ósamræmi, „Hætta við“ breytir engu og innlestur geymir báðar útgáfur')
+    ctx.close()
+
     # eldri gögn með auðkenni sem hefur verið sameinað: færslan flyst á atriðið sem tók við
     ctx = browser.new_context(viewport={'width': 1280, 'height': 900}, locale='is-IS')
     ctx.add_init_script("""if (!localStorage.getItem('vb.cache.v1')) localStorage.setItem('vb.cache.v1', JSON.stringify({ v: 1, docs: {
@@ -909,7 +999,7 @@ with sync_playwright() as p:
     b7.write_text(json.dumps({'app': 'vidbunadarkerfid', 'schema': 1, 'at': '2026-12-04T18:00:00.000Z', 'docs': {
         'meta': {'hh': {'ad': 2, 'ch': 2, 'u': TS7}, 'prefs': {'hz': 3, 'sm': 0, 'u': TS7}},
         'i01': {'V01-1-01': q7({'A': 36}, 'L')}, 'i02': {'X02-hrisgrjon': q7({'A': 46}, 'kg')}}}), encoding='utf-8')
-    page.goto(URL + '#meira'); page.locator('#bk-in').set_input_files(str(b7)); page.wait_for_timeout(300)
+    page.goto(URL + '#meira'); import_backup(page, b7); page.wait_for_timeout(300)
     page.goto(URL + '#heim')
     assert page.evaluate("document.querySelectorAll('.vb-defs symbol').length") == 329      # 508 heiti, hvert form geymt einu sinni
     expect(page.locator('.ntube')).to_have_count(10)
@@ -1069,7 +1159,7 @@ with sync_playwright() as p:
     ctx.close()
     ctx = full_context(viewport={'width': 1280, 'height': 900}, locale='is-IS')
     page = ctx.new_page(); watch(page, 'J-G01-nytt')
-    page.goto(URL + '#meira'); page.locator('#bk-in').set_input_files(str(g01)); page.wait_for_timeout(300)
+    page.goto(URL + '#meira'); import_backup(page, g01); page.wait_for_timeout(300)
     page.goto(URL + '#listinn'); page.locator('#f-cat').select_option('1')
     expect(page.locator('#it-V01-2-03 .state')).to_contain_text('Tilbúið')         # nýtt tæki: síðasta færslan skilaði sér
     ctx.close()
@@ -1088,7 +1178,7 @@ with sync_playwright() as p:
         'i01': {'V01-1-01': n9({'B': 12}, 'L'), 'X01-2-01': n9({'A': 1}, 'ból', vp={'A': '2026-12-04'}), 'X01-1-01': r9(pl='B', **done), 'X01-3-14': r9(pl='B', **done)},
         'i02': {'X02-eldavel': r9(pl='B', **done)},
         'i03': {'X03-kamina': r9(pl='B', **done), 'X03-eldividur': n9({'B': 3}, 'm³', wk=0.7)}}}), encoding='utf-8')
-    page.goto(URL + '#meira'); page.locator('#bk-in').set_input_files(str(b9)); page.wait_for_timeout(300)
+    page.goto(URL + '#meira'); import_backup(page, b9); page.wait_for_timeout(300)
     page.goto(URL + '#yfirlit')
     wb = page.locator('#need-B-vatn')
     expect(wb.locator('.need-d')).to_have_text('dagur 3')                          # V01: ból á A, sía og vinnuæfing á B. Aðeins geymda vatnið telst: 12 L ÷ 6 L
@@ -1892,7 +1982,7 @@ with sync_playwright() as p:
 
     # ---------- H. Skjámyndir ----------
     def seed(page):
-        page.goto(URL + '#meira'); page.locator('#bk-rs').check(); page.locator('#bk-in').set_input_files(str(plain)); page.wait_for_timeout(300)
+        page.goto(URL + '#meira'); page.locator('#bk-rs').check(); import_backup(page, plain); page.wait_for_timeout(300)
         page.goto(URL + '#listinn'); page.locator('#f-cat').select_option('-1')
         for iid, v in [('V02-1-01', 'v'), ('V02-1-02', 'v'), ('V02-1-03', 'h'), ('V03-1-01', 'v'), ('V03-1-02', 'p'), ('V04-1-01', 'v'), ('V04-1-02', 'h'), ('V04-1-03', 'm'),
                        ('V05-1-01', 'v'), ('V05-1-02', 'h'), ('V06-1-01', 'v'), ('V07-1-01', 'm'), ('V07-1-02', 'p'), ('V08-1-01', 'h'), ('V08-1-03', 'v'), ('V09-1-01', 'v'),

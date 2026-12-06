@@ -168,11 +168,46 @@ t('vatn: 36 L fyrir fjóra eru þrír dagar (3 L á mann á dag)', () => {
   const recs = { 'V01-1-01': Object.assign(VB.applyMark(null, 'v', today, now), { q: 36, un: 'L' }) };
   const w = VB.waterDays(SEED.items, it => recs[it.id] || null, 4, today);
   assert.strictEqual(w.litres, 36); assert.strictEqual(w.perDay, 12); assert.strictEqual(w.days, 3);
+  /* Breytt 0.13 (úttekt W2): vatn til eldamennsku og þrifa telst ekki til drykkjar. Það er sýnt sér sem önnur not. */
   recs['V01-2-02'] = Object.assign(VB.applyMark(null, 'h', today, now), { q: '132', un: 'lítrar' });
-  assert.strictEqual(VB.waterDays(SEED.items, it => recs[it.id] || null, 4, today).days, 14);
+  const w2 = VB.waterDays(SEED.items, it => recs[it.id] || null, 4, today);
+  assert.deepStrictEqual([w2.days, w2.litres, w2.other], [3, 36, 132]);
   recs['V01-2-02'] = Object.assign(VB.applyMark(null, 'm', today, now), { q: 132, un: 'L' });
-  assert.strictEqual(VB.waterDays(SEED.items, it => recs[it.id] || null, 4, today).days, 3, 'magn á atriði sem vantar telst ekki');
+  const w3 = VB.waterDays(SEED.items, it => recs[it.id] || null, 4, today);
+  assert.deepStrictEqual([w3.days, w3.other], [3, 0], 'magn á atriði sem vantar telst ekki heldur til annarra nota');
   assert.strictEqual(VB.waterDays(SEED.items, it => recs[it.id] || null, 0, today).days, null, 'óþekktur fjöldi gefur enga daga');
+});
+
+t('M1: tvær talningar á sama tíma. Báðar geymdar, sama vinnutala í báðar áttir, bæði tæki senda og enda eins', () => {
+  const a = { o: 'h', q: 3, un: 'L', qp: { A: 3 }, u: 100 }, b = { o: 'h', q: 8, un: 'L', qp: { A: 8 }, u: 100 };
+  const L = VB.mergeMap({ x: a }, { x: b }), R = VB.mergeMap({ x: b }, { x: a });
+  assert.deepStrictEqual(L.map.x, R.map.x);
+  assert.deepStrictEqual([L.map.x.q, L.map.x.tv.map(o => o.q)], [3, [3, 8]], 'lægra magnið gildir þar til valið er');
+  assert.deepStrictEqual([L.conflicts, R.conflicts, L.push, R.push], [['x'], ['x'], ['x'], ['x']], 'bæði tæki senda sameinuðu færsluna');
+  // Tækin skiptast aftur á: ekkert breytist og áreksturinn stendur
+  const again = VB.mergeMap(L.map, R.map);
+  assert.deepStrictEqual([again.adopted, again.push, again.conflicts], [[], [], ['x']]);
+  assert.deepStrictEqual(VB.mergeMap(L.map, { x: a }).adopted, [], 'eldri athugun lesin aftur breytir engu');
+  // Þriðja athugun á sama tíma bætist í hópinn
+  const c = { o: 'h', q: 5, un: 'L', qp: { A: 5 }, u: 100 };
+  assert.deepStrictEqual(VB.mergeMap(L.map, { x: c }).map.x.tv.map(o => o.q), [3, 5, 8]);
+  // Úrlausn: ný skráning með nýrri tímastimpil gildir á báðum tækjum
+  const fixed = { o: 'h', q: 8, un: 'L', qp: { A: 8 }, u: 101 };
+  const F1 = VB.mergeMap(L.map, { x: fixed }), F2 = VB.mergeMap({ x: fixed }, R.map);
+  assert.deepStrictEqual([F1.map.x, F2.map.x, F1.conflicts, F2.conflicts], [fixed, fixed, [], []]);
+  assert.deepStrictEqual(VB.conflictsOf({ i01: L.map }).map(x => [x.doc, x.key, x.obs.length]), [['i01', 'x', 2]]);
+  // Röð lykla skiptir ekki máli: sama færsla með lyklum í annarri röð er ekki árekstur
+  assert.deepStrictEqual(VB.mergeMap({ x: { u: 100, q: 3, o: 'h' } }, { x: { o: 'h', q: 3, u: 100 } }).conflicts, []);
+});
+
+t('M1: forskoðun á afriti segir hvað bætist við, breytist og stangast á, og breytir engu', () => {
+  const local = { i01: { a: { o: 'h', q: 3, u: 100 }, b: { o: 'h', q: 1, u: 50 } } };
+  const snap = JSON.stringify(local);
+  const p = VB.previewDocs(local, { i01: { a: { o: 'h', q: 8, u: 100 }, b: { o: 'h', q: 2, u: 60 }, c: { o: 'h', q: 4, u: 10 } } });
+  assert.deepStrictEqual(p, { add: 1, upd: 1, res: 0, conf: 1, any: true });
+  assert.strictEqual(JSON.stringify(local), snap);
+  assert.deepStrictEqual(VB.previewDocs(local, local), { add: 0, upd: 0, res: 0, conf: 0, any: false });
+  assert.strictEqual(VB.previewDocs({ i01: { a: { x: 1, u: 200 } } }, { i01: { a: { o: 'h', q: 3, u: 300 } } }).res, 1, 'eydd færsla sem kemur aftur telst endurheimt');
 });
 
 t('vetrarjöfnuður: lokaforði flyst áfram og fyrsti skortur finnst', () => {

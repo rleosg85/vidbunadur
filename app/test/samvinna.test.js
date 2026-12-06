@@ -84,8 +84,9 @@ t('OP-07: eitt farartæki og einn ökumaður, tvær beiðnir á sama tíma, og f
   assert.strictEqual(s.books.bk3.st, 'staðfest', 'næsti tími er laus');
   for (const cat of ['burðartaska', 'fólksbíll', 'stærra farartæki']) assert.ok(typeof cat === 'string');
   s = ap(s, { id: 'm1', type: 'move', by: 'A', mid: 'mv1', item: 'hitari', qty: 1, from: 'A', to: 'B', cat: 'fólksbíll' });
-  assert.deepStrictEqual(V.placeView(s, 'B', 'hitari'), { a_stadnum: 1, a_leidinni: 1 }, 'áætlaður flutningur er aðgreindur frá birgðum á B');
-  assert.strictEqual(V.placeView(s, 'A', 'hitari').a_stadnum, 1, 'og telst áfram á A þar til hann er móttekinn');
+  const pb = V.placeView(s, 'B', 'hitari'), pa = V.placeView(s, 'A', 'hitari');   /* breytt 0.13: sýnin hefur fleiri reiti (úttekt G2) */
+  assert.deepStrictEqual([pb.a_stadnum, pb.a_leidinni], [1, 1], 'áætlaður flutningur er aðgreindur frá birgðum á B');
+  assert.deepStrictEqual([pa.a_stadnum, pa.fratekid_i_ferd, pa.laust], [1, 1, 0], 'og telst áfram á A, frátekinn í ferðina, þar til hann fer af stað');
   s = ap(s, { id: 'm2', type: 'receive', by: 'B', mid: 'mv1' });
   assert.deepStrictEqual([V.placeView(s, 'A', 'hitari').a_stadnum, V.placeView(s, 'B', 'hitari').a_stadnum, V.placeView(s, 'B', 'hitari').a_leidinni], [0, 2, 0]);
   assert.strictEqual(ap(s, { id: 'm3', type: 'receive', by: 'B', mid: 'mv1' }).at.B.hitari, 2, 'fluttur hlutur telst aðeins einu sinni');
@@ -224,6 +225,50 @@ t('OP-14: annað heimili sér hvorki staði, fólk, bókanir né heildarmagn. Ge
   assert.deepStrictEqual(Object.keys(V.ledgerView(s, 'B', 'bleyjur')).sort(), ['adgengilegt', 'bodid', 'eigid', 'fratekid', 'lausar', 'lokad', 'member', 'offers', 'ostadfest', 'skilyrt', 'yfirlofad']);
   assert.strictEqual(V.bookingsOf(s, 'B').length, 0, 'bókanir A sjást ekki hjá B');
   assert.ok(!/nafn|kennitala|aldur|heimilisfang/i.test(JSON.stringify(s.offers)), 'tilboð bera engin persónugögn');
+});
+
+t('OP-15: tveir flutningar á 8 frá stað með 10 (úttekt G2). Frátekt í ferð, brottför, móttaka og endursending', () => {
+  let s = V.ledgerNew({ hh: HH, members: ['A', 'B', 'C'] });
+  s = ap(s, { id: 'p0', type: 'place', by: 'A', place: 'A', item: 'kassi', qty: 10 });
+  s = ap(s, { id: 'm1', type: 'move', by: 'A', mid: 'tilB', from: 'A', to: 'B', item: 'kassi', qty: 8 });
+  assert.deepStrictEqual([V.placeView(s, 'A', 'kassi').a_stadnum, V.placeView(s, 'A', 'kassi').fratekid_i_ferd, V.placeView(s, 'A', 'kassi').laust], [10, 8, 2]);
+  s = ap(s, { id: 'm2', type: 'move', by: 'A', mid: 'tilC', from: 'A', to: 'C', item: 'kassi', qty: 8 });
+  assert.strictEqual(s.log.pop().why, 'ekki nóg á staðnum utan annarra flutninga');
+  s = ap(s, { id: 'm3', type: 'depart', by: 'A', mid: 'tilB' });
+  const a = V.placeView(s, 'A', 'kassi'), b = V.placeView(s, 'B', 'kassi');
+  assert.deepStrictEqual([a.a_stadnum, a.farid_af_stad, b.a_stadnum, b.a_leidinni, V.placeTotal(s, 'kassi')], [2, 8, 0, 8, 10], '2 á A, 8 á leiðinni, heild 10');
+  s = ap(s, { id: 'm4', type: 'receive', by: 'B', mid: 'tilB' });
+  assert.strictEqual(JSON.stringify(ap(s, { id: 'm4', type: 'receive', by: 'B', mid: 'tilB' })), JSON.stringify(s), 'sama kvittun tvisvar breytir engu');
+  assert.strictEqual(ap(s, { id: 'm5', type: 'receive', by: 'B', mid: 'tilB' }).log.pop().why, 'enginn flutningur á leiðinni');
+  assert.deepStrictEqual([s.at.A.kassi, s.at.B.kassi, (s.at.C || {}).kassi || 0, V.placeTotal(s, 'kassi')], [2, 8, 0, 10]);
+  // Áætlun sem er felld niður losar frátektina
+  s = ap(s, { id: 'm6', type: 'move', by: 'A', mid: 'tilC2', from: 'A', to: 'C', item: 'kassi', qty: 2 });
+  s = ap(s, { id: 'm7', type: 'unmove', by: 'A', mid: 'tilC2' });
+  assert.deepStrictEqual([V.placeView(s, 'A', 'kassi').laust, V.placeView(s, 'C', 'kassi').a_leidinni], [2, 0]);
+  // Ný talning á A undir því sem er frátekið: brottför er hafnað frekar en að staðurinn fari undir núll
+  s = ap(s, { id: 'm8', type: 'move', by: 'A', mid: 'tilC3', from: 'A', to: 'C', item: 'kassi', qty: 2 });
+  s = ap(s, { id: 'p1', type: 'place', by: 'A', place: 'A', item: 'kassi', qty: 1 });
+  assert.deepStrictEqual([V.placeView(s, 'A', 'kassi').laust, V.placeView(s, 'A', 'kassi').yfirfratekid], [0, 1], 'ný talning undir frátekt sést');
+  assert.strictEqual(ap(s, { id: 'm9', type: 'depart', by: 'A', mid: 'tilC3' }).log.pop().why, 'ekki nóg á upphafsstað');
+});
+
+t('handahófsraðir á stöðum: enginn staður fer undir núll og flutningur breytir ekki heildinni', () => {
+  let seed = 11; const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % k; };
+  const P = ['A', 'B', 'C'];
+  for (let run = 0; run < 1000; run++) {
+    let s = V.ledgerNew({ hh: HH, members: ['A', 'B', 'C'] }), id = 0; const mids = [];
+    s = ap(s, { id: 's0', type: 'place', by: 'A', place: 'A', item: 'k', qty: 5 + rnd(20) });
+    s = ap(s, { id: 's1', type: 'place', by: 'B', place: 'B', item: 'k', qty: rnd(6) });
+    const start = V.placeTotal(s, 'k');
+    for (let k = 0; k < 30; k++) {
+      const typ = ['move', 'depart', 'receive', 'unmove'][rnd(4)], mid = typ === 'move' ? 'm' + id : (mids.length ? mids[rnd(mids.length)] : 'x');
+      const from = P[rnd(3)];
+      s = ap(s, { id: 'r' + (id++), type: typ, by: from, mid, from, to: P[rnd(3)], item: 'k', qty: 1 + rnd(9) });
+      if (typ === 'move' && s.moves[mid]) mids.push(mid);
+      for (const p of P) assert.ok(V.placeView(s, p, 'k').a_stadnum >= 0 && V.placeView(s, p, 'k').laust >= 0, 'staður undir núlli');
+      assert.strictEqual(V.placeTotal(s, 'k'), start, 'flutningur bjó til eða eyddi einingum');
+    }
+  }
 });
 
 t('handahófsraðir: heild hópsins helst, úthlutun fer aldrei yfir tilboð, ekkert lofast umfram eign og engin eign fer undir núll', () => {

@@ -121,7 +121,7 @@ pre.pv{white-space:pre-wrap;font:15px/1.5 var(--font);background:var(--hrim);bor
       return '<li data-r="' + esc(x.res) + '">' + esc(x.id) + ': ' + esc(TYPE[x.type] || x.type) + ' (' + esc(HH[x.by] || x.by) + '), ' + esc(x.res) + (x.why ? ', ' + esc(x.why) : '') + '</li>';
     }).join('') + '</ol>';
   }
-  var TYPE = { offer: 'tilboð', accept: 'samþykki', route: 'leið', deliver: 'afhending', request: 'beiðni', resolve: 'úrlausn', book: 'bókun', move: 'flutningur', receive: 'móttaka', withdraw: 'afturköllun', leave: 'úrsögn' };
+  var TYPE = { offer: 'tilboð', accept: 'samþykki', route: 'leið', deliver: 'afhending', request: 'beiðni', resolve: 'úrlausn', book: 'bókun', move: 'flutningur', depart: 'brottför', receive: 'móttaka', unmove: 'flutningur felldur niður', withdraw: 'afturköllun', leave: 'úrsögn' };
   var KEY = '<div class="key"><span><i class="u"></i>Eigið</span><span><i class="u res"></i>Frátekið fyrir aðra</span><span><i class="u pend"></i>Í boði, bíður svars</span><span><i class="u cond"></i>Skilyrt aðgengi</span><span><i class="u shut"></i>Leið lokuð</span><span><i class="u maybe"></i>Möguleiki, óstaðfest</span></div>';
 
   /* Það sem eitt heimili sér af vöru. Tölur annarra heimila birtast aldrei hér. */
@@ -185,8 +185,9 @@ pre.pv{white-space:pre-wrap;font:15px/1.5 var(--font);background:var(--hrim);bor
         { n: 'A bókar bíl og ökumann kl. 9 til 12', d: 'Til að flytja hitarann frá A til B.', act: function (st) { ap(st, { id: 'k1', type: 'book', by: 'A', bid: 'bk1', res: ['bíll', 'ökumaður'], from: 9, to: 12, task: 'Flutningur frá A til B', cat: 'fólksbíll' }); } },
         { n: 'B biður um sama bíl kl. 10 til 11', d: 'Áreksturinn sést hjá B. Bíllinn lofast ekki báðum.', act: function (st) { ap(st, { id: 'k2', type: 'book', by: 'B', bid: 'bk2', res: ['bíll', 'ökumaður'], from: 10, to: 11, task: 'Sækja vistir', cat: 'fólksbíll' }); } },
         { n: 'B bókar kl. 12 til 13 í staðinn', d: 'Næsti tími er laus.', act: function (st) { ap(st, { id: 'k3', type: 'book', by: 'B', bid: 'bk3', res: ['bíll', 'ökumaður'], from: 12, to: 13, task: 'Sækja vistir', cat: 'fólksbíll' }); } },
-        { n: 'Hitarinn fer af stað', d: 'Flutningurinn er áætlun. B sýnir einn á staðnum og einn á leiðinni, aðskilið.', act: function (st) { ap(st, { id: 'm1', type: 'move', by: 'A', mid: 'mv1', item: 'hitari', qty: 1, from: 'A', to: 'B', cat: 'fólksbíll' }); } },
-        { n: 'B tekur við hitaranum', d: 'A hefur engan, B hefur tvo. Fluttur hlutur telst einu sinni.', act: function (st) { ap(st, { id: 'm2', type: 'receive', by: 'B', mid: 'mv1' }); } }
+        { n: 'Flutningur áætlaður', d: 'Hitarinn er enn á A en frátekinn í ferðina. Önnur ferð getur ekki tekið hann.', act: function (st) { ap(st, { id: 'm1', type: 'move', by: 'A', mid: 'mv1', item: 'hitari', qty: 1, from: 'A', to: 'B', cat: 'fólksbíll' }); ap(st, { id: 'm1b', type: 'move', by: 'A', mid: 'mv2', item: 'hitari', qty: 1, from: 'A', to: 'C', cat: 'fólksbíll' }); } },
+        { n: 'Hitarinn fer af stað', d: 'Ekkert á A, einn á leiðinni. B telur hann ekki fyrr en hann er kominn.', act: function (st) { ap(st, { id: 'm2', type: 'depart', by: 'A', mid: 'mv1' }); } },
+        { n: 'B tekur við hitaranum', d: 'B hefur tvo. Sama móttaka send tvisvar breytir engu, og hitarinn telst einu sinni.', act: function (st) { ap(st, { id: 'm3', type: 'receive', by: 'B', mid: 'mv1' }); ap(st, { id: 'm3', type: 'receive', by: 'B', mid: 'mv1' }); } }
       ],
       view: function (st) {
         var bk = Object.keys(st.s.books).map(function (k) { return st.s.books[k]; });
@@ -195,14 +196,14 @@ pre.pv{white-space:pre-wrap;font:15px/1.5 var(--font);background:var(--hrim);bor
         }).join('') + '</ul>';
         function place(p) {
           var v = V.placeView(st.s, p, 'hitari');
-          return '<section class="pane" aria-label="Staður ' + p + '"><h3>Staður ' + p + '<small>hitarar</small></h3>' + units([[v.a_stadnum, ''], [v.a_leidinni, 'way']]) +
-            vals([['Á staðnum', v.a_stadnum], ['Á leiðinni, ekki talið hér', v.a_leidinni]]) + '</section>';
+          return '<section class="pane" aria-label="Staður ' + p + '"><h3>Staður ' + p + '<small>hitarar</small></h3>' + units([[v.laust, ''], [v.fratekid_i_ferd, 'res'], [v.a_leidinni, 'way']]) +
+            vals([['Á staðnum', v.a_stadnum], v.fratekid_i_ferd ? ['Þar af frátekið í ferð', v.fratekid_i_ferd] : null, ['Á leið hingað, ekki talið hér', v.a_leidinni], v.farid_af_stad ? ['Farið af stað héðan', v.farid_af_stad] : null]) + '</section>';
         }
         var clash = bk.filter(function (b) { return b.st !== 'staðfest'; });
         return '<div class="panes"><section class="pane" aria-label="Bókanir á bíl og ökumanni"><h3>Bókanir<small>einn bíll, einn ökumaður</small></h3>' + (bk.length ? tl : '<p class="empty">Engar bókanir.</p>') +
           clash.map(function (b) { return '<p class="msg bad">' + esc(HH[b.by]) + ' bað um kl. ' + esc(b.from) + ' til ' + esc(b.to) + ', en bíllinn og ökumaðurinn eru þá fráteknir fyrir „' + esc(st.s.books.bk1.task) + '“.</p>'; }).join('') + '</section>' + place('A') + place('B') + '</div>' +
-          '<div class="key"><span><i class="u"></i>Á staðnum</span><span><i class="u way"></i>Á leiðinni</span></div>' +
-          '<div class="audit"><strong>Prófsýn</strong><span>Hitarar alls:</span><b>' + (V.placeView(st.s, 'A', 'hitari').a_stadnum + V.placeView(st.s, 'B', 'hitari').a_stadnum) + '</b><span>Flutningur í gangi bætir engu við.</span></div>' + logList(st.s);
+          '<div class="key"><span><i class="u"></i>Á staðnum, laust</span><span><i class="u res"></i>Frátekið í ferð</span><span><i class="u way"></i>Á leiðinni</span></div>' +
+          '<div class="audit"><strong>Prófsýn</strong><span>Hitarar alls, á stöðum og á leiðinni:</span><b>' + V.placeTotal(st.s, 'hitari') + '</b><span>Seinni ferðin með sama hitarann var ekki skráð. Flutningur bætir engu við.</span></div>' + logList(st.s);
       } },
     { id: 'ursogn', tab: 'Úrsögn', h: 'B segir sig úr hópnum', d: 'A á 20 vatnsbrúsa, hefur lofað B 10 og B hefur fengið 3 úr tilboði til hópsins. Ekkert hefur verið afhent.',
       init: function () {

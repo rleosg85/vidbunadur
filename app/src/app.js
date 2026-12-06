@@ -65,7 +65,7 @@
   /* ---------- Gögn ---------- */
   function D(id) { return S.docs[id] || (S.docs[id] = {}); }
   function live(r) { return r && !r.x ? r : null; }
-  function put(docId, key, rec) { rec.u = Date.now(); D(docId)[key] = rec; if (docId === 'custom' || docId === 'edits') bump(); saveLocal(); queue(docId, key); }
+  function put(docId, key, rec) { if (rec.tv) delete rec.tv; rec.u = Date.now(); D(docId)[key] = rec; if (docId === 'custom' || docId === 'edits') bump(); saveLocal(); queue(docId, key); }
   function drop(docId, key) { put(docId, key, { x: 1 }); }
   /* rawRec er geymda færslan. recOf er virka færslan: skráð magn á móti viðmiði ræður stöðunni. */
   function rawRec(it) { return live(D(docOf(it))[it.id]); }
@@ -154,6 +154,63 @@
   /* Dvalarstaðir: þar sem hópurinn dvelur í rofi. Nauðsynjar eru metnar á hverjum þeirra fyrir sig. */
   function stayPlaces() { return places().filter(function (p) { return p.dv; }); }
   function placeName(id) { var p = places(); for (var i = 0; i < p.length; i++) if (p[i].id === id) return p[i].n; return ''; }
+  /* ---------- Árekstrar milli tækja (úttekt M1) ----------
+     Tvær athuganir á sömu færslu með sama tíma. Báðar eru geymdar þar til notandi velur; lægra magnið gildir á meðan. */
+  function conflicts() { return VB.conflictsOf(S.docs || {}); }
+  function cfName(c) {
+    if (/^i\d\d$/.test(c.doc)) { var it = itemById(c.key); return it ? it.n : c.key; }
+    return c.doc === 'meta' ? 'Stillingar og forsendur' : c.doc === 'people' ? 'Fólk í hópnum' : c.doc === 'custom' ? 'Eigið atriði' : 'Færsla';
+  }
+  function obsText(c, o) {
+    var it = /^i\d\d$/.test(c.doc) ? itemById(c.key) : null, parts = [], pq = VB.placeQty(o), un = o.un || (it ? VB.unitOf(it, o) : '');
+    for (var k in pq) if (VB.has(pq, k)) parts.push(placeLabel(k) + ' ' + VB.fmtQty(pq[k]) + (un ? ' ' + un : '') + (o.bp && o.bp[k] ? ', merkt ónothæft' : ''));
+    if (it) { var st = VB.statusOf(VB.effRec(it, o, ctx()), today()); parts.push(st === 'gap' && VB.markOf(o) === 'u' ? 'Ónothæft' : VB.STATUS[st] || ''); }
+    if (o.nt) parts.push('athugasemd: ' + o.nt);
+    return parts.filter(Boolean).join('. ') || (o.x ? 'Eytt' : 'Önnur útgáfa');
+  }
+  function cfBanner() {
+    var n = conflicts().length; if (!n) return '';
+    return '<p class="note cfb" id="cf-banner" role="status">' + icon('action-info') + '<span>Tvö tæki skráðu ólíkt á sama tíma: ' + n + ' ' + VB.plural(n, 'færsla', 'færslur') + '. Lægra magnið gildir þar til þú velur. <a href="#meira">Skoða og velja</a></span></p>';
+  }
+  function cfSection() {
+    var cs = conflicts(); if (!cs.length) return '';
+    return '<section aria-labelledby="h-cf" class="stack" id="cf-sec"><div class="sec-h" style="margin:0"><h2 id="h-cf">Ósamræmi milli tækja</h2></div>' +
+      '<p class="prose">Sömu færslurnar voru skráðar á sama tíma á tveimur tækjum. Báðar útgáfur eru geymdar. Þar til þú velur telst lægra magnið með. Ný talning á færslunni leysir líka úr.</p><ul class="cfl">' +
+      cs.map(function (c) {
+        return '<li class="cf" data-doc="' + esc(c.doc) + '" data-key="' + esc(c.key) + '"><strong>' + esc(cfName(c)) + '</strong><ol>' + c.obs.map(function (o, i) {
+          return '<li><span>' + esc(obsText(c, o)) + '</span><button type="button" class="btn s" data-act="cfpick" data-d="' + esc(c.doc) + '" data-k="' + esc(c.key) + '" data-i="' + i + '">Nota þessa</button></li>';
+        }).join('') + '</ol></li>';
+      }).join('') + '</ul></section>';
+  }
+  /* Forskoðun afrits: hvað bætist við, breytist og stangast á, áður en nokkuð er lesið inn. */
+  function impPreviewHtml() {
+    var x = S.ui.impPreview; if (!x) return '';
+    var p = x.p, l = [];
+    if (p.add) l.push(p.add + ' ' + VB.plural(p.add, 'ný færsla', 'nýjar færslur'));
+    if (p.upd) l.push(p.upd + ' ' + VB.plural(p.upd, 'færsla uppfærist', 'færslur uppfærast'));
+    if (p.res) l.push(p.res + ' ' + VB.plural(p.res, 'eydd færsla endurheimtist', 'eyddar færslur endurheimtast'));
+    if (p.conf) l.push(p.conf + ' ' + VB.plural(p.conf, 'færsla stangast', 'færslur stangast') + ' á við það sem er á tækinu. Báðar útgáfur verða geymdar þar til þú velur');
+    return '<div class="imp-p" id="imp-preview" role="region" aria-label="Forskoðun afrits"><p><strong>Í afritinu:</strong> ' + esc(l.join('. ')) + '.</p>' +
+      '<div class="row"><button type="button" class="btn p" data-act="impok">Lesa inn</button><button type="button" class="btn" data-act="impno">Hætta við</button></div></div>';
+  }
+  /* Forði drykkjarvatns: sá sami og í greiningunni „Hvað brestur fyrst?“ (þörfin „vatn“ í grunnlistanum). */
+  function drinkStore() { var n = (SEED.needs || []).filter(function (d) { return d.id === 'vatn'; })[0]; return (n && n.store) || VB.DRINK_STORE; }
+  /* Drykkjarvatn í yfirliti: hver staður fyrir sig, eins og allur hópurinn dveldi þar. Ónothæft og önnur not eru nefnd en ekki talin. */
+  function waterFact(w) {
+    var per = w.perDay, h = '', ids = places().map(function (p) { return p.id; }), k;
+    for (k in w.places) if (VB.has(w.places, k) && ids.indexOf(k) < 0) ids.push(k);
+    var rows = ids.filter(function (id) { return w.places[id] > 0; }).map(function (id) {
+      var d = Math.floor(w.places[id] / per);
+      return '<li>' + esc(placeLabel(id)) + ': ' + VB.fmtNum(w.places[id]) + ' L duga í <strong class="big-i">' + d + ' ' + VB.plural(d, 'dag', 'daga') + '</strong></li>';
+    });
+    if (rows.length) h += '<p id="water-days">Nothæft drykkjarvatn, miðað við minnst 3 L á mann á dag (Rauði krossinn). Hver staður er metinn eins og allir dveldu þar:</p><ul class="wd">' + rows.join('') + '</ul>';
+    else h += '<p id="water-days">' + (w.counted ? 'Ekkert nothæft drykkjarvatn er skráð.' : 'Ekkert drykkjarvatn er skráð í lítrum.') + '</p>';
+    var bad = ids.filter(function (id) { return w.badPlaces[id] > 0; }).map(function (id) { return placeLabel(id) + ' ' + VB.fmtNum(w.badPlaces[id]) + ' L'; });
+    if (bad.length) h += '<p class="hint">Ekki talið, merkt ónothæft: ' + esc(bad.join(', ')) + '.</p>';
+    if (w.other > 0) h += '<p class="hint">Ekki talið til drykkjar: ' + VB.fmtNum(w.other) + ' L til annarra nota (' + esc(w.otherNames.join(', ').toLowerCase()) + '). Það verður drykkjarvatn þegar það er skráð undir „' + esc((itemById(drinkStore()[0]) || {}).n || 'drykkjarvatn') + '“.</p>';
+    return h;
+  }
+  function placeLabel(id) { var n = placeName(id); return !n || n === id ? id : n.indexOf('(' + id + ')') >= 0 ? n : n + ' (' + id + ')'; }
   function listOf(docId) {
     var m = D(docId), out = [];
     for (var k in m) if (VB.has(m, k)) { var r = live(m[k]); if (r) out.push(VB.assign({ id: k }, r)); }
@@ -320,7 +377,7 @@
     S.dirty = false;
     if (S.ui.cm !== (simple() ? 1 : 0)) { chrome(); paintSaveFail(); }      /* viðmótið breyttist, hér eða á öðru tæki */
     var y = window.scrollY;
-    byId('main').innerHTML = VIEW[S.view]();
+    byId('main').innerHTML = (S.view === 'meira' ? '' : cfBanner()) + VIEW[S.view]();
     if (S.view === 'netid') byId('main').insertAdjacentHTML('beforeend','<section><details class="vb-guide"><summary>'+icon('people-offer')+'Samvinna heimila</summary><p>Skráðu hvað býðst, hver má ráðstafa því og hvernig boð er dregið til baka. Afhent magn telst þegar viðtakandi staðfestir móttöku.</p><div class="row">'+routeChoice('X13-framlagsblad','people-agree','Skrá framlagsblað')+routeChoice('X12-kvittanahefti','flow-receive','Kvittun fyrir afhendingu')+'<a class="btn s" href="#vetur">'+icon('nav-winter')+'Vetrarjöfnuður</a></div></details></section>');
     if (S.view === 'yfirlit') byId('main').insertAdjacentHTML('beforeend', splitLab());
     paintChrome();
@@ -427,11 +484,11 @@
     var r = rawRec(it), s = VB.quickState(it, r, c, today());
     if (s.st === 'na') return '';
     var id = esc(it.id), v = visual.item(it), open = S.ui.qi === it.id, amt = qAmount(it, c, r), span = VB.quickDaily(it) && VB.target(it, c, r) != null ? VB.spanDays(it, c) : 0;
-    var note = s.via === 'qty' ? qtyText(it) : (s.days ? 'Hakað við fyrir ' + dayWord(s.days) + '.' : '');
+    var note = s.via === 'qty' ? qtyText(it) : (s.days ? 'Hakað við fyrir ' + dayWord(s.days) + '.' : ''), cap = amt ? VB.capNote(it, c) : '';
     return '<li class="ql" id="ql-' + id + '" data-st="' + s.st + '">' +
       '<label class="ql-l' + (amt ? ' ql-a' : '') + '"><input type="checkbox" data-chg="qk" data-id="' + id + '"' + (s.st === 'on' ? ' checked' : '') + (s.st === 'part' ? ' aria-checked="mixed"' : '') + '>' +
       '<span class="ql-art">' + (visual.picture(v[1], 'ql-p') || icon(v[0])) + '</span>' +
-      '<span class="ql-t"><span class="ql-n">' + esc(it.n) + '</span>' + (note ? '<span class="ql-s">' + esc(note) + '</span>' : '') + '</span>' +
+      '<span class="ql-t"><span class="ql-n">' + esc(it.n) + '</span>' + (note ? '<span class="ql-s">' + esc(note) + '</span>' : '') + (cap ? '<span class="ql-s ql-cap">' + esc(cap) + '</span>' : '') + '</span>' +
       (amt ? '<span class="ql-q">' + esc(amt) + (span && span !== c.days ? '<span class="ql-d">' + daysNom(span) + '</span>' : '') + '</span>' : '') + '</label>' +
       '<button type="button" class="ql-i" data-act="qinfo" data-id="' + id + '" aria-expanded="' + open + '" aria-label="Nánar: ' + esc(it.n) + '">' + icon('action-info') + '</button>' +
       (open ? '<div class="ql-m">' + specHtml(it) + (it.v ? '<p class="hint">' + esc(it.v) + '</p>' : '') +
@@ -1220,7 +1277,7 @@
     h += '<p style="margin-top:14px"><a class="btn p" href="#listinn">Opna listann</a></p></section>';
 
     h += '<section aria-label="Reiknað úr skráðum gögnum" class="stack" style="gap:0">';
-    var w = VB.waterDays(its, recOf, persons(), td), ms = VB.methods(its, recOf, td);
+    var w = VB.waterDays(its, recOf, persons(), td, { store: drinkStore() }), ms = VB.methods(its, recOf, td);
     var rd = ms.filter(function (m) { return m.rank === 2; }), hv = ms.filter(function (m) { return m.rank === 1; });
     function names(a) { return a.map(function (m) { return m.n; }).join(', '); }
     h += '<div class="fact"><h3>Vatn: frá bóli að glasi</h3><div class="chain">' +
@@ -1233,8 +1290,7 @@
     if (!persons()) h += '<p>Skráðu fjölda í heimilinu undir <a href="#netid">Hópur</a> svo hægt sé að reikna dagsþörf og birgðadaga.</p>';
     else {
       h += '<p>Dagsþörf með matargerð og hreinlæti: ' + persons() + ' × 15 L = <strong>' + VB.fmtNum(persons() * 15) + ' L á dag</strong> (Sphere).</p>';
-      h += w.litres ? '<p>Birgðir: ' + VB.fmtNum(w.litres) + ' L duga í <strong class="big-i">' + VB.fmtNum(w.days) + ' ' + VB.plural(Math.round(w.days * 10) === 10 ? 1 : 2, 'dag', 'daga') + '</strong> miðað við minnst 3 L á mann á dag til drykkjar (Rauði krossinn).</p>'
-        : '<p>Ekkert vatnsmagn er skráð í lítrum undir birgðum.</p>';
+      h += waterFact(w);
     }
     h += '</div>';
 
@@ -1891,6 +1947,7 @@
       '<li><a href="#byrja"><strong>Forsendur heimilisins</strong><span>' + (setupRaw() && setupRaw().d ? esc(setupSentenceNow()) : 'Virkja mitt viðbúnaðarkerfi: hverja, hvar og hve lengi.') + '</span></a></li>' +
       (simple() ? '<li><a href="#heim"><strong>Forsíða alls kerfisins</strong><span>Talning, staðan á hverjum stað og listinn í heild.</span></a></li>' : '') + '<li><a href="#vetur"><strong>Vetur</strong><span>Jöfnuður yfir veturinn: forði, notkun og næsta vertíð.</span></a></li>' +
       '<li><a href="#netid"><strong>Hópur og staðir</strong><span>Hverjir eru í hópnum, dvalarstaðir og fólk sem má leita til.</span></a></li></ul></section>';
+    h += cfSection();
     h += '<section aria-labelledby="h-d" class="stack"><div class="sec-h" style="margin:0"><h2 id="h-d">Gögn og afrit</h2></div><p class="prose">' + where + ' Skráðu ekki PIN, kortanúmer, lykilorð eða nákvæma felustaði.</p>';
     if (S.sync === 'error') h += '<p><button type="button" class="btn" data-act="retry">Reyna aftur</button></p>';
     h += '<div class="cards">' +
@@ -1898,7 +1955,7 @@
       '<div class="f"><label for="bk-pw">Lykilorð fyrir afritið (valfrjálst)</label><input type="password" id="bk-pw" autocomplete="new-password"></div>' +
       '<div class="row"><button type="button" class="btn p" data-act="backup">' + icon('action-backup') + 'Sækja afrit</button></div>' +
       '<div class="checks"><label><input type="checkbox" id="bk-rs">Endurheimta líka færslur sem hefur verið eytt</label></div>' +
-      '<div class="f"><label for="bk-in">Lesa inn afrit</label><input type="file" id="bk-in" accept=".json,application/json" data-chg="import"></div>' +
+      '<div class="f"><label for="bk-in">Lesa inn afrit</label><input type="file" id="bk-in" accept=".json,application/json" data-chg="import"></div>' + impPreviewHtml() +
       (S.ui.encImport ? '<div class="f"><label for="bk-ip">Afritið er dulkóðað. Lykilorð</label><input type="password" id="bk-ip" autocomplete="off"></div><div class="row"><button type="button" class="btn" data-act="decrypt">Opna afritið</button></div>' : '') + '</div>' +
       '<div class="card"><h3>Persónulag</h3><p class="hint">CSV-skrá með forgangi, eigin viðmiðum, magni og athugasemdum á atriði, til dæmis úr rýni. Hún bætir við en skrifar ekki yfir það sem þú hefur skráð. Sama skrá lesin inn tvisvar breytir engu.</p>' +
       '<div class="f"><label for="ly-in">Lesa inn persónulag</label><input type="file" id="ly-in" accept=".csv,text/csv,text/plain" data-chg="layer"></div>' +
@@ -2096,11 +2153,20 @@
     try {
       var docs = VB.readBundle(obj);
       if (S.ui.restore) reviveDeleted(docs);
-      var n = adoptDocs(docs);
-      runMigrate();
-      S.ui.encImport = null; render();
-      toast(n ? 'Afrit lesið inn: ' + n + ' ' + VB.plural(n, 'færsla uppfærð', 'færslur uppfærðar') + '.' : 'Afritið bætti engu við. Allt var þegar til staðar.');
+      var p = VB.previewDocs(S.docs, docs);
+      S.ui.encImport = null;
+      if (!p.any) { S.ui.impPreview = null; render(); toast('Afritið bætti engu við. Allt var þegar til staðar.'); return; }
+      S.ui.impPreview = { docs: docs, p: p }; render();
+      var b = byId('imp-preview'); if (b) b.scrollIntoView({ block: 'center' });
     } catch (e) { toast(e.message); }
+  }
+  function importConfirm() {
+    var x = S.ui.impPreview; if (!x) return;
+    S.ui.impPreview = null;
+    var n = adoptDocs(x.docs);
+    runMigrate(); render();
+    var c = conflicts().length;
+    toast(n ? 'Afrit lesið inn: ' + n + ' ' + VB.plural(n, 'færsla uppfærð', 'færslur uppfærðar') + '.' + (c ? ' Ósamræmi bíður vals: ' + c + '.' : '') : 'Afritið bætti engu við. Allt var þegar til staðar.');
   }
   /* Persónulag: bætir forgangi, eigin viðmiðum, magni og athugasemdum við færslur án þess að skrifa yfir það sem er skráð. */
   function importLayer(text) {
@@ -2431,6 +2497,16 @@
       toast('Reyni aftur.');
     },
     wipeask: function () { S.ui.wipeAsk = true; render(); },
+    impok: function () { importConfirm(); },
+    impno: function () { S.ui.impPreview = null; render(); toast('Hætt við. Ekkert var lesið inn.'); },
+    /* Velja eina af tveimur athugunum: hún er skráð upp á nýtt með nýjum tíma og gildir þá á öllum tækjum. */
+    cfpick: function (el) {
+      var d = el.dataset.d, k = el.dataset.k, r = (S.docs[d] || {})[k];
+      if (!r || !r.tv || !r.tv[+el.dataset.i]) return;
+      var chosen = VB.assign({}, r.tv[+el.dataset.i]); delete chosen.tv;
+      put(d, k, chosen);
+      render(); toast('Valið. Sama útgáfa gildir nú á öllum tækjum þegar þau tengjast.');
+    },
     wipeno: function () { S.ui.wipeAsk = false; render(); },
     wipe: function () {
       VB.DOC_IDS.forEach(function (id) { var m = D(id); for (var k in m) if (VB.has(m, k) && !m[k].x) drop(id, k); });
