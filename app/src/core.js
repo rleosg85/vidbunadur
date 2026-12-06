@@ -4,7 +4,7 @@
 
   var APP_ID = 'vidbunadarkerfid';
   var SCHEMA = 1;
-  var VERSION = '0.14.1';
+  var VERSION = '0.15';
 
   var TIERS = [
     { id: 1, n: '72 klst.' },
@@ -125,7 +125,8 @@
 
   /* Skjöl í geymslunni. Hvert skjal er safn færslna {lykill: færsla} og hver færsla ber tímastimpil u. */
   function itemDocId(cat) { return 'i' + (cat < 10 ? '0' : '') + cat; }
-  var DOC_IDS = ['meta', 'custom', 'people', 'events', 'bal', 'drills', 'moves', 'edits'];
+  /* plans og orders (0.15): áætlanir úr reiknivélinni, pantanir og móttökur. Eldri útgáfur hunsa þau skjöl og eyða þeim ekki. */
+  var DOC_IDS = ['meta', 'custom', 'people', 'events', 'bal', 'drills', 'moves', 'edits', 'plans', 'orders'];
   var NCATS = 15;
   (function () { for (var c = 1; c <= NCATS; c++) DOC_IDS.push(itemDocId(c)); })();
 
@@ -1094,6 +1095,25 @@
     return setPlaceQty(rec, from, round3(have - q), '');
   }
   function moveIn(rec, place, qty) { return setPlaceQty(rec, place, round3(atPlace(rec, place) + Math.max(0, num(qty))), ''); }
+
+  /* ---------- Móttaka úr pöntun (0.15) ----------
+     Pöntun frá seljanda og flutningur milli heimila mætast við móttöku: magn bætist á staðinn einu sinni.
+     Færslan geymir auðkenni þeirra móttakna sem eru komnar inn (ri). Sama móttaka aftur, eða sama móttaka á öðru tæki,
+     breytir því engu. Talning á stað (ct) markar tímann: móttaka sem var skráð fyrir talningu er hluti af henni. */
+  function rcApplied(r, rid) { return !!(r && r.ri && has(r.ri, rid)); }
+  function rcDue(rec, rid, rc) {
+    if (!rc || rcApplied(rec, rid)) return false;
+    var t = rec && rec.ct ? num(rec.ct[rc.pl]) : 0;
+    return !t || num(rc.at) > t;
+  }
+  function rcApply(rec, rid, rc) {
+    if (rcApplied(rec, rid)) return null;
+    var r = moveIn(rec, rc.pl, rc.q), ri = assign({}, (rec && rec.ri) || {});
+    ri[rid] = round3(num(rc.q)); r.ri = ri;
+    if (rc.un && !r.un) r.un = rc.un;
+    return r;
+  }
+  function markCount(rec, place, when) { var r = assign({}, rec || {}), ct = assign({}, r.ct || {}); ct[place] = when; r.ct = ct; return r; }
   function inTransit(moves, itemId) {
     var s = 0;
     (moves || []).forEach(function (m) { if (m.it === itemId && m.st === 's') s += num(m.q); });
@@ -1299,7 +1319,7 @@
     mergeItem: mergeItem, setEdit: setEdit, groupTotals: groupTotals, workforce: workforce, KCAL_WORK: KCAL_WORK, CHILD_FACTOR: CHILD_FACTOR, childFactor: childFactor, eaters: eaters, dailyNeed: dailyNeed, prOf: prOf,
     atPlace: atPlace, presence: presence, needsAt: needsAt, needParts: needParts, firstFail: firstFail, needOrder: needOrder,
     migrate: migrate, catOfId: catOfId, parseCsv: parseCsv, readLayer: readLayer, applyLayer: applyLayer, ownId: ownId,
-    moveOut: moveOut, moveIn: moveIn, inTransit: inTransit,
+    moveOut: moveOut, moveIn: moveIn, inTransit: inTransit, rcApplied: rcApplied, rcDue: rcDue, rcApply: rcApply, markCount: markCount,
     mergeMap: mergeMap, mergeDocs: mergeDocs, conflictsOf: conflictsOf, previewDocs: previewDocs, stableKey: stableKey, makeBundle: makeBundle, readBundle: readBundle,
     encryptText: encryptText, decryptText: decryptText, tasks: tasks
   };

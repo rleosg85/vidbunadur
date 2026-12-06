@@ -15,12 +15,12 @@
     food: 'Geymslumatur með orkugildi, talinn á staðnum', per: 'Eitt á mann', eq: 'Búnaður: einn á staðnum dugar', fuel: 'Eldsneyti: telst aðeins með tæki sem brennir því',
     all: 'Rekstrarvörur: sú sem fyrst þrýtur ræður', cover: 'Margnota lausn í stað rekstrarvöru' };
   var LS = 'vb.cache.v1';
-  var VIEWS = ['heim', 'gat', 'bok', 'til', 'listinn', 'yfirlit', 'rof', 'netid', 'vetur', 'meira', 'byrja'];
+  var VIEWS = ['heim', 'gat', 'bok', 'til', 'listinn', 'yfirlit', 'rof', 'netid', 'vetur', 'meira', 'byrja', 'innkaup'];
   /* Flipar: Vetur er undir Meira og á forsíðunni, svo flipaslóðin rúmist á síma. */
   var TABS = ['heim', 'til', 'listinn', 'yfirlit', 'rof', 'netid', 'meira'];
   /* Einfalt viðmót: gátlistar, það sem er til, rof og bókin. Hin svæðin eru áfram til og opnast af slóð eða úr Meira. */
   var TABS_S = ['gat', 'til', 'rof', 'bok', 'meira'];
-  var VIEW_NAMES = { byrja: 'Uppsetning', gat: 'Gátlistar', bok: 'Bókin', heim: 'Forsíða', yfirlit: 'Staðan', listinn: 'Listinn', til: 'Til', rof: 'Rof', netid: 'Hópur', vetur: 'Vetur', meira: 'Meira' };
+  var VIEW_NAMES = { byrja: 'Uppsetning', gat: 'Gátlistar', bok: 'Bókin', heim: 'Forsíða', yfirlit: 'Staðan', listinn: 'Listinn', til: 'Til', rof: 'Rof', netid: 'Hópur', vetur: 'Vetur', meira: 'Meira', innkaup: 'Innkaup' };
   var SRC = {
     URGLOG: 'Lög um meðhöndlun úrgangs', UNORK: 'UNHCR, UNICEF, WFP og WHO um orkuviðmið', GRCO: 'CDC um kolmónoxíð', AV: 'Almannavarnir', RK: 'Rauði krossinn', Mat: 'Mat, ekki opinbert viðmið', VAT: 'CDC um vatn', BARN: 'CDC um fæði ungra barna',
     MAST: 'Matvælastofnun', CO: 'Kolmónoxíð og rafstöðvar', ELD: 'Reglugerð 723/2017', GAS: 'Leiðbeiningar um F-gas', ELDVAR: 'Slökkvilið',
@@ -242,7 +242,7 @@
     var ch = VB.migrate(S.docs, SEED.alias || {}, Date.now());
     ch.forEach(function (c) { queue(c[0], c[1]); });
     if (ch.length) saveLocal();
-    return ch.length;
+    return ch.length + reconcileReceipts();
   }
 
   /* ---------- Geymsla í vafranum ---------- */
@@ -394,7 +394,7 @@
   function paintChrome() {
     var hz = horizon();
     document.querySelectorAll('[data-act="hz"]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.v === hz)); });
-    var cur = S.view === 'vetur' ? 'meira' : S.view;
+    var cur = S.view === 'vetur' || S.view === 'innkaup' ? 'meira' : S.view;
     document.querySelectorAll('.tabs a').forEach(function (a) { if (a.dataset.view === cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     paintSync(); paintCount();
   }
@@ -484,7 +484,8 @@
     h += '<section aria-labelledby="h-ann"><div class="sec-h"><h2 id="h-ann">Annað í kerfinu</h2></div><ul class="navl">' +
       [['#yfirlit', 'Staðan', 'Hve lengi hver nauðsyn dugar á hverjum stað, og það sem þarf athygli fyrst.'], ['#rof', 'Rof', 'Aðgerðablað þegar rafmagn fer, dagbók atviks og æfingar.'],
        ['#netid', 'Hópur og staðir', 'Hverjir eru í hópnum, dvalarstaðir og fólk sem má leita til.'], ['#vetur', 'Vetur', 'Jöfnuður yfir veturinn: forði, notkun og næsta vertíð.'],
-       ['#meira', 'Meira', 'Afrit, neyðarútgáfa, prentblöð, persónulag, verkefni fyrir Verkin og heimildir.']].map(function (x) { return '<li><a href="' + x[0] + '"><strong>' + icon(visual.nav[x[0].slice(1)]) + x[1] + '</strong><span>' + x[2] + '</span></a></li>'; }).join('') + '</ul></section>';
+       ['#innkaup', 'Innkaup', 'Áætlun úr reiknivélinni, innkaupalisti, pantanir og móttaka.'],
+       ['#meira', 'Meira', 'Afrit, neyðarútgáfa, prentblöð, persónulag, verkefni fyrir Verkin og heimildir.']].map(function (x) { return '<li><a href="' + x[0] + '"><strong>' + icon(visual.nav[x[0].slice(1)] || 'flow-pack') + x[1] + '</strong><span>' + x[2] + '</span></a></li>'; }).join('') + '</ul></section>';
     return h;
   }
 
@@ -742,7 +743,8 @@
     var kT = VB.quickCount(L.all, rawRec, c, td), kB = VB.quickCount(bag, rawRec, c, td), kC = VB.quickCount(car, rawRec, c, td);
     function chip(v, label, n) { return '<button type="button" class="qchip" data-act="qlist" data-v="' + v + '" aria-pressed="' + (kind === v) + '"><span>' + label + '</span><span class="qchip-n">' + n + '</span></button>'; }
     h += '<section class="lead q-lead"><h1>Stutta leiðin</h1><p>' + (p ? '' : 'Gátlistar heimilisins fyrir rof á rafmagni, vatni og aðföngum, frá þremur dögum til heils árs. ') + 'Hakaðu við það sem er komið. Ekkert að telja og ekkert að skrifa.' +
-      (p ? ' Magnið er fyrir ' + p + ' ' + VB.plural(p, 'mann', 'manns') + '. <a href="#netid">Breyta fjölda</a>' : '') + '</p>' + setupLead(p) + '</section>' + (hasData() ? taskCard() : '');
+      (p ? ' Magnið er fyrir ' + p + ' ' + VB.plural(p, 'mann', 'manns') + '. <a href="#netid">Breyta fjölda</a>' : '') + '</p>' + setupLead(p) +
+      '<p class="q-asm q-plan">Áætlun úr reiknivélinni á viðbúnaður.is? <a href="#innkaup">Opna hana í Innkaupum</a></p></section>' + (hasData() ? taskCard() : '');
     h += '<nav class="qchips" aria-label="Gátlistar">' + chip('threp', TIER_SHORT[hz - 1], kT.on + '/' + kT.n) + chip('taska', 'Taskan', kB.on + '/' + kB.n) + chip('bill', 'Bíllinn', kC.on + '/' + kC.n) +
       chip('yfir', 'Yfirferð', rvDue() ? 'kominn tími' : rvCount() + '/' + QK.review.length) + '</nav>';
     if (kind === 'threp') {
@@ -2013,6 +2015,7 @@
     h += '<section class="stack" aria-label="Fleiri svæði"><p class="row" id="mode-row"><strong>Viðmót</strong><button type="button" class="btn s" data-act="vmode" data-v="1" aria-pressed="' + simple() + '">Einfalt</button><button type="button" class="btn s" data-act="vmode" data-v="0" aria-pressed="' + !simple() + '">Allt kerfið</button></p>' +
       '<ul class="navl"><li><a href="#gat"><strong>Gátlistar</strong><span>Stutta leiðin: einn smellur á línu, ekkert að telja.</span></a></li>' +
       '<li><a href="#bok"><strong>Bókin</strong><span>Gátlistarnir og það helsta sem þarf að kunna, til prentunar.</span></a></li>' +
+      '<li><a href="#innkaup"><strong>Innkaup</strong><span>Áætlun úr reiknivélinni, innkaupalisti, pantanir og móttaka.</span></a></li>' +
       '<li><a href="#byrja"><strong>Forsendur heimilisins</strong><span>' + (setupRaw() && setupRaw().d ? esc(setupSentenceNow()) : 'Virkja mitt viðbúnaðarkerfi: hverja, hvar og hve lengi.') + '</span></a></li>' +
       (simple() ? '<li><a href="#heim"><strong>Forsíða alls kerfisins</strong><span>Talning, staðan á hverjum stað og listinn í heild.</span></a></li>' : '') + '<li><a href="#vetur"><strong>Vetur</strong><span>Jöfnuður yfir veturinn: forði, notkun og næsta vertíð.</span></a></li>' +
       '<li><a href="#netid"><strong>Hópur og staðir</strong><span>Hverjir eru í hópnum, dvalarstaðir og fólk sem má leita til.</span></a></li></ul></section>';
@@ -2099,7 +2102,279 @@
     saveFile(name, data).then(function (ok) { if (ok) toast(okMsg); else copyBox(data, 'Niðurhal er ekki í boði hér. Afritaðu textann og vistaðu hann sem ' + name); }).catch(saveFailed);
   }
 
-  var VIEW = { byrja: vByrja, gat: vGat, bok: vBok, heim: vHeim, yfirlit: vYfirlit, listinn: vListinn, til: vTil, rof: vRof, netid: vNetid, vetur: vVetur, meira: vMeira };
+  /* ---------- Innkaup (0.15): áætlun úr reiknivélinni, innkaupalisti, pantanir og móttaka ----------
+     Áætlunarskrá af vefnum er lesin inn eftir forskoðun. Stað velur notandinn. Talan í appinu gildir þar sem hún er til;
+     ósamræmi er geymt þar til notandinn velur. Pöntun hækkar ekkert. Aðeins skráð móttaka bætir við birgðir á staðnum,
+     einu sinni. Kjarninn er í aaetlun.js (window.VBA), sá sami og reiknivélin notar. */
+  var VBA = window.VBA;
+  var PLAN_NAMES = { water: 'Drykkjarvatn', lamp: 'Höfuðljós', radio: 'Rafhlöðuknúið FM-útvarp', firstaid: 'Skyndihjálpartaska', opener: 'Handvirkur dósaopnari',
+    power: 'Hleðslubanki með snúru', tissue: 'Salernispappír', nappies: 'Bleyjur', wipes: 'Blautþurrkur', soap: 'Sápa', milk: 'Tilbúin ungbarnamjólk',
+    petWater: 'Vatn fyrir gæludýr', petFood: 'Venjulegt fóður', foodStock: 'Annar matur til', 'food-rest': 'Annar matur að eigin vali' };
+  function plans() {
+    var m = D('plans'), out = [];
+    for (var k in m) if (VB.has(m, k)) { var r = live(m[k]); if (r && r.st) out.push(VB.assign({ key: k }, r)); }
+    out.sort(function (a, b) { return VB.num(b.at) - VB.num(a.at); });
+    return out;
+  }
+  function activePlan() { return plans()[0] || null; }
+  function planRead(p) { return { state: p.st, water: p.w === 'fill' ? 'fill' : 'buy', open: true, omitted: p.om || [], reglur: p.rv || '' }; }
+  function orderDocs() { return VBA.split(D('orders')); }
+  function lineName(id, kind, nm, fill) {
+    if (kind === 'product') return nm || 'Matvara';
+    if (id === 'water') return fill ? 'Fylla drykkjarvatnsílát heima' : 'Drykkjarvatn til kaupa';
+    return PLAN_NAMES[id] || nm || id;
+  }
+  /* Heiti staðar eins og það er skráð: A, B og C bera stafinn í heitinu, aðrir ekki. */
+  /* Heiti matvöru er texti notandans eða framleiðandans: aldrei þýtt, líka í forskoðun áður en það er vistað. */
+  function nameHtml(kind, text) { return kind === 'product' ? '<span translate="no">' + esc(text) + '</span>' : esc(text); }
+  function plName(id) { return placeName(id) || id; }
+  function recOfItem(id) { var it = itemById(id); return it ? rawRec(it) : null; }
+  /* Nothæft magn á stað fyrir línu áætlunar: úr appinu þar sem línan á atriði, annars tala áætlunar og það sem hefur borist á hana. */
+  function planAvail(p, read, place) {
+    var av = {}, got = VBA.receivedByLine(orderDocs().receipts, p ? p.key : '', place);
+    VBA.stockLines(read).forEach(function (l) {
+      if (l.kind === 'water') av.water = VB.drinkWater(items(), rawRec, { place: place, store: drinkStore() }).litres;
+      else if (l.item && l.kind !== 'kcal' && l.kind !== 'pet') { var r = recOfItem(l.item); av[l.id] = r ? VB.usableAt(r, place) : 0; }
+      else av[l.id] = l.plan + (got[l.id] || 0);
+    });
+    if (got.milk) av.milk = got.milk;
+    return av;
+  }
+  /* Talan í appinu á staðnum fyrir forskoðun: null ef ekkert er skráð þar. */
+  function appAt(place) {
+    return function (item, l) {
+      var r = recOfItem(item); if (!r || !VB.has(VB.placeQty(r), place)) return null;
+      return l.kind === 'water' ? VB.drinkWater(items(), rawRec, { place: place, store: drinkStore() }).litres : VB.usableAt(r, place);
+    };
+  }
+  function planShop(p) {
+    var read = planRead(p), place = p.pl || 'A', od = orderDocs();
+    return VBA.shopping(read, planAvail(p, read, place), VBA.openByLine(od.orders, od.receipts, p.key, place), { omitted: p.om || [] });
+  }
+  /* Skrifar margar færslur í einni vistun, svo aðgerð sé annaðhvort öll skráð eða ekkert af henni. */
+  function putMany(ws) {
+    var now = Date.now(), cust = false;
+    ws.forEach(function (w) { var rec = w[2]; if (rec.tv) delete rec.tv; rec.u = now; D(w[0])[w[1]] = rec; if (w[0] === 'custom' || w[0] === 'edits') cust = true; });
+    if (cust) bump();
+    saveLocal();
+    ws.forEach(function (w) { queue(w[0], w[1]); });
+  }
+  /* Matvara úr áætlun verður eigið atriði í flokknum Matur, með orku á pakkningu, svo hún teljist með í greiningunni. */
+  function productWrite(id, name, kc, ws) {
+    if (itemById(id)) return;
+    ws.push(['custom', id, { n: String(name).slice(0, 140), c: 2, t: 1, k: 'Birgðir', m: '', q: null, kc: VB.num(kc) > 0 ? VB.num(kc) : 0 }]);
+  }
+  function itemDoc(id) { var it = itemById(id); return it ? docOf(it) : 'i02'; }
+  /* Móttökur sem eiga eftir að koma inn á birgðir, t.d. eftir samstillingu við annað tæki. Atriði sem er ekki til hér enn bíður. */
+  function reconcileReceipts() {
+    if (!VBA) return 0;
+    var fix = VBA.reconcile(orderDocs().receipts, function (id) { return itemById(id) ? recOfItem(id) : { ri: { _: 1 }, ct: { _: 1 } }; })
+      .filter(function (f) { return !!itemById(f.item); });
+    if (fix.length) putMany(fix.map(function (f) { return [itemDoc(f.item), f.item, f.rec]; }));
+    return fix.length;
+  }
+
+  function planErr(e) {
+    var c = e && e.code;
+    return c === 'version' ? 'Áætlunin er af útgáfu sem þetta app les ekki. Ekkert var lesið inn.'
+      : c === 'value' ? 'Gildi í áætluninni stenst ekki prófun. Ekkert var lesið inn.'
+      : c === 'json' ? 'Skráin er skemmd eða ekki JSON. Ekkert var lesið inn.'
+      : c === 'size' ? 'Skráin er of stór fyrir áætlun. Ekkert var lesið inn.'
+      : 'Þetta er ekki áætlunarskrá úr reiknivélinni. Ekkert var lesið inn.';
+  }
+  function planOpenText(text) {
+    var read;
+    try { read = VBA.readPlanText(text); } catch (e) { S.ui.plPrev = null; S.ui.plErr = planErr(e); render(); toast(S.ui.plErr); return; }
+    var key = VBA.planKey(read);
+    S.ui.plErr = null;
+    if (live(D('plans')[key])) { S.ui.plPrev = null; render(); toast('Þessi áætlun er þegar opin. Ekkert breyttist.'); return; }
+    var last = activePlan();
+    S.ui.plPrev = { read: read, key: key, place: (last && last.pl) || 'A', pick: {}, adopt: {} };
+    render();
+    var b = byId('pl-prev'); if (b) b.scrollIntoView({ block: 'start' });
+  }
+  function planImport() {
+    var x = S.ui.plPrev; if (!x) return;
+    var place = x.place, now = Date.now(), ws = [], ch = {}, cf = {};
+    VBA.preview(x.read, appAt(place)).forEach(function (l) {
+      if (l.cls === 'auto' && x.adopt[l.id] !== false) count(l, l.plan);
+      else if (l.cls === 'choice') {
+        if (x.pick[l.id] === 'plan') { count(l, l.plan); ch[l.id] = 'plan'; }
+        else if (x.pick[l.id] === 'app') ch[l.id] = 'app';
+        else cf[l.id] = { app: l.app, plan: l.plan };
+      }
+    });
+    function count(l, v) {
+      if (l.kind === 'product') productWrite(l.item, l.name, l.energy, ws);
+      var cur = recOfItem(l.item), unit = l.kind === 'product' ? VBA.PRODUCT_UNIT : l.unit;
+      ws.push([l.kind === 'product' ? 'i02' : itemDoc(l.item), l.item, VB.markCount(VB.setPlaceQty(cur, place, v, unit), place, now)]);
+    }
+    ws.push(['plans', x.key, { rv: x.read.reglur || VBA.RULES, at: now, pl: place, st: x.read.state, w: x.read.water, om: x.read.omitted || [], ch: ch, cf: cf, ec: 0 }]);
+    putMany(ws);
+    S.ui.plPrev = null; S.ui.plPick = null; render();
+    toast('Áætlunin er lesin inn.');
+  }
+  /* Ósamræmi leyst eftir á: tala appsins haldist, eða tala áætlunarinnar skráð á staðinn. */
+  function planResolve(id, which) {
+    var p = activePlan(); if (!p || !p.cf || !p.cf[id]) return;
+    var rec = VB.assign({}, p); delete rec.key; rec.cf = VB.assign({}, p.cf); rec.ch = VB.assign({}, p.ch || {});
+    var c = rec.cf[id], ws = []; delete rec.cf[id]; rec.ch[id] = which;
+    if (which === 'plan') {
+      var l = VBA.stockLines(planRead(p)).filter(function (x) { return x.id === id; })[0];
+      if (l) ws.push([itemDoc(l.item), l.item, VB.markCount(VB.setPlaceQty(recOfItem(l.item), p.pl, c.plan, l.unit), p.pl, Date.now())]);
+    }
+    ws.push(['plans', p.key, rec]);
+    putMany(ws); render();
+  }
+
+  function kv(label, value, cls) { return '<div class="kv' + (cls ? ' ' + cls : '') + '"><span>' + esc(label) + '</span><b>' + esc(value) + '</b></div>'; }
+  function qty(n, u) { return VB.fmtNum(n) + ' ' + u; }
+  function packText(l) {
+    if (l.kind === 'product') return qty(l.buy, VBA.PRODUCT_UNIT);
+    if (l.unit === 'kcal') return qty(l.buy, 'kcal');
+    if (l.pack && l.pack !== 1) return VB.fmtNum(l.packs) + ' × ' + qty(l.pack, l.unit);
+    return qty(l.buy, l.unit);
+  }
+  function planPreviewHtml() {
+    var x = S.ui.plPrev; if (!x) return '';
+    var s = x.read.state, m = VBA.calculate(s), pv = VBA.preview(x.read, appAt(x.place));
+    var BADGE = { same: ['Sama tala', 'own'], auto: ['Verður skráð', 'pr'], choice: ['Veldu', 'pr'], plan: ['Fylgir áætluninni', ''], none: ['Ekkert til', ''] };
+    return '<section class="card imp-p pl-prev" id="pl-prev" role="region" aria-labelledby="h-plp"><h2 id="h-plp">Forskoðun áætlunar</h2>' +
+      '<div class="kvs">' + kv('Fólk', String(s.people.length)) + kv('Dagar', String(m.days)) + kv('Fyrsti dagur', fmtDate(s.start)) + kv('Reglur', x.read.reglur || VBA.RULES) + '</div>' +
+      '<div class="f"><label for="pl-place">Geymslustaður</label><select id="pl-place" data-chg="plplace">' + places().map(function (p) { return opt(p.id, plName(p.id), x.place); }).join('') + '</select></div>' +
+      '<p class="hint">Birgðirnar eru bornar saman við það sem er skráð í appinu á þessum stað. Tala appsins breytist aðeins ef þú velur það.</p>' +
+      '<ul class="pl-lines">' + pv.filter(function (l) { return !(l.cls === 'none' && l.kind !== 'water'); }).map(function (l) {
+        var b = BADGE[l.cls] || ['', ''], nm = l.kind === 'product' ? l.name : (PLAN_NAMES[l.id] || l.name), u = l.kind === 'product' ? VBA.PRODUCT_UNIT : l.unit, h = '<li data-id="' + esc(l.id) + '" data-cls="' + l.cls + '"><div class="pl-h"><strong>' + nameHtml(l.kind, nm) + '</strong>' + (b[0] ? '<span class="b ' + b[1] + '">' + esc(b[0]) + '</span>' : '') + '</div><div class="kvs">' +
+          kv('Áætlunin', qty(l.plan, u)) + (l.app != null ? kv('Appið', qty(l.app, u)) : '') + '</div>';
+        if (l.kind === 'product' && !l.known) h += '<p class="hint">Ný vara: skráð sem eigið atriði.</p>';
+        if (l.cls === 'auto') h += '<label class="chk"><input type="checkbox" data-chg="pladopt" data-id="' + esc(l.id) + '"' + (x.adopt[l.id] === false ? '' : ' checked') + '> <span>Skrá töluna úr áætluninni á staðinn</span></label>';
+        if (l.cls === 'choice') h += '<fieldset class="pl-ch"><legend>Hvor talan gildir?</legend>' +
+          '<label class="chk"><input type="radio" name="plc-' + esc(l.id) + '" value="app" data-chg="plpick" data-id="' + esc(l.id) + '"' + (x.pick[l.id] === 'app' ? ' checked' : '') + '> <span>Halda tölu appsins</span></label>' +
+          '<label class="chk"><input type="radio" name="plc-' + esc(l.id) + '" value="plan" data-chg="plpick" data-id="' + esc(l.id) + '"' + (x.pick[l.id] === 'plan' ? ' checked' : '') + '> <span>Nota tölu áætlunarinnar</span></label>' +
+          (x.pick[l.id] ? '' : '<p class="hint">Án vals gildir tala appsins og ósamræmið bíður þín á innkaupalistanum.</p>') + '</fieldset>';
+        return h + '</li>';
+      }).join('') + '</ul>' +
+      '<div class="row"><button type="button" class="btn p" data-act="plok">Lesa inn</button><button type="button" class="btn" data-act="plno">Hætta við</button></div></section>';
+  }
+  function shopLineHtml(l, p) {
+    var picked = !l.omitted, u = l.kind === 'product' ? VBA.PRODUCT_UNIT : l.unit;
+    var h = '<li class="shop-l' + (l.buy > 0 ? '' : ' done') + '" data-id="' + esc(l.id) + '"><div class="pl-h">' +
+      (l.kind !== 'kcal' && l.buy > 0 ? '<label class="chk"><input type="checkbox" data-chg="plomit" data-id="' + esc(l.id) + '"' + (picked ? ' checked' : '') + '> <strong>' + nameHtml(l.kind, lineName(l.id, l.kind, l.name, l.fill)) + '</strong></label>'
+        : '<strong>' + nameHtml(l.kind, lineName(l.id, l.kind, l.name, l.fill)) + '</strong>') +
+      (l.buy > 0 ? '<b class="shop-n">' + esc(packText(l)) + '</b>' : l.open > 0 ? '<span class="b pr">Í pöntun</span>' : '') + '</div><div class="kvs">' +
+      (l.kind === 'product' ? kv('Til á staðnum', qty(l.avail, u)) + kv('Í pöntun', qty(l.open, u)) + kv('Kaupa', qty(l.buy, u))
+        : l.kind === 'kcal' ? kv('Vantar', qty(l.missing, 'kcal'))
+        : kv('Þörf', qty(l.need, u)) + kv('Til á staðnum', qty(l.avail, u)) + kv('Í pöntun', qty(l.open, u)) + kv('Vantar', qty(l.missing, u))) + '</div>';
+    if (l.kind === 'kcal') h += '<p class="hint">Bættu matvöru við áætlunina á vefnum, eða skráðu eigin mat í listanum.</p>';
+    if (l.id === 'radio') h += '<p class="hint">Gátlisti appsins nefnir líka varaútvarp með sveif eða sólarhleðslu. Það er ekki á þessum lista.</p>';
+    if (l.id === 'water' && l.fill) {
+      var c = VBA.containers(l.missing, l.pack, p.ec);
+      h += '<div class="fields"><div class="f"><label for="pl-ec">Tóm ílát til</label><input type="number" inputmode="numeric" min="0" id="pl-ec" data-chg="plec" value="' + esc(VB.num(p.ec) || '') + '"></div></div>' +
+        '<div class="kvs">' + kv('Ílát alls', String(c.total)) + kv('Til viðbótar', String(c.extra)) + '</div><p class="hint">Lítrarnir teljast þegar fyllt hefur verið á og það er skráð sem móttaka.</p>';
+    }
+    return h + '</li>';
+  }
+  function planHtml(p) {
+    var sh = planShop(p), read = planRead(p);
+    if (sh.error) return '<section class="card"><p>' + esc('Gildi í áætluninni stenst ekki prófun. Ekkert var lesið inn.') + '</p></section>';
+    var w = sh.water, f = sh.food, h = '<section aria-labelledby="h-plan" class="stack" id="pl-act"><div class="sec-h" style="margin:0"><h2 id="h-plan">Áætlunin</h2></div>' +
+      '<div class="kvs">' + kv('Fólk', String(sh.people)) + kv('Dagar', String(sh.days)) + kv('Fyrsti dagur', fmtDate(sh.start)) + kv('Staður', plName(p.pl)) + kv('Lesin inn', fmtDate(VB.ymd(new Date(VB.num(p.at))))) + '</div>';
+    var cfs = Object.keys(p.cf || {});
+    if (cfs.length) h += '<div class="card warn-c" id="pl-cf"><h3>Ósamræmi</h3><p>Áætlunin og appið segja ólíkt. Miðað er við tölu appsins þar til þú velur.</p><ul class="pl-lines">' + cfs.map(function (id) {
+      var c = p.cf[id], l = VBA.stockLines(read).filter(function (x) { return x.id === id; })[0] || { kind: '', unit: '' }, u = l.kind === 'product' ? VBA.PRODUCT_UNIT : l.unit;
+      return '<li data-id="' + esc(id) + '"><div class="pl-h"><strong>' + nameHtml(l.kind, lineName(id, l.kind, l.name)) + '</strong></div><div class="kvs">' + kv('Áætlunin', qty(c.plan, u)) + kv('Appið', qty(c.app, u)) + '</div>' +
+        '<div class="row"><button type="button" class="btn s" data-act="plres" data-id="' + esc(id) + '" data-v="app">Halda tölu appsins</button><button type="button" class="btn s" data-act="plres" data-id="' + esc(id) + '" data-v="plan">Nota tölu áætlunarinnar</button></div></li>';
+    }).join('') + '</ul></div>';
+    if (w.capped || w.beyond > 0) h += '<div class="card"><h3>Vatn yfir allt tímabilið</h3><div class="kvs">' + kv('Notkun alls', qty(w.total, 'L')) + kv('Til á staðnum', qty(w.avail, 'L')) +
+      kv('Heilir dagar með vatninu', String(w.fullDays)) + (w.firstDay ? kv('Fyrsti ótryggi dagur', String(w.firstDay)) : '') + kv('Umfram geymslu', qty(w.beyond, 'L')) + '</div>' +
+      '<p class="hint">Geymt vatn telst í mest 14 daga. Það sem er umfram þarf staðfesta vatnsleið: ból, hreinsun og mæld afköst. Það er ekki keypt núna.</p></div>';
+    var buy = sh.lines.filter(function (l) { return l.buy > 0; }), short = sh.lines.filter(function (l) { return l.missing > 0 || l.kind === 'kcal'; }),
+      done = sh.lines.filter(function (l) { return !(l.missing > 0) && l.kind !== 'kcal'; }), waiting = short.some(function (l) { return l.open > 0; });
+    /* Næsta skref: panta það sem vantar, skrá móttöku á það sem er í pöntun, eða ekkert. */
+    h += '<p class="next-s" id="pl-next"><strong>Næsta skref:</strong> <span>' + esc(buy.some(function (l) { return !l.omitted && l.kind !== 'kcal'; }) ? 'Veldu það sem á að panta og ýttu á Panta valið.'
+      : waiting ? 'Skráðu móttöku þegar sendingin kemur.' : short.length ? 'Veldu mat sem fyllir upp í orkuna sem vantar.' : 'Allt er komið. Áætlunin er uppfyllt á staðnum.') + '</span></p>';
+    h += '<h3 id="h-shop">Innkaupalisti</h3>' + (short.length ? '<ul class="shop" aria-labelledby="h-shop">' + short.map(function (l) { return shopLineHtml(l, p); }).join('') + '</ul>' : '<p class="note">Skráðar birgðir ná markmiðinu fyrir allar línur.</p>');
+    if (f.gap > 0) h += '<div class="kvs food-k">' + kv('Matarorka sem vantar', qty(f.gap, 'kcal')) + kv('Valin matarkaup ná', qty(f.chosen, 'kcal')) + kv('Óvalið', qty(f.unchosen, 'kcal')) + '</div>';
+    if (sh.infant.unknownMilkDays) h += '<p class="note">' + esc('Mjólkurnotkun ungbarns er óskráð. Yfirfarðu fæði barnsins sérstaklega.') + '</p>';
+    if (done.length) h += '<details class="vb-guide"><summary>Nóg til á staðnum</summary><ul class="shop">' + done.map(function (l) { return shopLineHtml(l, p); }).join('') + '</ul></details>';
+    if (buy.length) h += '<div class="f"><label for="pl-seller">Hvar er pantað? (valfrjálst)</label><input type="text" id="pl-seller" maxlength="60" autocomplete="off"></div>' +
+      '<div class="row"><button type="button" class="btn p" data-act="plorder">Panta valið</button><button type="button" class="btn" data-act="plcsv">' + icon('action-csv') + 'Sækja innkaupalista</button></div>' +
+      '<p class="hint">Pöntun hækkar ekki birgðirnar. Smellur á vörusíðu eða í körfu skráir ekkert. Aðeins móttaka á stað telst.</p>';
+    h += '<div class="row"><button type="button" class="btn s" data-act="plrm">Fjarlægja áætlun</button></div>';
+    return h + '</section>';
+  }
+  function orderStatus(v) { return !v.done ? ['Opin', 'pr'] : v.lines.some(function (l) { return l.x > 0; }) ? ['Lokuð', ''] : ['Komin', 'own']; }
+  function receiptFormHtml(oid, l, o) {
+    var f = S.ui.rc;
+    if (!f || f.oid !== oid || f.lid !== l.id) return '<div class="row"><button type="button" class="btn s p" data-act="rcopen" data-o="' + esc(oid) + '" data-l="' + esc(l.id) + '">' + icon('flow-pack') + 'Skrá móttöku</button>' +
+      '<button type="button" class="btn s" data-act="rcx" data-o="' + esc(oid) + '" data-l="' + esc(l.id) + '">Hætta við óafhent</button></div>';
+    var over = S.ui.rcOver;
+    return '<form class="rc-f card" data-form="rc" id="rc-form"><div class="fields">' +
+      '<div class="f"><label for="rc-q">Magn sem kom</label><input type="number" inputmode="decimal" step="any" min="0" id="rc-q" name="q" value="' + esc(f.q) + '"></div>' +
+      '<div class="f"><label for="rc-pl">Staður</label><select id="rc-pl" name="pl">' + places().map(function (p) { return opt(p.id, plName(p.id), f.pl); }).join('') + '</select></div>' +
+      '<div class="f"><label for="rc-ref">Afhendingarnúmer (valfrjálst)</label><input type="text" id="rc-ref" name="ref" maxlength="60" autocomplete="off" value="' + esc(f.ref || '') + '"></div></div>' +
+      '<p class="hint">Með afhendingarnúmeri verslunar telst sama afhending aldrei tvisvar, þótt hún sé skráð aftur eða á öðru tæki.</p>' +
+      (over ? '<div class="note" role="alert"><p>Meira kom en er óafhent á línunni.</p><div class="kvs">' + kv('Óafhent', qty(over.open, l.un)) + kv('Umfram', qty(over.over, l.un)) + '</div>' +
+        '<div class="row"><button type="button" class="btn s" data-act="rcmode" data-v="cap">Skrá aðeins óafhent magn</button><button type="button" class="btn s" data-act="rcmode" data-v="all">Skrá allt, umfram sem viðbót</button></div></div>' : '') +
+      '<div class="row"><button type="submit" class="btn p">Staðfesta móttöku</button><button type="button" class="btn" data-act="rcno">Hætta við</button></div></form>';
+  }
+  function ordersHtml(p) {
+    var od = orderDocs(), keys = Object.keys(od.orders).sort(function (a, b) { return VB.num(od.orders[b].at) - VB.num(od.orders[a].at); });
+    if (!keys.length) return '';
+    return '<section aria-labelledby="h-ord" class="stack"><div class="sec-h" style="margin:0"><h2 id="h-ord">Pantanir</h2></div>' + keys.map(function (oid) {
+      var o = od.orders[oid], v = VBA.orderView(o, oid, od.receipts), st = orderStatus(v), fill = p && o.plan === p.key && p.w === 'fill';
+      var rcs = VBA.receiptsOf(od.receipts, oid).sort(function (a, b) { return VB.num(a.at) - VB.num(b.at); });
+      return '<article class="card order" id="o-' + esc(oid) + '"><div class="pl-h"><h3>' + esc(o.n || 'Pöntun') + '</h3><span class="b ' + st[1] + '">' + esc(st[0]) + '</span></div>' +
+        '<div class="kvs">' + kv('Staður', plName(o.pl)) + kv('Pöntuð', fmtDate(VB.ymd(new Date(VB.num(o.at))))) + '</div><ul class="shop">' + v.lines.map(function (l) {
+          return '<li class="shop-l" data-id="' + esc(l.id) + '"><div class="pl-h"><strong>' + nameHtml(l.kind, lineName(l.id, l.kind, l.nm, fill)) + '</strong></div><div class="kvs">' +
+            kv('Pantað', qty(l.q, l.un)) + kv('Móttekið', qty(l.got, l.un)) + kv('Óafhent', qty(l.open, l.un)) + (l.x > 0 ? kv('Hætt við', qty(l.x, l.un)) : '') + '</div>' +
+            (l.open > 0 ? receiptFormHtml(oid, l, o) : '') + '</li>';
+        }).join('') + '</ul>' +
+        (rcs.length ? '<details class="vb-guide"><summary>Móttökur</summary><ul class="rcl">' + rcs.map(function (r) {
+          var l = (o.lines || []).filter(function (x) { return x.id === r.ln; })[0] || {};
+          return '<li><span>' + esc(fmtWhen(new Date(VB.num(r.at)).toISOString())) + '</span> <strong>' + esc(lineName(r.ln, l.kind, l.nm, fill)) + '</strong> <b>' + esc(qty(r.q, r.un)) + '</b> <span>' + esc(plName(r.pl)) + '</span>' + (r.ref ? ' <span class="sm">' + esc(r.ref) + '</span>' : '') + '</li>';
+        }).join('') + '</ul></details>' : '') + '</article>';
+    }).join('') + '</section>';
+  }
+  function vInnkaup() {
+    if (!VBA) return '<section class="lead"><h1>Innkaup</h1></section>';
+    var p = activePlan(), h = '<section class="lead"><h1>Innkaup</h1><p>Áætlun úr reiknivélinni á viðbúnaður.is, innkaupalisti, pantanir og móttaka. Birgðirnar hækka aðeins þegar það sem kemur er skráð á stað.</p></section>';
+    if (S.ui.plErr) h += '<p class="note" role="alert" id="pl-err">' + esc(S.ui.plErr) + '</p>';
+    h += planPreviewHtml();
+    if (p && !S.ui.plPrev) h += planHtml(p);
+    h += ordersHtml(p);
+    h += '<section aria-labelledby="h-plo" class="card"><h2 id="h-plo">' + (p ? 'Opna aðra áætlun' : 'Opna áætlun úr reiknivélinni') + '</h2>' +
+      '<p>Á viðbúnaður.is/reiknivel velur þú „Vista áætlun“ og opnar skrána hér. Ekkert er sent neitt, og skráin breytir engu fyrr en þú samþykkir forskoðunina.</p>' +
+      '<div class="f"><label for="pl-in">Áætlunarskrá (JSON)</label><input type="file" id="pl-in" accept=".json,application/json" data-chg="planfile"></div></section>';
+    return h;
+  }
+  /* Móttaka: kvittun og birgðir í einni vistun. Sama móttaka aftur breytir engu. Umfram óafhent magn þarf val. */
+  function receiptConfirm(mode) {
+    var x = S.ui.rc; if (!x) return;
+    var od = orderDocs(), o = od.orders[x.oid]; if (!o) { S.ui.rc = null; render(); return; }
+    var line = (o.lines || []).filter(function (l) { return l.id === x.lid; })[0]; if (!line) return;
+    var rid = x.ref ? VBA.receiptId(x.oid, x.lid, x.ref) : x.rid, ws = [];
+    if (line.kind === 'product' && line.item) productWrite(line.item, line.nm, line.kc, ws);
+    var res = VBA.receive({ order: o, oid: x.oid, receipts: od.receipts, recOf: recOfItem },
+      { rid: rid, lid: x.lid, q: VB.num(x.q), pl: x.pl, at: Date.now(), ref: x.ref, cap: mode === 'cap', all: mode === 'all' });
+    if (res.dup) { S.ui.rc = null; S.ui.rcOver = null; render(); toast('Þessi móttaka er þegar skráð. Ekkert breyttist.'); return; }
+    if (res.over) { S.ui.rcOver = { over: res.over, open: res.open }; render(); return; }
+    if (res.error) { toast('Skráðu magn sem er meira en núll.'); return; }
+    putMany(ws.concat(res.writes.map(function (w) { return w[0] === 'item' ? [line.kind === 'product' ? 'i02' : itemDoc(w[1]), w[1], w[2]] : w; })));
+    S.ui.rc = null; S.ui.rcOver = null; render(); toast('Móttaka skráð.');
+  }
+  function planCsv() {
+    var p = activePlan(); if (!p) return;
+    var sh = planShop(p), rows = [['Vara', 'Kaupa', 'Eining', 'Þörf', 'Til á staðnum', 'Í pöntun', 'Vantar']];
+    sh.lines.forEach(function (l) {
+      if (l.omitted || !(l.buy > 0)) return;
+      var u = l.kind === 'product' ? VBA.PRODUCT_UNIT : l.unit;
+      rows.push([lineName(l.id, l.kind, l.name, l.fill), l.kind === 'product' || l.unit === 'kcal' ? l.buy : (l.pack ? l.packs + ' × ' + l.pack : l.buy), u, l.need, l.avail, l.open, l.missing]);
+    });
+    saveFile('innkaupalisti-' + sh.start + '.csv', VB.csv(rows)).then(function (ok) { if (ok) toast('Innkaupalistinn var sóttur.'); }, saveFailed);
+  }
+
+  var VIEW = { byrja: vByrja, gat: vGat, bok: vBok, heim: vHeim, yfirlit: vYfirlit, listinn: vListinn, til: vTil, rof: vRof, netid: vNetid, vetur: vVetur, meira: vMeira, innkaup: vInnkaup };
 
   /* ---------- Skrár: niðurhal, afrit, neyðarútgáfa, prentblöð ---------- */
   function saveFile(name, data) {
@@ -2283,6 +2558,36 @@
 
   /* ---------- Aðgerðir ---------- */
   var ACT = {
+    /* Innkaup (0.15) */
+    plok: function () { planImport(); },
+    plno: function () { S.ui.plPrev = null; render(); toast('Hætt við. Ekkert var lesið inn.'); },
+    plres: function (el) { planResolve(el.dataset.id, el.dataset.v); },
+    plrm: function () {
+      var p = activePlan(); if (!p) return;
+      drop('plans', p.key); render(); toast('Áætlunin var fjarlægð. Birgðir og pantanir haldast.');
+    },
+    plcsv: function () { planCsv(); },
+    plorder: function () {
+      var p = activePlan(); if (!p) return;
+      var sh = planShop(p), picked = sh.lines.filter(function (l) { return !l.omitted && l.buy > 0; }).map(function (l) { return l.id; });
+      var seller = ((byId('pl-seller') || {}).value || '').trim().slice(0, 60);
+      var o = VBA.orderFrom(sh, picked, { pl: p.pl, plan: p.key, at: Date.now(), n: seller });
+      if (!o.lines.length) { toast('Ekkert valið til að panta.'); return; }
+      putMany([['orders', uid('o'), o]]); S.ui.scrollTo = 'h-ord'; render();
+      toast('Pöntun skráð. Aðeins móttaka hækkar birgðirnar.');
+    },
+    rcopen: function (el) {
+      var o = orderDocs().orders[el.dataset.o]; if (!o) return;
+      var v = VBA.orderView(o, el.dataset.o, orderDocs().receipts), l = v.lines.filter(function (x) { return x.id === el.dataset.l; })[0]; if (!l) return;
+      S.ui.rc = { oid: el.dataset.o, lid: l.id, rid: uid('r'), q: l.open, pl: o.pl || 'A', ref: '' }; S.ui.rcOver = null; S.ui.scrollTo = 'rc-form'; render();
+      var q = byId('rc-q'); if (q) q.focus();
+    },
+    rcno: function () { S.ui.rc = null; S.ui.rcOver = null; render(); },
+    rcmode: function (el) { receiptConfirm(el.dataset.v); },
+    rcx: function (el) {
+      var od = orderDocs(), o = od.orders[el.dataset.o]; if (!o) return;
+      putMany([['orders', el.dataset.o, VBA.cancelOpen(o, el.dataset.o, od.receipts, el.dataset.l)]]); render(); toast('Óafhent magn fellt niður.');
+    },
     /* Einfalt viðmót eða allt kerfið. Valið er geymt með gögnunum og fylgir notandanum milli tækja. */
     vmode: function (el) { var v = +el.dataset.v ? 1 : 0, to = v ? 'gat' : 'heim'; setPref('sm', v); S.ui.keepScroll = false; if (S.view === to) { render(); window.scrollTo(0, 0); } else go(to); },
     qlist: function (el) { S.ui.gl = el.dataset.v; S.ui.qi = null; render(); },
@@ -2323,7 +2628,7 @@
       closeBook();
       VB_I18N.set(v); chrome(); paintSaveFail(); S.ui.keepScroll = true; render(); window.scrollTo(0, y);
       if (where) { var b = document.querySelector('#' + where + ' [data-v="' + v + '"]') || document.querySelector('#lang-top [data-v="' + v + '"]'); if (b) b.focus(); }
-      toast(v === 'en' ? 'English selected. Your records are unchanged.' : 'Íslenska valin. Skráningin er óbreytt.');
+      toast(v === 'en' ? 'Enska valin. Skráningin er óbreytt.' : 'Íslenska valin. Skráningin er óbreytt.');   // enska birtist úr þýðingunni, ekki merkt sem óþýdd
     },
     book: function (el) {
       var only = el.dataset.v || '', name = (openPart(only) ? 'opid-blad-' + only : only ? 'gatlisti-' + only : 'vidbunadarbokin') + '-' + stamp() + '.html';
@@ -2612,6 +2917,29 @@
   function saveEvent(e, patch) { var rec = VB.assign({}, e, patch); delete rec.id; put('events', e.id, rec); }
 
   var CHG = {
+    /* Innkaup (0.15) */
+    planfile: function (el) {
+      var file = el.files && el.files[0]; if (!file) return;
+      if (file.size > VBA.MAX_BYTES) { el.value = ''; S.ui.plErr = planErr({ code: 'size' }); render(); toast(S.ui.plErr); return; }
+      var fr = new FileReader();
+      fr.onload = function () { planOpenText(String(fr.result)); };
+      fr.onerror = function () { toast('Ekki tókst að lesa skrána.'); };
+      fr.readAsText(file);
+      el.value = '';
+    },
+    plplace: function (el) { if (S.ui.plPrev) { S.ui.plPrev.place = el.value; render(); } },
+    pladopt: function (el) { if (S.ui.plPrev) S.ui.plPrev.adopt[el.dataset.id] = el.checked; },
+    plpick: function (el) { if (S.ui.plPrev) { S.ui.plPrev.pick[el.dataset.id] = el.value; render(); } },
+    plomit: function (el) {
+      var p = activePlan(); if (!p) return;
+      var rec = VB.assign({}, p), om = (p.om || []).filter(function (k) { return k !== el.dataset.id; }); delete rec.key;
+      if (!el.checked) om.push(el.dataset.id);
+      rec.om = om; put('plans', p.key, rec); render();
+    },
+    plec: function (el) {
+      var p = activePlan(); if (!p) return;
+      var rec = VB.assign({}, p); delete rec.key; rec.ec = Math.max(0, Math.floor(VB.num(el.value))); put('plans', p.key, rec); render();
+    },
     /* Hak í gátlista: sama færsla og merkingin „til“ í Listanum. Þar sem magn er talið ræður það. */
     qk: function (el) {
       var it = itemById(el.dataset.id); if (!it) return;
@@ -2662,7 +2990,8 @@
     },
     qp: function (el) {
       var it = itemById(el.dataset.id); if (!it) return;
-      put(docOf(it), it.id, VB.setPlaceQty(rawRec(it), el.dataset.p, el.value, it.q ? it.q[2] : (it.un || '')));
+      /* Talning á staðnum: móttökur sem voru skráðar fyrir hana eru hluti af henni (ct). */
+      put(docOf(it), it.id, VB.markCount(VB.setPlaceQty(rawRec(it), el.dataset.p, el.value, it.q ? it.q[2] : (it.un || '')), el.dataset.p, Date.now()));
       patchItem(it.id);
     },
     ppv: function (el) {
@@ -2790,6 +3119,11 @@
   };
 
   var FORM = {
+    rc: function (f) {
+      var x = S.ui.rc; if (!x) return;
+      x.q = f.elements.q.value; x.pl = f.elements.pl.value; x.ref = f.elements.ref.value.trim();
+      receiptConfirm('');
+    },
     /* Leit af forsíðu: allir flokkar í einum lista. */
     find: function (f) {
       var q = f.elements.q.value.trim(); if (!q) { f.elements.q.focus(); return; }

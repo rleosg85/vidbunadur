@@ -42,13 +42,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sync[data-s="local"]::before{background:transparent;border:2px solid var(--grjot)}
 .sync[data-s="connecting"]::before,.sync[data-s="saving"]::before{background:var(--raf)}
 .sync[data-s="slow"]::before,.sync[data-s="error"]::before{background:var(--gos)}
-.hz{display:flex;align-items:center;gap:10px;width:100%;order:3}
+.hz{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;width:100%;order:3}
 .hz-l{font-size:14px;color:var(--grjot)}
 .seg-c{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--basalt);border-radius:var(--r);overflow:hidden}
 .seg-c button{appearance:none;border:0;border-left:1.5px solid var(--basalt);background:var(--skel);padding:7px 12px;min-height:38px;font-weight:600;cursor:pointer;white-space:nowrap}
 .seg-c button:first-child{border-left:0}
 .seg-c button[aria-pressed="true"]{background:var(--basalt);color:var(--hrim)}
-.hz .seg-c{display:flex;flex:1;min-width:0;max-width:460px}
+.hz .seg-c{display:flex;flex:1 1 auto;min-width:max-content;max-width:460px}  /* komist þrepin ekki fyrir fer fyrirsögnin í eigin línu, svo ekkert þrep klippist (enska á síma) */
+@media (max-width:359px){.hz .seg-c{min-width:0}.hz .seg-c button{padding:7px 2px;font-size:13px}}
 .hz .seg-c button{flex:1 1 auto;padding:7px 6px}
 
 /* Flipar */
@@ -710,3 +711,25 @@ html.bv-open{overflow:hidden}
 .i18n-p{text-decoration:underline dotted var(--grjot);text-underline-offset:3px}
 .i18n-tag{font-size:.8em;font-weight:700;color:var(--gos)}
 .i18n-note{font-size:.9rem;border-left:4px solid var(--gos);padding:.45rem .75rem;margin:.5rem 0 1rem;background:var(--gos-tint);color:var(--basalt)}
+
+/* Innkaup (0.15): áætlun úr reiknivélinni, innkaupalisti, pantanir og móttaka */
+.kvs{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0}
+.kv{display:flex;flex-direction:column;min-width:0}
+.kv span{font-size:13px;color:var(--grjot)}
+.kv b{font-variant-numeric:tabular-nums}
+.pl-lines,.shop,.rcl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pl-lines>li,.shop>li{border-top:1px solid var(--lina);padding-top:10px;display:flex;flex-direction:column;gap:4px}
+.pl-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.pl-h h3{margin:0}
+.shop-n{font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chk{display:inline-flex;align-items:baseline;gap:8px}
+.chk input{width:20px;height:20px;flex:none;align-self:center;margin:0}
+.pl-ch{border:0;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:8px}
+.pl-ch legend{font-weight:700;padding:0;margin-bottom:4px}
+.warn-c{border-left:6px solid var(--raf)}
+.rc-f{margin-top:8px}
+.order .pl-h h3{font-size:18px}
+.rcl li{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px}
+.food-k{margin-top:6px}
+@media (max-width:759px){.rc-f .fields{grid-template-columns:1fr}}
+.next-s{border-left:6px solid var(--raf);padding:8px 12px;background:var(--skel);margin:0}

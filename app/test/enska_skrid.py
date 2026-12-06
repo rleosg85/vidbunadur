@@ -13,11 +13,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 URL = (ROOT / 'dist/standalone.html').as_uri()
 OUT = ROOT / 'test/out/enska'; OUT.mkdir(parents=True, exist_ok=True)
 BK = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'test/out/afrit.json'
-VIEWS = ['byrja', 'gat', 'bok', 'heim', 'yfirlit', 'listinn', 'til', 'rof', 'netid', 'vetur', 'meira']
+VIEWS = ['byrja', 'gat', 'bok', 'heim', 'yfirlit', 'listinn', 'til', 'rof', 'netid', 'vetur', 'meira', 'innkaup']
+FIX = ROOT / 'test/fixtures/heimili-v1.json'
 SKIP = {'lang', 'vmode', 'wipe', 'wipeask', 'wipeno', 'baldel', 'baldelask', 'pldel', 'gudel', 'pdel', 'delitem',
         'editreset', 'hreset', 'rvclear', 'tilclear', 'impok', 'impno', 'decrypt', 'backup', 'backupnow', 'offline',
         'tasksfile', 'shopcsv', 'listcsv', 'invcsv', 'tilcsv', 'print', 'book', 'copysel', 'taskscopy', 'shopcopy',
-        'bookview', 'bookzoom', 'bookclose', 'saveretry', 'retry'}
+        'bookview', 'bookzoom', 'bookclose', 'saveretry', 'retry', 'plrm', 'plcsv', 'rcx', 'plorder'}
 PER_VIEW = 45
 COLLECT = """() => {
   const t = e => e.textContent.replace(/\\s+/g, ' ').trim();
@@ -39,6 +40,24 @@ def note(where, got):
 def save():
     out = {'bida': {k: sorted(v) for k, v in sorted(bida.items())}, 'lokad': {k: sorted(v) for k, v in sorted(lokad.items())}, 'villur': errors}
     (OUT / 'skrid.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+def seed_plan(pg):
+    """Innkaup: áætlun úr reiknivélinni lesin inn, vatn pantað og hluti þess móttekinn, svo skjárinn sýni lista, pöntun og móttöku."""
+    pg.goto(URL + '#innkaup'); pg.wait_for_timeout(200)
+    pg.locator('#pl-in').set_input_files(str(FIX)); pg.wait_for_timeout(200)
+    note('innkaup:forskodun', pg.evaluate(COLLECT))
+    pg.locator('[data-act="plok"]').click(); pg.wait_for_timeout(200)
+    for li in pg.locator('#pl-act ul.shop').first.locator(':scope > li').all():
+        cb = li.locator('input[data-chg="plomit"]')
+        if li.get_attribute('data-id') != 'water' and cb.count() and cb.is_checked(): cb.uncheck(); pg.wait_for_timeout(80)
+    pg.locator('[data-act="plorder"]').click(); pg.wait_for_timeout(200)
+    pg.locator('article.order [data-act="rcopen"]').first.click(); pg.locator('#rc-q').fill('20')
+    pg.locator('#rc-form button[type=submit]').click(); pg.wait_for_timeout(200)
+    pg.locator('article.order [data-act="rcopen"]').first.click(); pg.locator('#rc-q').fill('70')
+    pg.locator('#rc-form button[type=submit]').click(); pg.wait_for_timeout(200)
+    note('innkaup:umfram', pg.evaluate(COLLECT))
+    pg.locator('[data-act="rcno"]').click(); pg.wait_for_timeout(100)
 
 
 def crawl(pg, label):
@@ -82,6 +101,7 @@ with sync_playwright() as p:
             pg.locator('#bk-in').set_input_files(str(data)); pg.wait_for_timeout(400)
             if pg.locator('[data-act="impok"]').count(): pg.locator('[data-act="impok"]').click()
             pg.wait_for_timeout(300)
+        seed_plan(pg)
         crawl(pg, label)
         pg.goto(URL + '#meira'); pg.wait_for_timeout(200)
         if pg.locator('[data-act="vmode"][data-v="1"]').count():

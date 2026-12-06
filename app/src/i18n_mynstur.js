@@ -24,6 +24,10 @@
   var PER = { 'mann': 'per person', 'fullorðinn': 'per adult', 'barn': 'per child', 'heimili': 'per household' };
   function end(s) { return s ? '.' : ''; }
 
+  /* Innkaup (0.15): pakkar af tiltekinni stærð („12 × 5 L“) og dagsetning ein og sér („1. jan. 2028“). */
+  P(new RegExp('^' + N + ' × ' + N + ' (' + UNITS + ')$'), function (m) { return num(m[1]) + ' × ' + q(m[2], m[3]); });
+  P(/^(\d{1,2}\. (?:jan\.|feb\.|mars|apr\.|maí|júní|júlí|ágú\.|sep\.|okt\.|nóv\.|des\.) \d{4})$/, function (m) { return date(m[1]); });
+  P(/^((?:mán|þri|mið|fim|fös|lau|sun)\. \d{1,2}\. (?:jan\.|feb\.|mars|apr\.|maí|júní|júlí|ágú\.|sep\.|okt\.|nóv\.|des\.) kl\. \d{1,2}:\d{2})$/, function (m) { return date(m[1]); });
   /* Magn: „3 L á mann á dag, talið í mest 14 daga.“ og öll afbrigði þess */
   P(new RegExp('^' + N + ' (' + UNITS + ')(?: á (mann|fullorðinn|barn|heimili))?( á dag)?(?:, talið í mest ' + N + ' daga)?(\\.)?$'), function (m) {
     return q(m[1], m[2]) + (m[3] ? ' ' + PER[m[3]] : '') + (m[4] ? ' per day' : '') + (m[5] ? ', counted for up to ' + num(m[5]) + ' ' + pl(m[5], 'day', 'days') : '') + end(m[6]);
@@ -284,6 +288,11 @@
   /* Skjálesaramerki á atriðum: „Staða: …“ og „Staður: …“ (heiti atriðis er grunnlisti eða skráning notandans) */
   function itemName(x) { var a = tr(x); return str(a) ? a : (isUserText(x) ? x : a); }
   P(/^(Staða|Staður): ([\s\S]+)$/, function (m) { var a = itemName(m[2]); return str(a) ? (m[1] === 'Staða' ? 'Status: ' : 'Place: ') + a : a; });
+  /* Búnaður á stað (core.js): „Prófað á staðnum: FM-útvarp á rafhlöðum, og annað með sveif … til vara.“ Heitið getur innihaldið kommur. */
+  P(/^(Til á staðnum en óprófað|Prófað á staðnum): ([\s\S]+?)\.$/, function (m) {
+    var a = itemName(m[2]), h = tr(m[1] + ':');
+    return str(a) && str(h) ? h + ' ' + a.replace(/\.$/, '') + '.' : (str(a) ? h : a);
+  });
   /* Uppsetning: „Vatn heima þegar rafmagn fer“, „Hiti á „Varahúsið (B)“ þegar rafmagn fer“ */
   P(/^(Vatn|Hiti|Rafmagn eða hleðsla) (heima|á .+?) þegar rafmagn fer$/, function (m) { return t(m[1]) + ' ' + at(m[2]) + ' when the power goes out'; });
   /* Súlur nauðsynja: „Drykkjarvatn: vantar, Varahúsið (B). Ekkert nýtanlegt geymt vatn er á staðnum.“ */

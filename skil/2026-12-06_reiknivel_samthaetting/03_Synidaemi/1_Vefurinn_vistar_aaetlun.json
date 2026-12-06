@@ -1,0 +1,117 @@
+{
+  "format": "vidbunadur-heimilisaaetlun",
+  "version": 1,
+  "reglur": "2026-12-06.1",
+  "plan": {
+    "start": "2028-01-01",
+    "duration": 7,
+    "unit": "day",
+    "split": false,
+    "cycle": 30,
+    "waterRate": 3,
+    "waterPack": 5,
+    "waterStock": 24,
+    "foodPack": 2000,
+    "foodStock": 0,
+    "dietMargin": 0,
+    "pets": true,
+    "petWater": 0.5,
+    "petFood": 100,
+    "petWaterStock": 1,
+    "petFoodStock": 150,
+    "petPack": 500,
+    "people": [
+      {
+        "age": 35,
+        "unit": "y",
+        "ref": "f",
+        "kcal": "",
+        "milk": ""
+      },
+      {
+        "age": 35,
+        "unit": "y",
+        "ref": "m",
+        "kcal": "",
+        "milk": ""
+      },
+      {
+        "age": 1,
+        "unit": "y",
+        "ref": "avg",
+        "kcal": "",
+        "milk": ""
+      },
+      {
+        "age": 3,
+        "unit": "y",
+        "ref": "avg",
+        "kcal": "",
+        "milk": ""
+      }
+    ],
+    "pantry": [
+      {
+        "name": "Finn Crisp Original hrökkbrauð, 200 g",
+        "energy": 700,
+        "count": 2,
+        "share": 20,
+        "id": "line-1",
+        "catalog": "crisp"
+      }
+    ],
+    "supplies": {
+      "tissue": {
+        "rate": "",
+        "stock": 0,
+        "pack": 1,
+        "limit": ""
+      },
+      "nappies": {
+        "rate": "",
+        "stock": 0,
+        "pack": 1,
+        "limit": ""
+      },
+      "wipes": {
+        "rate": "",
+        "stock": 0,
+        "pack": 1,
+        "limit": ""
+      },
+      "soap": {
+        "rate": "",
+        "stock": 0,
+        "pack": 1,
+        "limit": ""
+      }
+    },
+    "gear": {
+      "lamp": {
+        "stock": 0,
+        "target": ""
+      },
+      "radio": {
+        "stock": 1,
+        "target": ""
+      },
+      "firstaid": {
+        "stock": 0,
+        "target": ""
+      },
+      "opener": {
+        "stock": 0,
+        "target": ""
+      },
+      "power": {
+        "stock": 0,
+        "target": ""
+      }
+    }
+  },
+  "selection": {
+    "open": true,
+    "water": "buy",
+    "omitted": []
+  }
+}

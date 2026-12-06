@@ -1,0 +1,69 @@
+{
+ "utgafa_apps": "0.15",
+ "efnisutgafa": "2026-12-06.1",
+ "reglur_reiknivelar": "2026-12-06.1",
+ "dagsetning": "2026-12-06",
+ "stada": "í prufuumhverfi; framleiðslan er óbreytt 0.14.1 þar til eigandinn samþykkir birtingu",
+ "grein": "claude/reiknivel-samthaetting",
+ "grunnur": {
+  "grein": "claude/lota-a-rett-astand",
+  "commit": "be804969c278628a36f0d6a03ef2794303055ef5",
+  "utgafa": "0.14.1"
+ },
+ "commit_smidar": "47ae7fcb5f00f3affd1ca18492a3bd83653b1a75",
+ "smidi": "cd app && python3 -I scripts/build_visuals.py && python3 -I scripts/build_i18n.py && python3 -I scripts/build.py && python3 -I scripts/build_proto.py",
+ "vefur_borinn_saman": {
+  "grein": "main",
+  "commit": "3c98cdd",
+  "skra": "vefur/reiknivel/index.html",
+  "git_blob": "d65a5ffb45b378405a453f32bb3221d032efebbd"
+ },
+ "prufuumhverfi": {
+  "slod": "https://claude.ai/artifact/H5LPUMPn1ZDjaG7Un2bfPg",
+  "birting": "1796597538-f54f",
+  "fyrri_birting": "1796592067-02a1",
+  "keyrsluutgafa": "0.2.100",
+  "titill": "Viðbúnaðarkerfið 0.15, prufa",
+  "skodad_i_skodara": "opnast, Innkaup-síðan birtist, engar villur"
+ },
+ "framleidsla": {
+  "slod": "https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY",
+  "birting": "1796592078-6108",
+  "utgafa": "0.14.1",
+  "breytt": false
+ },
+ "skrar_sha256": {
+  "aaetlun.js": "1add259e717379672bbec598c3ec3973852e9f17379470b42c0b9485bae3cdfe",
+  "app.js": "257415495efdc9183aca17cff9bb95156250a9360b2e48f38eb561a1c55da2f7",
+  "core.js": "12f3b70a97aa4f5a6cb46ac6940221501da334e17d665cd8de24743ca202813d",
+  "i18n.js": "2a44898401d0e651e699bda0f21ddc8ced5f80b89e6e272e655e1f4b2c84f7c8",
+  "i18n_en.js": "853b47cc79e356a4933a97c0ec42df6b95112caf675715e3cc3554852a46e799",
+  "i18n_mynstur.js": "1755d98556c9b68d3d7242e9b57f5042c0f90d8f13ab91c8efb3d9d938f7ac5e",
+  "index.html": "e10f3d3bd31c8ed4b06065a38548c3a4e7898b56e8c93b74d54ec7ff243446e2",
+  "seed.js": "3f831fde7b6566c6b8f6f48975b0ae976dcdf9bf41830e81fb2664f3daa4dc07",
+  "style.css": "5b12c8aa5116f1444fdd311956c2ec11ba6c46eaccd112eb355af635366e0b7e",
+  "visuals.js": "2ee6c4aeb2dd123dcfb135530730225800724f05f6d0b12bb446b3c0e64ee025"
+ },
+ "standalone_sha256": "8a699a36ae149e6a64930ea404be79c62c978a26125f3aa7996257d5cf8caf9e",
+ "prof": {
+  "core.test.js": "59 stóðust",
+  "samvinna.test.js": "12 stóðust",
+  "uttekt.test.js": "10 af 10",
+  "aaetlun.test.js": "26 stóðust",
+  "browser_test.py": "78 stóðust, engar villur í console",
+  "enska_test.py": "15 stóðust",
+  "innkaup_test.py": "12 stóðust, með leið til baka í 0.14.1",
+  "skjasaga.py": "3 athuganir stóðust, 9 skjámyndir",
+  "afturkollun_test.py": "3 stóðust (0.12)",
+  "enska_skrid.py": "0 óþýdd, 0 lokuð, 0 villur; 12 ábendingar eru eiginnöfn í enskum texta eða ensk orð með broddstaf"
+ },
+ "samanburdur_0141": {
+  "core.test.js": 59,
+  "samvinna.test.js": 12,
+  "uttekt.test.js": "10 af 10",
+  "browser_test.py": 78,
+  "enska_test.py": 15,
+  "afturkollun_test.py": 3
+ },
+ "leid_til_baka": "Sækja afrit í 0.15 (Meira → Gögn og afrit → Sækja afrit). Birta 0.14.1 aftur úr be80496. Birgðir haldast (prófað: 64 L á A). Áætlanir og pantanir standa óhreyfðar í samstilltri geymslu notandans og í afritinu; 0.14.1 geymir þær ekki í minni tækis án samstillingar."
+}
