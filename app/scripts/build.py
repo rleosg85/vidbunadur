@@ -5,6 +5,14 @@ src, site = "src", "dist/site"
 os.makedirs(site, exist_ok=True)
 files = ["index.html", "style.css", "seed.js", "core.js", "visuals.js", "app.js"]
 t = {f: open(os.path.join(src, f), encoding="utf-8").read() for f in files}
+# Embed the public grocery picker so site, standalone and in-app downloads all work offline.
+import base64
+from pathlib import Path
+pantry_path = Path(__file__).resolve().parents[2] / "vefur" / "reiknivel" / "index.html"
+pantry_b64 = base64.b64encode(pantry_path.read_bytes()).decode("ascii")
+pantry_marker = "null; /* build:pantry */"
+assert t["app.js"].count(pantry_marker) == 1
+t["app.js"] = t["app.js"].replace(pantry_marker, '"' + pantry_b64 + '";')
 t["style.css"] = open(os.path.join(src, "font.css"), encoding="utf-8").read() + t["style.css"]
 for f in ["seed.js", "core.js", "visuals.js", "app.js"]:
     assert "</script" not in t[f].lower(), f + " inniheldur lokamerki script"

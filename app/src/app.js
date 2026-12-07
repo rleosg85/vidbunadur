@@ -651,6 +651,18 @@
   /* Vatnið á listanum fyrir heimilið á þrepinu, til að sýna hvað breyttist. */
   function waterNow() { var it = itemById('V01-1-01'); if (!it) return ''; var T = VB.target(it, ctx(), rawRec(it)); return T != null ? VB.quickQty(T, 'L') : ''; }
 
+  // The build embeds the same public checklist that the calculator serves.
+  var pantryDocument = null; /* build:pantry */
+  var pantryUrl;
+  function pantryHref() {
+    if (!pantryDocument) return '../../vefur/reiknivel/index.html#matargatlisti';
+    if (!pantryUrl) {
+      var bytes = Uint8Array.from(atob(pantryDocument), function (c) { return c.charCodeAt(0); });
+      pantryUrl = URL.createObjectURL(new Blob([bytes], {type: 'text/html;charset=utf-8'}));
+    }
+    return pantryUrl + '#matargatlisti';
+  }
+
   function vGat() {
     var hz = horizon(), c = ctx(), td = today(), kind = qKind(), p = persons(), sm = simple(), h = '';
     var L = qTier(hz, c), bag = VB.quickList(QK.bag, itemById, c), car = VB.quickList(QK.car, itemById, c);
@@ -658,6 +670,8 @@
     function chip(v, label, n) { return '<button type="button" class="qchip" data-act="qlist" data-v="' + v + '" aria-pressed="' + (kind === v) + '"><span>' + label + '</span><span class="qchip-n">' + n + '</span></button>'; }
     h += '<section class="lead q-lead"><h1>Stutta leiðin</h1><p>' + (p ? '' : 'Gátlistar heimilisins fyrir rof á rafmagni, vatni og aðföngum, frá þremur dögum til heils árs. ') + 'Hakaðu við það sem er komið. Ekkert að telja og ekkert að skrifa.' +
       (p ? ' Magnið er fyrir ' + p + ' ' + VB.plural(p, 'mann', 'manns') + '. <a href="#netid">Breyta fjölda</a>' : '') + '</p>' + setupLead(p) + '</section>' + (hasData() ? taskCard() : '');
+    h += '<section class="stack"><h2>Matargátlisti heimilisins</h2><p>Veldu matvörur sem þið notið, skráðu hvað er til og sjáðu hvað vantar í matarbúrið.</p>' +
+      '<div class="row"><a class="btn" href="' + pantryHref() + '" target="_blank" rel="noopener">Velja matvörur</a></div></section>';
     h += '<nav class="qchips" aria-label="Gátlistar">' + chip('threp', TIER_SHORT[hz - 1], kT.on + '/' + kT.n) + chip('taska', 'Taskan', kB.on + '/' + kB.n) + chip('bill', 'Bíllinn', kC.on + '/' + kC.n) +
       chip('yfir', 'Yfirferð', rvDue() ? 'kominn tími' : rvCount() + '/' + QK.review.length) + '</nav>';
     if (kind === 'threp') {

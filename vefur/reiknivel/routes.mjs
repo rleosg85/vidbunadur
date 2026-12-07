@@ -1,7 +1,7 @@
 function vidWithCalculator(site,html){
   if(!site||typeof site.fetch!=='function')throw Error('Ekki fannst fyrirliggjandi fetch fall vefsins.');
   const canonical='xn--vibnaur-xzad1h.is';
-  const link='<section aria-label="Birgðir heimilisins" style="margin:1.2rem auto;padding:1rem;max-width:68rem;border-block:1px solid #84978d"><h2>Hvað þarf mitt heimili?</h2><p>Reiknaðu vatn, mat og búnað eftir aldri og fjölda daga. Settu það sem vantar á einn innkaupalista.</p><p><a href="/reiknivel">Opna birgðareiknivél</a> · <a href="/reiknivel?pakki=7">Velja sjö daga heimilispakka</a></p></section>';
+  const link='<section aria-label="Birgðir heimilisins" style="margin:1.2rem auto;padding:1rem;max-width:68rem;border-block:1px solid #84978d"><h2>Hvað þarf mitt heimili?</h2><p>Reiknaðu vatn, mat og búnað eftir aldri og fjölda daga. Settu það sem vantar á einn innkaupalista.</p><p><a href="/reiknivel">Opna birgðareiknivél</a> · <a href="/reiknivel#matargatlisti">Velja mat á gátlista heimilisins</a> · <a href="/reiknivel?pakki=7">Velja sjö daga heimilispakka</a></p></section>';
   const wrapper=Object.create(site);
   wrapper.fetch=async function(request,env,ctx){
     const url=new URL(request.url);
