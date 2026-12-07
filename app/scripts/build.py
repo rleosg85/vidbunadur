@@ -13,6 +13,13 @@ pantry_b64 = base64.b64encode(pantry_path.read_bytes()).decode("ascii")
 pantry_marker = "null; /* build:pantry */"
 assert t["app.js"].count(pantry_marker) == 1
 t["app.js"] = t["app.js"].replace(pantry_marker, '"' + pantry_b64 + '";')
+import subprocess
+guide_path = pantry_path.parent.parent / "vidbunadaraaetlun" / "build.mjs"
+guide_out = Path(site).resolve() / "vidbunadaraaetlun.html"
+subprocess.run(["node", str(guide_path), str(guide_out)], check=True)
+guide_marker = "null; /* build:guide */"
+assert t["app.js"].count(guide_marker) == 1
+t["app.js"] = t["app.js"].replace(guide_marker, '"' + base64.b64encode(guide_out.read_bytes()).decode("ascii") + '";')
 t["style.css"] = open(os.path.join(src, "font.css"), encoding="utf-8").read() + t["style.css"]
 for f in ["seed.js", "core.js", "visuals.js", "app.js"]:
     assert "</script" not in t[f].lower(), f + " inniheldur lokamerki script"

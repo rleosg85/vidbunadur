@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { buildGuide } from '../vidbunadaraaetlun/build.mjs';
 
 // Run against the built Worker entry in a checked-out copy of the existing Site.
 const target=process.argv[2];
@@ -24,7 +25,8 @@ if(match[0].includes('{')){
   original=body.slice(0,match.index)+'const '+previous+' = '+body.slice(match.index+match[0].length);
 }
 const wrapper=readFileSync(new URL('./routes.mjs',import.meta.url),'utf8');
-const merged=original+'\n'+mark+'\n'+wrapper+'\nexport default vidWithCalculator('+previous+', '+JSON.stringify(html)+');\n';
+const guide=buildGuide(html);
+const merged=original+'\n'+mark+'\n'+wrapper+'\nexport default vidWithCalculator('+previous+', '+JSON.stringify(html)+', '+JSON.stringify(guide)+');\n';
 if(readFileSync(path,'utf8').includes(mark))throw Error('Reiknivélin er þegar tengd. Byggðu upprunalega Worker aftur áður en viðbótin er uppfærð.');
 const temporary=path+'.reiknivel-check.mjs';
 writeFileSync(temporary,merged);
