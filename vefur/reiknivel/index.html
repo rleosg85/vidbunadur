@@ -346,7 +346,7 @@ const foodCatalog = pantryCatalog.items.map(item=>{
 
 const el=id=>document.getElementById(id);
 const htmlText=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>new Intl.NumberFormat('is-IS',{maximumFractionDigits:2}).format(n);
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}).replace(/[.,]/g,mark=>mark===','?'.':',');
 const dayName=d=>new Intl.DateTimeFormat('is-IS',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(d);
 const today=new Date();
 const state=initialState(isoDate(utcDate(today.getFullYear(),today.getMonth(),today.getDate())));

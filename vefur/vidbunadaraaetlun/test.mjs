@@ -63,3 +63,11 @@ assert.equal(model.chargeDays({...input,fuel:''},'generator'),null);
 assert.equal(model.chargeDays(input,'unknown'),null);
 assert(page.includes('id="vetrarrof"') && page.includes('48 klukkustundir'));
 console.log('Winter stock, access, horizon and constrained charging scenarios passed.');
+
+for(const [source,name] of [[file('ui.js'),'number'],[calc,'fmt']]){
+  const declaration=source.split('\n').find(line=>line.includes('const '+name+'='));
+  const format=vm.runInNewContext(declaration.trim()+';'+name);
+  assert.equal(format(1080),'1.080');
+  assert.equal(format(1080.5),'1.080,5');
+  assert.equal(format(0.75),'0,75');
+}

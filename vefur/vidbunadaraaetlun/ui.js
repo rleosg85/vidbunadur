@@ -26,7 +26,7 @@ const dateText=t=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(t||'');return m?Numb
 for(const id of Object.keys(state.energy))if(amount(raw.energy?.[id])!==null)state.energy[id]=String(raw.energy[id]).slice(0,16);
 const opened=new Set();
 let priorPrint=null;
-const number=n=>new Intl.NumberFormat('is-IS',{maximumFractionDigits:2}).format(n);
+const number=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}).replace(/[.,]/g,mark=>mark===','?'.':',');
 const titleDays=d=>d===365?'1 ár':d+' dagar';
 const text=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e;};
 function save(){try{localStorage.setItem(savedKey,JSON.stringify(state));}catch{$('saveStatus').textContent='Sjálfvirk vistun er óvirk. Sæktu eintak til að geyma breytingar.';}}
