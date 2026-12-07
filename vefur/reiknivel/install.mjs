@@ -24,7 +24,7 @@ if(match[0].includes('{')){
 }else{
   original=body.slice(0,match.index)+'const '+previous+' = '+body.slice(match.index+match[0].length);
 }
-const wrapper=readFileSync(new URL('./routes.mjs',import.meta.url),'utf8');
+const wrapper=readFileSync(new URL('./legacy-priority.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('./routes.mjs',import.meta.url),'utf8');
 const guide=buildGuide(html);
 const merged=original+'\n'+mark+'\n'+wrapper+'\nexport default vidWithCalculator('+previous+', '+JSON.stringify(html)+', '+JSON.stringify(guide)+');\n';
 if(readFileSync(path,'utf8').includes(mark))throw Error('Reiknivélin er þegar tengd. Byggðu upprunalega Worker aftur áður en viðbótin er uppfærð.');

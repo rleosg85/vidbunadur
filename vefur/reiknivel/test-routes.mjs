@@ -4,6 +4,14 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const rank=vm.runInNewContext(fs.readFileSync(new URL('./legacy-priority.js',import.meta.url),'utf8')+'\n;rankExistingChecklist');
+for(const [slug,late,first] of [['3-dagar','X06-thekjuefni','V01-1-01'],['billinn','X08-brusar','V08-1-03'],['taskan','X08-barnataska','X04-hofudljos'],['yfirferd','y-taska','y-vatn']]){
+ const row=id=>'<label class="checkrow"><input type="checkbox" data-item="'+id+'"><span><strong>Efni</strong></span></label>';
+ const before='<section id="hluti-1"><h2>Heiti</h2>'+row(late)+row('unknown')+row(first)+'</section>';
+ const after=rank(before,'/gatlistar/'+slug);
+ assert(after.indexOf(first)<after.indexOf(late));assert(after.indexOf(late)<after.indexOf('unknown'));assert.equal((after.match(/vid-priority/g)||[]).length,2);assert.equal((after.match(/type="checkbox"/g)||[]).length,3);
+}
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'vid-reiknivel-'));
 try{
  const component=path.join(dir,'reiknivel');
@@ -12,6 +20,7 @@ try{
  const runner=path.join(component,'install.mjs'), worker=path.join(dir,'worker.mjs');
  fs.copyFileSync(new URL('./install.mjs',import.meta.url),runner);
  fs.copyFileSync(new URL('./routes.mjs',import.meta.url),path.join(component,'routes.mjs'));
+ fs.copyFileSync(new URL('./legacy-priority.js',import.meta.url),path.join(component,'legacy-priority.js'));
  fs.writeFileSync(path.join(component,'index.html'),'<button id="choosePack">Pakki</button>');
  globalThis.HTMLRewriter=class {
    selectors=new Map();on(s,h){this.selectors.set(s,h);return this;}

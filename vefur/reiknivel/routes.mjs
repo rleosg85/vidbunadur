@@ -19,11 +19,15 @@ function vidWithCalculator(site,html,guide){
       return site.fetch(new Request(url,request),env,ctx);
     }
     const response=await site.fetch(request,env,ctx);
-    if(request.method!=='GET'||!['/','/gatlistar/3-dagar'].includes(route)||response.status!==200||!response.headers.get('Content-Type')?.toLowerCase().includes('text/html'))return response;
+    const checklist=/^\/gatlistar\/(3-dagar|taskan|billinn|yfirferd)$/.test(route);
+    if(request.method!=='GET'||(!checklist&&route!=='/gatlistar')||response.status!==200||!response.headers.get('Content-Type')?.toLowerCase().includes('text/html'))return response;
     let inserted=false;
-    const navigation=link+'<p><a href="/vidbunadaraaetlun">Opna forgangsraðaða viðbúnaðaráætlun heimilisins</a></p>';
+    const paths=['3-dagar','yfirferd','taskan','billinn'],titles=['Fyrstu þrír dagarnir','Yfirferð heimilisins','Taskan','Bíllinn'];
+    const sequence='<section aria-label="Vinnuröð heimilislista"><h2>Í hvaða röð?</h2><ol>'+paths.map((p,i)=>'<li><a href="/gatlistar/'+p+'">'+titles[i]+'</a></li>').join('')+'</ol><p>Þetta er sjálfgefin vinnuröð. Yfirvofandi rýming færir töskuna framar og aðstæður ráða hvort heimilið reiðir sig á bíl. Barnavörur miða við heimili með börn. Veldu búnað sem hentar eigin aðstæðum og árstíma.</p><p><a href="/vidbunadaraaetlun">Sjá forgangsröð fyrir mitt heimili</a> · <a href="/kerfi">Opna viðbúnaðarkerfið</a></p></section>';
+    const navigation=(route==='/gatlistar/3-dagar'?link:'')+sequence;
     const inject=new HTMLRewriter().on('main',{element(e){if(!inserted){e.append(navigation,{html:true});inserted=true;}}}).on('body',{element(e){e.onEndTag(tag=>{if(!inserted){tag.before(navigation,{html:true});inserted=true;}});}});
-    const result=inject.transform(response);
+    const prepared=checklist?new Response(rankExistingChecklist(await response.text(),route),{status:response.status,statusText:response.statusText,headers:response.headers}):response;
+    const result=inject.transform(prepared);
     const headers=new Headers(result.headers);
     for(const key of ['content-length','etag','last-modified','content-md5'])headers.delete(key);
     return new Response(result.body,{status:result.status,statusText:result.statusText,headers});
