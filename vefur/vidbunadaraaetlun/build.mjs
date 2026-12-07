@@ -14,8 +14,8 @@ export function buildGuide(calculator=readFileSync(here('../reiknivel/index.html
       codes.add(item.id);
     }
   }
-  const slots={'/*STYLES*/':source('guide.css'),'GUIDEDATA':JSON.stringify(catalog).replace(/</g,'\\u003c'),'CALCB64':Buffer.from(calculator).toString('base64'),'/*MODEL*/':source('model.js'),'/*UI*/':source('ui.js')};
-  return source('page.html').replace(/\/\*STYLES\*\/|GUIDEDATA|CALCB64|\/\*MODEL\*\/|\/\*UI\*\//g,token=>slots[token]);
+  const slots={WINTERGUIDE:source('vetrarrof.html'),'/*STYLES*/':source('guide.css'),'GUIDEDATA':JSON.stringify(catalog).replace(/</g,'\\u003c'),'CALCB64':Buffer.from(calculator).toString('base64'),'/*MODEL*/':source('model.js'),'/*UI*/':source('ui.js')};
+  return source('page.html').replace(/\/\*STYLES\*\/|WINTERGUIDE|GUIDEDATA|CALCB64|\/\*MODEL\*\/|\/\*UI\*\//g,token=>slots[token]);
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   writeFileSync(process.argv[2]||here('./index.html'),buildGuide());

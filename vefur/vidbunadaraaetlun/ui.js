@@ -13,9 +13,16 @@ let raw=baked?.state||{};
 try{const disk=localStorage.getItem(savedKey);if(disk)raw=JSON.parse(disk);}catch{}
 if(!raw||typeof raw!=='object')raw={};
 const state=defaultState();
+if(['independent','generator'].includes(raw.chargeSource))state.chargeSource=raw.chargeSource;
+for(const id of Object.keys(state.winter)){
+  if(typeof raw.winter?.[id]==='string')state.winter[id]=raw.winter[id].slice(0,16);
+}
 if(horizons.includes(raw.days))state.days=raw.days;
 state.flags=Array.isArray(raw.flags)?Object.keys(flagNames).filter(f=>raw.flags.includes(f)):[];
 for(const [id,value] of Object.entries(raw.done||{}))if(known.has(id)&&value===true)state.done[id]=true;
+for(const [id,v] of Object.entries(raw.vottun||{}))if(state.done[id]&&v&&horizons.includes(v.d))state.vottun[id]={d:v.d,t:typeof v.t==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v.t)?v.t:''};
+const isoToday=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');};
+const dateText=t=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(t||'');return m?Number(m[3])+'.'+Number(m[2])+'.'+m[1]:'';};
 for(const id of Object.keys(state.energy))if(amount(raw.energy?.[id])!==null)state.energy[id]=String(raw.energy[id]).slice(0,16);
 const opened=new Set();
 let priorPrint=null;
@@ -32,7 +39,7 @@ for(const d of horizons)option($('durations'),'days',d,titleDays(d),state.days==
 for(const [f,label] of Object.entries(flagNames))option($('flags'),'flags',f,label,state.flags.includes(f));
 const horizonNotes={3:'Byggið grunn sem allir á heimilinu finna.',7:'Æfið heila viku með sama mat, vatni og hleðslu og þið ætlið að treysta á.',14:'Staðfestið endurhleðslu, áfyllingu og aðra leið ef aðalbúnaður bilar.',30:'Skipuleggið viðhald, vaktaskipti og endurbirgðir milli heimila.',90:'Æfið erfiða vetrarviku og reiknið hvaða aðföng þarf aftur og aftur.',365:'Ársáætlun tengir saman árstíðir, mælda framleiðslu, viðhald og reglulegar aðfangaleiðir.'};
 function render(){
- const items=plan(data.groups,state),all=items.flatMap(g=>g.rows),count=all.filter(x=>state.done[x.id]).length;
+ const items=plan(data.groups,state),all=items.flatMap(g=>g.rows),count=all.filter(x=>x.st==='ok').length;
  $('aim').textContent='Markmið: '+titleDays(state.days)+'. '+horizonNotes[state.days];
  $('localNotes').replaceChildren(...state.flags.map(f=>text('p',special[f])));
  $('progress').value=count;$('progress').max=Math.max(1,all.length);
@@ -45,13 +52,15 @@ function render(){
  for(const [i,g] of items.entries()){
    const details=text('details',undefined,'group');details.id='listi-'+g.id;
    details.open=opened.has(g.id);
-   const summary=text('summary');summary.append(text('span',String(i+1).padStart(2,'0'),'order'),text('strong',g.title),text('small',g.rows.filter(x=>state.done[x.id]).length+'/'+g.rows.length+' staðfest'));
+   const summary=text('summary');summary.append(text('span',String(i+1).padStart(2,'0'),'order'),text('strong',g.title),text('small',g.rows.filter(x=>x.st==='ok').length+'/'+g.rows.length+' staðfest'));
    const body=text('div',undefined,'group-body');body.append(text('p',g.intro));
    for(const item of g.rows){
-     const row=text('article',undefined,'item'+(state.done[item.id]?' done':''));const side=text('div');side.append(text('span',item.p+' · '+levels[item.p],'p p'+item.p));
-     const info=text('div');info.append(text('h4',item.title),text('p',item.action),text('p','Próf: '+item.test,'test'));
-     const label=text('label',undefined,'check'),checkbox=text('input');checkbox.type='checkbox';checkbox.dataset.task=item.id;checkbox.checked=!!state.done[item.id];
-     checkbox.setAttribute('aria-label','Staðfest: '+item.title);label.append(checkbox,document.createTextNode('Prófað og staðfest'));info.append(label);row.append(side,info);body.append(row);
+     const row=text('article',undefined,'item'+(item.st==='ok'?' done':''));const side=text('div');side.append(text('span',item.p+' · '+levels[item.p],'p p'+item.p));
+     const info=text('div');info.append(text('h4',item.title),text('p',item.action),text('p','Próf: '+testText(item,state.days),'test'));
+     const v=state.vottun[item.id];
+     if(item.st==='stale')info.append(text('p',(v?'Staðfest fyrir '+dayWords(v.d)+(v.t?' ('+dateText(v.t)+')':''):'Staðfest áður, án tímabils')+'. Fyrir '+dayWords(state.days)+' þarf að telja og prófa aftur.','stale'));
+     const label=text('label',undefined,'check'),checkbox=text('input');checkbox.type='checkbox';checkbox.dataset.task=item.id;checkbox.checked=item.st==='ok';
+     checkbox.setAttribute('aria-label','Staðfest: '+item.title);label.append(checkbox,document.createTextNode('Prófað og staðfest'+(item.timabil&&item.st==='ok'&&v?' fyrir '+dayWords(v.d)+(v.t?' ('+dateText(v.t)+')':''):'')));info.append(label);row.append(side,info);body.append(row);
    }
    const refs=text('p',undefined,'sourcelinks');refs.append(document.createTextNode('Heimildir: '));for(const [j,s] of g.sources.entries()){if(j)refs.append(document.createTextNode(' · '));refs.append(link(...data.sources[s]));}
    body.append(refs);details.append(summary,body);sections.push(details);
@@ -62,22 +71,38 @@ function render(){
 $('setup').addEventListener('change',e=>{
  if(e.target.name==='days')state.days=Number(e.target.value);
  if(e.target.name==='flags')state.flags=Array.from($('flags').querySelectorAll('input:checked'),x=>x.value);
- save();render();
+ save();render();updateEnergy();
 });
 $('lists').addEventListener('change',e=>{
  const id=e.target.dataset.task;if(!known.has(id))return;
- if(e.target.checked)state.done[id]=true;else delete state.done[id];
+ if(e.target.checked){state.done[id]=true;state.vottun[id]={d:state.days,t:isoToday()};}else{delete state.done[id];delete state.vottun[id];}
  opened.add(e.target.closest('details').id.slice(6));save();render();
  $('lists').querySelector('[data-task="'+id+'"]')?.focus({preventScroll:true});
 });
 function reveal(){const id=location.hash.slice(1);if(id.startsWith('listi-')){const group=$(id);if(group){group.open=true;group.scrollIntoView();}}}
 window.addEventListener('hashchange',reveal);
 $('topLink').addEventListener('click',()=>{const id=$('topLink').hash.slice(1);if($(id)?.tagName==='DETAILS')$(id).open=true;});
+function renderWater(){
+  const result=winterWater(state.winter);
+  $('winterAnswer').textContent=result
+    ? 'Heildarþörf '+number(result.target)+' L. Vantar '+number(result.gap)+' L. '+(result.gap>0?'Forðinn dugar í '+result.days+' heila daga. Fyrsti dagur með skort er dagur '+(result.days+1)+'.':'Tiltækt vatn nær yfir valið tímabil við skráða notkun.')
+    : 'Sláðu inn gildan fjölda, notkun, tiltækt magn og tímabil. Óþekkt magn gefur enga staðfesta endingu.';
+}
+for(const id of Object.keys(state.winter)){
+  const el=$(id);el.value=state.winter[id];el.maxLength=16;
+  el.addEventListener('input',()=>{state.winter[id]=el.value;renderWater();save();});
+}
+renderWater();
+$('chargeSource').value=state.chargeSource;
+$('chargeSource').addEventListener('change',()=>{state.chargeSource=$('chargeSource').value;updateEnergy();save();});
 function updateEnergy(){
- const v=energy(state.energy);
- $('balance').textContent=v.balance===null?'Skráðu hleðslu og notkun til samanburðar.':Math.abs(v.balance)<0.001?'Hleðsla dagsins nær rétt að mæta notkun. Enginn reiknaður afgangur.':v.balance>0?'Reiknaður afgangur: '+number(v.balance)+' kWh á dag.':'Það vantar '+number(-v.balance)+' kWh á dag til að halda bankanum í jafnvægi.';
- $('runtime').textContent=v.runtime===null?'Sláðu inn jákvæða sólarhringsnotkun og nýtanlega orku.':'Áætlaður rekstrartími: '+number(v.runtime)+' klst.';
- $('fuelout').textContent=v.daily===null?'Sláðu inn jákvæða eyðslu og gangtíma, mest 24 klst. á dag.':'Notkun á dag: '+number(v.daily)+' L.'+(v.days===null?' Skráðu magn til að sjá endingu.':' Birgðir duga í um '+number(v.days)+' daga.');
+ const v=energy(state.energy),D=state.days,aim=' Áætlunin nær yfir '+dayWords(D)+'.';
+ const endurance=chargeDays(state.energy,state.chargeSource);
+ $('balance').textContent=endurance===null?'Áætluð ending með hleðslu bíður mælinga og staðfests orkugjafa.':
+    endurance===Infinity?'Dagleg hleðsla mætir álagi meðan gjafinn skilar tilgreindri orku. Staðfestið að það gildi allt tímabilið.':
+    'Reiknuð ending með völdum gjafa: '+number(endurance)+' dagar. '+(endurance<D?'Nær ekki yfir '+dayWords(D)+'.':'Nær yfir valið tímabil miðað við forsendurnar.');
+ $('runtime').textContent=v.runtime===null?'Sláðu inn jákvæða sólarhringsnotkun og nýtanlega orku.':'Áætlaður rekstrartími án hleðslu: '+number(v.runtime)+' klst.'+(v.runtime<24*D?' Það dugar í um '+number(v.runtime/24)+' daga af '+D+'.':'');
+ $('fuelout').textContent=v.daily===null?'Sláðu inn jákvæða eyðslu og gangtíma, mest 24 klst. á dag.':'Notkun á dag: '+number(v.daily)+' L.'+(v.days===null?' Skráðu magn til að sjá endingu.':' Birgðir duga í um '+number(v.days)+' daga'+(v.days<D?', ekki út tímabilið.'+aim:'.'));
 }
 for(const id of Object.keys(state.energy)){const input=$(id);input.value=state.energy[id];input.maxLength=16;
  input.addEventListener('input',()=>{state.energy[id]=input.value.trim().slice(0,16);input.setAttribute('aria-invalid',String(input.value!==''&&(amount(input.value)===null||(id==='hours'&&amount(input.value)>24))));save();updateEnergy();});

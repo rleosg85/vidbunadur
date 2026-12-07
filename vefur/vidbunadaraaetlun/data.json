@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-07",
+  "edition": "2026-12-07.2",
   "groups": [
     {
       "id": "folk",
@@ -25,7 +25,8 @@
           "day": 3,
           "title": "Lyf, hjálpartæki og rafháð umönnun",
           "action": "Farið með apóteki eða meðferðaraðila yfir lyfjabirgðir, kæliþörf, rafhlöður og hvenær skal fara á stað með öruggu afli.",
-          "test": "Umsamið verklag og símanúmer eru til á pappír. Prófið aldrei með því að rjúfa afl til nauðsynlegs tækis."
+          "test": "Umsamið verklag og símanúmer eru til á pappír. Prófið aldrei með því að rjúfa afl til nauðsynlegs tækis.",
+          "timabil": {}
         },
         {
           "id": "folk-03",
@@ -54,6 +55,58 @@
       ]
     },
     {
+      "id": "vernd",
+      "title": "Öryggi fólks, sjálfsvörn og öruggur aðgangur",
+      "intro": "Ræðið hvernig börn, fullorðnir og þeir sem þurfa aðstoð komast í öryggi ef leið, geymsla eða afhending verður ótrygg. Skráið áætlunina á pappír.",
+      "sources": [
+        "alm",
+        "neyd",
+        "vernd"
+      ],
+      "items": [
+        {
+          "id": "vernd-01",
+          "p": 1,
+          "day": 3,
+          "title": "Ábyrgð á fólki og öruggt skjól",
+          "action": "Ákveðið hver aðstoðar hvern og hvar hittast má ef heimilið skiptist upp. Í neyð skal hafa samband við 112 þegar óhætt er.",
+          "test": "Afleysingamaður finnur leið og fundarstað með pappírsáætluninni."
+        },
+        {
+          "id": "vernd-02",
+          "p": 1,
+          "day": 7,
+          "title": "Ótrygg leið eða bein hótun",
+          "action": "Metið tiltæka örugga útleið eða skjól. Aflýsið ferð sem myndi leiða fólk í hættu.",
+          "test": "Við borð lýsir heimilið hvaða ferð stöðvast og hvernig annast skal börn og þá sem þurfa aðstoð."
+        },
+        {
+          "id": "vernd-03",
+          "p": 2,
+          "day": 14,
+          "title": "Aðgangur að vatni og birgðum",
+          "action": "Gerið grein fyrir hvað er til og hvað er öruggt að nálgast í dag. Setjið óstaðfestan aðgang til hliðar við ákvörðun um dvöl.",
+          "test": "Sýnið hvaða birgðir falla úr áætlun ef einn staður verður óaðgengilegur."
+        },
+        {
+          "id": "vernd-04",
+          "p": 2,
+          "day": 30,
+          "title": "Árekstur um sameiginleg úrræði",
+          "action": "Samræmið afnot bíls, rafstöðvar eða skjóls, umsjón og staðgengil.",
+          "test": "Tvö heimili óska eftir sömu getu á sama tíma. Hvort um sig tilgreinir raunhæfan kost."
+        },
+        {
+          "id": "vernd-05",
+          "p": 2,
+          "day": 90,
+          "title": "Afleysing og ákvörðun um A, B eða C",
+          "action": "Látið annan aðila taka við, staðfesta móttöku, aðstæður og leið, og ákveða hvenær þarf að bregðast við.",
+          "test": "Prófið við borð hvað breytist ef bæði símasamband og aðalflutningsleið bregðast."
+        }
+      ]
+    },
+    {
       "id": "vatn",
       "title": "Drykkjarvatn og áfylling",
       "intro": "Tryggið vatn sem má drekka strax. Finnið síðan hvernig verður fyllt á þegar geymda vatnið þrýtur.",
@@ -68,7 +121,12 @@
           "day": 3,
           "title": "Geymt drykkjarvatn",
           "action": "Miðið grunninn við minnst 3 lítra á mann á dag. Reiknið sérstaklega fyrir dýr og aðra vatnsnotkun og merkið ílátin.",
-          "test": "Teljið lítra á heimilinu. Fjórir í þrjá daga þurfa að lágmarki 36 lítra miðað við þetta viðmið."
+          "test": "Teljið lítra á heimilinu. Fjórir í þrjá daga þurfa að lágmarki 36 lítra miðað við þetta viðmið.",
+          "timabil": {
+            "folk": 4,
+            "a_mann_a_dag": 3,
+            "prof": "Teljið lítra á heimilinu. Fjórir í {dagar} þurfa að lágmarki {magn} lítra miðað við þetta viðmið."
+          }
         },
         {
           "id": "vatn-02",
@@ -299,7 +357,8 @@
           "day": 3,
           "title": "Handþvottur og sérþarfir",
           "action": "Takið saman sápu, hrein ílát, bleiur, tíðavörur og úrgangspoka eftir heimilissamsetningu.",
-          "test": "Prófið að þvo hendur úr íláti og undirbúa bleiuskipti án rennandi vatns."
+          "test": "Prófið að þvo hendur úr íláti og undirbúa bleiuskipti án rennandi vatns.",
+          "timabil": {}
         },
         {
           "id": "hrein-02",
@@ -680,6 +739,10 @@
     "vegir": [
       "Vegagerðin · Færð og umferð",
       "https://www.vegagerdin.is/"
+    ],
+    "vernd": [
+      "ProtectUK · Viðbrögð almennings við vopnaðri árás",
+      "https://www.protectuk.police.uk/advice-and-guidance/response/run-hide-tell"
     ]
   }
 }

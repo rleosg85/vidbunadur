@@ -1,6 +1,6 @@
 # Viðbúnaðaráætlun heimilisins
 
-Íslenskur leiðarvísir fyrir löng rafmagns- og netsambandsrof. Efnið byggir á tólf ráðgjafalistum. Hvert atriði fær auðkenni, röð, fyrsta tímabil, almennan forgang, aðgerð og sannprófun. Markmið heimilisins og viðkvæm kerfi færa viðkomandi verkefni framar. Staðfest atriði geymast þegar heimilið skiptir um tímabil. Almennar vörur í matarbúrinu og ritstýrðar vörutillögur hafa ólík hlutverk.
+Íslenskur leiðarvísir fyrir löng rafmagns- og netsambandsrof. Efnið byggir á 13 ráðgjafalistum með 65 verkefnum. Hvert atriði fær auðkenni, röð, fyrsta tímabil, almennan forgang, aðgerð og sannprófun. Markmið heimilisins og viðkvæm kerfi færa viðkomandi verkefni framar. Staðfestingar geymast milli heimsókna. Þegar valið er lengra tímabil opnast þau atriði aftur sem krefjast nýs mats á magni eða úthaldi. Vetraræfingin sameinar vatnsmat, varastað, vernd fólks og afleysingu. Almennar vörur í matarbúrinu og ritstýrðar vörutillögur hafa ólík hlutverk.
 
 - Vefslóðir eru `/`, `/forsida` og `/vidbunadaraaetlun`. `/eldri-forsida` veitir áfram aðgang að fyrri forsíðu. Aðrar slóðir, enska efnið, prentskjöl og reiknivél fara sína fyrri leið.
 - `node vefur/vidbunadaraaetlun/build.mjs` framleiðir sjálfstætt HTML-skjal úr þessum skrám með reiknivélinni og matargátlistanum til notkunar án nets.
