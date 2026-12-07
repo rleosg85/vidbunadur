@@ -30,9 +30,11 @@ try{
  };
  for(const [i,exportLine] of ['export default old;','export {old as default};'].entries()){
    fs.writeFileSync(worker,`const old={scheduled:()=>42,async fetch(r){let p=new URL(r.url).pathname;if(p==='/redirect')return Response.redirect('https://example.org',308);if(p==='/file')return new Response('pdf');return new Response(p==='/'?'<body><main>Original</main></body>':'<body>Gátlisti</body>',{headers:{'content-type':'text/html','etag':'old'}});}}; `+exportLine);
-   execFileSync(process.execPath,[runner,worker]);const w=(await import(pathToFileURL(worker).href+'?v='+i)).default;
+   const appFile=path.join(dir,'app.html');fs.writeFileSync(appFile,'<script id="src-app"></script>');
+   execFileSync(process.execPath,[runner,worker,appFile]);const w=(await import(pathToFileURL(worker).href+'?v='+i)).default;
    const req=p=>new Request('https://xn--vibnaur-xzad1h.is'+p);
-   for(const p of ['/','/forsida','/vidbunadaraaetlun']){const r=await w.fetch(req(p),{},{});const html=await r.text();assert.equal(r.status,200);assert(html.includes('id="guide-data"'));assert(html.includes('/reiknivel?pakki=7'));assert(html.includes('/eldri-forsida'));}
+   for(const p of ['/','/forsida','/vidbunadaraaetlun','/kerfi/aaetlanir']){const r=await w.fetch(req(p),{},{});const html=await r.text();assert.equal(r.status,200);assert(html.includes('id="guide-data"'));assert(html.includes('/reiknivel?pakki=7'));assert(html.includes('/eldri-forsida'));}
+   assert((await (await w.fetch(req('/kerfi/heimili'),{},{})).text()).includes('id="src-app"'));
    const oldHome=await w.fetch(req('/eldri-forsida'),{},{});assert.equal(await oldHome.text(),'<body>Gátlisti</body>');
    const shortList=await w.fetch(req('/gatlistar/3-dagar'),{},{});const listHtml=await shortList.text();assert(listHtml.includes('/vidbunadaraaetlun'));assert(listHtml.includes('/reiknivel?pakki=7'));assert(!shortList.headers.has('etag'));
    const normal=await w.fetch(req('/annad'),{},{});assert.equal(await normal.text(),'<body>Gátlisti</body>');assert.equal(normal.headers.get('etag'),'old');

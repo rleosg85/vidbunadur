@@ -656,6 +656,7 @@
   var guideDocument = null; /* build:guide */
   var guideUrl;
   function guideHref() {
+    if (location.pathname === '/kerfi/heimili' && /^(https?:)$/.test(location.protocol)) return '/kerfi/aaetlanir';
     if (!guideDocument) return '../../vefur/vidbunadaraaetlun/index.html';
     if (!guideUrl) {
       var bytes = Uint8Array.from(atob(guideDocument), function (c) { return c.charCodeAt(0); });
@@ -680,7 +681,7 @@
     function chip(v, label, n) { return '<button type="button" class="qchip" data-act="qlist" data-v="' + v + '" aria-pressed="' + (kind === v) + '"><span>' + label + '</span><span class="qchip-n">' + n + '</span></button>'; }
     h += '<section class="lead q-lead"><h1>Stutta leiðin</h1><p>' + (p ? '' : 'Gátlistar heimilisins fyrir rof á rafmagni, vatni og aðföngum, frá þremur dögum til heils árs. ') + 'Hakaðu við það sem er komið. Ekkert að telja og ekkert að skrifa.' +
       (p ? ' Magnið er fyrir ' + p + ' ' + VB.plural(p, 'mann', 'manns') + '. <a href="#netid">Breyta fjölda</a>' : '') + '</p>' + setupLead(p) + '</section>' + (hasData() ? taskCard() : '');
-    h += '<section class="stack"><h2>Viðbúnaðaráætlun heimilisins</h2><p>Raðaðu verkefnum eftir því hvað skiptir mestu fyrir fólkið, vatnið, hitann og rafmagnið á þínu heimili.</p><div class="row"><a class="btn p" href="' + guideHref() + '" target="_blank" rel="noopener">Opna forgangsraðaða gátlista</a></div></section>';
+    h += '<section class="stack"><h2>Viðbúnaðaráætlun heimilisins</h2><p>Raðaðu verkefnum eftir því hvað skiptir mestu fyrir fólkið, vatnið, hitann og rafmagnið á þínu heimili.</p><div class="row"><a class="btn p" href="' + guideHref() + '" target="_blank" rel="noopener">Opna forgangsraðaða gátlista</a> <a class="btn" href="' + guideHref() + '#hitaaaetlun" target="_blank" rel="noopener">Hitaáætlun</a> <a class="btn" href="' + guideHref() + '#vatnsgaedi" target="_blank" rel="noopener">Vatnsgæði</a> <a class="btn" href="' + guideHref() + '#loftgaedi" target="_blank" rel="noopener">Loftgæði</a> <a class="btn" href="' + guideHref() + '#ahaettur" target="_blank" rel="noopener">Áhættur á Íslandi</a></div></section>';
     h += '<section class="stack"><h2>Matargátlisti heimilisins</h2><p>Veldu matvörur sem þið notið, skráðu hvað er til og sjáðu hvað vantar í matarbúrið.</p>' +
       '<div class="row"><a class="btn" href="' + pantryHref() + '" target="_blank" rel="noopener">Velja matvörur</a></div></section>';
     h += '<nav class="qchips" aria-label="Gátlistar">' + chip('threp', TIER_SHORT[hz - 1], kT.on + '/' + kT.n) + chip('taska', 'Taskan', kB.on + '/' + kB.n) + chip('bill', 'Bíllinn', kC.on + '/' + kC.n) +

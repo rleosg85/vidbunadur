@@ -26,7 +26,10 @@ if(match[0].includes('{')){
 }
 const wrapper=readFileSync(new URL('./legacy-priority.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('./routes.mjs',import.meta.url),'utf8');
 const guide=buildGuide(html);
-const merged=original+'\n'+mark+'\n'+wrapper+'\nexport default vidWithCalculator('+previous+', '+JSON.stringify(html)+', '+JSON.stringify(guide)+');\n';
+const appPath=process.argv[3]||new URL('../../app/dist/standalone.html',import.meta.url);
+const homeApp=readFileSync(appPath,'utf8');
+if(!homeApp.includes('id="src-app"'))throw Error('Byggðu heimiliskerfið með app/scripts/build.py áður en vefurinn er tengdur.');
+const merged=original+'\n'+mark+'\n'+wrapper+'\nexport default vidWithCalculator('+previous+', '+JSON.stringify(html)+', '+JSON.stringify(guide)+', '+JSON.stringify(homeApp)+');\n';
 if(readFileSync(path,'utf8').includes(mark))throw Error('Reiknivélin er þegar tengd. Byggðu upprunalega Worker aftur áður en viðbótin er uppfærð.');
 const temporary=path+'.reiknivel-check.mjs';
 writeFileSync(temporary,merged);

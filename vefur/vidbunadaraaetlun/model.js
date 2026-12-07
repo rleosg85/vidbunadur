@@ -1,10 +1,10 @@
 const levels = ['','Nauðsynlegt','Gott að hafa','Má bíða','Valkvætt'];
-const horizons = [3,7,14,30,90,365];
+const horizons = [3,7,14,30,90,210,365];
 const elevated = {
   medical: ['folk-02','orka-01','orka-02','ljos-03','ferdir-02'],
   well: ['vatn-03','vatn-04','orka-01','orka-02'],
   cold: ['kaeli-01','kaeli-02','kaeli-03','kaeli-04','orka-01','orka-02'],
-  winter: ['hiti-01','hiti-02','hiti-03','hiti-04','ferdir-02']
+  winter: ['hiti-07','hiti-01','hiti-02','hiti-03','hiti-04','ferdir-02']
 };
 const special = {
   apartment: 'Sameiginlegt varaafl eða staðfestur aðgangur annars staðar getur hentað fjölbýli. Rekstur eldsneytisrafstöðvar á svölum eða í bílakjallara kemur ekki til greina.',
@@ -13,8 +13,11 @@ const special = {
   cold: 'Mælið kælinn eða frystikistuna í heilan sólarhring og staðfestið ræsingu áður en þið veljið bankann.',
   winter: 'Fáið svar um virkni hita og dælu í húsinu og semjið fyrirfram um hlýjan dvalarstað.'
 };
-const defaultState=()=>({days:3,flags:[],done:{},vottun:{},winter:{winterPeople:'4',winterRate:'3',winterStock:'168',winterDays:'90'},chargeSource:'unknown',energy:{use:'',usable:'',rate:'',hours:'',fuel:'',recovery:''}});
+const defaultState=()=>({days:3,heatType:'',months:Array.from({length:7},()=>({period:'',place:'',supply:'',backup:''})),hazards:[],flags:[],done:{},vottun:{},winter:{winterPeople:'4',winterRate:'3',winterStock:'168',winterDays:'90'},chargeSource:'unknown',energy:{use:'',usable:'',rate:'',hours:'',fuel:'',recovery:''}});
 function priority(item,state) {
+  if(['pump','electric'].includes(state.heatType)&&['orka-01','orka-02','hiti-07'].includes(item.id))return 1;
+  const riskTasks={jardskjalfti:'ah-02',eldgos:'ferdir-02',aska:'loft-03',gas:'loft-04',ofsavedur:'hiti-07',ofanflod:'ferdir-02',vatnsflod:'gaedi-03',eldur:'loft-03',innvidir:'gaedi-03',smit:'hrein-01'};
+  if(state.hazards?.some(h=>riskTasks[h]===item.id))return 1;
   return state.flags.some(f=>(elevated[f]||[]).includes(item.id)) ? 1 : item.p;
 }
 // Atriði með „timabil“ í data.json mæla magn sem eyðist á dag (vatn, lyf, rekstrarvörur).

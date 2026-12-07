@@ -5,13 +5,13 @@ import {buildGuide} from './build.mjs';
 const file=name=>fs.readFileSync(new URL(name,import.meta.url),'utf8');
 const data=JSON.parse(file('data.json')),groups=data.groups;
 const model=vm.runInNewContext(file('model.js')+'\n;({energy,plan,defaultState,priority,horizons,status,testText,winterWater,chargeDays});');
-assert.equal(groups.length,13);assert.equal(groups.flatMap(g=>g.items).length,65);
+assert.equal(groups.length,16);assert.equal(groups.flatMap(g=>g.items).length,81);
 const basic=model.defaultState();let previous=new Set();
 for(const days of model.horizons){
  const items=model.plan(groups,{...basic,days}).flatMap(g=>g.rows),now=new Set(items.map(x=>x.id));
  assert([...previous].every(id=>now.has(id)));assert.equal(now.size,items.length);previous=now;
 }
-assert.equal(previous.size,65);
+assert.equal(previous.size,81);
 const basicIds=model.plan(groups,basic).flatMap(g=>g.rows).map(x=>x.id);
 assert(!basicIds.includes('vatn-04'));
 const well=model.plan(groups,{...basic,flags:['well']}).flatMap(g=>g.rows);
@@ -24,7 +24,7 @@ const complete=Object.fromEntries([...previous].map(id=>[id,true]));
 const stamped=Object.fromEntries([...previous].map(id=>[id,{d:365,t:'2026-12-07'}]));
 assert(model.plan(groups,{...state,done:complete,vottun:stamped}).every(g=>!g.next));
 // Staðfesting án tímabils (eldri gögn): aðeins atriði sem mæla magn á dag opnast aftur á lengra tímabili.
-assert.deepEqual(model.plan(groups,{...state,done:complete}).flatMap(g=>g.rows).filter(x=>x.st!=='ok').map(x=>x.id).sort(),['folk-02','hrein-01','vatn-01']);
+assert.deepEqual(model.plan(groups,{...state,done:complete}).flatMap(g=>g.rows).filter(x=>x.st!=='ok').map(x=>x.id).sort(),['folk-02','gaedi-04','hiti-07','hiti-09','hrein-01','vatn-01']);
 const water=groups.flatMap(g=>g.items).find(x=>x.id==='vatn-01');
 assert.equal(model.testText(water,3),water.test);
 assert(model.testText(water,14).includes('Fjórir í 14 daga þurfa að lágmarki 168 lítra'));
@@ -48,7 +48,7 @@ const ids=[...page.matchAll(/\sid="([\w-]+)"/g)].map(m=>m[1]);assert.equal(new S
 for(const m of file('ui.js').matchAll(/\$\('([\w-]+)'\)/g))assert(ids.includes(m[1]),m[1]);
 for (const id of Object.keys(basic.energy))assert(ids.includes(id));
 assert(!page.includes('<script src='));assert(!page.includes('/*UI*/'));assert(!page.includes('/*MODEL*/'));
-console.log('13 lists, 65 tasks, six cumulative horizons, conditional priorities, horizon-bound confirmations, energy calculations, offline calculator, and UI targets passed.');
+console.log('16 lists, 81 tasks, seven cumulative horizons, conditional priorities, horizon-bound confirmations, energy calculations, offline calculator, and UI targets passed.');
 
 
 assert.deepEqual({...model.winterWater(basic.winter)},{target:1080,days:14,gap:912});
@@ -71,3 +71,11 @@ for(const [source,name] of [[file('ui.js'),'number'],[calc,'fmt']]){
   assert.equal(format(1080.5),'1.080,5');
   assert.equal(format(0.75),'0,75');
 }
+
+assert.equal(model.plan(groups,basic)[0].id,'hiti');
+assert(model.horizons.includes(210));
+assert(model.plan(groups,{...basic,days:210}).flatMap(g=>g.rows).some(x=>x.id==='hiti-09'));
+assert(model.plan(groups,{...basic,hazards:['gas']}).flatMap(g=>g.rows).some(x=>x.id==='loft-04'&&x.p===1));
+assert(model.plan(groups,{...basic,heatType:'pump'}).flatMap(g=>g.rows).some(x=>x.id==='orka-02'&&x.p===1));
+for(const id of ['hitaaaetlun','vatnsgaedi','loftgaedi','ahaettur','kerfisrammi'])assert(page.includes('id="'+id+'"'));
+assert.equal((page.match(/type="checkbox" data-hazard=/g)||[]).length,10);

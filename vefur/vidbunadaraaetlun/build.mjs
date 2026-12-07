@@ -14,8 +14,17 @@ export function buildGuide(calculator=readFileSync(here('../reiknivel/index.html
       codes.add(item.id);
     }
   }
-  const slots={WINTERGUIDE:source('vetrarrof.html'),'/*STYLES*/':source('guide.css'),'GUIDEDATA':JSON.stringify(catalog).replace(/</g,'\\u003c'),'CALCB64':Buffer.from(calculator).toString('base64'),'/*MODEL*/':source('model.js'),'/*UI*/':source('ui.js')};
-  return source('page.html').replace(/\/\*STYLES\*\/|WINTERGUIDE|GUIDEDATA|CALCB64|\/\*MODEL\*\/|\/\*UI\*\//g,token=>slots[token]);
+  const hazards=JSON.parse(source('ahaettur.json'));
+  const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const groups=new Map(catalog.groups.map(g=>[g.id,g.title]));
+  const card=h=>{
+    if(!catalog.sources[h.source]||h.groups.some(g=>!groups.has(g))||!/^[-a-z0-9]+$/.test(h.id))throw Error('Ógild sviðsmynd: '+h.id);
+    const [label,url]=catalog.sources[h.source];
+    return '<article class="haz-card"><label class="haz-select"><input type="checkbox" data-hazard="'+esc(h.id)+'"> Í minni áætlun · '+esc(h.title)+'</label><details class="haz-details"><summary>'+esc(h.title)+'</summary><p>'+esc(h.action)+'</p><p><strong>Æfing.</strong> '+esc(h.test)+'</p><p>'+h.groups.map(id=>'<a href="#listi-'+id+'">'+esc(groups.get(id))+'</a>').join(' · ')+'</p><a href="'+esc(url)+'">'+esc(label)+'</a></details></article>';
+  };
+  const safety=source('husvernd.html').replace('HAZARDCARDS',hazards.map(card).join(''));
+  const slots={HUSVERND:safety,WINTERGUIDE:source('vetrarrof.html'),'/*STYLES*/':source('guide.css'),'GUIDEDATA':JSON.stringify(catalog).replace(/</g,'\\u003c'),'CALCB64':Buffer.from(calculator).toString('base64'),'/*MODEL*/':source('model.js'),'/*UI*/':source('ui.js')};
+  return source('page.html').replace(/\/\*STYLES\*\/|WINTERGUIDE|HUSVERND|GUIDEDATA|CALCB64|\/\*MODEL\*\/|\/\*UI\*\//g,token=>slots[token]);
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   writeFileSync(process.argv[2]||here('./index.html'),buildGuide());
