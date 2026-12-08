@@ -19,7 +19,7 @@ try{
  fs.cpSync(new URL('../vidbunadaraaetlun',import.meta.url),path.join(dir,'vidbunadaraaetlun'),{recursive:true});
  const runner=path.join(component,'install.mjs'), worker=path.join(dir,'worker.mjs');
  fs.copyFileSync(new URL('./install.mjs',import.meta.url),runner);
- for(const name of ['statistics.js','statistics-client.js','audience.js','audience-client.js'])fs.copyFileSync(new URL('./'+name,import.meta.url),path.join(component,name));
+ for(const name of ['mottaka.html','statistics.js','statistics-client.js','audience.js','audience-client.js'])fs.copyFileSync(new URL('./'+name,import.meta.url),path.join(component,name));
  fs.copyFileSync(new URL('./routes.mjs',import.meta.url),path.join(component,'routes.mjs'));
  fs.copyFileSync(new URL('./legacy-priority.js',import.meta.url),path.join(component,'legacy-priority.js'));
  fs.writeFileSync(path.join(component,'index.html'),'<button id="choosePack">Pakki</button>');
@@ -33,6 +33,17 @@ try{
    fs.writeFileSync(worker,`const old={scheduled:()=>42,async fetch(r){let p=new URL(r.url).pathname;if(p==='/redirect')return Response.redirect('https://example.org',308);if(p==='/file')return new Response('pdf');return new Response(p==='/'?'<body><main>Original</main></body>':'<body>Gátlisti</body>',{headers:{'content-type':'text/html','etag':'old'}});}}; `+exportLine);
    const appFile=path.join(dir,'app.html');fs.writeFileSync(appFile,'<script id="src-app"></script>');
    execFileSync(process.execPath,[runner,worker,appFile]);const w=(await import(pathToFileURL(worker).href+'?v='+i)).default;
+   for(const host of ['verumviðbuin.is','verumviðbúin.is']){
+     for(const path of ['/','/tolfraedi','/maelingar/teljari.js']){
+       const dest='https://'+host+path;
+       const res=await w.fetch(new Request(dest),{},{});assert.equal(res.status,200);
+       const body=await res.text();assert(body.includes('rekur þessa sjálfstæðu síðu'));
+       assert.deepEqual([...body.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['https://verumvidbuin.is/','https://xn--vibnaur-xzad1h.is/almannavarnir']);
+       assert(!/<script|<form|http-equiv/i.test(body));assert.equal(res.headers.get('Referrer-Policy'),'no-referrer');
+       assert.equal(await (await w.fetch(new Request(dest,{method:'HEAD'}),{},{})).text(),'');
+       assert.equal((await w.fetch(new Request(dest,{method:'POST'}),{},{})).status,405);
+     }
+   }
    const req=p=>new Request('https://xn--vibnaur-xzad1h.is'+p);
    for(const p of ['/','/forsida','/vidbunadaraaetlun','/kerfi/aaetlanir']){const r=await w.fetch(req(p),{},{});const html=await r.text();assert.equal(r.status,200);assert(html.includes('id="guide-data"'));assert(html.includes('/reiknivel?pakki=7'));assert(html.includes('/eldri-forsida'));}
    assert((await (await w.fetch(req('/kerfi/heimili'),{},{})).text()).includes('id="src-app"'));

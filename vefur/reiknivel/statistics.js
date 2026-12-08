@@ -71,10 +71,16 @@ async function vidStatCollect(req,env,url) {
     return vidStatResponse(null,204);
   }catch{return vidStatResponse(null,503);}
 }
-function withSiteStatistics(site,client) {
+function withSiteStatistics(site,client,entryHtml) {
   const wrapper=Object.create(site);
   wrapper.fetch=async function(req,env,ctx) {
     const url=new URL(req.url),path=url.pathname.replace(/\/$/,'');
+    const entryHosts=['xn--verumvibuin-vdb.is','xn--verumvibin-o9a5j.is'];
+    if(entryHosts.includes(url.hostname)||path==='/velja-vef'){
+      const headers={'Content-Type':'text/html; charset=utf-8','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'","Cache-Control":"no-cache"};
+      if(!['GET','HEAD'].includes(req.method))return new Response(null,{status:405,headers:{...headers,Allow:'GET, HEAD'}});
+      return new Response(req.method==='HEAD'?null:entryHtml,{headers});
+    }
     if(path==='/maelingar/umfang')return vidAudienceCollect(req,env,url);
     if(path==='/maelingar/telja') return vidStatCollect(req,env,url);
     if(!['/maelingar','/maelingar/teljari.js','/tolfraedi'].includes(path)) return site.fetch(req,env,ctx);
