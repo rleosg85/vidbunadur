@@ -15,7 +15,7 @@ for (const [key,label] of Object.entries({heat:'hitaáætlun',water:'vatnsgæði
 }
 vidStatLabels.w_open_system='Fylgja tengli úr leiðarvísi í kerfið';
 const vidStatViews = new Set(['w_home','w_calc','w_official','w_lists','w_3days','w_bag','w_car','w_review','s_guide','s_home']);
-const vidStatScript = '<script defer src="/maelingar/teljari.js"></script>';
+const vidStatScript = '<script defer src="/maelingar/teljari.js?v=2"></script>';
 const vidStatFooter = '<aside aria-label="Um mælingar" style="margin:1rem auto;padding:.5rem 1rem;max-width:70rem;font:normal .875rem system-ui"><a href="/maelingar">Um notkunarmælingar</a></aside>';
 function vidStatMarkup(html) {
   const pos = html.toLowerCase().lastIndexOf('</body>');
@@ -31,9 +31,9 @@ function vidStatPage(title, body, pref=false) {
   return '<!doctype html><html lang="is"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · Viðbúnaður.is</title><style>'+vidStatCss+'</style><header><a href="/">Viðbúnaður.is</a></header><main><h1>'+title+'</h1>'+body+'</main>'+(pref?vidStatScript:'')+'</html>';
 }
 function vidStatPrivacy() {
-  return vidStatPage('Um notkunarmælingar','<p>Við teljum opnanir á völdum síðum og val á aðgerðum, til dæmis þegar bæklingur er opnaður eða prentun valin. Þannig sjáum við hvaða verkfæri eru notuð og hvað á að bæta.</p><h2>Hvað er vistað?</h2><p>Hver lína í mælingagrunninum geymir dagsetningu, heiti mælingar og samanlagðan fjölda. Birgðir, staðsetning, IP-tölur, auðkenni, leitarorð, svör við spurningum og innihald áætlana fara ekki í grunninn. Við setjum engar greiningarkökur og sendum mælingarnar eingöngu til Viðbúnaðar.is.</p><p>Aðgerð er talin í mesta lagi einu sinni við hverja opnun síðu. Ótengd eintök senda ekkert og safna engum mælingum til síðari sendingar.</p><h2>Þitt val</h2><p>Þú getur slökkt á mælingum í þessum vafra. Valið vistast á tækinu. Við virðum einnig stillingarnar Do Not Track og Global Privacy Control.</p><p id="vid-pref-status" role="status">Mælingar krefjast JavaScript.</p><button type="button" id="vid-pref" hidden></button>',true);
+  return vidStatPage('Um notkunarmælingar','<h2>Grunntalning</h2><p>Við teljum opnanir á völdum síðum og val á verkfærum. Hver talning bætist við heildarfjölda dagsins. Þú getur slökkt á öllum mælingum hér.</p><p id="vid-pref-status" role="status">Mælingar krefjast JavaScript.</p><button type="button" id="vid-pref" hidden></button><h2>Valfrjáls ítarleg mæling</h2><p>Með leyfi þínu teljum við heimsóknir og áætlum fjölda einstakra vafra. Slembitala og tími síðustu virkni vistast á tækinu. Slembitalan endurnýjast eftir 90 daga. Við sameinum merkin í daglega talningu. Þú getur afturkallað leyfið hér og eytt staðbundna talningarmerkinu.</p><p>Við teljum hvaðan heimsókn kom, til dæmis frá leitarvél eða fréttabréfi, hvaða síður eru skoðaðar og hve lengi þær eru í forgrunni. Við notum áætlað land og, ef hýsingin skilar þeim, landshluta og byggðarlag. Við biðjum aldrei um GPS-staðsetningu. Einstök byggðarlög sjást í yfirlitinu frá fimm heimsóknum. Engin gögn fara til Google Analytics.</p><p>Við vistum ekki IP-tölur, hráar tilvísunarslóðir, leitarorð, birgðir eða svör heimila í mælingagrunninum. Ótengd eintök senda engar mælingar. Do Not Track og Global Privacy Control slökkva á báðum mælingum.</p>',true);
 }
-function vidStatDashboard(rows,days,start,end) {
+function vidStatDashboard(rows,days,start,end,audience) {
   const totals=Object.fromEntries(Object.keys(vidStatLabels).map(k=>[k,0]));
   const daily=new Map();
   for(const row of rows) {
@@ -50,7 +50,7 @@ function vidStatDashboard(rows,days,start,end) {
   const nav=[7,30,90].map(n=>'<a '+(n===days?'aria-current="page" ':'')+'href="?dagar='+n+'">'+n+' dagar</a>').join('');
   let dailyRows='';
   for(let i=0;i<days;i++){const day=new Date(Date.parse(end)-i*86400000).toISOString().slice(0,10);const [w,s]=daily.get(day)||[0,0];dailyRows+='<tr><th scope="row">'+day+'</th><td>'+fmt(w)+'</td><td>'+fmt(s)+'</td></tr>';}
-  return vidStatPage('Notkun Viðbúnaðar.is','<p>'+start+' til '+end+' · íslenskur tími (UTC), dagurinn í dag er meðtalinn.</p><nav aria-label="Tímabil">'+nav+'<a href="?dagar='+days+'&amp;skra=csv">Sækja CSV</a></nav><h2>Yfirlit</h2><div class="cards">'+groups.map(([p,v,l])=>'<div>'+l+'<b>'+fmt(entries(p,v).reduce((sum,[,n])=>sum+n,0))+'</b></div>').join('')+'</div><p>Hver síðuhleðsla getur skilað einni opnun og einni talningu af hverri tegund aðgerðar. Sami gestur getur talist aftur. Smellur á prentun eða niðurhal staðfestir aðeins að aðgerðin var valin. Samanburður uppsetningarhnappa fylgir ekki einstaklingum milli skrefa.</p>'+(!rows.length?'<p><strong>Engar mælingar hafa borist á þessu tímabili.</strong></p>':'')+groups.map(([p,v,l])=>'<h2>'+l+'</h2>'+table(entries(p,v))).join('')+'<details><summary>Síðuopnanir eftir dögum</summary><table><thead><tr><th>Dagur</th><th>Vefur</th><th>Kerfi</th></tr></thead><tbody>'+dailyRows+'</tbody></table></details><p><a href="/maelingar">Um mælingarnar</a></p>');
+  return vidStatPage('Notkun Viðbúnaðar.is','<p>'+start+' til '+end+' · íslenskur tími (UTC), dagurinn í dag er meðtalinn.</p><nav aria-label="Tímabil">'+nav+'<a href="?dagar='+days+'&amp;skra=csv">Sækja CSV</a></nav>'+audience+'<h2>Grunnmælingar á notkun</h2><div class="cards">'+groups.map(([p,v,l])=>'<div>'+l+'<b>'+fmt(entries(p,v).reduce((sum,[,n])=>sum+n,0))+'</b></div>').join('')+'</div><p>Hver síðuhleðsla getur skilað einni opnun og einni talningu af hverri tegund aðgerðar. Sami gestur getur talist aftur. Smellur á prentun eða niðurhal staðfestir aðeins að aðgerðin var valin. Samanburður uppsetningarhnappa fylgir ekki einstaklingum milli skrefa.</p>'+(!rows.length?'<p><strong>Engar mælingar hafa borist á þessu tímabili.</strong></p>':'')+groups.map(([p,v,l])=>'<h2>'+l+'</h2>'+table(entries(p,v))).join('')+'<details><summary>Síðuopnanir eftir dögum</summary><table><thead><tr><th>Dagur</th><th>Vefur</th><th>Kerfi</th></tr></thead><tbody>'+dailyRows+'</tbody></table></details><p><a href="/maelingar">Um mælingarnar</a></p>');
 }
 async function vidStatCollect(req,env,url) {
   if(req.method!=='POST') return vidStatResponse(null,405,'text/plain',{Allow:'POST'});
@@ -75,6 +75,7 @@ function withSiteStatistics(site,client) {
   const wrapper=Object.create(site);
   wrapper.fetch=async function(req,env,ctx) {
     const url=new URL(req.url),path=url.pathname.replace(/\/$/,'');
+    if(path==='/maelingar/umfang')return vidAudienceCollect(req,env,url);
     if(path==='/maelingar/telja') return vidStatCollect(req,env,url);
     if(!['/maelingar','/maelingar/teljari.js','/tolfraedi'].includes(path)) return site.fetch(req,env,ctx);
     if(!['GET','HEAD'].includes(req.method))return vidStatResponse(null,405,'text/plain',{Allow:'GET, HEAD'});
@@ -92,7 +93,7 @@ function withSiteStatistics(site,client) {
         const csv=['dagur,svaedi,kodi,fjoldi',...results.filter(r=>Object.hasOwn(vidStatLabels,r.event)).map(r=>[r.day,r.event.startsWith('s_')?'kerfi':'vefur',r.event,r.total].join(','))].join('\r\n');
         return vidStatResponse(head?null:csv,200,'text/csv; charset=utf-8',{'Content-Disposition':'attachment; filename="vidbunadur-'+days+'-dagar.csv"'});
       }
-      return vidStatResponse(head?null:vidStatDashboard(results,days,start,end));
+      return vidStatResponse(head?null:vidStatDashboard(results,days,start,end,vidAudienceReport(await vidAudienceData(env.DB,start,end),results.reduce((sum,r)=>sum+(vidStatViews.has(r.event)?r.total:0),0))));
     }catch{return vidStatResponse(head?null:vidStatPage('Tölfræði tímabundið óaðgengileg','<p>Ekki náðist samband við mælingagrunninn. Reyndu aftur síðar.</p>'),503);}
   };
   return wrapper;

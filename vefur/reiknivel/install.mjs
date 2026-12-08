@@ -25,8 +25,9 @@ if(match[0].includes('{')){
   original=body.slice(0,match.index)+'const '+previous+' = '+body.slice(match.index+match[0].length);
 }
 const wrapper=readFileSync(new URL('./legacy-priority.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('./routes.mjs',import.meta.url),'utf8');
-const statistics=readFileSync(new URL('./statistics.js',import.meta.url),'utf8');
-const client=readFileSync(new URL('./statistics-client.js',import.meta.url),'utf8');
+const bundle=names=>names.map(name=>readFileSync(new URL(name,import.meta.url),'utf8')).join('\n');
+const statistics=bundle(['./statistics.js','./audience.js']);
+const client=bundle(['./statistics-client.js','./audience-client.js']);
 const guide=buildGuide(html);
 const appPath=process.argv[3]||new URL('../../app/dist/standalone.html',import.meta.url);
 const homeApp=readFileSync(appPath,'utf8');
