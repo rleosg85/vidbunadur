@@ -1,0 +1,118 @@
+[
+  {
+    "id": "jardskjalfti",
+    "title": "Jarðskjálfti",
+    "action": "Fyrirfram festið há húsgögn og veljið skjól í hverju herbergi. Á meðan skelfur: krjúpa, skýla, halda. Eftir skjálfta metið meiðsli og hvort hús eða útleið hafi skemmst. Fylgið fyrirmælum og haldið ykkur frá sýnilega skemmdu húsi.",
+    "test": "Hvað verður um hitann og vatnsbólið ef lagnir bresta og börnin eru annars staðar?",
+    "groups": [
+      "hiti",
+      "gaedi",
+      "folk"
+    ],
+    "source": "skjalfti"
+  },
+  {
+    "id": "eldgos",
+    "title": "Eldgos og hraunrennsli",
+    "action": "Finnið hvort heimili, vegur eða veitukerfi er á tilkynntu hættusvæði. Staðfestið flutning fyrir fólk og dýr. Farið strax eftir rýmingarfyrirmælum. Við lokun vegar gildir leiðsögn viðbragðsaðila.",
+    "test": "Æfið flutning í annað hitaveitusvæði þegar heimilið stendur en stofnlögnin og aðalleiðin eru rofin.",
+    "groups": [
+      "ferdir",
+      "hiti",
+      "orka"
+    ],
+    "source": "naettura"
+  },
+  {
+    "id": "aska",
+    "title": "Öskufall",
+    "action": "Undirbúið inniveru og varið hreint vatn gegn ösku. Fylgið tilkynningum um vatnsból, loftinntök og ferðir. Haldið börnum og gæludýrum í skjóli.",
+    "test": "Hvernig fáið þið drykkjarvatn og hreint inniloft ef askan setur bæði síur og vatnsból úr leik?",
+    "groups": [
+      "loft",
+      "gaedi"
+    ],
+    "source": "naettura"
+  },
+  {
+    "id": "gas",
+    "title": "Gosgas og gosmóða",
+    "action": "Fylgið staðbundinni spá og mælingum. Skipuleggið inniveru eða flutning út frá ráðleggingum og þörfum viðkvæmra einstaklinga. Hafið aðra leið til að fá tilkynningar ef netið dettur út.",
+    "test": "Hvert getið þið farið ef loftið batnar ekki og annað heimilið er undir sama gosmekki?",
+    "groups": [
+      "loft",
+      "ferdir"
+    ],
+    "source": "gosloft"
+  },
+  {
+    "id": "ofsavedur",
+    "title": "Óveður, kuldakast og snjóþyngsli",
+    "action": "Sækið viðvaranir, tryggið lausa muni áður en veður skellur á og frestið ferðum þegar færð eða fyrirmæli krefjast. Virkið hlýtt rými og skipuleggið næturvakt ef rafmagn fer.",
+    "test": "Hver tekur við hitavakt ef vegur er lokaður og lyftan og hringrásardælan stöðvast?",
+    "groups": [
+      "hiti",
+      "orka",
+      "ljos"
+    ],
+    "source": "vedur"
+  },
+  {
+    "id": "ofanflod",
+    "title": "Snjóflóð og aurskriður",
+    "action": "Kannið hættumat sveitarfélags og opinberar tilkynningar. Vita þarf fyrirfram í hvaða hús má fara og hvort leiðin þangað liggur um sama hættusvæði. Fylgið rýmingu án tafar.",
+    "test": "Geta allir farið í tíma, einnig þegar einn fullorðinn er að heiman?",
+    "groups": [
+      "ferdir",
+      "folk"
+    ],
+    "source": "naettura"
+  },
+  {
+    "id": "vatnsflod",
+    "title": "Árflóð, jökulhlaup og sjávarflóð",
+    "action": "Kortleggið hærri öruggan stað og leið frá bökkum, árfarvegum og flæðisvæði. Forðist að vaða eða aka í flóðvatni. Fylgið leiðbeiningum um rýmingu, vatnsgæði og endurkomu.",
+    "test": "Hvernig náið þið í öruggt vatn ef flóð sker á veg og mengar brunn á sama degi?",
+    "groups": [
+      "gaedi",
+      "ferdir"
+    ],
+    "source": "flod"
+  },
+  {
+    "id": "eldur",
+    "title": "Húsbruni, gróðureldur og reykur",
+    "action": "Æfið leið út úr húsi og fundarstað. Við eld eða reyk inni farið strax út og hringið í 112. Við reyk úr fjarska fylgið leiðbeiningum um loftgæði og búið ykkur undir brottför ef til rýmingar kemur.",
+    "test": "Greina allir milli reyks úti, brunaboða inni og rýmingarboðunar?",
+    "groups": [
+      "loft",
+      "folk"
+    ],
+    "source": "neyd"
+  },
+  {
+    "id": "innvidir",
+    "title": "Rof á veitum, fjarskiptum eða aðföngum",
+    "action": "Finnið fyrsta hlekkinn sem fellur heima, í fjölbýlishúsinu og hjá samstarfsheimilinu. Veljið óháðan vatns- og hitakost, pappírstengiliði og útvarp. Staðfestið að hægt sé að ná í hjálp og úthluta hlutverkum án nets.",
+    "test": "Prófið eina viku án innkaupa, hitaveitu og nýs eldsneytis á pappír. Hvað bregst fyrst?",
+    "groups": [
+      "hiti",
+      "gaedi",
+      "orka",
+      "ljos"
+    ],
+    "source": "alm"
+  },
+  {
+    "id": "smit",
+    "title": "Farsótt eða mikil forföll",
+    "action": "Fylgið leiðbeiningum sóttvarnayfirvalda. Tryggið dagleg lyf, mat, hreinlæti, viðeigandi loftræstingu og staðgengil fyrir þann sem annast börn eða veika. Semjið um aðföng ef enginn kemst út.",
+    "test": "Hver sér um upphitun, vatn og innkaup þegar tveir lykilaðilar forfallast?",
+    "groups": [
+      "folk",
+      "hrein",
+      "samvinna"
+    ],
+    "source": "sott"
+  }
+]

@@ -14,6 +14,10 @@ Prófa má tenginguna í einangrun með `node vefur/reiknivel/test-routes.mjs`. 
 
 Vistaða skráin notar `format: vidbunadur-heimilisaaetlun`, `version: 1` og útgáfumerktar reiknireglur. `plan` geymir forsendur og staðbundið mat á birgðum. `selection` geymir vatnsval og afveldar línur. Í framhaldi getur appið endurnýtt reikniföllin í script-einingunni `model` og lesið áætlun með sömu staðfestingu og `readPlan`. Áætlun lýsir mati heimilis á birgðum og stenst samanburð við skráðar birgðir áður en kvittað er fyrir breytingu. Innkaupalisti eða smellur á vörusíðu hækkar aldrei birgðastöðu. Móttaka krefst staðfests magns og staðar.
 
-## Verslun
+## Matargátlisti heimilisins
 
-Tilgreindar matvörur vísa í vörulýsingar og fáeinir tenglar vísa beint til íslenskrar verslunar. Þeir bera enga þóknunarkóða. Sameiginleg greiðsla, samningar við birgja og sjálfvirkur flutningur í kerfið bíða tengingar. Fyrsta söluleiðin sem hér er gert ráð fyrir er íslenskur afgreiðsluaðili fyrir grunnpakka og valkvæðar viðbætur hjá sérverslunum.
+`/reiknivel#matargatlisti` opnar vöruflokka, leit, síur og matarbúr. Vörusafnið er án vörumerkja. Heimilið velur umbúðir og hlutverk, merkir við óskir um lífrænt og gler og skráir pakkastærð, stöðu og óskamagn. CSV-skráin inniheldur vörur sem vantar. Magn og óskir listans vistast í staðbundnu minni vafrans þegar það er aðgengilegt. JSON v1 er sérsnið reiknivélarinnar.
+
+Almenna vörusafnið er í `gogn/matargatlisti/matvorur.json`. Eftir breytingu á gögnunum skal keyra `node vefur/reiknivel/samstilla-matvorur.mjs` frá rót verkefnisins. Með `--check` staðfestir sama skipun samræmi við HTML fyrir notkun án nets. Smíði appsins tekur matargátlistann inn í útgáfuna og í eintök sem heimili sækja. Hnappurinn „Velja matvörur“ er í Gátlistum heimilisins.
+
+Sértækar, ritstýrðar ráðleggingar um vörumerki, íslensk útibú og verð eru hugmynd að sjálfstæðum kaupleiðarvísi. Þær eru ekki hluti af opna vörusafninu.

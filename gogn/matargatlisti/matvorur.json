@@ -1,0 +1,1717 @@
+{
+ "version": "2026-12-07.1",
+ "tips": {"Fiskur og sjávarfang":"Veldu fisktegund og lög sem heimilið nýtir. Berðu saman uppgefið fiskmagn eða sigtaða þyngd þegar olía eða sósa fylgir.","Kjöt og alifuglar":"Skoðaðu kjöthlutfall, innihaldslýsingu og hvort stærð dósa henti í eina máltíð. Athugaðu geymsluleiðbeiningar á viðkomandi pakkningu.","Baunir og linsur":"Veldu bæði eftir áferð og réttum sem þið eldið. Bornar saman á disknum gefa sigtaðar soðnar baunir og þurrvigt ólíkar viðmiðanir.","Grænmeti, sveppir og meðlæti":"Veldu lög, sýrustig að smekk og pakkningu sem klárast eftir opnun. Athugaðu hvort heimilið nýtir löginn eða aðeins innihaldið.","Ávextir og ber":"Veldu ávexti í safa, vatni eða sírópi eftir því hvernig þið borðið þá. Notið sigtaða þyngd ef aðeins ávöxturinn fer í máltíðina.","Korn, pasta og kartöflur":"Veldu korntegund og mölun sem þið notið. Taktu mið af eldunartíma, vatni og stærð skammta þegar þú ákveður magn.","Brauð, kex og morgunkorn":"Veldu áferð og hráefni sem heimilið kann að meta. Nokkrar minni innri pakkningar geta hentað þegar lítið er notað í einu.","Hnetur, fræ og smjör":"Berðu saman tegund, ristun, salt, olíur og það magn sem þið klárið úr opnum umbúðum.","Olíur og fita":"Veldu fitu eftir því hvort hún fer í steikingu, bakstur eða kalda rétti. Athugaðu uppruna, stærð umbúða og hversu hratt þið notið úr opinni flösku.","Mjólkurvörur og jurtadrykkir":"Veldu bragð og pakkastærð sem henta venjulegri notkun. Athugaðu geymslu fyrir og eftir opnun.","Heilir réttir og súpur":"Prófið eina pakkningu við kvöldmatarborðið áður en þið kaupið kassa. Athugið skammtafjölda og undirbúning samkvæmt umbúðum.","Bakstur og sæta":"Byggðu magnið á uppskrift sem þú bakar reglulega. Ger, hveiti og önnur hráefni þurfa að vera til samtímis til að úr verði brauð.","Krydd, bragðgjafar og drykkir":"Veldu bragðið sem lætur ykkur langa í matinn. Ein lítil pakkning af sjaldnotuðu kryddi getur hentað betur en stór."},
+ "forms": {
+  "dos": "Niðursoðið í dós",
+  "gler": "Krukkur og glerflöskur",
+  "thurr": "Þurrmatur",
+  "frost": "Frostþurrkað",
+  "ferna": "Fernur",
+  "poki": "Geymsluþolnir matarpokar",
+  "tuba": "Túpur",
+  "annad": "Aðrar umbúðir"
+ },
+ "roles": {
+  "protein": "Prótein",
+  "kolvetni": "Kolvetni",
+  "fita": "Olíur og fita",
+  "graenmeti": "Grænmeti og sveppir",
+  "avoxtur": "Ávextir og ber",
+  "bragd": "Bragðgjafar",
+  "grunnur": "Matreiðslugrunnur",
+  "drykkur": "Drykkir"
+ },
+ "items": [
+  {
+   "id": "sardines",
+   "name": "Sardínur í olíu",
+   "group": "Fiskur og sjávarfang",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein",
+    "fita"
+   ]
+  },
+  {
+   "id": "sardines-tomato",
+   "name": "Sardínur í tómatsósu",
+   "group": "Fiskur og sjávarfang",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "salmon",
+   "name": "Niðursoðinn lax",
+   "group": "Fiskur og sjávarfang",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "fish",
+   "name": "Niðursoðinn túnfiskur",
+   "group": "Fiskur og sjávarfang",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "tuna-oil",
+   "name": "Túnfiskur í olíu",
+   "group": "Fiskur og sjávarfang",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein",
+    "fita"
+   ]
+  },
+  {
+   "id": "mackerel",
+   "name": "Makríll í tómatsósu",
+   "group": "Fiskur og sjávarfang",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "herring",
+   "name": "Reykt síld í dós",
+   "group": "Fiskur og sjávarfang",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "anchovy",
+   "name": "Ansjósur í dós",
+   "group": "Fiskur og sjávarfang",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein",
+    "bragd"
+   ]
+  },
+  {
+   "id": "cod-liver",
+   "name": "Þorskalifur í dós",
+   "group": "Fiskur og sjávarfang",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "fita"
+   ]
+  },
+  {
+   "id": "mussels",
+   "name": "Kræklingur í dós",
+   "group": "Fiskur og sjávarfang",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "shrimp",
+   "name": "Rækjur í dós",
+   "group": "Fiskur og sjávarfang",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "dried-fish",
+   "name": "Harðfiskur",
+   "group": "Fiskur og sjávarfang",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "ham",
+   "name": "Niðursoðin skinka",
+   "group": "Kjöt og alifuglar",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "turkey",
+   "name": "Niðursoðinn kalkúnn",
+   "group": "Kjöt og alifuglar",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "beef",
+   "name": "Niðursoðið nautakjöt",
+   "group": "Kjöt og alifuglar",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "corned-beef",
+   "name": "Saltað nautakjöt í dós",
+   "group": "Kjöt og alifuglar",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "chicken",
+   "name": "Niðursoðinn kjúklingur",
+   "group": "Kjöt og alifuglar",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "pork",
+   "name": "Niðursoðið svínakjöt",
+   "group": "Kjöt og alifuglar",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "meatballs",
+   "name": "Kjötbollur í sósu í dós",
+   "group": "Kjöt og alifuglar",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "pate",
+   "name": "Kjöt- eða lifrarkæfa í geymsluþolinni dós",
+   "group": "Kjöt og alifuglar",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein",
+    "bragd"
+   ]
+  },
+  {
+   "id": "jerky",
+   "name": "Þurrkað kjöt í geymsluþolnum umbúðum",
+   "group": "Kjöt og alifuglar",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "green-peas",
+   "name": "Grænar baunir í dós",
+   "group": "Baunir og linsur",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "graenmeti",
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "yellow-peas",
+   "name": "Soðnar gular baunir í dós eða krukku",
+   "group": "Baunir og linsur",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "beans",
+   "name": "Bakaðar baunir í tómatsósu",
+   "group": "Baunir og linsur",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "chickpeas",
+   "name": "Soðnar kjúklingabaunir",
+   "group": "Baunir og linsur",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "kidney",
+   "name": "Soðnar nýrnabaunir",
+   "group": "Baunir og linsur",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "butterbeans",
+   "name": "Soðnar smjörbaunir",
+   "group": "Baunir og linsur",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "blackbeans",
+   "name": "Soðnar svartar baunir",
+   "group": "Baunir og linsur",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "whitebeans",
+   "name": "Soðnar hvítar baunir",
+   "group": "Baunir og linsur",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "lentils",
+   "name": "Soðnar linsur",
+   "group": "Baunir og linsur",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "split-peas",
+   "name": "Þurrkaðar gular hálfbaunir",
+   "group": "Baunir og linsur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "dry-chickpeas",
+   "name": "Þurrkaðar kjúklingabaunir",
+   "group": "Baunir og linsur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "dry-red-lentils",
+   "name": "Rauðar linsur, þurrkaðar",
+   "group": "Baunir og linsur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "dry-green-lentils",
+   "name": "Grænar linsur, þurrkaðar",
+   "group": "Baunir og linsur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "dry-brown-lentils",
+   "name": "Brúnar linsur, þurrkaðar",
+   "group": "Baunir og linsur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "dry-beans",
+   "name": "Þurrkaðar hvítar baunir",
+   "group": "Baunir og linsur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "soy-flakes",
+   "name": "Sojahakk, þurrkað",
+   "group": "Baunir og linsur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "asparagus",
+   "name": "Niðursoðinn aspas",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "green-beans",
+   "name": "Strengjabaunir",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "mushrooms",
+   "name": "Niðursoðnir sveppir",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "red-cabbage",
+   "name": "Rauðkál í krukku eða dós",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "red-beets",
+   "name": "Rauðrófur í ediklegi",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "gler"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "olives",
+   "name": "Ólífur",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "gler",
+    "dos"
+   ],
+   "roles": [
+    "fita",
+    "bragd"
+   ]
+  },
+  {
+   "id": "corn",
+   "name": "Maískorn í dós",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "graenmeti",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "carrots",
+   "name": "Niðursoðnar gulrætur",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "tomatoes",
+   "name": "Heilir tómatar",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "chopped-tomatoes",
+   "name": "Hakkaðir tómatar",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "passata",
+   "name": "Sigtaðir tómatar (passata)",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "gler",
+    "ferna"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "tomato-paste",
+   "name": "Tómatkraftur",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "dos",
+    "gler",
+    "tuba"
+   ],
+   "roles": [
+    "graenmeti",
+    "bragd"
+   ]
+  },
+  {
+   "id": "peppers",
+   "name": "Grilluð paprika í krukku",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "gler"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "cucumber",
+   "name": "Súrsaðar gúrkur",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "gler"
+   ],
+   "roles": [
+    "graenmeti",
+    "bragd"
+   ]
+  },
+  {
+   "id": "sauerkraut",
+   "name": "Geymsluþolið súrkál",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "gler",
+    "dos"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "artichokes",
+   "name": "Ætiþistlahjörtu",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "potatoes",
+   "name": "Soðnar kartöflur í krukku eða dós",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "gler",
+    "dos"
+   ],
+   "roles": [
+    "kolvetni",
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "pumpkin",
+   "name": "Graskersmauk",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "dry-mushrooms",
+   "name": "Þurrkaðir sveppir",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "graenmeti",
+    "bragd"
+   ]
+  },
+  {
+   "id": "dry-vegetables",
+   "name": "Þurrkað súpugrænmeti",
+   "group": "Grænmeti, sveppir og meðlæti",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "pineapple",
+   "name": "Niðursoðinn ananas",
+   "group": "Ávextir og ber",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "avoxtur"
+   ]
+  },
+  {
+   "id": "peaches",
+   "name": "Niðursoðnar ferskjur",
+   "group": "Ávextir og ber",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "avoxtur"
+   ]
+  },
+  {
+   "id": "pears",
+   "name": "Niðursoðnar perur",
+   "group": "Ávextir og ber",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "avoxtur"
+   ]
+  },
+  {
+   "id": "mandarins",
+   "name": "Niðursoðnar mandarínur",
+   "group": "Ávextir og ber",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "avoxtur"
+   ]
+  },
+  {
+   "id": "fruit-mix",
+   "name": "Niðursoðin ávaxtablanda",
+   "group": "Ávextir og ber",
+   "forms": [
+    "dos",
+    "gler"
+   ],
+   "roles": [
+    "avoxtur"
+   ]
+  },
+  {
+   "id": "fruit",
+   "name": "Eplamauk",
+   "group": "Ávextir og ber",
+   "forms": [
+    "gler",
+    "poki"
+   ],
+   "roles": [
+    "avoxtur"
+   ]
+  },
+  {
+   "id": "berries",
+   "name": "Ber í eigin safa",
+   "group": "Ávextir og ber",
+   "forms": [
+    "gler",
+    "dos"
+   ],
+   "roles": [
+    "avoxtur"
+   ]
+  },
+  {
+   "id": "raisins",
+   "name": "Rúsínur",
+   "group": "Ávextir og ber",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "avoxtur",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "dates",
+   "name": "Þurrkaðar döðlur",
+   "group": "Ávextir og ber",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "avoxtur",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "apricots",
+   "name": "Þurrkaðar apríkósur",
+   "group": "Ávextir og ber",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "avoxtur",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "prunes",
+   "name": "Sveskjur",
+   "group": "Ávextir og ber",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "avoxtur",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "apple-rings",
+   "name": "Þurrkaðir eplahringir",
+   "group": "Ávextir og ber",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "avoxtur"
+   ]
+  },
+  {
+   "id": "freeze-berries",
+   "name": "Frostþurrkuð ber",
+   "group": "Ávextir og ber",
+   "forms": [
+    "frost"
+   ],
+   "roles": [
+    "avoxtur"
+   ]
+  },
+  {
+   "id": "oats",
+   "name": "Hafragrjón",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "white-rice",
+   "name": "Hvít hrísgrjón",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "brown-rice",
+   "name": "Hýðishrísgrjón",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "rice-noodles",
+   "name": "Hrísgrjónanúðlur",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "pasta",
+   "name": "Pasta",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "wholewheat-pasta",
+   "name": "Heilhveitipasta",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "lentil-pasta",
+   "name": "Linsupasta",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "couscous",
+   "name": "Kúskús",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "bulgur",
+   "name": "Búlgur",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "barley",
+   "name": "Bygggrjón",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "quinoa",
+   "name": "Kínóa",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "buckwheat",
+   "name": "Bókhveitigrjón",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "polenta",
+   "name": "Maísgrjón (pólenta)",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "potato-flakes",
+   "name": "Kartöflumúsarduft",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "popcorn",
+   "name": "Poppbaunir",
+   "group": "Korn, pasta og kartöflur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "crisp",
+   "name": "Hrökkbrauð",
+   "group": "Brauð, kex og morgunkorn",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "rye-crackers",
+   "name": "Rúgkex",
+   "group": "Brauð, kex og morgunkorn",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "oatcakes",
+   "name": "Hafrakex",
+   "group": "Brauð, kex og morgunkorn",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "rice-cakes",
+   "name": "Hrískökur",
+   "group": "Brauð, kex og morgunkorn",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "muesli",
+   "name": "Múslí",
+   "group": "Brauð, kex og morgunkorn",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "cornflakes",
+   "name": "Kornflögur",
+   "group": "Brauð, kex og morgunkorn",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "granola",
+   "name": "Ristað múslí",
+   "group": "Brauð, kex og morgunkorn",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "almonds",
+   "name": "Möndlur",
+   "group": "Hnetur, fræ og smjör",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "fita",
+    "protein"
+   ]
+  },
+  {
+   "id": "walnuts",
+   "name": "Valhnetur",
+   "group": "Hnetur, fræ og smjör",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "fita",
+    "protein"
+   ]
+  },
+  {
+   "id": "peanuts",
+   "name": "Jarðhnetur",
+   "group": "Hnetur, fræ og smjör",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "fita",
+    "protein"
+   ]
+  },
+  {
+   "id": "pumpkin-seeds",
+   "name": "Graskersfræ",
+   "group": "Hnetur, fræ og smjör",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "fita",
+    "protein"
+   ]
+  },
+  {
+   "id": "sunflower-seeds",
+   "name": "Sólblómafræ",
+   "group": "Hnetur, fræ og smjör",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "fita",
+    "protein"
+   ]
+  },
+  {
+   "id": "sesame",
+   "name": "Sesamfræ",
+   "group": "Hnetur, fræ og smjör",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "fita"
+   ]
+  },
+  {
+   "id": "chia",
+   "name": "Chiafræ",
+   "group": "Hnetur, fræ og smjör",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "fita"
+   ]
+  },
+  {
+   "id": "peanut-butter",
+   "name": "Hnetusmjör",
+   "group": "Hnetur, fræ og smjör",
+   "forms": [
+    "gler",
+    "annad"
+   ],
+   "roles": [
+    "fita",
+    "protein"
+   ]
+  },
+  {
+   "id": "almond-butter",
+   "name": "Möndlusmjör",
+   "group": "Hnetur, fræ og smjör",
+   "forms": [
+    "gler",
+    "annad"
+   ],
+   "roles": [
+    "fita",
+    "protein"
+   ]
+  },
+  {
+   "id": "tahini",
+   "name": "Sesammauk (tahini)",
+   "group": "Hnetur, fræ og smjör",
+   "forms": [
+    "gler",
+    "annad"
+   ],
+   "roles": [
+    "fita",
+    "protein"
+   ]
+  },
+  {
+   "id": "olive-oil",
+   "name": "Ólífuolía",
+   "group": "Olíur og fita",
+   "forms": [
+    "gler",
+    "annad"
+   ],
+   "roles": [
+    "fita"
+   ]
+  },
+  {
+   "id": "rapeseed",
+   "name": "Repjuolía",
+   "group": "Olíur og fita",
+   "forms": [
+    "gler",
+    "annad"
+   ],
+   "roles": [
+    "fita"
+   ]
+  },
+  {
+   "id": "sunflower-oil",
+   "name": "Sólblómaolía",
+   "group": "Olíur og fita",
+   "forms": [
+    "gler",
+    "annad"
+   ],
+   "roles": [
+    "fita"
+   ]
+  },
+  {
+   "id": "coconut-oil",
+   "name": "Kókosolía",
+   "group": "Olíur og fita",
+   "forms": [
+    "gler",
+    "annad"
+   ],
+   "roles": [
+    "fita"
+   ]
+  },
+  {
+   "id": "ghee",
+   "name": "Geymsluþolið skírt smjör",
+   "group": "Olíur og fita",
+   "forms": [
+    "gler",
+    "dos"
+   ],
+   "roles": [
+    "fita"
+   ]
+  },
+  {
+   "id": "coconut-milk",
+   "name": "Kókosmjólk",
+   "group": "Olíur og fita",
+   "forms": [
+    "dos",
+    "ferna"
+   ],
+   "roles": [
+    "fita"
+   ]
+  },
+  {
+   "id": "uht-milk",
+   "name": "Geymsluþolin nýmjólk",
+   "group": "Mjólkurvörur og jurtadrykkir",
+   "forms": [
+    "ferna"
+   ],
+   "roles": [
+    "protein",
+    "fita"
+   ]
+  },
+  {
+   "id": "skimmed-milk",
+   "name": "Geymsluþolin léttmjólk",
+   "group": "Mjólkurvörur og jurtadrykkir",
+   "forms": [
+    "ferna"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "milk-powder",
+   "name": "Mjólkurduft",
+   "group": "Mjólkurvörur og jurtadrykkir",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "oat-milk",
+   "name": "Geymsluþolinn hafradrykkur",
+   "group": "Mjólkurvörur og jurtadrykkir",
+   "forms": [
+    "ferna"
+   ],
+   "roles": [
+    "drykkur"
+   ]
+  },
+  {
+   "id": "soy-milk",
+   "name": "Geymsluþolinn sojadrykkur",
+   "group": "Mjólkurvörur og jurtadrykkir",
+   "forms": [
+    "ferna"
+   ],
+   "roles": [
+    "protein",
+    "drykkur"
+   ]
+  },
+  {
+   "id": "evaporated-milk",
+   "name": "Niðursoðin ósæt mjólk",
+   "group": "Mjólkurvörur og jurtadrykkir",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "meal",
+   "name": "Tilbúið túnfisk- og baunasalat",
+   "group": "Heilir réttir og súpur",
+   "forms": [
+    "dos",
+    "poki"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "chili",
+   "name": "Baunapottréttur",
+   "group": "Heilir réttir og súpur",
+   "forms": [
+    "dos",
+    "gler",
+    "poki"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "beef-stew",
+   "name": "Nautakjötsréttur í dós",
+   "group": "Heilir réttir og súpur",
+   "forms": [
+    "dos"
+   ],
+   "roles": [
+    "protein"
+   ]
+  },
+  {
+   "id": "lentil-soup",
+   "name": "Tilbúin linsusúpa",
+   "group": "Heilir réttir og súpur",
+   "forms": [
+    "dos",
+    "ferna",
+    "gler"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "tomato-soup",
+   "name": "Tilbúin tómatsúpa",
+   "group": "Heilir réttir og súpur",
+   "forms": [
+    "dos",
+    "ferna"
+   ],
+   "roles": [
+    "graenmeti"
+   ]
+  },
+  {
+   "id": "pea-soup",
+   "name": "Tilbúin baunasúpa",
+   "group": "Heilir réttir og súpur",
+   "forms": [
+    "dos",
+    "ferna"
+   ],
+   "roles": [
+    "protein",
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "dry-soup",
+   "name": "Þurrkað súpuduft",
+   "group": "Heilir réttir og súpur",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "grunnur"
+   ]
+  },
+  {
+   "id": "freeze-meal",
+   "name": "Frostþurrkaður aðalréttur að eigin vali",
+   "group": "Heilir réttir og súpur",
+   "forms": [
+    "frost"
+   ],
+   "roles": [
+    "grunnur"
+   ]
+  },
+  {
+   "id": "flour",
+   "name": "Hveiti",
+   "group": "Bakstur og sæta",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "wholemeal",
+   "name": "Heilhveiti",
+   "group": "Bakstur og sæta",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "rye-flour",
+   "name": "Rúgmjöl",
+   "group": "Bakstur og sæta",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "corn-starch",
+   "name": "Maíssterkja",
+   "group": "Bakstur og sæta",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "grunnur"
+   ]
+  },
+  {
+   "id": "yeast",
+   "name": "Þurrger",
+   "group": "Bakstur og sæta",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "grunnur"
+   ]
+  },
+  {
+   "id": "baking-powder",
+   "name": "Lyftiduft",
+   "group": "Bakstur og sæta",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "grunnur"
+   ]
+  },
+  {
+   "id": "baking-soda",
+   "name": "Matarsódi",
+   "group": "Bakstur og sæta",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "grunnur"
+   ]
+  },
+  {
+   "id": "sugar",
+   "name": "Sykur",
+   "group": "Bakstur og sæta",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "kolvetni"
+   ]
+  },
+  {
+   "id": "honey",
+   "name": "Hunang",
+   "group": "Bakstur og sæta",
+   "forms": [
+    "gler",
+    "annad"
+   ],
+   "roles": [
+    "bragd"
+   ]
+  },
+  {
+   "id": "syrup",
+   "name": "Síróp",
+   "group": "Bakstur og sæta",
+   "forms": [
+    "gler",
+    "annad"
+   ],
+   "roles": [
+    "bragd"
+   ]
+  },
+  {
+   "id": "jam",
+   "name": "Sulta eða berjamauk",
+   "group": "Bakstur og sæta",
+   "forms": [
+    "gler"
+   ],
+   "roles": [
+    "bragd",
+    "avoxtur"
+   ]
+  },
+  {
+   "id": "salt",
+   "name": "Salt",
+   "group": "Krydd, bragðgjafar og drykkir",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "bragd"
+   ]
+  },
+  {
+   "id": "pepper",
+   "name": "Svartur pipar",
+   "group": "Krydd, bragðgjafar og drykkir",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "bragd"
+   ]
+  },
+  {
+   "id": "herbs",
+   "name": "Þurrkaðar kryddjurtir",
+   "group": "Krydd, bragðgjafar og drykkir",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "bragd"
+   ]
+  },
+  {
+   "id": "curry",
+   "name": "Karríduft",
+   "group": "Krydd, bragðgjafar og drykkir",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "bragd"
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Kanill",
+   "group": "Krydd, bragðgjafar og drykkir",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "bragd"
+   ]
+  },
+  {
+   "id": "stock",
+   "name": "Grænmetis- eða kjötkraftur",
+   "group": "Krydd, bragðgjafar og drykkir",
+   "forms": [
+    "thurr",
+    "gler"
+   ],
+   "roles": [
+    "bragd"
+   ]
+  },
+  {
+   "id": "vinegar",
+   "name": "Edik",
+   "group": "Krydd, bragðgjafar og drykkir",
+   "forms": [
+    "gler",
+    "annad"
+   ],
+   "roles": [
+    "bragd"
+   ]
+  },
+  {
+   "id": "mustard",
+   "name": "Sinnep",
+   "group": "Krydd, bragðgjafar og drykkir",
+   "forms": [
+    "gler",
+    "annad"
+   ],
+   "roles": [
+    "bragd"
+   ]
+  },
+  {
+   "id": "soy-sauce",
+   "name": "Sojasósa",
+   "group": "Krydd, bragðgjafar og drykkir",
+   "forms": [
+    "gler",
+    "annad"
+   ],
+   "roles": [
+    "bragd"
+   ]
+  },
+  {
+   "id": "coffee",
+   "name": "Kaffi",
+   "group": "Krydd, bragðgjafar og drykkir",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "drykkur"
+   ]
+  },
+  {
+   "id": "tea",
+   "name": "Te",
+   "group": "Krydd, bragðgjafar og drykkir",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "drykkur"
+   ]
+  },
+  {
+   "id": "cocoa",
+   "name": "Kakóduft",
+   "group": "Krydd, bragðgjafar og drykkir",
+   "forms": [
+    "thurr"
+   ],
+   "roles": [
+    "drykkur",
+    "bragd"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,993 @@
+{
+  "edition": "2026-12-07.2",
+  "groups": [
+    {
+      "id": "hiti",
+      "title": "Hiti á fólki og híbýlum",
+      "intro": "Staðfestið hlýtt rými, hitagjafa, hringrás og annan dvalarstað. Prófið hver getur tekið við á sjöunda degi og yfir veturinn.",
+      "sources": [
+        "rarik",
+        "alm",
+        "cpsc",
+        "veita",
+        "sudur",
+        "ofk",
+        "vetr",
+        "ung"
+      ],
+      "items": [
+        {
+          "id": "hiti-01",
+          "p": 1,
+          "day": 3,
+          "title": "Hlýtt rými og svefnbúnaður",
+          "action": "Veljið eitt rými og takið saman hlý föt, ull, teppi og svefnpoka í stærðum heimilisfólks.",
+          "test": "Sýnið hvar búnaðurinn liggur og hver þarf aðstoð við flutning."
+        },
+        {
+          "id": "hiti-02",
+          "p": 1,
+          "day": 3,
+          "title": "Hiti í húsinu þegar straumur fer",
+          "action": "Spyrjið hústækni eða húseiganda um dælur, stýringar, hitaveitu og aðgengi að lokum.",
+          "test": "Svarið og sími ábyrgðaraðila eru á heimilisblaðinu."
+        },
+        {
+          "id": "hiti-03",
+          "p": 1,
+          "day": 3,
+          "title": "Hvenær förum við annað?",
+          "action": "Semjið um hlýjan áfangastað og snemmtekin viðbrögð ef börn, eldra fólk eða sjúklingur verður kalt eða leið lokast.",
+          "test": "Gestgjafi hefur samþykkt og varaleið er skráð."
+        },
+        {
+          "id": "hiti-04",
+          "p": 2,
+          "day": 14,
+          "title": "Varnir gegn frosti og vatnstjóni",
+          "action": "Fáið verklag fyrir húsið um eftirlit, vatnsloka og viðbrögð við frosthættu frá fagmanni.",
+          "test": "Afleysingamaður getur fundið rétta lokann og leiðbeiningarnar."
+        },
+        {
+          "id": "hiti-05",
+          "p": 4,
+          "day": 90,
+          "title": "Annar samningsbundinn dvalarstaður",
+          "action": "Skoðið viðbótarkost ef tvö heimili reiða sig á sama hús eða sömu aðkomuleið.",
+          "test": "Staður, aðgangur og hlutverk eru staðfest fyrir veturinn."
+        },
+        {
+          "id": "hiti-06",
+          "p": 1,
+          "day": 3,
+          "title": "Mælið hitann þar sem fólk sefur",
+          "action": "Skráið hita, tíma og þróun í vistarveru. Skilgreinið hver tekur ákvörðun um flutning ef húsið heldur ekki hita.",
+          "test": "Afleysingamaður finnur mæli, hlífðarföt og næturáætlun."
+        },
+        {
+          "id": "hiti-07",
+          "p": 1,
+          "day": 7,
+          "title": "Sjö nætur með hitann tryggðan",
+          "action": "Reiknið daga af varma, rafmagni fyrir dælur og raunhæfri gistingu. Takið eina orkuafhendingu eða dvalarstað út úr æfingunni.",
+          "test": "Sýnið hvaða lausn nær yfir hverja nótt og hver tekur við ef sú fyrsta bregst.",
+          "timabil": {}
+        },
+        {
+          "id": "hiti-08",
+          "p": 2,
+          "day": 30,
+          "title": "Rekstur og viðhald út veturinn",
+          "action": "Fáið staðfestingu á varahlutum, fagþjónustu, eldsneyti og móttöku annars staðar. Farið yfir kostnað og aðgang með húsfélagi eða samstarfsheimili.",
+          "test": "Einn annar en eigandi getur tekið við verkefninu með skriflegum leiðbeiningum."
+        },
+        {
+          "id": "hiti-09",
+          "p": 1,
+          "day": 210,
+          "title": "Sjö mánaða búsetuáætlun",
+          "action": "Skráið orkuþörf, birgðir og tryggar afhendingar fyrir hvern mánuð í kulda. Staðfestið flutning og móttöku ef hús eða hitakerfi verður ónothæft.",
+          "test": "Lesið yfir sjö mánaðarlínur. Í hverri línu eru staður, gjafi, ábyrgð og varakostur.",
+          "timabil": {}
+        }
+      ]
+    },
+    {
+      "id": "folk",
+      "title": "Fólk, ábyrgð og neyðaraðstoð",
+      "intro": "Ákveðið hver þarf aðstoð og hver tekur við ef sá sem kann verkið er fjarri.",
+      "sources": [
+        "alm",
+        "neyd",
+        "cdcorka"
+      ],
+      "items": [
+        {
+          "id": "folk-01",
+          "p": 1,
+          "day": 3,
+          "title": "Heimilisáætlun á pappír",
+          "action": "Skráið tvo tengiliði, fundarstað, næsta hlýja hús og hver sækir börn eða aðstoðar aðstandanda.",
+          "test": "Annar heimilismaður finnur blaðið og lýsir fyrstu skrefunum."
+        },
+        {
+          "id": "folk-02",
+          "p": 1,
+          "day": 3,
+          "title": "Lyf, hjálpartæki og rafháð umönnun",
+          "action": "Farið með apóteki eða meðferðaraðila yfir lyfjabirgðir, kæliþörf, rafhlöður og hvenær skal fara á stað með öruggu afli.",
+          "test": "Umsamið verklag og símanúmer eru til á pappír. Prófið aldrei með því að rjúfa afl til nauðsynlegs tækis.",
+          "timabil": {}
+        },
+        {
+          "id": "folk-03",
+          "p": 2,
+          "day": 3,
+          "title": "Skyndihjálp sem tveir kunna",
+          "action": "Hafið aðgengilegan sjúkrakassa og skráið hver hefur farið á námskeið.",
+          "test": "Tveir finna kassann og vita hvert er hringt í neyð."
+        },
+        {
+          "id": "folk-04",
+          "p": 2,
+          "day": 7,
+          "title": "Afleysing og aðgengi",
+          "action": "Prófið hurðir, lyklabox og leið út með hugsanlega óvirka lyftu eða rafmagnslás í huga.",
+          "test": "Sá sem þarf aðstoð hefur staðfest að leiðin og fylgdarmaðurinn henti."
+        },
+        {
+          "id": "folk-05",
+          "p": 3,
+          "day": 30,
+          "title": "Sameiginleg þjálfun og Apotek Arsenal",
+          "action": "Samnýtið námskeið eða sjaldnotaðan almennan búnað með skráðum vörsluaðila og afhendingarleið. Hvert heimili haldi strax aðgengilegum grunnbúnaði.",
+          "test": "Fjölskyldurnar vita hver ber ábyrgð og hvor hefur tafarlausan aðgang."
+        }
+      ]
+    },
+    {
+      "id": "vernd",
+      "title": "Öryggi fólks, sjálfsvörn og öruggur aðgangur",
+      "intro": "Ræðið hvernig börn, fullorðnir og þeir sem þurfa aðstoð komast í öryggi ef leið, geymsla eða afhending verður ótrygg. Skráið áætlunina á pappír.",
+      "sources": [
+        "alm",
+        "neyd",
+        "vernd"
+      ],
+      "items": [
+        {
+          "id": "vernd-01",
+          "p": 1,
+          "day": 3,
+          "title": "Ábyrgð á fólki og öruggt skjól",
+          "action": "Ákveðið hver aðstoðar hvern og hvar hittast má ef heimilið skiptist upp. Í neyð skal hafa samband við 112 þegar óhætt er.",
+          "test": "Afleysingamaður finnur leið og fundarstað með pappírsáætluninni."
+        },
+        {
+          "id": "vernd-02",
+          "p": 1,
+          "day": 7,
+          "title": "Ótrygg leið eða bein hótun",
+          "action": "Metið tiltæka örugga útleið eða skjól. Aflýsið ferð sem myndi leiða fólk í hættu.",
+          "test": "Við borð lýsir heimilið hvaða ferð stöðvast og hvernig annast skal börn og þá sem þurfa aðstoð."
+        },
+        {
+          "id": "vernd-03",
+          "p": 2,
+          "day": 14,
+          "title": "Aðgangur að vatni og birgðum",
+          "action": "Gerið grein fyrir hvað er til og hvað er öruggt að nálgast í dag. Setjið óstaðfestan aðgang til hliðar við ákvörðun um dvöl.",
+          "test": "Sýnið hvaða birgðir falla úr áætlun ef einn staður verður óaðgengilegur."
+        },
+        {
+          "id": "vernd-04",
+          "p": 2,
+          "day": 30,
+          "title": "Árekstur um sameiginleg úrræði",
+          "action": "Samræmið afnot bíls, rafstöðvar eða skjóls, umsjón og staðgengil.",
+          "test": "Tvö heimili óska eftir sömu getu á sama tíma. Hvort um sig tilgreinir raunhæfan kost."
+        },
+        {
+          "id": "vernd-05",
+          "p": 2,
+          "day": 90,
+          "title": "Afleysing og ákvörðun um A, B eða C",
+          "action": "Látið annan aðila taka við, staðfesta móttöku, aðstæður og leið, og ákveða hvenær þarf að bregðast við.",
+          "test": "Prófið við borð hvað breytist ef bæði símasamband og aðalflutningsleið bregðast."
+        }
+      ]
+    },
+    {
+      "id": "vatn",
+      "title": "Drykkjarvatn og áfylling",
+      "intro": "Tryggið vatn sem má drekka strax. Finnið síðan hvernig verður fyllt á þegar geymda vatnið þrýtur.",
+      "sources": [
+        "rk",
+        "vatnsia"
+      ],
+      "items": [
+        {
+          "id": "vatn-01",
+          "p": 1,
+          "day": 3,
+          "title": "Geymt drykkjarvatn",
+          "action": "Miðið grunninn við minnst 3 lítra á mann á dag. Reiknið sérstaklega fyrir dýr og aðra vatnsnotkun og merkið ílátin.",
+          "test": "Teljið lítra á heimilinu. Fjórir í þrjá daga þurfa að lágmarki 36 lítra miðað við þetta viðmið.",
+          "timabil": {
+            "folk": 4,
+            "a_mann_a_dag": 3,
+            "prof": "Teljið lítra á heimilinu. Fjórir í {dagar} þurfa að lágmarki {magn} lítra miðað við þetta viðmið."
+          }
+        },
+        {
+          "id": "vatn-02",
+          "p": 1,
+          "day": 3,
+          "title": "Hrein ílát og skömmtun",
+          "action": "Veljið lokuð matvælahæf ílát sem fólk ræður við að bera. Útbúið sérílát fyrir annað vatn.",
+          "test": "Allir þekkja drykkjarvatnið og geta hellt því án rafdælu."
+        },
+        {
+          "id": "vatn-03",
+          "p": 2,
+          "day": 7,
+          "title": "Varavatnsból og flutningur",
+          "action": "Staðfestið við vatnsveitu eða eiganda hvar má sækja öruggt vatn, hvernig aðkoma er og hvað gerist í frosti.",
+          "test": "Ekið eða gengið leiðina með íláti og skráð hvað ein ferð skilar."
+        },
+        {
+          "id": "vatn-04",
+          "p": 2,
+          "day": 14,
+          "title": "Þyngdaraflssía og varasíueining",
+          "action": "Metið sjálfrennandi síu út frá uppsprettu, mengun sem einingin er prófuð fyrir, afköstum og varahlutum. Algengar síur geta hleypt veirum í gegn. Ef grunur er um eldsneyti eða eiturefni skal nota aðra örugga uppsprettu.",
+          "test": "Prófið uppsetningu og lítra á klukkustund með öruggu vatni. Skráið hreina hlið, viðhald og frostvörn."
+        },
+        {
+          "id": "vatn-05",
+          "p": 2,
+          "day": 30,
+          "title": "Áfylling fyrir heilan hóp",
+          "action": "Reiknið fjölda ferða með raunverulegum ílátum og skilgreinið tvo aðila sem geta séð um flutning.",
+          "test": "Sótt magn á viku nær mældri notkun hópsins."
+        },
+        {
+          "id": "vatn-06",
+          "p": 4,
+          "day": 90,
+          "title": "Aukaílát á öðrum stað",
+          "action": "Metið ávinning af varageymslu þegar grunnforði og regluleg áfylling hafa verið reynd.",
+          "test": "Ílátin eru aðgengileg þeim sem sækir þau."
+        }
+      ]
+    },
+    {
+      "id": "gaedi",
+      "title": "Vatnsgæði, meðferð og mælingar",
+      "intro": "Veljið örugga uppsprettu og staðfestið virkni búnaðar fyrir þá hættu sem þið standið frammi fyrir.",
+      "sources": [
+        "mast",
+        "vatnh",
+        "vatnsia",
+        "profa",
+        "nsf"
+      ],
+      "items": [
+        {
+          "id": "gaedi-01",
+          "p": 1,
+          "day": 3,
+          "title": "Greinið viðvörun áður en vatn er notað",
+          "action": "Aðgreinið suðutilmæli, neyslubann og bann við allri notkun. Skráið síma veitu og heilbrigðiseftirlits.",
+          "test": "Hver á heimilinu veit hvaðan öruggt vatn kemur ef grunur er um efnamengun."
+        },
+        {
+          "id": "gaedi-02",
+          "p": 1,
+          "day": 3,
+          "title": "Hreint ílát frá uppsprettu að glasi",
+          "action": "Merkið ílát fyrir hrávatn og drykkjarvatn. Staðfestið aðgang að annarri öruggri uppsprettu.",
+          "test": "Annar aðili fyllir glas án þess að blanda hrávatni í hreina vatnið."
+        },
+        {
+          "id": "gaedi-03",
+          "p": 2,
+          "day": 7,
+          "title": "Sía og sótthreinsun við rétta hættu",
+          "action": "Berið skráða virkni þyngdaraflssíu eða kranasíu saman við hættu, þrýsting og afköst. Skráið hvaða meðferð og rekstrarvörur þarf til viðbótar.",
+          "test": "Sýnið leiðbeiningar fyrir síu og neysluvatnsefni, varasíueiningu og hreint móttökuílát."
+        },
+        {
+          "id": "gaedi-04",
+          "p": 2,
+          "day": 14,
+          "title": "Prófið vatnsvinnslu á fullum degi",
+          "action": "Mælið afköst með þekktu drykkjarvatni. Skráið áfyllingar, biðtíma, ílát, rekstrarvörur og eldsneyti.",
+          "test": "Magninu sem er áætlað fyrir heimilið má ná innan dagsins með tiltækum búnaði.",
+          "timabil": {}
+        },
+        {
+          "id": "gaedi-05",
+          "p": 3,
+          "day": 30,
+          "title": "Rétt mæling og sýnataka",
+          "action": "Veljið strimil eða mæli út frá því sem á að mæla. Skráið tengilið fyrir rannsókn ef örverur eða efni eru til skoðunar.",
+          "test": "Sýnið hvaða spurningu mæling svarar og hvenær þarf að velja annað vatn."
+        }
+      ]
+    },
+    {
+      "id": "loft",
+      "title": "Loftgæði, aska, gosgas og kolsýringur",
+      "intro": "Aðgreinið hættu utan húss og innan. Æfið skjól, útleið og samskipti.",
+      "sources": [
+        "gosloft",
+        "ryk",
+        "hepa",
+        "co",
+        "neyd"
+      ],
+      "items": [
+        {
+          "id": "loft-01",
+          "p": 1,
+          "day": 3,
+          "title": "Greinið hvort mengunin er inni eða úti",
+          "action": "Æfið viðbrögð við CO-boðum eða reyk inni og annarri tilkynningu um gosgas úti. Forðist tafir við bráða hættu.",
+          "test": "Allir finna útleið, fundarstað og útvarp. Þau sem þurfa aðstoð hafa tilgreindan aðstoðarmann."
+        },
+        {
+          "id": "loft-02",
+          "p": 1,
+          "day": 3,
+          "title": "Prófið viðvaranir og finnið loftinntök",
+          "action": "Prófið reykskynjara og viðeigandi CO-skjara samkvæmt leiðbeiningum. Fáið lýsingu á loftræstingu hússins.",
+          "test": "Prófhnappar virka, gildistími er skráður og leiðbeiningar frá húsfélagi aðgengilegar."
+        },
+        {
+          "id": "loft-03",
+          "p": 2,
+          "day": 7,
+          "title": "Skipuleggið hreinna inniloft í ösku",
+          "action": "Veljið rými, varasíur og aðgang að betra lofti ef rafmagn til lofthreinsunar fellur niður.",
+          "test": "Heimilið veit hvað agnasía gerir og hvernig skal bregðast við tilkynningu um gas."
+        },
+        {
+          "id": "loft-04",
+          "p": 2,
+          "day": 30,
+          "title": "Tryggið annan dvalarstað í langvarandi mengun",
+          "action": "Berið saman vindátt, leið, loftgæði, aðgengi og heilsuþarfir við önnur heimili.",
+          "test": "Staðfestið móttöku eða aðra lausn ef báðir staðir lenda undir sama mekki."
+        }
+      ]
+    },
+    {
+      "id": "ah",
+      "title": "Náttúruvá og samtímis rof á innviðum",
+      "intro": "Áhættumat nær til heimilis og varastaðar. Veljið viðeigandi atvik í sviðsmyndasafninu.",
+      "sources": [
+        "naettura",
+        "vedur",
+        "skjalfti",
+        "flod"
+      ],
+      "items": [
+        {
+          "id": "ah-01",
+          "p": 1,
+          "day": 3,
+          "title": "Áhætta á tveimur stöðum",
+          "action": "Veljið tvær sviðsmyndir sem skipta máli fyrir staðinn. Tengið heimili, skóla, vinnu og varastað við staðbundnar tilkynningar.",
+          "test": "Á pappír eru næsti öruggi staður, varaleið og hver tekur við börnum eða aðstoðar nágranna."
+        },
+        {
+          "id": "ah-02",
+          "p": 2,
+          "day": 7,
+          "title": "Tvær bilanir á sama tíma",
+          "action": "Æfið eina náttúruvá og eitt rof sem hún getur valdið, til dæmis jarðskjálfta og vatnsrof.",
+          "test": "Skráið hvaða ákvörðun kom fyrst og hvaða mann, búnað eða stað þurfti."
+        },
+        {
+          "id": "ah-03",
+          "p": 2,
+          "day": 90,
+          "title": "Samstarf sem lifir svæðisbundið rof",
+          "action": "Veljið annan kost ef sveitarfélög eða samstarfsheimili deila sömu lögn, vatnsbóli eða vegi.",
+          "test": "Móttökuaðili utan sameiginlegu bilunarinnar hefur samþykkt hlutverk sitt."
+        }
+      ]
+    },
+    {
+      "id": "ljos",
+      "title": "Lýsing, útvarp og samband án nets",
+      "intro": "Sjáið til, fáið staðfest skilaboð og náið saman þótt farsími eða heimanet bili.",
+      "sources": [
+        "alm",
+        "ruv",
+        "neyd"
+      ],
+      "items": [
+        {
+          "id": "ljos-01",
+          "p": 1,
+          "day": 3,
+          "title": "Höfuðljós og vasaljós",
+          "action": "Hafið ljós sem fundast í myrkri, vararafhlöður og ljós fyrir þann sem þarf báðar hendur lausar.",
+          "test": "Finnið ljósin og gangið leiðina að útgangi."
+        },
+        {
+          "id": "ljos-02",
+          "p": 1,
+          "day": 3,
+          "title": "FM-útvarp á rafhlöðum",
+          "action": "Finnið Rás 2 á heimilinu og skrifið tíðnina á útvarpið. Leggið réttar rafhlöður hjá því.",
+          "test": "Hlusta má án nets, rafveitu eða síma."
+        },
+        {
+          "id": "ljos-03",
+          "p": 1,
+          "day": 3,
+          "title": "Pappírskort, símar og samkomutímar",
+          "action": "Prentið leiðir, símanúmer og tvö tímamót þegar fólk hittist eða kannar stöðuna.",
+          "test": "Tveir finna sama fundarstað með kortinu."
+        },
+        {
+          "id": "ljos-04",
+          "p": 2,
+          "day": 3,
+          "title": "Símahleðsla og rétt tengi",
+          "action": "Veljið hleðslubanka og snúrur eftir tækjum heimilisins. Geymið afrit leiðbeininga í síma og á pappír.",
+          "test": "Prófið hleðslu í hverjum síma og opnið gögnin í flugstillingu."
+        },
+        {
+          "id": "ljos-05",
+          "p": 3,
+          "day": 30,
+          "title": "Boðleið til annars heimilis",
+          "action": "Semjið um heimsókn eða skilaboð á ákveðnum stað og hver fylgir eftir ef ekkert heyrist.",
+          "test": "Æfið eina tilkynningu þegar hvorugur notar netið."
+        },
+        {
+          "id": "ljos-06",
+          "p": 4,
+          "day": 90,
+          "title": "Önnur fjarskiptaleið",
+          "action": "Metið kostnað, áskrift, leyfi þar sem við á og móttöku áður en viðbótartæki er valið.",
+          "test": "Boð berast til skilgreinds viðtakanda á prófunarstað."
+        }
+      ]
+    },
+    {
+      "id": "matur",
+      "title": "Matarbúr, eldun og hringrás",
+      "intro": "Byggið upp úr máltíðum sem heimilið borðar og finnið hvað þarf til að bera þær á borð án rafmagns.",
+      "sources": [
+        "rk",
+        "alm",
+        "cpsc"
+      ],
+      "items": [
+        {
+          "id": "matur-01",
+          "p": 1,
+          "day": 3,
+          "title": "Máltíðir sem má borða strax",
+          "action": "Veljið þrjá daga af kunnuglegum mat sem þarf enga kælingu fyrir opnun og má borða án eldunar. Takið tillit til ofnæmis og matar ungbarna.",
+          "test": "Setjið saman dagsmatseðil með því sem er raunverulega í skápnum."
+        },
+        {
+          "id": "matur-02",
+          "p": 1,
+          "day": 3,
+          "title": "Dósaopnari og einföld áhöld",
+          "action": "Geymið handopnara hjá niðursuðuvörum, auk íláta og áhalda fyrir heimilisfólkið.",
+          "test": "Opnið dós og berið mat fram án rafmagns."
+        },
+        {
+          "id": "matur-03",
+          "p": 2,
+          "day": 7,
+          "title": "Vikumatseðill og endurpöntun",
+          "action": "Veljið vörur úr matargátlistanum og teljið hvað er til. Setjið stystu dagsetningar fremst. Veljið lífrænt og gler þegar það hentar heimilinu.",
+          "test": "Eldið tvær máltíðir úr forðanum og skráið það sem þarf að endurnýja."
+        },
+        {
+          "id": "matur-04",
+          "p": 2,
+          "day": 7,
+          "title": "Eldun við þínar aðstæður",
+          "action": "Prófið máltíð með búnaði á stað sem framleiðandi heimilar. Kolagrill og útieldunartæki eiga eingöngu heima utandyra.",
+          "test": "Skráið vatn, tíma og eldsneyti í raunverulega máltíð."
+        },
+        {
+          "id": "matur-05",
+          "p": 3,
+          "day": 30,
+          "title": "Sameiginleg magninnkaup",
+          "action": "Deilið heilum kössum eftir notkun og plássi. Berið saman einingarverð og hversu hratt opnuð pakkning klárast.",
+          "test": "Hvert heimili getur rakið sína pakkninga- og kostnaðarhlutdeild."
+        },
+        {
+          "id": "matur-06",
+          "p": 4,
+          "day": 90,
+          "title": "Fjölbreytni fyrir lengri dvöl",
+          "action": "Bætið við bragðgjöfum, bökunarvörum og mat sem gerir börnum eða gestum auðveldara að borða með hópnum.",
+          "test": "Prófið uppáhaldsrétt með skráðum birgðum og tiltækri orku."
+        }
+      ]
+    },
+    {
+      "id": "hrein",
+      "title": "Hreinlæti, salerni og úrgangur",
+      "intro": "Tryggið handþvott og salernislausn ef dæling eða aðveita stöðvast.",
+      "sources": [
+        "rk",
+        "alm"
+      ],
+      "items": [
+        {
+          "id": "hrein-01",
+          "p": 1,
+          "day": 3,
+          "title": "Handþvottur og sérþarfir",
+          "action": "Takið saman sápu, hrein ílát, bleiur, tíðavörur og úrgangspoka eftir heimilissamsetningu.",
+          "test": "Prófið að þvo hendur úr íláti og undirbúa bleiuskipti án rennandi vatns.",
+          "timabil": {}
+        },
+        {
+          "id": "hrein-02",
+          "p": 2,
+          "day": 3,
+          "title": "Varaleið fyrir salerni",
+          "action": "Fáið leiðbeiningar húsfélags eða sveitarfélags um vatnsrof, fráveitu og förgun. Hafið búnað til taks ef vatnssalerni er óvirkt.",
+          "test": "Allir á heimilinu sem bera ábyrgð vita hvaða lausn tekur við."
+        },
+        {
+          "id": "hrein-03",
+          "p": 3,
+          "day": 14,
+          "title": "Þrif, þvottur og viðbótarvatn",
+          "action": "Áætlið vatn til þrifa sérstaklega og veljið hvar má halda hreinum og óhreinum búnaði aðskildum.",
+          "test": "Teljið notkun á einum degi og endurmetið vikuforða."
+        },
+        {
+          "id": "hrein-04",
+          "p": 4,
+          "day": 90,
+          "title": "Aukabirgðir fyrir gesti",
+          "action": "Metið pláss fyrir aukavörur þegar grunnnotkun er þekkt.",
+          "test": "Gestafjöldi og áætluð notkun eru skráð."
+        }
+      ]
+    },
+    {
+      "id": "kaeli",
+      "title": "Kælir, frystikista og kælikeðja",
+      "intro": "Metið hvað má missa, hvað verður að haldast kalt og hvenær flytja þarf mat annað.",
+      "sources": [
+        "kalt",
+        "cdcorka"
+      ],
+      "items": [
+        {
+          "id": "kaeli-01",
+          "p": 2,
+          "day": 3,
+          "title": "Hitamælar og tími rafmagnsrofs",
+          "action": "Setjið mæla í kæli og frysti. Skráið hvenær straumur fór og haldið hurðum lokuðum.",
+          "test": "Getið lesið hita og fundið ákvörðunartöflu um matvæli."
+        },
+        {
+          "id": "kaeli-02",
+          "p": 2,
+          "day": 3,
+          "title": "Áætlun ef hitinn hækkar",
+          "action": "Óopnaður ísskápur heldur kulda í um 4 klst., fullur frystir í um 48 klst. og hálffullur í um 24 klst. Metið einstök matvæli eftir hita, tíma og opinberri töflu. Smökkun er óörugg prófun.",
+          "test": "Skráið varaáfangastað, flutningsílát og hver tekur ákvörðun. Lyf hafa sérstök geymsluskilyrði."
+        },
+        {
+          "id": "kaeli-03",
+          "p": 2,
+          "day": 7,
+          "title": "Mæling á raunnotkun",
+          "action": "Mælið kWh á heilum sólarhring með viðeigandi mæli eða fáið mælingu hjá fagmanni. Skráið hvort tækið var fullt og umhverfishita.",
+          "test": "Rauntala og dagsetning liggja fyrir áður en rafhlöðubanki er stærðarákveðinn."
+        },
+        {
+          "id": "kaeli-04",
+          "p": 2,
+          "day": 14,
+          "title": "Ræsing og flutningur kælibirgða",
+          "action": "Sannreynið að samþykkt varaaflslausn ráði við ræsingu þjöppunnar. Semjið um kælt rými annars staðar ef varaafl þrýtur.",
+          "test": "Skráð próf með raunverulegu tæki og staðfestur móttakandi."
+        },
+        {
+          "id": "kaeli-05",
+          "p": 3,
+          "day": 30,
+          "title": "Önnur geymsluaðferð",
+          "action": "Byggið hluta matarforðans úr þurrum og niðursoðnum mat þannig að ein frystikista beri minni hluta heildarforðans.",
+          "test": "Reiknið hve margar máltíðir eru mögulegar þótt kæling falli út."
+        }
+      ]
+    },
+    {
+      "id": "orka",
+      "title": "Rafhlöðubanki, álag og varaafl",
+      "intro": "Veljið eftir mældri notkun í kWh, samtímaafli í W og ræsiafli tækjanna.",
+      "sources": [
+        "cdcorka",
+        "rafvirki",
+        "afl",
+        "hmsraf",
+        "rafstod"
+      ],
+      "items": [
+        {
+          "id": "orka-01",
+          "p": 2,
+          "day": 3,
+          "title": "Rafmagn sem verður að haldast",
+          "action": "Skráið viðkvæmustu tækin og hvað gerist ef þau stöðvast. Forgangur getur færst frá frysti til nauðsynlegs hjálpartækis eða vatnsdælu.",
+          "test": "Fullorðinn getur nefnt hvaða tæki fær afl fyrst og hvert heimilið fer ef aflið dugar ekki."
+        },
+        {
+          "id": "orka-02",
+          "p": 2,
+          "day": 7,
+          "title": "Orkubók heimilisins",
+          "action": "Leggið saman mælda sólarhringsnotkun þeirra tækja sem verða í gangi. Skráið stöðugt afl og ræsiafl sér.",
+          "test": "Tölurnar má rekja til mælingar, merkiplötu eða framleiðanda."
+        },
+        {
+          "id": "orka-03",
+          "p": 2,
+          "day": 14,
+          "title": "Stærri rafhlöðubanki með riðli",
+          "action": "Veljið nýtanlega orku á úttaki og nægt stöðugt afl og ræsiafl. Fylgið leiðbeiningum um hitastig, hleðslu og staðsetningu.",
+          "test": "Keyrið valið ólífsnauðsynlegt álag í prófun og berið mældan tíma saman við áætlun."
+        },
+        {
+          "id": "orka-04",
+          "p": 2,
+          "day": 14,
+          "title": "Rafstöð og hleðsla bankans",
+          "action": "Metið rafstöð, samnýtt varaafl eða flutning. Staðfestið samhæfi hleðslutækis, stöðugt afl og samtímaálag. Færanleg eldsneytisrafstöð er aðeins fyrir notkun utandyra, minnst 6,1 m frá húsum samkvæmt CPSC og með útblæstri frá opum. Hafið virka kolsýringsskynjara. Tengið aldrei rafstöð í vegginnstungu.",
+          "test": "Ábyrgðarmaður sýnir öruggan stað og staðfestir að bankinn hlaðist á meðan nauðsynleg tæki fá afl. Fastar húsatengingar annast löggiltur rafverktaki."
+        },
+        {
+          "id": "orka-05",
+          "p": 3,
+          "day": 30,
+          "title": "Viðhald og afleysing",
+          "action": "Skráið þjónustutíma, varahluti, rétta hleðslusnúru og hver getur sinnt eftirliti ef fyrsti aðili er fjarri.",
+          "test": "Annar fullorðinn finnur handbók og kann að leggja búnaði örugglega."
+        },
+        {
+          "id": "orka-06",
+          "p": 4,
+          "day": 90,
+          "title": "Viðbótarorkugjafi eftir árstíð",
+          "action": "Metið söfnun eða aðra hleðslu með mælingum á þeim stað og árstíma sem mest reynir á kerfið.",
+          "test": "Áætlun sýnir niðurstöðu lélegasta prófdags og varaleið þegar hleðsla bregst."
+        }
+      ]
+    },
+    {
+      "id": "eldsneyti",
+      "title": "Eldsneyti, hleðslulotur og rekstur",
+      "intro": "Metið fyrst hvort örugg staðsetning, geymsla og afhending séu raunhæf fyrir húsnæðið.",
+      "sources": [
+        "rafstod",
+        "rafvirki"
+      ],
+      "items": [
+        {
+          "id": "eldsneyti-01",
+          "p": 2,
+          "day": 7,
+          "title": "Geymslustaður og aðgangur",
+          "action": "Fáið ráð frá viðeigandi slökkviliði og húsfélagi um leyfilegan stað og magn. Notið viðurkennd, merkt ílát utan íverurýma og fjarri íkveikjugjöfum.",
+          "test": "Skráð er hvað má geyma þar, hver hefur aðgang og hvaða lausn tekur við ef geymsla hentar ekki."
+        },
+        {
+          "id": "eldsneyti-02",
+          "p": 2,
+          "day": 14,
+          "title": "Mæld eyðsla á vinnuálagi",
+          "action": "Skráið lítra á klukkustund við álagið sem kerfið notar, ásamt klukkustundum í hverri hleðslulotu. Notið töluna til að meta endinguna.",
+          "test": "Dagbókin sýnir hvað ein lota notar og hversu langt nýtanlegar birgðir endast."
+        },
+        {
+          "id": "eldsneyti-03",
+          "p": 2,
+          "day": 14,
+          "title": "Örugg áfylling og varaleið",
+          "action": "Slökkvið á rafstöð og látið hana kólna fyrir áfyllingu. Geymið leiðbeiningar framleiðanda hjá búnaðinum og gerið ráð fyrir óvirkum dælum á sölustað.",
+          "test": "Tvö vita hvernig á að stöðva búnaðinn og hvert má fara ef ekkert eldsneyti fæst."
+        },
+        {
+          "id": "eldsneyti-04",
+          "p": 3,
+          "day": 30,
+          "title": "Viðhald og endurnýjun eldsneytis",
+          "action": "Skráið kaupdag, tegund, viðeigandi geymsluviðmið og dag endurskoðunar. Skipuleggið endurnýjun innan staðfestra geymsluskilyrða.",
+          "test": "Næsti endurskoðunardagur og ábyrgðaraðili eru skráð."
+        }
+      ]
+    },
+    {
+      "id": "ferdir",
+      "title": "Ferðir, rýming og annar dvalarstaður",
+      "intro": "Ákveðið hvenær á að fara, hvert og hvernig ef vegur eða sími er óvirkur.",
+      "sources": [
+        "alm",
+        "vedur",
+        "vegir"
+      ],
+      "items": [
+        {
+          "id": "ferdir-01",
+          "p": 1,
+          "day": 3,
+          "title": "Taska, lyklar og leið út",
+          "action": "Takið saman lyf, persónuskilríki, hlífðarföt og tengiliðablað. Undirbúið burð eða flutning barna, dýra og hjálpartækja.",
+          "test": "Æfið að finna búnað og fara út með öllum sem þurfa aðstoð."
+        },
+        {
+          "id": "ferdir-02",
+          "p": 2,
+          "day": 7,
+          "title": "Vetrarleiðir og tveir áfangastaðir",
+          "action": "Staðfestið gestgjafa, prentið leiðir og merkið hvar má leita upplýsinga um lokanir. Fylgið fyrirmælum yfirvalda um rýmingu.",
+          "test": "Áætlunin gengur upp þótt bíllinn eða önnur leiðin sé ekki tiltæk."
+        },
+        {
+          "id": "ferdir-03",
+          "p": 3,
+          "day": 30,
+          "title": "Flutningur á sameiginlegum birgðum",
+          "action": "Ákveðið hver kemur með hvað, hvað kemst í ökutækið og hver tekur við.",
+          "test": "Farið eina prufuferð með dæmigerða byrði."
+        },
+        {
+          "id": "ferdir-04",
+          "p": 4,
+          "day": 90,
+          "title": "Varabúnaður á seinni stað",
+          "action": "Byggið upp annað sett af fötum og nauðsynjum þegar aðgangur að staðnum er tryggður.",
+          "test": "Skrá sýnir hvað er þar og hvaða árstíð búnaðurinn hentar."
+        }
+      ]
+    },
+    {
+      "id": "samvinna",
+      "title": "Samvinna heimila og endurbirgðir",
+      "intro": "Gerið sameign og gagnkvæma aðstoð að aðgengilegri þjónustu þegar á þarf að halda.",
+      "sources": [
+        "alm"
+      ],
+      "items": [
+        {
+          "id": "samvinna-01",
+          "p": 2,
+          "day": 3,
+          "title": "Athugun hjá nágranna",
+          "action": "Fáið samþykki fyrir því hver lítur til hvers ef samband rofnar.",
+          "test": "Nöfn eða hlutverk og fundarstaður eru skráð á báðum heimilum."
+        },
+        {
+          "id": "samvinna-02",
+          "p": 2,
+          "day": 14,
+          "title": "Sameiginlegt varaafl og kælt rými",
+          "action": "Ákveðið hvað gerist þegar bæði heimilin þurfa afl samtímis. Tilgreinið eiganda, stað, lykla, forgang og endurgreiðslu rekstrar.",
+          "test": "Prófið afhendingu þegar aðalvörsluaðili er fjarri og tryggið varaleið við árekstur."
+        },
+        {
+          "id": "samvinna-03",
+          "p": 3,
+          "day": 30,
+          "title": "Vatn, matur, viðgerð og verkaskipting",
+          "action": "Skráið birgja, aðra leið til að útvega nauðsynjar og tvö heimili sem skiptast á akstri, eftirliti eða viðhaldi.",
+          "test": "Farið yfir afköst og birgðir þegar birgir kemst ekki til ykkar í viku."
+        },
+        {
+          "id": "samvinna-04",
+          "p": 4,
+          "day": 90,
+          "title": "Samvinnusjóður fyrir viðbætur",
+          "action": "Veljið næsta sameiginlega kaup út frá skráðum veikleika. Skráið framlög og aðgang áður en fjárfest er.",
+          "test": "Hvert heimili sér sinn kostnað, sinn aðgang og hvað það þarf enn sjálft."
+        }
+      ]
+    },
+    {
+      "id": "aefing",
+      "title": "Æfingar, eftirlit og næsta þrep",
+      "intro": "Æfið fyrst með öruggri sviðsetningu. Látið mikilvægan heilbrigðis- og öryggisbúnað ganga eðlilega.",
+      "sources": [
+        "alm"
+      ],
+      "items": [
+        {
+          "id": "aefing-01",
+          "p": 2,
+          "day": 3,
+          "title": "Kvöld án nets",
+          "action": "Leggið síma til hliðar fyrir venjuleg verkefni, finnið ljós, setjið saman máltíð og hlustið á útvarp.",
+          "test": "Skráið eitt sem gekk og eitt sem þarf að laga með nafni og dagsetningu."
+        },
+        {
+          "id": "aefing-02",
+          "p": 2,
+          "day": 7,
+          "title": "Sólarhringsúttekt",
+          "action": "Færið vatn, mat, kWh og úrgang í einfalda dagbók á venjulegum degi. Berið mælingu saman við reiknaða þörf.",
+          "test": "Næsta innkaup eða breyting ræðst af stærsta mælda bilinu."
+        },
+        {
+          "id": "aefing-03",
+          "p": 2,
+          "day": 30,
+          "title": "Einn hlekkur bilar",
+          "action": "Gangið í gegnum dæmi þar sem dæla, akstursleið eða hleðslustaður fellur út. Geymið neyðarsamband og öryggisbúnað virkan allan tímann.",
+          "test": "Afleysingamaður framkvæmir skref á pappír og nær sambandi eða finnur aðra uppsprettu."
+        },
+        {
+          "id": "aefing-04",
+          "p": 3,
+          "day": 90,
+          "title": "Árstíðapróf og 90 daga rekstur",
+          "action": "Gerið vikuáætlun fyrir áfyllingu, orku, viðhald og hvíld. Prófið erfiðustu vikuna og reiknið upp tímabilið með veikleikum sýnilegum.",
+          "test": "Tvær ólíkar vikur hafa verið bornar saman og dagsetning næstu vetraryfirferðar er skráð."
+        },
+        {
+          "id": "aefing-05",
+          "p": 4,
+          "day": 365,
+          "title": "Ársáætlun fyrir langvarandi sjálfsbjörg",
+          "action": "Metið vatnsrétt og aðgengi, árstíðabundna matöflun, viðhaldskostnað og færni sem þarf að halda við. Metið framleiðslu eftir mældri uppskeru.",
+          "test": "Sýnið hvað þarf áfram að kaupa eða fá afhent yfir dimmasta árstímann."
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "alm": [
+      "Almannavarnir · Verum viðbúin",
+      "https://verumvidbuin.is/wp-content/uploads/2026/11/verumvidbuin_islenska_01.pdf"
+    ],
+    "rk": [
+      "Rauði krossinn · Þriggja daga heimilisviðbúnaður",
+      "https://www.raudikrossinn.is/verkefni/innanlandsverkefni/hamfarir-og-neydaradstod/3-dagar-ertu-klar/"
+    ],
+    "ruv": [
+      "RÚV · Dreifikerfi og útvarp",
+      "https://www.ruv.is/um-ruv/dreifikerfi-ruv"
+    ],
+    "neyd": [
+      "Neyðarlínan · 112",
+      "https://www.112.is/"
+    ],
+    "vatnsia": [
+      "CDC · Síun og meðferð vatns",
+      "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html"
+    ],
+    "rarik": [
+      "RARIK · Rafmagnsleysi og varnir gegn tjóni",
+      "https://www.rarik.is/spurt-og-svarad/til-ad-draga-ur-likum-a-tjoni-fra-rafmagni"
+    ],
+    "cpsc": [
+      "CPSC · Kolsýringshætta við notkun rafstöðva",
+      "https://www.cpsc.gov/s3fs-public/468-WhattoKnowGenerators_2022.pdf"
+    ],
+    "kalt": [
+      "FoodSafety.gov · Kælivara og frystivara eftir rafmagnsrof",
+      "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage"
+    ],
+    "cdcorka": [
+      "CDC · Nauðsynlegt varaafl heimila",
+      "https://www.cdc.gov/prepare-your-health/take-action/power-sources.html"
+    ],
+    "rafvirki": [
+      "HMS · Vinna við raflagnir",
+      "https://hms.is/rafmagnsoryggi/rafverktakar/vinna-við-raflagnir"
+    ],
+    "afl": [
+      "Dreifiveitan Howell-Oregon · Ræsiafl og stöðugt afl",
+      "https://www.hoecoop.org/index.php/generatorsizing"
+    ],
+    "hmsraf": [
+      "HMS · Hleðsla tækja með liþíumrafhlöðum",
+      "https://hms.is/frettir/nokkur-rad-um-medhondlun-rafhlaupahjola-og-annarra-taekja-med-litium-rafhlodur"
+    ],
+    "rafstod": [
+      "CPSC · Staðsetning, tengingar og eldsneyti",
+      "https://www.cpsc.gov/s3fs-public/portgen.pdf"
+    ],
+    "vedur": [
+      "Veðurstofa Íslands · Viðvaranir",
+      "https://www.vedur.is/"
+    ],
+    "vegir": [
+      "Vegagerðin · Færð og umferð",
+      "https://www.vegagerdin.is/"
+    ],
+    "vernd": [
+      "ProtectUK · Viðbrögð almennings við vopnaðri árás",
+      "https://www.protectuk.police.uk/advice-and-guidance/response/run-hide-tell"
+    ],
+    "sudur": [
+      "Almannavarnir · Hitaveiturofið á Suðurnesjum 2024",
+      "https://www.almannavarnir.is/frettir/allt-sem-thu-tharft-ad-vita-vegna-nuverandi-astands-a-sudurnesjum/"
+    ],
+    "veita": [
+      "Veitur · Opin og lokuð hitakerfi",
+      "https://www.veitur.is/skilmalar-fyrir-heimlognum/skilmalar-hitaveitu"
+    ],
+    "ofk": [
+      "Heilsuvera · Ofkæling",
+      "https://www.heilsuvera.is/markhopar/sjukdomar-fravik-einkenni/ofkaeling/"
+    ],
+    "vetr": [
+      "CDC · Hiti og brunavarnir í vetraróveðri",
+      "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html"
+    ],
+    "ung": [
+      "CDC · Öruggur svefn ungbarna",
+      "https://www.cdc.gov/sudden-infant-death/sleep-safely/"
+    ],
+    "mast": [
+      "Matvælastofnun · Suðutilmæli",
+      "https://www.mast.is/is/neytendur/matareitrun/thegar-sjoda-tharf-neysluvatn-1"
+    ],
+    "vatnh": [
+      "CDC · Neysluvatn í neyð",
+      "https://www.cdc.gov/water-emergency/about/index.html"
+    ],
+    "profa": [
+      "CDC · Mælingar á vatnsgæðum",
+      "https://www.cdc.gov/drinking-water/safety/guidelines-for-testing-well-water.html"
+    ],
+    "nsf": [
+      "NSF · Staðfest virkni vatnssíu",
+      "https://www.nsf.org/consumer-resources/articles/contaminant-reduction-claims-guide"
+    ],
+    "gosloft": [
+      "Veðurstofa Íslands · Gasdreifing",
+      "https://www.vedur.is/eldfjoll/eldgos-a-reykjanesi/gasmengun"
+    ],
+    "ryk": [
+      "Reykjavíkurborg · Gosmóða og gasmengun",
+      "https://reykjavik.is/frettir/2024/gosmoda-og-gasmengun-yfir-hofudborginni"
+    ],
+    "hepa": [
+      "EPA · Lofthreinsitæki á heimilum",
+      "https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home"
+    ],
+    "co": [
+      "CDC · Kolsýringur",
+      "https://www.cdc.gov/carbon-monoxide/about/index.html"
+    ],
+    "naettura": [
+      "Almannavarnir · Almannavá og áhætta",
+      "https://www.almannavarnir.is/natturuva/"
+    ],
+    "skjalfti": [
+      "Almannavarnir · Viðbrögð við jarðskjálfta",
+      "https://www.almannavarnir.is/natturuva/jardskjalftar/vidbrogd-vid-jardskjalfta/"
+    ],
+    "flod": [
+      "Almannavarnir · Flóð",
+      "https://www.almannavarnir.is/natturuva/flod/"
+    ],
+    "sott": [
+      "Embætti landlæknis",
+      "https://island.is/s/landlaeknir"
+    ]
+  }
+}
