@@ -19,6 +19,7 @@ try{
  fs.cpSync(new URL('../vidbunadaraaetlun',import.meta.url),path.join(dir,'vidbunadaraaetlun'),{recursive:true});
  const runner=path.join(component,'install.mjs'), worker=path.join(dir,'worker.mjs');
  fs.copyFileSync(new URL('./install.mjs',import.meta.url),runner);
+ for(const name of ['statistics.js','statistics-client.js'])fs.copyFileSync(new URL('./'+name,import.meta.url),path.join(component,name));
  fs.copyFileSync(new URL('./routes.mjs',import.meta.url),path.join(component,'routes.mjs'));
  fs.copyFileSync(new URL('./legacy-priority.js',import.meta.url),path.join(component,'legacy-priority.js'));
  fs.writeFileSync(path.join(component,'index.html'),'<button id="choosePack">Pakki</button>');

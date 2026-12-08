@@ -24,7 +24,7 @@ function vidWithCalculator(site,html,guide,homeApp,officialResources){
     let inserted=false;
     const paths=['3-dagar','yfirferd','taskan','billinn'],titles=['Fyrstu þrír dagarnir','Yfirferð heimilisins','Taskan','Bíllinn'];
     const sequence='<section aria-label="Vinnuröð heimilislista"><h2>Í hvaða röð?</h2><ol>'+paths.map((p,i)=>'<li><a href="/gatlistar/'+p+'">'+titles[i]+'</a></li>').join('')+'</ol><p>Þetta er sjálfgefin vinnuröð. Yfirvofandi rýming færir töskuna framar og aðstæður ráða hvort heimilið reiðir sig á bíl. Barnavörur miða við heimili með börn. Veldu búnað sem hentar eigin aðstæðum og árstíma.</p><p><a href="/vidbunadaraaetlun#vetrarrof">90 daga vetrarrof og öryggi fólks</a> · <a href="/kerfi/aaetlanir#hitaaaetlun">Hitaáætlun</a> · <a href="/kerfi/aaetlanir#ahaettur">Áhættur á Íslandi</a> · <a href="/almannavarnir">Bæklingar Almannavarna</a> · <a href="/vidbunadaraaetlun">Sjá forgangsröð fyrir mitt heimili</a> · <a href="/kerfi">Opna viðbúnaðarkerfið</a></p></section>';
-    const navigation=(route==='/gatlistar/3-dagar'?link:'')+sequence;
+    const navigation=(route==='/gatlistar/3-dagar'?link:'')+sequence+vidStatFooter+vidStatScript;
     const inject=new HTMLRewriter().on('main',{element(e){if(!inserted){e.append(navigation,{html:true});inserted=true;}}}).on('body',{element(e){e.onEndTag(tag=>{if(!inserted){tag.before(navigation,{html:true});inserted=true;}});}});
     const prepared=checklist?new Response(rankExistingChecklist(await response.text(),route),{status:response.status,statusText:response.statusText,headers:response.headers}):response;
     const result=inject.transform(prepared);
