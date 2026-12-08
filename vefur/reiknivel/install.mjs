@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { buildGuide } from '../vidbunadaraaetlun/build.mjs';
+import { buildGuide, buildOfficialResources } from '../vidbunadaraaetlun/build.mjs';
 
 // Run against the built Worker entry in a checked-out copy of the existing Site.
 const target=process.argv[2];
@@ -29,7 +29,7 @@ const guide=buildGuide(html);
 const appPath=process.argv[3]||new URL('../../app/dist/standalone.html',import.meta.url);
 const homeApp=readFileSync(appPath,'utf8');
 if(!homeApp.includes('id="src-app"'))throw Error('Byggðu heimiliskerfið með app/scripts/build.py áður en vefurinn er tengdur.');
-const merged=original+'\n'+mark+'\n'+wrapper+'\nexport default vidWithCalculator('+previous+', '+JSON.stringify(html)+', '+JSON.stringify(guide)+', '+JSON.stringify(homeApp)+');\n';
+const merged=original+'\n'+mark+'\n'+wrapper+'\nexport default vidWithCalculator('+previous+', '+JSON.stringify(html)+', '+JSON.stringify(guide)+', '+JSON.stringify(homeApp)+', '+JSON.stringify(buildOfficialResources())+');\n';
 if(readFileSync(path,'utf8').includes(mark))throw Error('Reiknivélin er þegar tengd. Byggðu upprunalega Worker aftur áður en viðbótin er uppfærð.');
 const temporary=path+'.reiknivel-check.mjs';
 writeFileSync(temporary,merged);

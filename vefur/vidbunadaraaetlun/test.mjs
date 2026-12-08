@@ -79,3 +79,10 @@ assert(model.plan(groups,{...basic,hazards:['gas']}).flatMap(g=>g.rows).some(x=>
 assert(model.plan(groups,{...basic,heatType:'pump'}).flatMap(g=>g.rows).some(x=>x.id==='orka-02'&&x.p===1));
 for(const id of ['hitaaaetlun','vatnsgaedi','loftgaedi','ahaettur','kerfisrammi'])assert(page.includes('id="'+id+'"'));
 assert.equal((page.match(/type="checkbox" data-hazard=/g)||[]).length,10);
+
+const officialSource=file('almannavarnir.html');
+const editions=[...officialSource.matchAll(/class="vv-edition" href="([^"]+)"/g)].map(m=>new URL(m[1]));
+assert.equal(editions.length,5);assert(editions.every(u=>u.hostname==='verumvidbuin.is'));assert.equal(editions.filter(u=>u.pathname.endsWith('.pdf')).length,4);
+const clips=[...officialSource.matchAll(/href="https:\/\/player\.vimeo\.com\/video\/(\d+)/g)].map(m=>m[1]);
+assert.equal(new Set(clips).size,23);assert(page.includes(officialSource.trim()));assert(page.includes('href="#almannavarnir"'));
+console.log('Four publisher PDFs, the sign-language edition, 23 distinct films and embedded offline index passed.');

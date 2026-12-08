@@ -35,6 +35,11 @@ try{
    const req=p=>new Request('https://xn--vibnaur-xzad1h.is'+p);
    for(const p of ['/','/forsida','/vidbunadaraaetlun','/kerfi/aaetlanir']){const r=await w.fetch(req(p),{},{});const html=await r.text();assert.equal(r.status,200);assert(html.includes('id="guide-data"'));assert(html.includes('/reiknivel?pakki=7'));assert(html.includes('/eldri-forsida'));}
    assert((await (await w.fetch(req('/kerfi/heimili'),{},{})).text()).includes('id="src-app"'));
+   const official=await w.fetch(req('/almannavarnir'),{},{});
+   assert.equal(official.status,200);const officialText=await official.text();
+   assert(officialText.includes('<h1 id="vvTitle">'));assert(!officialText.includes('id="guide-model"'));
+   const officialHead=await w.fetch(new Request('https://xn--vibnaur-xzad1h.is/almannavarnir/',{method:'HEAD'}),{},{});
+   assert.equal(officialHead.status,200);assert.equal(await officialHead.text(),'');
    const oldHome=await w.fetch(req('/eldri-forsida'),{},{});assert.equal(await oldHome.text(),'<body>Gátlisti</body>');
    const shortList=await w.fetch(req('/gatlistar/3-dagar'),{},{});const listHtml=await shortList.text();assert(listHtml.includes('/vidbunadaraaetlun'));assert(listHtml.includes('/reiknivel?pakki=7'));assert(!shortList.headers.has('etag'));
    const normal=await w.fetch(req('/annad'),{},{});assert.equal(await normal.text(),'<body>Gátlisti</body>');assert.equal(normal.headers.get('etag'),'old');
