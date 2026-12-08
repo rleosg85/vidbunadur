@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Household supply calculator · Viðbúnaður.is</title><meta name="description" content="Estimate the water, food and household supplies you need for the people in your home and your chosen period. Deduct existing stocks and save your shopping list.">
+<style>
+:root{--ink:#183832;--muted:#46665c;--green:#13594c;--mint:#cceada;--paper:#f5f8f4;--line:#d4ded4;--white:#fff;font:16px/1.52 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);color-scheme:light}*{box-sizing:border-box}body{margin:0}header{background:var(--ink);color:#fff}a{color:var(--green);text-underline-offset:3px}.wrap{max-width:1230px;width:calc(100% - 54px);margin:auto}.mast{display:flex;min-height:58px;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:1.24rem;font-weight:760;letter-spacing:-.055em}.mast a{color:#e0f5e8;font-size:.88rem}.hero{padding:31px 0 23px}.hero h1{font-size:clamp(2.1rem,4.4vw,3.85rem);letter-spacing:-.065em;line-height:1.04}.hero p{max-width:760px;color:var(--muted);margin-top:10px}.layout{display:grid;grid-template-columns:minmax(275px,.72fr) minmax(0,1.58fr);gap:20px;align-items:start;padding-bottom:25px}h1,h2,h3,p{margin:0}h2{font-size:1.4rem;letter-spacing:-.035em}h3{font-size:1.1rem;letter-spacing:-.02em}section.panel,details.panel,.result{background:white;border:1px solid var(--line);border-radius:14px;margin-bottom:13px;padding:19px 20px}.panel>h2,.panel h3{margin-bottom:8px}.panel p+p{margin-top:9px}.muted,.subtitle{color:var(--muted)}.small,.subtitle{font-size:.89rem}.subtitle{margin:3px 0 12px}.pair,.trio,.grid{display:grid;gap:10px;align-items:end}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}.stack>*+*{margin-top:10px}label.field{display:flex;flex-direction:column;gap:4px;font-size:.89rem;font-weight:630;min-width:0}.checkbox{display:flex;align-items:flex-start;gap:8px;font-size:.92rem;margin:12px 0 5px}.checkbox input{accent-color:var(--green);width:18px;height:18px;flex-shrink:0}.btn,button,input,select{font:inherit}input:not([type=checkbox]),select{min-width:0;width:100%;color:var(--ink);background:#fcfdfb;border:1px solid #a9baad;border-radius:7px;padding:8px;font-size:.97rem}input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cc862d;outline-offset:2px}button,.btn{background:#fff;color:var(--green);border:1px solid #b8c9bb;padding:7px 11px;border-radius:7px;cursor:pointer;text-decoration:none;font-size:.9rem;font-weight:660}button:hover,.btn:hover{background:#e6f1e7}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#164b40}button:disabled{opacity:.5;cursor:default}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.person,.editrow{border-top:1px solid var(--line);padding:12px 0}.person:first-child{border-top:0}.person:last-child,.editrow:last-child{padding-bottom:0}.personhead,.rowhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}.subtle{font-size:.86rem;padding:4px 8px;background:#f7f9f5}.n{font-variant-numeric:tabular-nums}details summary{font-weight:700;color:var(--green);cursor:pointer}details[open]>summary{margin-bottom:12px}details details summary{font-size:.88rem}details details[open]>summary{margin-bottom:7px}.advanced{margin-top:8px}.remove{border:0;background:transparent;font-size:.82rem;padding:4px;color:#52685d}.summary{background:#16483d;color:#fff;border-radius:14px;padding:21px 22px;margin-bottom:13px}.summary p{color:#daede1;font-size:.9rem}.metrics{display:grid;grid-template-columns: .64fr 1fr 1.4fr;margin-top:16px}.metric{border-left:1px solid #5a8073;padding:0 12px}.metric:first-child{border:0;padding-left:0}.metric span,.metric b{display:block}.metric span{font-size:.8rem;color:#d6e9da}.metric b{font-size:clamp(1.25rem,2.6vw,2.2rem);line-height:1.3;letter-spacing:-.045em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.tableWrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;white-space:normal}th{color:var(--muted);font-size:.78rem;font-weight:700}td:last-child{font-weight:650}td small{display:block;font-size:.76rem;color:var(--muted);font-weight:400}.notice{background:#edf4e9;border-left:3px solid #658775;padding:9px 13px;margin:10px 0;font-size:.9rem}.warn{background:#fff3d9;border-color:#ae7727}.sectionLink{font-size:.84rem;font-weight:600}.editrow h3{margin-bottom:6px}.error{margin-bottom:12px;padding:13px 16px;border:1px solid #a55b39;background:#fff3dc;border-radius:8px}.hide,[hidden]{display:none!important}.sources{margin:0 0 28px;font-size:.86rem}.sources p{margin:7px 0}.foot{padding:0 0 25px;font-size:.84rem;color:var(--muted)}.printOnly{display:none}.lite{font-size:.85rem;color:var(--muted);margin:8px 0}.actions a{display:inline-flex;align-items:center}
+@media(max-width:850px){.layout{grid-template-columns:minmax(255px,.8fr) minmax(0,1.3fr);gap:12px}.wrap{width:calc(100% - 26px)}.panel,.result,section.panel,details.panel{padding:15px}.metric{padding:0 8px}.trio{grid-template-columns:repeat(auto-fit,minmax(114px,1fr))}}
+@media(max-width:670px){.layout{display:flex;flex-direction:column}.layout>*{width:100%}.hero{padding:22px 0 16px}.summary{padding:16px}.metrics{grid-template-columns:.59fr 1fr 1.25fr}.mast{min-height:49px}.tableWrap{margin:0 -3px}.toolbar{margin-bottom:4px}.hero p{font-size:.94rem}}
+@media print{@page{margin:14mm}body{color:#111;background:white;font-size:10pt}header,.hero p,.inputs,.toolbar,.sources,.foot,.sectionLink,details.panel{display:none!important}.wrap{width:100%}.hero{padding:0 0 12px}.hero h1{font-size:22pt}.layout{display:block}.summary{border:1px solid #bbb;color:#111;background:white}.summary p,.metric span{color:#333}.metric b{font-size:16pt}.result{break-inside:auto}.printOnly{display:block}.tableWrap{overflow:visible}tr{break-inside:avoid}th,td{white-space:normal}.result h2{break-after:avoid}}
+.quick{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 1rem}.quick button[aria-pressed=true]{background:var(--green);color:white}.pack-line{display:flex;align-items:flex-start;gap:.75rem;border-top:1px solid var(--line);padding:.65rem 0}.pack-line small{display:block;color:var(--muted)}.brand[href]{color:white;text-decoration:none}.itemNote{font-size:.9rem;margin:.45rem 0}.collection{padding:1rem;background:#e9f2ea;border-radius:12px;margin-bottom:1rem}.collection p{margin:.4rem 0}.homeLink{color:white}.pack-line a{font-size:.9rem}.pack-line input{margin-top:.35rem}@media print{.pack-tools,.transfer,.noPrint,#choosePack{display:none!important}.pack-line:has(input:not(:checked)){display:none}}[hidden]{display:none!important}.view-nav{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}.view-nav a{font-size:.95rem}.food-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:1.2rem;margin-bottom:2.5rem}.food-panel{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,2.25vw,1.7rem);min-width:0}.food-panel h2{margin-top:0}.food-filters{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.food-panel details{border-top:1px solid var(--line);padding:.65rem 0}.food-panel summary{font-weight:700;cursor:pointer}.food-panel summary span{font-size:.84rem;color:var(--muted);margin-left:.5rem}.food-choice,.food-preferences label{display:flex;align-items:center;gap:.55rem;min-height:2.5rem;cursor:pointer}.food-choice input,.food-preferences input{width:1.1rem;height:1.1rem;flex:none}.food-preferences{display:flex;flex-wrap:wrap;gap:0 1rem}.food-item{border-top:1px solid var(--line);padding:.8rem 0}.food-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}.food-head button{font-size:.8rem;padding:.2rem .55rem}.food-fields{display:grid;grid-template-columns:1fr 1fr minmax(5rem,1.35fr);gap:.5rem;align-items:end}.food-fields label{font-size:.86rem}.food-fields input{min-width:0;width:100%}.food-buy{font-size:.9rem;margin:.35rem 0;color:var(--green)}@media(max-width:820px){.food-layout{grid-template-columns:1fr}.food-filters{grid-template-columns:1fr}.mast{flex-wrap:wrap;padding-block:.55rem}.food-panel{border-radius:.7rem}}@media print{body.show-food header,.show-food .food-layout>section:first-child,.show-food .noPrint,.food-head button{display:none!important}.show-food .food-layout{display:block}.show-food .food-panel{border:0}.show-food .food-item{break-inside:avoid}.show-food .food-fields{display:grid}.show-food .hero{padding-block:.3rem}.show-food .food-fields input{border:0}.show-food .food-preferences label:has(:not(:checked)){display:none}}
+
+</style></head>
+<body><header><div class="wrap mast"><a class="brand" href="https://xn--vibnaur-xzad1h.is/en/">Viðbúnaður.is</a><nav class="view-nav" aria-label="Household supplies"><a id="goFood" href="#matargatlisti">Choose foods</a><a id="goCalc" href="#reiknivel" hidden>Supply calculator</a><a id="goList" href="#nidurstada">View supply list</a><a id="goChosen" href="#myFood" hidden>My pantry</a><a href="https://xn--vibnaur-xzad1h.is/vidbunadaraaetlun?lang=en#vetrarrof" target="_blank" rel="noopener">The 90-day winter outage on the website</a></nav></div></header>
+<main id="foodChecklist" class="wrap pantry-view" hidden>
+  <div class="hero"><h1>Household food checklist</h1><p>Choose food you eat regularly. Record what you have and what you want to have after the next shop.</p></div>
+  <div class="food-layout">
+    <section class="food-panel">
+      <h2>Choose foods</h2>
+      <label class="field">Search foods<input type="search" id="foodSearch" placeholder="E.g. sardines, beans or popcorn"></label>
+      <div class="food-filters"><label class="field">Form or packaging<select id="formFilter"><option value="">All forms</option></select></label><label class="field">Role in the pantry<select id="roleFilter"><option value="">All roles</option></select></label></div>
+      <p class="lite">Forms show possible versions. The range can differ between shops.</p>
+      <p id="foodMatches" class="lite" role="status"></p><div id="foodGroups"></div>
+    </section>
+    <section id="myFood" class="food-panel">
+      <h2>My pantry</h2><p class="lite">Count the same pack size in both columns. What is short of the wanted quantity goes on the shopping list.</p>
+      <div class="food-preferences"><label><input id="wishOrganic" type="checkbox"> Preferably certified organic</label><label><input id="wishGlass" type="checkbox"> Preferably in glass</label></div>
+      <p id="foodCount" role="status"></p><div id="foodRows"></div>
+      <div class="actions noPrint"><button type="button" id="foodCSV" class="primary">Download shopping list (CSV)</button><button type="button" id="foodPrint">Print my pantry</button></div>
+      <p class="lite noPrint" id="storageNote">Your choices are saved in this browser.</p>
+    </section>
+  </div>
+</main>
+
+<main id="calcOnly" class="wrap"><div class="hero"><h1>Household supply calculator</h1><p>Add the people in your household and choose how long your supplies need to last. See the total requirement and what you still need after counting what you already have.</p></div>
+<div class="layout"><aside class="inputs"><section class="panel"><h2>Quick settings</h2><div class="quick" id="quickDays"><button data-days="3">3 days</button><button data-days="7">7 days</button><button data-days="30">30 days</button><button id="customDays">Choose another period</button></div><div class="quick" id="profiles"><button data-home="1">One adult</button><button data-home="2">Two adults</button><button data-home="family">Family with children</button><button id="customPeople">My household</button></div><p class="subtitle">Change the example ages under Household members. If you select a family, enter each child’s age.</p><button id="weekKit">Select the seven-day household kit</button></section>
+<section class="panel"><h2>Period</h2><div class="stack"><div class="pair"><label class="field">Duration<input id="duration" type="number" min="1" step="1"></label><label class="field">Unit<select id="unit"><option value="day">Days</option><option value="week">Weeks</option><option value="month">Months</option><option value="year">Years</option></select></label></div>
+<label class="field">Start date<input type="date" id="start"></label></div>
+<label class="checkbox"><input type="checkbox" id="split">Split purchases into shopping cycles</label>
+<label class="field" id="cycleField" hidden>Days in the first cycle<input type="number" min="1" id="cycle"></label></section>
+<section class="panel"><h2>Household members</h2><p class="subtitle">Enter each person’s age at the start of the period. No names are needed.</p><div id="people"></div><div class="actions"><button id="addPerson" class="primary">Add a person</button></div></section>
+<details class="panel" id="settings"><summary>Water, food energy and existing supplies</summary><div class="stack"><div class="pair"><label class="field">Water per person per day, L<input id="waterRate" type="number" min="3" step="any"></label><label class="field">Drinking water available at this location, L<input id="waterStock" type="number" min="0" step="any"></label></div>
+<p class="lite">Count only safe drinking water you can access. Keep separate figures for empty containers and water stored elsewhere.</p><label class="field">Litres per water pack<input id="waterPack" type="number" min=".01" step="any"></label>
+<label class="field">Other food energy already at home, kcal<input id="foodStock" type="number" min="0" step="any"></label><p class="small muted">Leave out any food you also enter under “Household food stocks”.</p>
+<div class="pair"><label class="field">Energy per food pack, kcal<input id="foodPack" type="number" min="1"></label><label class="field">Extra food reserve, %<input id="dietMargin" type="number" min="0" max="100"></label></div></div></details>
+<details class="panel" id="pantryEdit"><summary>Household food stocks</summary><p class="subtitle">Use the energy value for the whole pack. If the label gives kcal per 100 g, multiply by the net weight in grams and divide by 100.</p><div class="collection"><h3>Foods for your household</h3><p><a href="#matargatlisti">Choose foods and make a checklist by number of packs</a></p><p>Choose a food and enter the kcal per pack from its label. Six examples have editable values. Enter how many packs you own and the share of the energy shortfall you want this food to cover. Choose foods you normally eat and check the allergen information on each label.</p><label class="field">Food item<select id="catalog"></select></label><p class="itemNote" id="catalogInfo"></p><button id="fromCatalog">Add this item</button></div><div id="pantry"></div><button id="addFood">Add a food item</button><p class="lite">The purchase share allocates the energy shortfall between foods. You can cover the remainder with other foods.</p></details>
+<details class="panel"><summary>Consumables and nappies</summary><p class="subtitle">Enter actual use for the whole household. Leave an item blank to omit it. Use “Days of use” to enter a shorter period, for example if a child will stop using nappies.</p><div id="supplyInputs"></div></details>
+<details class="panel"><summary>Reusable equipment</summary><p class="subtitle">Adjust the suggested quantity and enter how many you already have.</p><div id="gearInputs"></div></details>
+<details class="panel"><summary>Pets</summary><label class="checkbox"><input id="pets" type="checkbox">Calculate food and water for pets</label><div id="petFields" hidden><p class="subtitle">Enter the combined daily use for all your pets. Count each water supply only once.</p><div class="pair"><label class="field">Water per day, L<input id="petWater" type="number" min="0" step="any"></label><label class="field">Water set aside for pets, L<input id="petWaterStock" type="number" min="0" step="any"></label><label class="field">Food per day, g<input id="petFood" type="number" min="0" step="any"></label><label class="field">Food already stored, g<input id="petFoodStock" type="number" min="0" step="any"></label><label class="field">Pet food pack size, g<input id="petPack" type="number" min="1" step="any"></label></div></div></details></aside><div id="nidurstada"><div role="alert" id="error" class="error" hidden></div><div id="results"></div>
+<section class="result" id="packageArea"><h2>Your household kit</h2><p class="subtitle">Choose what to include in your next shop. The list automatically deducts what you already have.</p><button id="choosePack" class="primary">Build a kit from the shortfall</button><div id="packageContents" hidden><label class="field noPrint">Water for household members<select id="waterChoice"><option value="buy">Buy drinking water</option><option value="fill">Fill drinking water containers at home</option></select></label><div id="packageRows"></div><div class="pack-tools"><button id="packCsv">Download the selected shopping list</button><p class="lite">Use this list when you shop. Prices and delivery depend on the retailer. A single checkout for the kit is in development.</p></div></div></section><section class="result transfer"><h2>Save your plan</h2><p class="subtitle">Download your plan and reopen it here. The file contains the ages, stocks and kit choices you entered. You choose where to save it.</p><div class="actions"><button id="savePlan">Download plan</button><label class="field">Open a saved plan<input type="file" id="loadPlan" accept=".json,application/json"></label></div><p id="planMessage" role="status"></p><p class="lite">Automatic import into the preparedness system is in development. Record quantities in the system when the supplies arrive.</p><a href="https://claude.ai/artifact/B9RgRFMELLQrCActoP3HSY" rel="noreferrer">Open the preparedness system</a></section><div class="toolbar actions"><button id="csv" class="primary">Download supply list (CSV)</button><button id="print">Print or save as PDF</button><button id="offline">Download the offline calculator</button></div></div></div>
+<details class="sources panel"><summary>Sources and calculation assumptions</summary>
+<p><b>Water.</b> The Icelandic Red Cross recommends at least 3 litres per person per day for a three-day supply. The calculator applies your chosen daily amount across the period. Allow additional water for hygiene, pets and individual circumstances. <a href="https://www.raudikrossinn.is/verkefni/innanlandsverkefni/hamfarir-og-neydaradstod/3-dagar-ertu-klar/">Are you ready? (in Icelandic)</a></p>
+<p><b>Food.</b> Daily food energy requirements from age one use Tables 6 and 7 in Appendix 4 of the Nordic Nutrition Recommendations 2023. The adult estimate uses a moderate activity level (PAL 1.6). From age 11, the unspecified reference is the average of the female and male values. You can enter a custom daily value from age one. Energy alone tells you little about dietary variety, nutritional quality, allergens or shelf life. <a href="https://pub.norden.org/nord2023-003/appendix.html">Nordic Nutrition Recommendations 2023, Appendix 4</a>.</p>
+<p><b>Infants.</b> The calculator counts days under age one separately. It calculates ready-to-feed infant formula only from the usual intake you enter. Plan the infant’s other feeds separately. The household water figure is for stock planning. It is not an infant drinking allowance. <a href="https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/faqs.html">CDC guidance on infant feeding in emergencies</a>.</p>
+<p><b>Planning period.</b> A week is seven days. Months and years follow the calendar. Where necessary, the end date falls on the last day of the month. The age entered is taken as exact on the start date. A new age band applies when the estimated age reaches its threshold. For greater precision, enter completed months.</p>
+<p><b>Shopping.</b> The calculator deducts existing stocks and rounds up to whole packs. The 2,000 kcal example pack is a calculation unit you can adjust to match your packaging. Equipment quantities are editable suggestions. For longer periods, assess shelf life, realistic replenishment, medicines and individual needs separately.</p></details>
+<p class="foot">The calculations run in your browser. You can review the assumptions on this page. The food checklist is saved separately in this browser. Download the supply list to keep your results.</p>
+</main><script id="model">'use strict';
+// Dates are whole UTC calendar days; intervals include the start and exclude the end.
+const dayMs = 86400000;
+function utcDate(y,m,d) {
+  const t = new Date(0);
+  t.setUTCFullYear(y,m,d);
+  return t;
+}
+function addMonths(d, n) {
+  const first = utcDate(d.getUTCFullYear(),d.getUTCMonth()+n,1);
+  const last = utcDate(first.getUTCFullYear(),first.getUTCMonth()+1,0);
+  return utcDate(first.getUTCFullYear(),first.getUTCMonth(),Math.min(d.getUTCDate(),last.getUTCDate()));
+}
+function after(d,n,unit) {
+  return unit==='month'||unit==='year' ? addMonths(d,n*(unit==='year'?12:1)) : new Date(+d+n*(unit==='week'?7:1)*dayMs);
+}
+function isoDate(d) {return d.toISOString().slice(0,10);}
+function daysIn(a,b) {return Math.round((b-a)/dayMs);}
+const ageBands = [
+  {from:0}, {from:1,f:1099,m:1099}, {from:4,f:1506,m:1506}, {from:7,f:1864,m:1864},
+  {from:11,f:2199,m:2510}, {from:15,f:2414,m:3035}, {from:18,f:2247,m:2820},
+  {from:25,f:2151,m:2701}, {from:51,f:1984,m:2462}, {from:71,f:1960,m:2414}
+];
+function reference(band,ref) {
+  if(!band.from) return 0;
+  return ref==='f'?band.f:ref==='m'?band.m:(band.f+band.m)/2;
+}
+function ageMonths(p) {return Number(p.age)*(p.unit==='y'?12:1);}
+function personUse(p,start,end) {
+  const months=ageMonths(p);
+  let energy=0, infantDays=0, transitions=0;
+  for(let i=0;i<ageBands.length;i++) {
+    const band=ageBands[i],next=ageBands[i+1];
+    const left=band.from*12<=months?start:addMonths(start,band.from*12-months);
+    const right=!next?end:next.from*12<=months?start:addMonths(start,next.from*12-months);
+    const days=Math.max(0,daysIn(left<start?start:left,right>end?end:right));
+    if(!days)continue;
+    transitions++;
+    if(band.from===0) infantDays+=days;
+    else energy+=days*(p.kcal===''?reference(band,p.ref):Number(p.kcal));
+  }
+  return {energy,infantDays,transitions:Math.max(0,transitions-1)};
+}
+function selectedSupplies() {
+  return [
+    {id:'tissue',name:"Toilet paper",unit:"rolls",inputUnit:"rolls",period:7},
+    {id:'nappies',name:"Nappies",unit:"units",inputUnit:"units",period:1},
+    {id:'wipes',name:"Wet wipes",unit:"units",inputUnit:"units",period:1},
+    {id:'soap',name:"Soap",unit:"units",inputUnit:"units",period:30}
+  ];
+}
+const durable=[
+  {id:'lamp',name:"Head torch",note:"One per person aged 12 or over at the start, with at least one per household."},
+  {id:'radio',name:"Battery-powered FM radio",note:"One per household."},
+  {id:'firstaid',name:"First aid kit",note:"One per household. Check the contents and expiry dates."},
+  {id:'opener',name:"Manual tin opener",note:"One per household."},
+  {id:'power',name:"Power bank with cable",note:"One per household. Check its capacity and connectors."}
+];
+function initialState(today) {
+  return {start:today,duration:3,unit:'day',split:false,cycle:30,waterRate:3,waterPack:5,waterStock:0,
+    foodPack:2000,foodStock:0,dietMargin:0,pets:false,petWater:'',petFood:'',petWaterStock:0,petFoodStock:0,petPack:1000,
+    people:[{age:35,unit:'y',ref:'avg',kcal:'',milk:''}],
+    pantry:[],supplies:Object.fromEntries(selectedSupplies().map(r=>[r.id,{rate:'',stock:0,pack:1,limit:''}])),
+    gear:Object.fromEntries(durable.map(r=>[r.id,{stock:0,target:''}]))};
+}
+function numberOK(value,min,max,integer=false) {
+  if(value===''||value===null||typeof value==='boolean')return false;
+  const n=Number(value);return Number.isFinite(n)&&n>=min&&n<=max&&(!integer||Number.isInteger(n));
+}
+function validState(s) {
+  const start=new Date(s.start+'T00:00:00Z');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(s.start)||!Number.isFinite(+start)||isoDate(start)!==s.start)return "Enter a valid start date.";
+  if(!numberOK(s.duration,1,3660000,true)||!['day','week','month','year'].includes(s.unit))return "Enter a whole number of at least one for the duration.";
+  const end=after(start,Number(s.duration),s.unit);
+  if(!Number.isFinite(+end)||end.getUTCFullYear()>9999)return "This period extends beyond the supported calendar years.";
+  if(s.split&&!numberOK(s.cycle,1,3660000,true))return "A shopping cycle must be a whole number of days, at least one.";
+  if(!s.people.length)return "Add at least one household member.";
+  if(s.pets&&(!numberOK(s.petWater,0,10000)||!numberOK(s.petFood,0,1000000)||!numberOK(s.petWaterStock,0,1e9)||!numberOK(s.petFoodStock,0,1e10)||!numberOK(s.petPack,1,1e8)))return "Check daily use, existing supplies and pack size for your pets.";
+  for(const [i,p] of s.people.entries()){
+    if(!['y','mo'].includes(p.unit)||!numberOK(p.age,0,p.unit==='y'?120:1451,true))return "Check the age of person "+(i+1)+'.';
+    if(!['avg','f','m'].includes(p.ref)||(p.kcal!==''&&!numberOK(p.kcal,1,30000)))return "Check the food energy value for person "+(i+1)+'.';
+    if(ageMonths(p)<12&&p.milk!==''&&!numberOK(p.milk,0,10000))return "Check the usual formula intake for person "+(i+1)+'.';
+  }
+  if(!numberOK(s.waterRate,3,1000)||!numberOK(s.waterPack,0.01,1e7)||!numberOK(s.foodPack,1,1e9)||!numberOK(s.dietMargin,0,100))return "Check the water allowance, food reserve and pack sizes in the settings.";
+  if(!numberOK(s.waterStock,0,1e12)||!numberOK(s.foodStock,0,1e12))return "Enter zero or a positive number for existing supplies.";
+  for(const f of s.pantry)if(!numberOK(f.count,0,1e7)||!numberOK(f.energy,1,1e8)||!numberOK(f.share,0,100))return "Check the number of packs, energy per pack and purchase share for each food item.";
+  if(s.pantry.reduce((sum,f)=>sum+Number(f.share),0)>100.000001)return "Food purchase shares cannot add up to more than 100%.";
+  for(const r of selectedSupplies()){
+    const q=s.supplies[r.id];
+    if((q.rate!==''&&!numberOK(q.rate,0,1e6))||!numberOK(q.stock,0,1e10)||!numberOK(q.pack,1,1e6,true)||(q.limit!==''&&!numberOK(q.limit,0,3660000,true)))return "Check the usage, stock and pack size for "+r.name.toLowerCase()+'.';
+  }
+  for(const r of durable){const q=s.gear[r.id];if(!numberOK(q.stock,0,1e6,true)||(q.target!==''&&!numberOK(q.target,0,1e6,true)))return "Check the quantity for "+r.name.toLowerCase()+'.';}
+  return '';
+}
+function windowUse(s,start,end){
+  let energy=0,infantDays=0,milk=0,unknownMilkDays=0,transitions=0;
+  for(const p of s.people){
+    const u=personUse(p,start,end);energy+=u.energy;infantDays+=u.infantDays;transitions+=u.transitions;
+    if(p.milk==='')unknownMilkDays+=u.infantDays;else milk+=u.infantDays*Number(p.milk);
+  }
+  return {energy:Math.ceil(energy*(100+Number(s.dietMargin))/100),infantDays,milk,unknownMilkDays,transitions,water:daysIn(start,end)*s.people.length*Number(s.waterRate)};
+}
+function packCount(amount, pack) {
+  const ratio=amount/pack;
+  if(ratio<=0)return 0;
+  const nearest=Math.round(ratio);
+  const tolerance=Math.abs(ratio)*Number.EPSILON*4;
+  return Math.max(1,Math.abs(ratio-nearest)<=tolerance?nearest:Math.ceil(ratio));
+}
+function stockRow(id,name,unit,total,lot,own,pack) {
+  const shortage=Math.max(0,lot-own),remaining=Math.max(0,total-own);
+  return {id,name,unit,total,lot,own,shortage,remaining,pack,packages:packCount(shortage,pack)};
+}
+function calculate(s) {
+  const error=validState(s);
+  if(error)return {error};
+  const start=new Date(s.start+'T00:00:00Z'),end=after(start,Number(s.duration),s.unit),days=daysIn(start,end);
+  const lotDays=s.split?Math.min(days,Number(s.cycle)):days,lotEnd=after(start,lotDays,'day');
+  const total=windowUse(s,start,end),lot=windowUse(s,start,lotEnd);
+  const pantry=s.pantry.reduce((n,p)=>n+Number(p.count)*Number(p.energy),0),foodOwned=Number(s.foodStock)+pantry;
+  const rows=[
+    stockRow('water',"Drinking water supplies",'L',total.water,lot.water,Number(s.waterStock),Number(s.waterPack)),
+    stockRow('food',"Food energy, age one and over",'kcal',total.energy,lot.energy,foodOwned,Number(s.foodPack))
+  ];
+  const supplies=[];
+  for(const r of selectedSupplies()){
+    const q=s.supplies[r.id];if(q.rate==='')continue;
+    const limit=q.limit===''?days:Number(q.limit);
+    supplies.push(stockRow(r.id,r.name,r.unit,Math.ceil(Math.min(days,limit)*Number(q.rate)/r.period),Math.ceil(Math.min(lotDays,limit)*Number(q.rate)/r.period),Number(q.stock),Number(q.pack)));
+  }
+  const gear=durable.map(r=>{
+    const q=s.gear[r.id], base=r.id==='lamp'?Math.max(1,s.people.filter(p=>ageMonths(p)>=144).length):1;
+    const target=q.target===''?base:Number(q.target);
+    return stockRow(r.id,r.name,"units",target,target,Number(q.stock),1);
+  });
+  const foods=s.pantry.filter(p=>Number(p.share)>0).map(p=>({name:p.name.trim()||"Food item",share:Number(p.share),packages:packCount(rows[1].shortage*Number(p.share)/100,Number(p.energy))}));
+  const petRows=s.pets?[
+    stockRow('petWater',"Water for pets",'L',days*s.petWater,lotDays*s.petWater,Number(s.petWaterStock),Number(s.waterPack)),
+    stockRow('petFood',"Usual pet food",'g',days*s.petFood,lotDays*s.petFood,Number(s.petFoodStock),Number(s.petPack))
+  ]:[];
+  return {start,end,days,lotDays,total,lot,rows,supplies,gear,pantry,foods,petRows};
+}
+</script><script id="food-checklist-ui">
+document.addEventListener("DOMContentLoaded", () => {
+(() => {
+  const byId = id => document.getElementById(id);
+  const inventory = new Map();
+  const products = new Map(pantryCatalog.items.map(item => [item.id, item]));
+  const storeKey = 'vidbunadur.matargatlisti.v1';
+  const openGroups = new Set([pantryCatalog.items[0].group]);
+  const fold = s => s.toLocaleLowerCase('is').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ð/g,'d').replace(/þ/g,'th').replace(/æ/g,'ae');
+  const integer = v => Number.isSafeInteger(v) && v >= 0 && v <= 99999;
+  const gap = row => Math.max(0, row.target-row.have);
+  const missingText = row => "Missing "+gap(row)+(gap(row) === 1 ? " pack." : " packs.");
+  function element(type, text, cls) {
+    const node = document.createElement(type);
+    if (text !== undefined) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  }
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storeKey) || '{}');
+      for (const [id,row] of Object.entries(saved.rows||{})) {
+        if(products.has(id) && row && integer(row.have) && integer(row.target))
+          inventory.set(id,{have:row.have,target:row.target,pack:String(row.pack||'').slice(0,80)});
+      }
+      byId('wishGlass').checked=saved.glass===true;
+      byId('wishOrganic').checked=saved.organic===true;
+    } catch { byId('storageNote').textContent="Download or print the list to keep your choices."; }
+  }
+  function persist() {
+    try { localStorage.setItem(storeKey,JSON.stringify({rows:Object.fromEntries(inventory),glass:byId('wishGlass').checked,organic:byId('wishOrganic').checked})); }
+    catch { byId('storageNote').textContent="Automatic saving failed. Download or print the list."; }
+  }
+  function options(id, values) {
+    for(const [value,label] of Object.entries(values)) byId(id).add(new Option(label,value));
+  }
+  function showGroups() {
+    const search=fold(byId('foodSearch').value.trim());
+    const form=byId('formFilter').value, role=byId('roleFilter').value;
+    const groups=new Map(); let shown=0;
+    for(const p of products.values()) {
+      if((form&&!p.forms.includes(form)) || (role&&!p.roles.includes(role)) || !fold(p.name+' '+p.group+' '+(p.en||'')).includes(search)) continue;
+      if(!groups.has(p.group)) groups.set(p.group,[]);
+      groups.get(p.group).push(p); shown++;
+    }
+    const host=byId('foodGroups'); host.replaceChildren();
+    byId('foodMatches').textContent=shown+" of "+products.size+" foods";
+    if (!shown) host.append(element('p',"No match. Try another search term or a wider filter."));
+    for(const [name,items] of groups) {
+      const details=element('details'); details.open=Boolean(search||form||role)||openGroups.has(name);
+      const summary=element('summary',name); summary.append(element('span',String(items.length))); details.append(summary);
+      details.append(element('p',pantryCatalog.tips[name],'lite'));
+      details.addEventListener('toggle',()=>{if(details.isConnected&&!search&&!form&&!role){if(details.open)openGroups.add(name);else openGroups.delete(name);}});
+      for(const item of items) {
+        const label=element('label',undefined,'food-choice'), box=element('input');
+        box.type='checkbox'; box.checked=inventory.has(item.id); box.dataset.foodId=item.id;
+        label.append(box,element('span',item.name)); details.append(label);
+      }
+      host.append(details);
+    }
+  }
+  function updateCount() {
+    const missing=[...inventory.values()].filter(row=>gap(row)>0).length;
+    byId('foodCount').textContent=inventory.size ? "Foods selected: "+inventory.size+" · On the shopping list: "+missing : "Choose your first product in the list.";
+    byId('foodCSV').disabled=!missing; byId('foodPrint').disabled=!inventory.size;
+  }
+  function renderRows() {
+    const host=byId('foodRows'); host.replaceChildren();
+    for(const [id,row] of inventory) {
+      const product=products.get(id);
+      const item=element('div',undefined,'food-item'); item.dataset.row=id;
+      const head=element('div',undefined,'food-head'), remove=element('button',"Remove"); remove.type='button'; remove.dataset.remove=id;
+      remove.setAttribute('aria-label',"Remove "+product.name); head.append(element('strong',product.name),remove); item.append(head);
+      const fields=element('div',undefined,'food-fields');
+      for(const [field,caption] of [['have',"At home"],['target',"Want to have"],['pack',"Pack size"]]) {
+        const label=element('label',caption,'field'), input=element('input');
+        input.type=field==='pack'?'text':'number'; input.value=String(row[field]); input.dataset.field=field;
+        input.setAttribute('aria-label',product.name+' – '+caption);
+        if(field==='pack'){input.maxLength=80;input.placeholder="e.g. 400 g";}
+        else { input.min='0';input.max='99999';input.step='1';input.inputMode='numeric';}
+        label.append(input);fields.append(label);
+      }
+      item.append(fields,element('p',missingText(row),'food-buy'));host.append(item);
+    }
+    updateCount();
+  }
+  byId('foodGroups').addEventListener('change',e=>{
+    const id=e.target.dataset.foodId;if(!products.has(id))return;
+    if(e.target.checked)inventory.set(id,{have:0,target:1,pack:''});else inventory.delete(id);
+    renderRows();persist();
+  });
+  byId('foodRows').addEventListener('click',e=>{
+    const id=e.target.dataset.remove;if(!id)return;
+    inventory.delete(id);renderRows();showGroups();persist();
+  });
+  byId('foodRows').addEventListener('input',e=>{
+    const input=e.target, field=input.dataset.field;if(!field)return;
+    const item=input.closest('[data-row]'), row=inventory.get(item.dataset.row);
+    if(field==='pack')row.pack=input.value.slice(0,80);
+    else {
+      if(!input.validity.valid || !integer(Number(input.value))) {input.reportValidity();return;}
+      row[field]=Number(input.value);
+    }
+    item.querySelector('.food-buy').textContent=missingText(row);updateCount();persist();
+  });
+  byId('foodRows').addEventListener('focusout',e=>{
+    const input=e.target,field=input.dataset.field;
+    if(field==='have'||field==='target'){
+      const row=inventory.get(input.closest('[data-row]')?.dataset.row);
+      if(row)input.value=row[field];
+    }
+  });
+  byId('foodCSV').addEventListener('click',()=>{
+    const rows=[["Food item","Category","Pack size","In stock","Want to have","Missing","Preferences"]];
+    const prefs=[byId('wishOrganic').checked?"Preferably certified organic":'',byId('wishGlass').checked?"Preferably in glass":''].filter(Boolean).join(', ');
+    for(const [id,row] of inventory)if(gap(row)>0){const p=products.get(id);rows.push([p.name,p.group,row.pack,row.have,row.target,gap(row),prefs]);}
+    saveFile('\uFEFF'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n'),"Pantry-shopping-list.csv",'text/csv;charset=utf-8');
+  });
+  byId('foodPrint').addEventListener('click',()=>window.print());
+  byId('foodSearch').addEventListener('input',showGroups);
+  for(const id of ['formFilter','roleFilter'])byId(id).addEventListener('change',showGroups);
+  for(const id of ['wishGlass','wishOrganic'])byId(id).addEventListener('change',persist);
+  function switchView(){
+    const location=window.location, hash=location.hash;
+    const food=hash==='#matargatlisti'||hash==='#myFood'||(!hash && /matargatlisti/i.test(location.pathname));
+    byId('foodChecklist').hidden=!food;byId('calcOnly').hidden=food;
+    document.body.classList.toggle('show-food',food);
+    byId('goFood').hidden=food;byId('goCalc').hidden=!food;byId('goList').hidden=food;byId('goChosen').hidden=!food;
+    document.title=(food?"Household food checklist":"Household supply calculator")+' · Viðbúnaður.is';
+    if(hash==='#myFood'||hash==='#nidurstada') byId(hash.slice(1))?.scrollIntoView();
+  }
+  options('formFilter',pantryCatalog.forms);options('roleFilter',pantryCatalog.roles);load();showGroups();renderRows();switchView();
+  window.addEventListener('hashchange',switchView);
+})();
+
+});
+</script>
+<script id="ui">const pantryCatalog = {"version":"2026-12-07.4","tips":{"Fish and seafood":"Choose the type of fish and the liquid your household will use. Compare the stated fish content or drained weight when it comes in oil or sauce.","Meat and poultry":"Check the meat content, the ingredients and whether the can size suits one meal. Check the storage instructions on the pack in question.","Beans and lentils":"Choose by texture and by the dishes you cook. On the plate, drained cooked beans and dry weight give different yardsticks.","Vegetables, mushrooms and sides":"Choose the liquid, the acidity you like and a pack you will finish after opening. Check whether the household uses the liquid or only the contents.","Fruit and berries":"Choose fruit in juice, water or syrup depending on how you eat it. Use the drained weight if only the fruit goes into the meal.","Grains, pasta and potatoes":"Choose the grain and the milling you use. Take cooking time, water and portion size into account when you decide how much.","Bread, crackers and cereal":"Choose a texture and ingredients the household enjoys. Several smaller inner packs can suit you when little is used at a time.","Nuts, seeds and nut butters":"Compare type, roasting, salt, oils and the amount you finish from an open pack.","Oils and fats":"Choose fat by whether it goes into frying, baking or cold dishes. Check origin, pack size and how quickly you use an open bottle.","Dairy and plant drinks":"Choose a flavour and pack size that suit your normal use. Check storage before and after opening.","Ready meals and soups":"Try one pack at the dinner table before you buy a case. Check the number of portions and the preparation on the packaging.","Baking and sweeteners":"Base the quantity on a recipe you bake regularly. Yeast, flour and the other ingredients all have to be on hand at once for there to be bread.","Spices, flavourings and drinks":"Choose the flavours that make you want to eat. One small pack of a rarely used spice can suit you better than a large one."},"forms":{"dos":"Canned","gler":"Jars and glass bottles","thurr":"Dry goods","frost":"Freeze-dried","ferna":"Cartons","poki":"Shelf-stable pouches","tuba":"Tubes","annad":"Other packaging"},"roles":{"protein":"Protein","kolvetni":"Carbohydrates","fita":"Oils and fat","graenmeti":"Vegetables and mushrooms","avoxtur":"Fruit and berries","bragd":"Flavourings","grunnur":"Cooking base","drykkur":"Drinks"},"items":[{"id":"sardines","name":"Sardines in oil","group":"Fish and seafood","forms":["dos"],"roles":["protein","fita"],"prep":{"m":"ready","open":"chill"},"al":["fish"],"comp":true,"en":"Sardines in oil"},{"id":"sardines-tomato","name":"Sardines in tomato sauce","group":"Fish and seafood","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill"},"al":["fish"],"comp":true,"en":"Sardines in tomato sauce"},{"id":"salmon","name":"Canned salmon","group":"Fish and seafood","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill","note":"check-keep-refrigerated"},"al":["fish"],"comp":true,"en":"Canned salmon"},{"id":"fish","name":"Canned tuna","group":"Fish and seafood","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill"},"al":["fish"],"comp":true,"en":"Canned tuna"},{"id":"tuna-oil","name":"Tuna in oil","group":"Fish and seafood","forms":["dos"],"roles":["protein","fita"],"prep":{"m":"ready","open":"chill"},"al":["fish"],"comp":true,"en":"Tuna in oil"},{"id":"mackerel","name":"Mackerel in tomato sauce","group":"Fish and seafood","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill"},"al":["fish"],"comp":true,"en":"Mackerel in tomato sauce"},{"id":"herring","name":"Smoked herring, canned","group":"Fish and seafood","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill","note":"check-keep-refrigerated"},"al":["fish"],"comp":true,"en":"Smoked herring, canned"},{"id":"anchovy","name":"Anchovies, canned","group":"Fish and seafood","forms":["dos"],"roles":["protein","bragd"],"prep":{"m":"ready","open":"chill"},"al":["fish"],"comp":true,"en":"Anchovies, canned"},{"id":"cod-liver","name":"Cod liver, canned","group":"Fish and seafood","forms":["dos"],"roles":["fita"],"prep":{"m":"ready","open":"chill"},"al":["fish"],"comp":true,"en":"Cod liver, canned"},{"id":"mussels","name":"Mussels, canned","group":"Fish and seafood","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill","note":"check-keep-refrigerated"},"al":["molluscs"],"comp":true,"en":"Mussels, canned"},{"id":"shrimp","name":"Shrimp, canned","group":"Fish and seafood","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill","note":"check-keep-refrigerated"},"al":["crustaceans"],"comp":true,"en":"Shrimp, canned"},{"id":"dried-fish","name":"Dried fish (harðfiskur)","group":"Fish and seafood","forms":["thurr"],"roles":["protein"],"prep":{"m":"ready","open":"dry"},"al":["fish"],"comp":false,"en":"Dried fish (harðfiskur)"},{"id":"ham","name":"Canned ham","group":"Meat and poultry","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill","note":"check-keep-refrigerated"},"al":[],"comp":true,"en":"Canned ham"},{"id":"turkey","name":"Canned turkey","group":"Meat and poultry","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Canned turkey"},{"id":"beef","name":"Canned beef","group":"Meat and poultry","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Canned beef"},{"id":"corned-beef","name":"Corned beef, canned","group":"Meat and poultry","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Corned beef, canned"},{"id":"chicken","name":"Canned chicken","group":"Meat and poultry","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Canned chicken"},{"id":"pork","name":"Canned pork","group":"Meat and poultry","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Canned pork"},{"id":"meatballs","name":"Meatballs in sauce, canned","group":"Meat and poultry","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill","note":"better-hot"},"al":[],"comp":true,"en":"Meatballs in sauce, canned"},{"id":"pate","name":"Meat or liver pâté, shelf-stable can","group":"Meat and poultry","forms":["dos"],"roles":["protein","bragd"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Meat or liver pâté, shelf-stable can"},{"id":"jerky","name":"Dried meat in shelf-stable packaging","group":"Meat and poultry","forms":["thurr"],"roles":["protein"],"prep":{"m":"ready","open":"dry"},"al":[],"comp":true,"en":"Dried meat in shelf-stable packaging"},{"id":"green-peas","name":"Green peas, canned","group":"Beans and lentils","forms":["dos"],"roles":["graenmeti","protein","kolvetni"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Green peas, canned"},{"id":"yellow-peas","name":"Cooked yellow peas, can or jar","group":"Beans and lentils","forms":["dos","gler"],"roles":["protein","kolvetni"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Cooked yellow peas, can or jar"},{"id":"beans","name":"Baked beans in tomato sauce","group":"Beans and lentils","forms":["dos"],"roles":["protein","kolvetni"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Baked beans in tomato sauce"},{"id":"chickpeas","name":"Cooked chickpeas","group":"Beans and lentils","forms":["dos","gler"],"roles":["protein","kolvetni"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Cooked chickpeas"},{"id":"kidney","name":"Cooked kidney beans","group":"Beans and lentils","forms":["dos","gler"],"roles":["protein","kolvetni"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Cooked kidney beans"},{"id":"butterbeans","name":"Cooked butter beans","group":"Beans and lentils","forms":["dos","gler"],"roles":["protein","kolvetni"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Cooked butter beans"},{"id":"blackbeans","name":"Cooked black beans","group":"Beans and lentils","forms":["dos","gler"],"roles":["protein","kolvetni"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Cooked black beans"},{"id":"whitebeans","name":"Cooked white beans","group":"Beans and lentils","forms":["dos","gler"],"roles":["protein","kolvetni"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Cooked white beans"},{"id":"lentils","name":"Cooked lentils","group":"Beans and lentils","forms":["dos","gler"],"roles":["protein","kolvetni"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Cooked lentils"},{"id":"split-peas","name":"Dried yellow split peas","group":"Beans and lentils","forms":["thurr"],"roles":["protein","kolvetni"],"prep":{"m":"boil","w":400,"min":45,"open":"dry","note":"pulses"},"al":[],"comp":false,"en":"Dried yellow split peas"},{"id":"dry-chickpeas","name":"Dried chickpeas","group":"Beans and lentils","forms":["thurr"],"roles":["protein","kolvetni"],"prep":{"m":"boil","w":600,"min":60,"open":"dry","soak":8,"note":"pulses"},"al":[],"comp":false,"en":"Dried chickpeas"},{"id":"dry-red-lentils","name":"Red lentils, dried","group":"Beans and lentils","forms":["thurr"],"roles":["protein","kolvetni"],"prep":{"m":"boil","w":300,"min":15,"open":"dry","note":"pulses"},"al":[],"comp":false,"en":"Red lentils, dried"},{"id":"dry-green-lentils","name":"Green lentils, dried","group":"Beans and lentils","forms":["thurr"],"roles":["protein","kolvetni"],"prep":{"m":"boil","w":300,"min":25,"open":"dry","note":"pulses"},"al":[],"comp":false,"en":"Green lentils, dried"},{"id":"dry-brown-lentils","name":"Brown lentils, dried","group":"Beans and lentils","forms":["thurr"],"roles":["protein","kolvetni"],"prep":{"m":"boil","w":300,"min":25,"open":"dry","note":"pulses"},"al":[],"comp":false,"en":"Brown lentils, dried"},{"id":"dry-beans","name":"Dried white beans","group":"Beans and lentils","forms":["thurr"],"roles":["protein","kolvetni"],"prep":{"m":"boil","w":600,"min":60,"open":"dry","soak":8,"note":"pulses"},"al":[],"comp":false,"en":"Dried white beans"},{"id":"soy-flakes","name":"Soya mince, dried","group":"Beans and lentils","forms":["thurr"],"roles":["protein"],"prep":{"m":"hot","w":250,"min":10,"open":"dry"},"al":["soy"],"comp":false,"en":"Soya mince, dried"},{"id":"asparagus","name":"Canned asparagus","group":"Vegetables, mushrooms and sides","forms":["dos","gler"],"roles":["graenmeti"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Canned asparagus"},{"id":"green-beans","name":"Green beans","group":"Vegetables, mushrooms and sides","forms":["dos","gler"],"roles":["graenmeti"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Green beans"},{"id":"mushrooms","name":"Canned mushrooms","group":"Vegetables, mushrooms and sides","forms":["dos","gler"],"roles":["graenmeti"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Canned mushrooms"},{"id":"red-cabbage","name":"Red cabbage, jar or can","group":"Vegetables, mushrooms and sides","forms":["dos","gler"],"roles":["graenmeti"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Red cabbage, jar or can"},{"id":"red-beets","name":"Beetroot in vinegar","group":"Vegetables, mushrooms and sides","forms":["gler"],"roles":["graenmeti"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Beetroot in vinegar"},{"id":"olives","name":"Olives","group":"Vegetables, mushrooms and sides","forms":["gler","dos"],"roles":["fita","bragd"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Olives"},{"id":"corn","name":"Sweetcorn, canned","group":"Vegetables, mushrooms and sides","forms":["dos"],"roles":["graenmeti","kolvetni"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Sweetcorn, canned"},{"id":"carrots","name":"Canned carrots","group":"Vegetables, mushrooms and sides","forms":["dos","gler"],"roles":["graenmeti"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Canned carrots"},{"id":"tomatoes","name":"Whole tomatoes","group":"Vegetables, mushrooms and sides","forms":["dos","gler"],"roles":["graenmeti"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Whole tomatoes"},{"id":"chopped-tomatoes","name":"Chopped tomatoes","group":"Vegetables, mushrooms and sides","forms":["dos","gler"],"roles":["graenmeti"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Chopped tomatoes"},{"id":"passata","name":"Sieved tomatoes (passata)","group":"Vegetables, mushrooms and sides","forms":["gler","ferna"],"roles":["graenmeti"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Sieved tomatoes (passata)"},{"id":"tomato-paste","name":"Tomato purée","group":"Vegetables, mushrooms and sides","forms":["dos","gler","tuba"],"roles":["graenmeti","bragd"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Tomato purée"},{"id":"peppers","name":"Grilled peppers in a jar","group":"Vegetables, mushrooms and sides","forms":["gler"],"roles":["graenmeti"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Grilled peppers in a jar"},{"id":"cucumber","name":"Pickled gherkins","group":"Vegetables, mushrooms and sides","forms":["gler"],"roles":["graenmeti","bragd"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Pickled gherkins"},{"id":"sauerkraut","name":"Shelf-stable sauerkraut","group":"Vegetables, mushrooms and sides","forms":["gler","dos"],"roles":["graenmeti"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Shelf-stable sauerkraut"},{"id":"artichokes","name":"Artichoke hearts","group":"Vegetables, mushrooms and sides","forms":["dos","gler"],"roles":["graenmeti"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Artichoke hearts"},{"id":"potatoes","name":"Cooked potatoes, jar or can","group":"Vegetables, mushrooms and sides","forms":["gler","dos"],"roles":["kolvetni","graenmeti"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Cooked potatoes, jar or can"},{"id":"pumpkin","name":"Pumpkin purée","group":"Vegetables, mushrooms and sides","forms":["dos","gler"],"roles":["graenmeti"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Pumpkin purée"},{"id":"dry-mushrooms","name":"Dried mushrooms","group":"Vegetables, mushrooms and sides","forms":["thurr"],"roles":["graenmeti","bragd"],"prep":{"m":"boil","w":null,"min":null,"open":"dry"},"al":[],"comp":true,"en":"Dried mushrooms"},{"id":"dry-vegetables","name":"Dried soup vegetables","group":"Vegetables, mushrooms and sides","forms":["thurr"],"roles":["graenmeti"],"prep":{"m":"boil","w":null,"min":null,"open":"dry"},"al":[],"comp":true,"en":"Dried soup vegetables"},{"id":"pineapple","name":"Canned pineapple","group":"Fruit and berries","forms":["dos"],"roles":["avoxtur"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Canned pineapple"},{"id":"peaches","name":"Canned peaches","group":"Fruit and berries","forms":["dos","gler"],"roles":["avoxtur"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Canned peaches"},{"id":"pears","name":"Canned pears","group":"Fruit and berries","forms":["dos","gler"],"roles":["avoxtur"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Canned pears"},{"id":"mandarins","name":"Canned mandarins","group":"Fruit and berries","forms":["dos"],"roles":["avoxtur"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Canned mandarins"},{"id":"fruit-mix","name":"Canned fruit mix","group":"Fruit and berries","forms":["dos","gler"],"roles":["avoxtur"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Canned fruit mix"},{"id":"fruit","name":"Apple purée","group":"Fruit and berries","forms":["gler","poki"],"roles":["avoxtur"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Apple purée"},{"id":"berries","name":"Berries in their own juice","group":"Fruit and berries","forms":["gler","dos"],"roles":["avoxtur"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Berries in their own juice"},{"id":"raisins","name":"Raisins","group":"Fruit and berries","forms":["thurr"],"roles":["avoxtur","kolvetni"],"prep":{"m":"ready","open":"dry"},"al":[],"comp":true,"en":"Raisins"},{"id":"dates","name":"Dried dates","group":"Fruit and berries","forms":["thurr"],"roles":["avoxtur","kolvetni"],"prep":{"m":"ready","open":"dry"},"al":[],"comp":true,"en":"Dried dates"},{"id":"apricots","name":"Dried apricots","group":"Fruit and berries","forms":["thurr"],"roles":["avoxtur","kolvetni"],"prep":{"m":"ready","open":"dry"},"al":[],"comp":true,"en":"Dried apricots"},{"id":"prunes","name":"Prunes","group":"Fruit and berries","forms":["thurr"],"roles":["avoxtur","kolvetni"],"prep":{"m":"ready","open":"dry"},"al":[],"comp":true,"en":"Prunes"},{"id":"apple-rings","name":"Dried apple rings","group":"Fruit and berries","forms":["thurr"],"roles":["avoxtur"],"prep":{"m":"ready","open":"dry"},"al":[],"comp":true,"en":"Dried apple rings"},{"id":"freeze-berries","name":"Freeze-dried berries","group":"Fruit and berries","forms":["frost"],"roles":["avoxtur"],"prep":{"m":"ready","open":"dry"},"al":[],"comp":false,"en":"Freeze-dried berries"},{"id":"oats","name":"Rolled oats","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"hot","w":500,"min":5,"open":"dry","note":"oats"},"al":["gluten"],"comp":false,"en":"Rolled oats"},{"id":"white-rice","name":"White rice","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"boil","w":250,"min":18,"open":"dry"},"al":[],"comp":false,"en":"White rice"},{"id":"brown-rice","name":"Brown rice","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"boil","w":300,"min":35,"open":"dry"},"al":[],"comp":false,"en":"Brown rice"},{"id":"rice-noodles","name":"Rice noodles","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"hot","w":null,"min":5,"open":"dry"},"al":[],"comp":false,"en":"Rice noodles"},{"id":"pasta","name":"Pasta","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"boil","w":1000,"min":10,"open":"dry"},"al":["gluten"],"comp":true,"en":"Pasta"},{"id":"wholewheat-pasta","name":"Wholewheat pasta","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"boil","w":1000,"min":11,"open":"dry"},"al":["gluten"],"comp":true,"en":"Wholewheat pasta"},{"id":"lentil-pasta","name":"Lentil pasta","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["protein","kolvetni"],"prep":{"m":"boil","w":1000,"min":8,"open":"dry"},"al":[],"comp":true,"en":"Lentil pasta"},{"id":"couscous","name":"Couscous","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"hot","w":150,"min":5,"open":"dry"},"al":["gluten"],"comp":false,"en":"Couscous"},{"id":"bulgur","name":"Bulgur","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"boil","w":200,"min":12,"open":"dry"},"al":["gluten"],"comp":false,"en":"Bulgur"},{"id":"barley","name":"Pearl barley","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"boil","w":300,"min":40,"open":"dry"},"al":["gluten"],"comp":false,"en":"Pearl barley"},{"id":"quinoa","name":"Quinoa","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"boil","w":200,"min":15,"open":"dry"},"al":[],"comp":false,"en":"Quinoa"},{"id":"buckwheat","name":"Buckwheat groats","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"boil","w":200,"min":15,"open":"dry"},"al":[],"comp":false,"en":"Buckwheat groats"},{"id":"polenta","name":"Cornmeal (polenta)","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"boil","w":400,"min":null,"open":"dry"},"al":[],"comp":false,"en":"Cornmeal (polenta)"},{"id":"potato-flakes","name":"Instant mashed potato","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"hot","w":500,"min":2,"open":"dry"},"al":[],"comp":true,"en":"Instant mashed potato"},{"id":"popcorn","name":"Popcorn kernels","group":"Grains, pasta and potatoes","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"boil","w":0,"min":5,"open":"dry"},"al":[],"comp":false,"en":"Popcorn kernels"},{"id":"crisp","name":"Crispbread","group":"Bread, crackers and cereal","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"ready","open":"dry"},"al":["gluten"],"comp":true,"en":"Crispbread"},{"id":"rye-crackers","name":"Rye crackers","group":"Bread, crackers and cereal","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"ready","open":"dry"},"al":["gluten"],"comp":true,"en":"Rye crackers"},{"id":"oatcakes","name":"Oatcakes","group":"Bread, crackers and cereal","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"ready","open":"dry"},"al":["gluten"],"comp":true,"en":"Oatcakes"},{"id":"rice-cakes","name":"Rice cakes","group":"Bread, crackers and cereal","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"ready","open":"dry"},"al":[],"comp":true,"en":"Rice cakes"},{"id":"muesli","name":"Muesli","group":"Bread, crackers and cereal","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"ready","open":"dry"},"al":["gluten"],"comp":true,"en":"Muesli"},{"id":"cornflakes","name":"Cornflakes","group":"Bread, crackers and cereal","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"ready","open":"dry"},"al":[],"comp":true,"en":"Cornflakes"},{"id":"granola","name":"Granola","group":"Bread, crackers and cereal","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"ready","open":"dry"},"al":["gluten"],"comp":true,"en":"Granola"},{"id":"almonds","name":"Almonds","group":"Nuts, seeds and nut butters","forms":["thurr"],"roles":["fita","protein"],"prep":{"m":"ready","open":"dry"},"al":["nuts"],"comp":false,"en":"Almonds"},{"id":"walnuts","name":"Walnuts","group":"Nuts, seeds and nut butters","forms":["thurr"],"roles":["fita","protein"],"prep":{"m":"ready","open":"dry"},"al":["nuts"],"comp":false,"en":"Walnuts"},{"id":"peanuts","name":"Peanuts","group":"Nuts, seeds and nut butters","forms":["thurr"],"roles":["fita","protein"],"prep":{"m":"ready","open":"dry"},"al":["peanuts"],"comp":false,"en":"Peanuts"},{"id":"pumpkin-seeds","name":"Pumpkin seeds","group":"Nuts, seeds and nut butters","forms":["thurr"],"roles":["fita","protein"],"prep":{"m":"ready","open":"dry"},"al":[],"comp":false,"en":"Pumpkin seeds"},{"id":"sunflower-seeds","name":"Sunflower seeds","group":"Nuts, seeds and nut butters","forms":["thurr"],"roles":["fita","protein"],"prep":{"m":"ready","open":"dry"},"al":[],"comp":false,"en":"Sunflower seeds"},{"id":"sesame","name":"Sesame seeds","group":"Nuts, seeds and nut butters","forms":["thurr"],"roles":["fita"],"prep":{"m":"ready","open":"dry"},"al":["sesame"],"comp":false,"en":"Sesame seeds"},{"id":"chia","name":"Chia seeds","group":"Nuts, seeds and nut butters","forms":["thurr"],"roles":["fita"],"prep":{"m":"ready","open":"dry"},"al":[],"comp":false,"en":"Chia seeds"},{"id":"peanut-butter","name":"Peanut butter","group":"Nuts, seeds and nut butters","forms":["gler","annad"],"roles":["fita","protein"],"prep":{"m":"ready","open":"keeps"},"al":["peanuts"],"comp":true,"en":"Peanut butter"},{"id":"almond-butter","name":"Almond butter","group":"Nuts, seeds and nut butters","forms":["gler","annad"],"roles":["fita","protein"],"prep":{"m":"ready","open":"keeps"},"al":["nuts"],"comp":true,"en":"Almond butter"},{"id":"tahini","name":"Sesame paste (tahini)","group":"Nuts, seeds and nut butters","forms":["gler","annad"],"roles":["fita","protein"],"prep":{"m":"ready","open":"keeps"},"al":["sesame"],"comp":true,"en":"Sesame paste (tahini)"},{"id":"olive-oil","name":"Olive oil","group":"Oils and fats","forms":["gler","annad"],"roles":["fita"],"prep":{"m":"ready","open":"keeps"},"al":[],"comp":false,"en":"Olive oil"},{"id":"rapeseed","name":"Rapeseed oil","group":"Oils and fats","forms":["gler","annad"],"roles":["fita"],"prep":{"m":"ready","open":"keeps"},"al":[],"comp":false,"en":"Rapeseed oil"},{"id":"sunflower-oil","name":"Sunflower oil","group":"Oils and fats","forms":["gler","annad"],"roles":["fita"],"prep":{"m":"ready","open":"keeps"},"al":[],"comp":false,"en":"Sunflower oil"},{"id":"coconut-oil","name":"Coconut oil","group":"Oils and fats","forms":["gler","annad"],"roles":["fita"],"prep":{"m":"ready","open":"keeps"},"al":[],"comp":false,"en":"Coconut oil"},{"id":"ghee","name":"Shelf-stable clarified butter (ghee)","group":"Oils and fats","forms":["gler","dos"],"roles":["fita"],"prep":{"m":"ready","open":"keeps"},"al":["milk"],"comp":false,"en":"Shelf-stable clarified butter (ghee)"},{"id":"coconut-milk","name":"Coconut milk","group":"Oils and fats","forms":["dos","ferna"],"roles":["fita"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Coconut milk"},{"id":"uht-milk","name":"Long-life whole milk","group":"Dairy and plant drinks","forms":["ferna"],"roles":["protein","fita"],"prep":{"m":"ready","open":"chill"},"al":["milk"],"comp":false,"en":"Long-life whole milk"},{"id":"skimmed-milk","name":"Long-life semi-skimmed milk","group":"Dairy and plant drinks","forms":["ferna"],"roles":["protein"],"prep":{"m":"ready","open":"chill"},"al":["milk"],"comp":false,"en":"Long-life semi-skimmed milk"},{"id":"milk-powder","name":"Milk powder","group":"Dairy and plant drinks","forms":["thurr"],"roles":["protein"],"prep":{"m":"cold","w":null,"open":"dry"},"al":["milk"],"comp":false,"en":"Milk powder"},{"id":"oat-milk","name":"Long-life oat drink","group":"Dairy and plant drinks","forms":["ferna"],"roles":["drykkur"],"prep":{"m":"ready","open":"chill"},"al":["gluten"],"comp":true,"en":"Long-life oat drink"},{"id":"soy-milk","name":"Long-life soya drink","group":"Dairy and plant drinks","forms":["ferna"],"roles":["protein","drykkur"],"prep":{"m":"ready","open":"chill"},"al":["soy"],"comp":true,"en":"Long-life soya drink"},{"id":"evaporated-milk","name":"Evaporated milk, unsweetened","group":"Dairy and plant drinks","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill"},"al":["milk"],"comp":false,"en":"Evaporated milk, unsweetened"},{"id":"meal","name":"Ready-made tuna and bean salad","group":"Ready meals and soups","forms":["dos","poki"],"roles":["protein","kolvetni"],"prep":{"m":"ready","open":"chill"},"al":["fish"],"comp":true,"en":"Ready-made tuna and bean salad"},{"id":"chili","name":"Bean stew","group":"Ready meals and soups","forms":["dos","gler","poki"],"roles":["protein","kolvetni"],"prep":{"m":"ready","open":"chill","note":"better-hot"},"al":[],"comp":true,"en":"Bean stew"},{"id":"beef-stew","name":"Beef stew, canned","group":"Ready meals and soups","forms":["dos"],"roles":["protein"],"prep":{"m":"ready","open":"chill","note":"better-hot"},"al":[],"comp":true,"en":"Beef stew, canned"},{"id":"lentil-soup","name":"Ready-made lentil soup","group":"Ready meals and soups","forms":["dos","ferna","gler"],"roles":["protein","kolvetni"],"prep":{"m":"ready","open":"chill","note":"better-hot"},"al":[],"comp":true,"en":"Ready-made lentil soup"},{"id":"tomato-soup","name":"Ready-made tomato soup","group":"Ready meals and soups","forms":["dos","ferna"],"roles":["graenmeti"],"prep":{"m":"ready","open":"chill","note":"better-hot"},"al":[],"comp":true,"en":"Ready-made tomato soup"},{"id":"pea-soup","name":"Ready-made pea soup","group":"Ready meals and soups","forms":["dos","ferna"],"roles":["protein","kolvetni"],"prep":{"m":"ready","open":"chill","note":"better-hot"},"al":[],"comp":true,"en":"Ready-made pea soup"},{"id":"dry-soup","name":"Dried soup mix","group":"Ready meals and soups","forms":["thurr"],"roles":["grunnur"],"prep":{"m":"boil","w":null,"min":null,"open":"dry"},"al":[],"comp":true,"en":"Dried soup mix"},{"id":"freeze-meal","name":"Freeze-dried main meal of your choice","group":"Ready meals and soups","forms":["frost"],"roles":["grunnur"],"prep":{"m":"hot","w":null,"min":10,"open":"dry"},"al":[],"comp":true,"en":"Freeze-dried main meal of your choice"},{"id":"flour","name":"Wheat flour","group":"Baking and sweeteners","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"boil","w":null,"min":null,"open":"dry"},"al":["gluten"],"comp":false,"en":"Wheat flour"},{"id":"wholemeal","name":"Wholemeal flour","group":"Baking and sweeteners","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"boil","w":null,"min":null,"open":"dry"},"al":["gluten"],"comp":false,"en":"Wholemeal flour"},{"id":"rye-flour","name":"Rye flour","group":"Baking and sweeteners","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"boil","w":null,"min":null,"open":"dry"},"al":["gluten"],"comp":false,"en":"Rye flour"},{"id":"corn-starch","name":"Cornflour (corn starch)","group":"Baking and sweeteners","forms":["thurr"],"roles":["grunnur"],"prep":{"m":"boil","w":null,"min":null,"open":"dry"},"al":[],"comp":false,"en":"Cornflour (corn starch)"},{"id":"yeast","name":"Dried yeast","group":"Baking and sweeteners","forms":["thurr"],"roles":["grunnur"],"prep":{"m":"boil","w":null,"min":null,"open":"dry"},"al":[],"comp":false,"en":"Dried yeast"},{"id":"baking-powder","name":"Baking powder","group":"Baking and sweeteners","forms":["thurr"],"roles":["grunnur"],"prep":{"m":"boil","w":null,"min":null,"open":"dry"},"al":[],"comp":true,"en":"Baking powder"},{"id":"baking-soda","name":"Bicarbonate of soda","group":"Baking and sweeteners","forms":["thurr"],"roles":["grunnur"],"prep":{"m":"boil","w":null,"min":null,"open":"dry"},"al":[],"comp":false,"en":"Bicarbonate of soda"},{"id":"sugar","name":"Sugar","group":"Baking and sweeteners","forms":["thurr"],"roles":["kolvetni"],"prep":{"m":"ready","open":"keeps"},"al":[],"comp":false,"en":"Sugar"},{"id":"honey","name":"Honey","group":"Baking and sweeteners","forms":["gler","annad"],"roles":["bragd"],"prep":{"m":"ready","open":"keeps"},"al":[],"comp":false,"en":"Honey"},{"id":"syrup","name":"Syrup","group":"Baking and sweeteners","forms":["gler","annad"],"roles":["bragd"],"prep":{"m":"ready","open":"keeps"},"al":[],"comp":true,"en":"Syrup"},{"id":"jam","name":"Jam or fruit spread","group":"Baking and sweeteners","forms":["gler"],"roles":["bragd","avoxtur"],"prep":{"m":"ready","open":"chill"},"al":[],"comp":true,"en":"Jam or fruit spread"},{"id":"salt","name":"Salt","group":"Spices, flavourings and drinks","forms":["thurr"],"roles":["bragd"],"prep":{"m":"ready","open":"keeps"},"al":[],"comp":false,"en":"Salt"},{"id":"pepper","name":"Black pepper","group":"Spices, flavourings and drinks","forms":["thurr"],"roles":["bragd"],"prep":{"m":"ready","open":"keeps"},"al":[],"comp":false,"en":"Black pepper"},{"id":"herbs","name":"Dried herbs","group":"Spices, flavourings and drinks","forms":["thurr"],"roles":["bragd"],"prep":{"m":"ready","open":"keeps"},"al":[],"comp":true,"en":"Dried herbs"},{"id":"curry","name":"Curry powder","group":"Spices, flavourings and drinks","forms":["thurr"],"roles":["bragd"],"prep":{"m":"ready","open":"keeps"},"al":[],"comp":true,"en":"Curry powder"},{"id":"cinnamon","name":"Cinnamon","group":"Spices, flavourings and drinks","forms":["thurr"],"roles":["bragd"],"prep":{"m":"ready","open":"keeps"},"al":[],"comp":false,"en":"Cinnamon"},{"id":"stock","name":"Vegetable or meat stock","group":"Spices, flavourings and drinks","forms":["thurr","gler"],"roles":["bragd"],"prep":{"m":"hot","w":null,"min":3,"open":"dry"},"al":[],"comp":true,"en":"Vegetable or meat stock"},{"id":"vinegar","name":"Vinegar","group":"Spices, flavourings and drinks","forms":["gler","annad"],"roles":["bragd"],"prep":{"m":"ready","open":"keeps"},"al":[],"comp":true,"en":"Vinegar"},{"id":"mustard","name":"Mustard","group":"Spices, flavourings and drinks","forms":["gler","annad"],"roles":["bragd"],"prep":{"m":"ready","open":"keeps"},"al":["mustard"],"comp":true,"en":"Mustard"},{"id":"soy-sauce","name":"Soy sauce","group":"Spices, flavourings and drinks","forms":["gler","annad"],"roles":["bragd"],"prep":{"m":"ready","open":"keeps"},"al":["gluten","soy"],"comp":true,"en":"Soy sauce"},{"id":"coffee","name":"Coffee","group":"Spices, flavourings and drinks","forms":["thurr"],"roles":["drykkur"],"prep":{"m":"hot","w":null,"min":3,"open":"dry"},"al":[],"comp":false,"en":"Coffee"},{"id":"tea","name":"Tea","group":"Spices, flavourings and drinks","forms":["thurr"],"roles":["drykkur"],"prep":{"m":"hot","w":null,"min":3,"open":"dry"},"al":[],"comp":false,"en":"Tea"},{"id":"cocoa","name":"Cocoa powder","group":"Spices, flavourings and drinks","forms":["thurr"],"roles":["drykkur","bragd"],"prep":{"m":"hot","w":null,"min":3,"open":"dry"},"al":[],"comp":false,"en":"Cocoa powder"}],"prepInfo":"prep.m: ready = má borða eins og varan kemur; cold = blandað í kalt drykkjarvatn; hot = þarf sjóðandi vatn; boil = þarf suðu eða bakstur. prep.w = ml af vatni á hver 100 g, prep.min = mínútur á hita; null = óþekkt, umbúðir eða uppskrift ráða. Tölurnar eru dæmigerð gildi til áætlunar (ritstjórnarmat); umbúðir vörunnar gilda alltaf. prep.open: chill = þarf kæli eftir opnun, klárið samdægurs án kælis; dry = geymist þurrt og lokað; keeps = geymist við stofuhita. al = ofnæmisvaldar sem varan inniheldur að jafnaði; comp = true merkir samsetta vöru þar sem lesa þarf innihaldslýsingu."};
+const starterExamples = {
+  oats:{grams:500,kcal:1850,share:30}, crisp:{grams:200,kcal:700,share:20},
+  beans:{grams:400,kcal:320,share:15}, fish:{grams:150,kcal:180,share:6},
+  fruit:{grams:200,kcal:100,share:1}, meal:{grams:250,kcal:350,share:28}
+};
+const foodCatalog = pantryCatalog.items.map(item=>{
+  const example=starterExamples[item.id];
+  return {...item,energy:example ? example.kcal : '',share:example ? example.share : 0,
+    packName:example ? item.name+', '+example.grams+' g' : item.name};
+});
+
+const el=id=>document.getElementById(id);
+const htmlText=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString("en-GB",{maximumFractionDigits:2});
+const dayName=d=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(d);
+const today=new Date();
+const state=initialState(isoDate(utcDate(today.getFullYear(),today.getMonth(),today.getDate())));
+const offlineHtml='<!doctype html>\n'+document.documentElement.outerHTML;
+const topFields=['start','duration','unit','split','cycle','waterRate','waterStock','waterPack','foodPack','foodStock','dietMargin','pets','petWater','petWaterStock','petFood','petFoodStock','petPack'];
+const checkedField=id=>id==='split'||id==='pets';
+let packOpen=false, waterChoice='buy', omitted=new Set(), itemCounter=0;
+const input=(key,value,label,opts={})=>'<label class="field">'+htmlText(label)+'<input data-key="'+key+'" type="'+(opts.text?'text':'number')+'" '+(opts.text?'maxlength="70"':'min="'+(opts.min??0)+'" step="'+(opts.step??'any')+'"')+' value="'+htmlText(value)+'" '+(opts.ph?'placeholder="'+htmlText(opts.ph)+'"':'')+'></label>';
+function sel(key,value,label,items){
+  return '<label class="field">'+label+'<select data-key="'+key+'">'+items.map(([k,n])=>'<option value="'+k+'"'+(k===value?' selected':'')+'>'+n+'</option>').join('')+'</select></label>';
+}
+function personFields(p,i){
+  const id='people.'+i+'.';
+  return '<div class="person" data-person="'+i+"\"><div class=\"personhead\"><b>Person "+(i+1)+'</b><button class="remove" data-remove-person="'+i+"\" aria-label=\"Remove person "+(i+1)+"\">Remove</button></div><div class=\"pair\">"+input(id+'age',p.age,"Age",{step:1})+sel(id+'unit',p.unit,"Unit",[['y',"Years"],['mo',"Months"]])+'</div><div class="infantField"'+(ageMonths(p)<12?'':' hidden')+'>'+input(id+'milk',p.milk,"Usual ready-to-feed infant formula, ml per day",{ph:"0 if not applicable"})+"</div><details class=\"advanced\"><summary>Food energy reference</summary><div class=\"stack\">"+sel(id+'ref',p.ref,"From age 11",[['avg',"Average reference"],['f',"Female reference"],['m',"Male reference"]])+input(id+'kcal',p.kcal,"Custom daily energy from age one, kcal",{min:1,ph:"Use age-based reference"})+'</div></details></div>';
+}
+function renderPeople(){el('people').innerHTML=state.people.map(personFields).join('');}
+function renderPantry(){
+  el('pantry').innerHTML=state.pantry.map((p,i)=>{
+    const id='pantry.'+i+'.';
+    return "<div class=\"editrow\"><div class=\"rowhead\"><b>Product "+(i+1)+'</b><button class="remove" data-remove-food="'+i+"\">Remove</button></div><div class=\"stack\">"+input(id+'name',p.name,"Name / pack size",{text:true,ph:"E.g. rolled oats, 500 g"})+'<div class="pair">'+input(id+'energy',p.energy,"kcal per pack",{min:1})+input(id+'count',p.count,"Packs in stock")+'</div>'+input(id+'share',p.share,"Share of the energy shortfall, %")+'</div></div>';
+  }).join('');
+}
+function renderEditors(){
+  renderPeople();renderPantry();
+  el('supplyInputs').innerHTML=selectedSupplies().map(r=>{
+    const id='supplies.'+r.id+'.', q=state.supplies[r.id];
+    const when=r.period===1?" per day":r.period===7?" per week":" per 30 days";
+    return '<div class="editrow"><h3>'+r.name+'</h3><div class="pair">'+input(id+'rate',q.rate,r.inputUnit+when,{ph:"Actual use"})+input(id+'stock',q.stock,"In stock, "+r.unit)+input(id+'pack',q.pack,"Units per pack",{min:1,step:1})+input(id+'limit',q.limit,"Days of use",{step:1,ph:"Entire period"})+'</div></div>';
+  }).join('');
+  el('gearInputs').innerHTML=durable.map(r=>{
+    const id='gear.'+r.id+'.',q=state.gear[r.id];
+    return '<div class="editrow"><h3>'+r.name+'</h3><p class="subtitle">'+r.note+'</p><div class="pair">'+input(id+'target',q.target,"Target quantity",{step:1,ph:"Default"})+input(id+'stock',q.stock,"At home",{step:1})+'</div></div>';
+  }).join('');
+}
+function saveFile(body,name,type){
+  const u=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a');a.href=u;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+}
+function rowTable(rows,hasLot,showPack=true){
+  return "<div class=\"tableWrap\"><table><thead><tr><th>Supplies</th><th>Total needed</th>"+(hasLot?"<th>First cycle</th>":'')+"<th>At home</th><th>Needed now</th>"+(showPack?"<th>Packs¹</th>":'')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td>'+htmlText(r.name)+'<small>'+r.unit+'</small></td><td>'+fmt(r.total)+'</td>'+(hasLot?'<td>'+fmt(r.lot)+'</td>':'')+'<td>'+fmt(r.own)+'</td><td>'+fmt(r.shortage)+'</td>'+(showPack?'<td>'+fmt(r.packages)+'</td>':'')+'</tr>').join('')+'</tbody></table></div>';
+}
+function cohortLabel(p,i){return "Person "+(i+1)+' ('+fmt(Number(p.age))+(p.unit==='y'?" years":" months")+')';}
+function update(){
+  el('cycleField').hidden=!state.split;
+  const m=calculate(state),err=!!m.error;
+  el('petFields').hidden=!state.pets;
+  el('packageArea').hidden=err;
+  el('savePlan').disabled=err;
+  for(const b of el('quickDays').querySelectorAll('[data-days]'))b.setAttribute('aria-pressed',String(state.unit==='day'&&Number(state.duration)===Number(b.dataset.days)));
+  el('error').hidden=!err;el('error').textContent=m.error||'';
+  el('results').hidden=err;el('csv').disabled=err;el('print').disabled=err;
+  if(err){el('results').replaceChildren();return;}
+  const hasLot=m.lotDays<m.days;
+  const span=dayName(m.start)+' – '+dayName(new Date(+m.end-dayMs));
+  const share=m.foods.reduce((s,f)=>s+f.share,0);
+  const foodList=m.foods.length?"<h3 style=\"margin-top:15px\">Food purchases by your allocation</h3><div class=\"tableWrap\"><table><thead><tr><th>Food item</th><th>Share</th><th>Packs needed now</th></tr></thead><tbody>"+m.foods.map(f=>'<tr><td>'+htmlText(f.name)+'</td><td>'+fmt(f.share)+'%</td><td>'+fmt(f.packages)+'</td></tr>').join('')+'</tbody></table></div><p class="lite">'+fmt(100-share)+"% of the energy shortfall is unallocated. This is a breakdown of the food total in the table above.</p>":'';
+  const infant=m.total.infantDays?"<div class=\"notice warn\"><b>Feeding infants under one</b><br>"+fmt(m.total.infantDays)+" infant-days in the period"+(hasLot?" and "+fmt(m.lot.infantDays)+" in the first cycle":'')+". The food energy total excludes these days. "+(m.total.unknownMilkDays===m.total.infantDays?"No formula intake has been entered.":("Recorded ready-to-feed infant formula use is "+fmt(m.total.milk/1000)+" L in total"+(hasLot?" and "+fmt(m.lot.milk/1000)+" L in the cycle":'')+'. '+(m.total.unknownMilkDays?"Usual intake is missing for "+fmt(m.total.unknownMilkDays)+" infant-days.":'')))+" Plan the infant’s other feeds using their usual intake. The water figure is for household stocks.</div>":'';
+  const calendarInfo=m.total.transitions?"<p class=\"lite\">The age reference changes during this period. Each day uses the estimated age on that date.</p>":'';
+  const long=m.days>30?"<p class=\"notice\">Over "+fmt(m.days)+" days, the total shows estimated consumption. Choose a shopping cycle that reflects safe water access, storage space, shelf life and realistic opportunities to replenish supplies.</p>":'';
+  const groupBreakdown=state.people.map((p,i)=>{const v=personUse(p,m.start,m.end);return '<tr><td>'+cohortLabel(p,i)+'</td><td>'+fmt(v.energy)+'</td><td>'+fmt(v.infantDays)+'</td></tr>';}).join('');
+  el('results').innerHTML="<section class=\"summary\"><h2>Total household requirements</h2><p>"+span+' · '+fmt(state.people.length)+" in the household</p><div class=\"metrics\"><div class=\"metric\"><span>Days</span><b>"+fmt(m.days)+"</b></div><div class=\"metric\"><span>Water, litres</span><b>"+fmt(m.total.water)+"</b></div><div class=\"metric\"><span>Food energy from age one, kcal</span><b>"+fmt(m.total.energy)+"</b></div></div></section><section class=\"result\"><h2>Water and food</h2><p class=\"subtitle\">"+(hasLot?"This shopping list covers the first "+fmt(m.lotDays)+" days.":"This shopping list covers the entire period.")+'</p>'+rowTable(m.rows,hasLot)+"<p class=\"lite\">¹ Water pack: "+fmt(Number(state.waterPack))+" L. Reference food pack: "+fmt(Number(state.foodPack))+" kcal. Pack counts are rounded up.</p>"+foodList+infant+long+"<details class=\"advanced\"><summary>Food energy by person</summary><div class=\"tableWrap\"><table><thead><tr><th>Age at start</th><th>kcal before extra reserve</th><th>Infant-days</th></tr></thead><tbody>"+groupBreakdown+'</tbody></table></div>'+calendarInfo+"</details></section><section class=\"result\"><h2>Consumables</h2>"+ (m.supplies.length?rowTable(m.supplies,hasLot)+"<p class=\"lite\">¹ Based on the pack size entered for each item.</p>":"<p class=\"muted\">Enter weekly toilet paper use or daily nappy use to see quantities and pack counts.</p>")+"</section><section class=\"result\"><h2>Reusable equipment</h2><p class=\"subtitle\">These quantities apply to the whole household. A longer period does not multiply them.</p>"+rowTable(m.gear,false,false)+'</section>';
+  if(m.petRows.length)el('results').insertAdjacentHTML('beforeend',"<section class=\"result\"><h2>Pets</h2>"+rowTable(m.petRows,hasLot)+'</section>');
+  if(packOpen)renderPack(m);
+}
+function exportCsv(){
+ const m=calculate(state);if(m.error)return;
+ const lines=[['Viðbúnaður.is',"Supply calculator"],["Start date",isoDate(m.start)],["Last day included",isoDate(new Date(+m.end-dayMs))],["Days",m.days],["Days in the first cycle",m.lotDays],["Water per person per day (L)",state.waterRate],["Extra food reserve (%)",state.dietMargin],[],["Person","Age","Age unit","Energy reference","Custom kcal per day","kcal for the period before extra reserve","Infant-days","Usual ready-to-feed formula (ml/day)"]];
+ state.people.forEach((p,i)=>{const u=personUse(p,m.start,m.end);lines.push([i+1,p.age,p.unit==='y'?"years":"months",{avg:"average",f:"female reference",m:"male reference"}[p.ref],p.kcal,u.energy,u.infantDays,p.milk]);});
+ lines.push([],["Product","Unit","Total needed","Needed this cycle","At home","Shortfall for the entire period","Shortfall this cycle","Pack size","Packs this cycle"]);
+ [...m.rows,...m.supplies,...m.petRows,...m.gear].forEach(r=>lines.push([r.name,r.unit,r.total,r.lot,r.own,r.remaining,r.shortage,r.pack,r.packages]));
+ if(m.total.infantDays)lines.push([],["Recorded ready-to-feed infant formula (L)",m.total.milk/1000],["In the first cycle (L)",m.lot.milk/1000],["Infant-days without a recorded formula intake",m.total.unknownMilkDays],["Plan the infant’s other feeds separately."]);
+ if(state.pantry.length){lines.push([],["Food item","Packs in stock","kcal per pack","% of food purchases","Packs this cycle"]);state.pantry.forEach(f=>lines.push([f.name,f.count,f.energy,f.share,Math.ceil(Number((m.rows[1].shortage*Number(f.share)/100/Number(f.energy)).toFixed(9)))]));}
+ lines.push([],["Water reference","Icelandic Red Cross: Three days – are you ready?"],["Energy reference","Nordic Nutrition Recommendations 2023, Appendix 4, Tables 6 and 7. Infants under one are counted separately."]);
+ const quote=v=>{let t=String(v??'');if(/^[\s]*[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';};
+ saveFile('\uFEFF'+lines.map(row=>row.map(quote).join(';')).join('\r\n'),"Household-supplies_"+state.start+'.csv','text/csv;charset=utf-8');
+}
+for(const id of topFields){
+ const control=el(id);if(checkedField(id))control.checked=state[id];else control.value=state[id];
+ control.addEventListener('input',()=>{state[id]=checkedField(id)?control.checked:control.value;update();});
+}
+document.querySelector('.inputs').addEventListener('input',e=>{
+ const k=e.target.dataset.key;if(!k)return;
+ const [list,key,field]=k.split('.');state[list][key][field]=e.target.value;
+ if(list==='people'&&(field==='unit'||field==='age')) e.target.closest('.person').querySelector('.infantField').hidden=!(state.people[key].age!==''&&ageMonths(state.people[key])<12);
+ update();
+});
+el('addPerson').addEventListener('click',()=>{state.people.push({age:'',unit:'y',ref:'avg',kcal:'',milk:''});renderPeople();update();el('people').lastElementChild.querySelector('input').focus();});
+el('people').addEventListener('click',e=>{const i=e.target.dataset.removePerson;if(i===undefined)return;state.people.splice(Number(i),1);renderPeople();update();});
+el('addFood').addEventListener('click',()=>{state.pantry.push({name:'',energy:'',count:0,share:0});renderPantry();update();el('pantry').lastElementChild.querySelector('input').focus();});
+el('pantry').addEventListener('click',e=>{const i=e.target.dataset.removeFood;if(i===undefined)return;state.pantry.splice(Number(i),1);renderPantry();update();});
+el('csv').addEventListener('click',exportCsv);el('print').addEventListener('click',()=>window.print());el('offline').addEventListener('click',()=>saveFile(offlineHtml,"Household-supply-calculator.html",'text/html;charset=utf-8'));
+
+function syncControls(){
+  for(const key of topFields){
+    if(checkedField(key))el(key).checked=state[key];else el(key).value=state[key];
+  }
+  el('waterChoice').value=waterChoice;
+  el('packageContents').hidden=!packOpen;
+  renderEditors();update();
+}
+function newPerson(age){return {age,unit:'y',ref:'avg',kcal:'',milk:''};}
+function chooseDays(n){state.unit='day';state.duration=n;syncControls();}
+el('quickDays').addEventListener('click',e=>{if(e.target.dataset.days)chooseDays(Number(e.target.dataset.days));});
+el('customDays').addEventListener('click',()=>el('duration').focus());
+el('profiles').addEventListener('click',e=>{
+  const kind=e.target.dataset.home;if(!kind)return;
+  state.people=kind==='1'?[newPerson(35)]:[newPerson(35),newPerson(35)];
+  if(kind==='family')state.people.push(newPerson(''));
+  renderPeople();update();
+  if(kind==='family')el('people').lastElementChild.querySelector('input').focus();
+});
+el('customPeople').addEventListener('click',()=>el('people').querySelector('input')?.focus());
+function newId(){return 'line-'+(++itemCounter);}
+function ensureIds(){for(const item of state.pantry)if(!item.id)item.id=newId();}
+function addCatalog(item,share){
+  const existing=state.pantry.find(f=>f.catalog===item.id);
+  if(existing)return;
+  state.pantry.push({id:newId(),catalog:item.id,name:item.packName,energy:item.energy,count:0,share});
+}
+el('catalog').innerHTML=[...new Set(foodCatalog.map(x=>x.group))].map(group=>
+  '<optgroup label="'+htmlText(group)+'">'+foodCatalog.filter(x=>x.group===group).map(x=>
+  '<option value="'+x.id+'">'+htmlText(x.name)+'</option>').join('')+'</optgroup>').join('');
+el('catalog').value='oats';
+function catalogInfo(){
+  const item=foodCatalog.find(x=>x.id===el('catalog').value)||foodCatalog[0];
+  el('catalogInfo').textContent=item.energy ? "Example: "+item.packName+', '+fmt(item.energy)+" kcal. Adjust to match your product." : "Add the food and enter the energy for one whole pack from the label.";
+  el('fromCatalog').disabled=state.pantry.some(p=>p.catalog===item.id);
+}
+el('catalog').addEventListener('change',catalogInfo);
+el('fromCatalog').addEventListener('click',()=>{
+  const item=foodCatalog.find(x=>x.id===el('catalog').value)||foodCatalog[0];
+  addCatalog(item,0);renderPantry();update();catalogInfo();
+});
+el('pantry').addEventListener('click',catalogInfo);
+el('weekKit').addEventListener('click',()=>{
+  if(state.people.some(p=>p.age==='')){update();el('error').scrollIntoView({block:'center'});return;}
+  const room=Math.max(0,100-state.pantry.reduce((sum,p)=>sum+Number(p.share||0),0));
+  const missing=foodCatalog.filter(item=>item.share>0&&!state.pantry.some(p=>p.catalog===item.id));
+  const suggested=missing.reduce((sum,item)=>sum+item.share,0);
+  for(const item of missing)addCatalog(item,Math.floor(item.share*Math.min(1,room/(suggested||1))*100)/100);
+  packOpen=true;state.split=false;chooseDays(7);catalogInfo();
+  if(!el('error').hidden){el('error').scrollIntoView({block:'center'});return;}
+  el('packageArea').scrollIntoView({block:'start'});
+});
+function shoppingRows(m){
+  ensureIds();
+  const names={water:waterChoice==='fill'?"Fill drinking water containers at home":"Drinking water to buy"};
+  const row=r=>({id:r.id,name:names[r.id]||r.name,qty:r.packages,
+    detail:r.id==='water'&&waterChoice==='fill'?fmt(r.shortage)+" L needed. Based on "+fmt(r.pack)+" L containers. Check which empty containers you have.":fmt(r.shortage)+' '+r.unit+" needed · "+fmt(r.pack)+' '+r.unit+" per pack"});
+  const result=[row(m.rows[0])];
+  const foodGap=m.rows[1].shortage;
+  let covered=0;
+  for(const f of state.pantry){
+    if(!Number(f.share)||!foodGap)continue;
+    const qty=packCount(foodGap*Number(f.share)/100,Number(f.energy));
+    covered+=qty*Number(f.energy);
+    result.push({id:f.id,name:f.name||"Food item",qty,detail:fmt(f.energy)+" kcal per pack"});
+  }
+  const rest=Math.max(0,foodGap-covered);
+  if(rest)result.push({id:'food-rest',name:"Other food of your choice",qty:Math.ceil(rest),detail:"kcal still to allocate. You can add foods under “Household food stocks”.",unit:'kcal'});
+  if(m.lot.milk>0)result.push({id:'milk',name:"Ready-to-feed infant formula",qty:m.lot.milk/1000,unit:'L',detail:"Usual intake during this cycle. Deduct the formula you already have when shopping."});
+  return result.concat(m.supplies.map(row),m.petRows.map(row),m.gear.map(row)).filter(r=>r.qty>0);
+}
+function renderPack(m){
+  const items=shoppingRows(m);
+  el('packageContents').hidden=!packOpen;
+  el('packCsv').disabled=!items.some(r=>!omitted.has(r.id));
+  const note=(m.lot.unknownMilkDays?"<p class=\"notice\">Daily formula intake is missing for some infant-days. Review this child’s feeding plan separately.</p>":'')+"<p class=\"lite\">You can change the food shares and substitute foods. Clearing an item removes it from your shopping list. The full household requirement remains visible above.</p>";
+  el('packageRows').innerHTML=note+(items.length?items.map(r=>'<div class="pack-line"><input type="checkbox" id="pick-'+htmlText(r.id)+'" data-pick="'+htmlText(r.id)+'" '+(omitted.has(r.id)?'':'checked')+'><div><label for="pick-'+htmlText(r.id)+'"><b>'+htmlText(r.name)+'</b> · '+fmt(r.qty)+' '+(r.unit||"units")+'</label><small>'+htmlText(r.detail)+'</small>'+'</div></div>').join(''):"<p class=\"notice\">Your recorded stocks cover all calculated requirements for this cycle.</p>");
+}
+el('choosePack').addEventListener('click',()=>{packOpen=true;update();el('packageContents').scrollIntoView({block:'nearest'});});
+el('waterChoice').addEventListener('change',()=>{waterChoice=el('waterChoice').value;update();});
+el('packageRows').addEventListener('change',e=>{
+  const id=e.target.dataset.pick;if(!id)return;
+  if(e.target.checked)omitted.delete(id);else omitted.add(id);
+  const m=calculate(state);if(!m.error)el('packCsv').disabled=!shoppingRows(m).some(r=>!omitted.has(r.id));
+});
+function csvCell(value){let s=String(value??'');if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+el('packCsv').addEventListener('click',()=>{
+  const m=calculate(state);if(m.error)return;
+  const rows=[["Household kit","Start date",state.start,"Days in the first cycle",m.lotDays],["Product","Quantity","Unit","Details"]];
+  for(const r of shoppingRows(m))if(!omitted.has(r.id))rows.push([r.name,r.qty,r.unit||"units",r.detail]);
+  saveFile('\uFEFF'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n'),"Household-shopping-list.csv",'text/csv;charset=utf-8');
+});
+function planFile(){
+  ensureIds();
+  return {format:'vidbunadur-heimilisaaetlun',version:1,reglur:'2026-12-06.1',plan:state,selection:{open:packOpen,water:waterChoice,omitted:[...omitted]}};
+}
+function readPlan(doc){
+  if(!doc||doc.format!=='vidbunadur-heimilisaaetlun'||doc.version!==1||!doc.plan)throw Error("Choose a valid plan file saved by this calculator.");
+  const p=doc.plan,s=initialState(p.start);
+  function scalar(v){if(!['string','number'].includes(typeof v)||String(v).length>100)throw Error("Invalid value in file.");return v;}
+  for(const key of topFields){
+    if(checkedField(key)){if(typeof p[key]!=='boolean')throw Error("Invalid setting.");s[key]=p[key];}
+    else s[key]=scalar(p[key]);
+  }
+  if(!Array.isArray(p.people)||p.people.length>500||!Array.isArray(p.pantry)||p.pantry.length>1000)throw Error("Invalid number of rows.");
+  const pick=(o,keys)=>Object.fromEntries(keys.map(k=>[k,scalar(o[k])]));
+  s.people=p.people.map(o=>pick(o,['age','unit','ref','kcal','milk']));
+  const ids=new Set();
+  s.pantry=p.pantry.map(o=>{
+    const item=pick(o,['name','energy','count','share']);if(typeof item.name!=='string'||!/^line-[0-9]{1,9}$/.test(o.id)||ids.has(o.id))throw Error("Invalid food entry.");
+    ids.add(o.id);item.id=o.id;
+    if(foodCatalog.some(f=>f.id===o.catalog))item.catalog=o.catalog;
+    return item;
+  });
+  for(const r of selectedSupplies())s.supplies[r.id]=pick(p.supplies[r.id],['rate','stock','pack','limit']);
+  for(const r of durable)s.gear[r.id]=pick(p.gear[r.id],['stock','target']);
+  const error=validState(s);if(error)throw Error(error);
+  const sel=doc.selection;
+  if(!sel||!['buy','fill'].includes(sel.water)||!Array.isArray(sel.omitted)||sel.omitted.some(v=>typeof v!=='string'||v.length>50))throw Error("Invalid kit selection.");
+  return {state:s,waterChoice:sel.water,packOpen:sel.open===true,omitted:new Set(sel.omitted)};
+}
+el('savePlan').addEventListener('click',()=>{if(!calculate(state).error)saveFile(JSON.stringify(planFile(),null,2),"Household-plan.json",'application/json');});
+el('loadPlan').addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    if(file.size>1000000)throw Error("The plan file is too large.");
+    const loaded=readPlan(JSON.parse(await file.text()));
+    Object.assign(state,loaded.state);packOpen=loaded.packOpen;waterChoice=loaded.waterChoice;omitted=loaded.omitted;
+    itemCounter=Math.max(0,...state.pantry.map(p=>Number(p.id.slice(5))));syncControls();catalogInfo();
+    el('planMessage').textContent="Plan opened. The stocks in the file have replaced the previous entries on this page.";
+  }catch{el('planMessage').textContent="The plan could not be opened. Choose a valid JSON file saved by this calculator.";}
+  e.target.value='';
+});
+catalogInfo();syncControls();
+if(new URLSearchParams(window.location.search).get('pakki')==='7')el('weekKit').click();
+</script>
+</body></html>

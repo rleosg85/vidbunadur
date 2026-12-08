@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Shift handover for municipalities and institutions · Viðbúnaður.is</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#19352d;background:#f4f5f0;font:1rem/1.55 system-ui}header{background:#123d32;color:white}header>div,main{max-width:70rem;margin:auto;padding:1rem 1.25rem}header>div,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}header a{color:white}main{padding-bottom:4rem}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.04em;margin:1.6rem 0 .65rem}h2{line-height:1.15;margin:1.5rem 0 .75rem}h3{margin:.15rem 0}p{max-width:80ch}a{color:#085c44;font-weight:600}button,.filepick{border:1px solid #788e83;background:white;border-radius:.45rem;color:#163d30;padding:.6rem .85rem;font:inherit;cursor:pointer}.primary{background:#174737;color:#fff}.cards,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.9rem}.card,.sheet{padding:1rem 1.2rem;background:#fff;border:1px solid #c4d0c7;border-radius:.65rem;margin:.75rem 0}.card{border-top:4px solid #83988d}.card[data-state="gap"]{border-top-color:#af562e}.card[data-state="ok"]{border-top-color:#26774f}.card label,.grid label{display:block;margin:.65rem 0;font-weight:650}textarea,input,select{font:inherit;width:100%;padding:.43rem .55rem;border:1px solid #80988b;border-radius:.35rem;background:#fff}textarea{min-height:3.9rem;resize:vertical}.actions{justify-content:flex-start}summary{cursor:pointer;font-weight:650}small{display:block;color:#41594f}#msg{min-height:1.5em;font-weight:600}#handover{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff3ed;color:#19352d;padding:1rem;font:inherit}.count{font-weight:bold}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c4821a;outline-offset:3px}[hidden]{display:none!important}
+@media print{body{background:white}header,main>section:not(#report),.intro,.actions,#msg,.no-print{display:none!important}main{padding:0}h1{font-size:18pt}#report{border:0;padding:0}#handover{background:white;padding:0;font:11pt/1.45 system-ui}.count{display:none}}
+</style></head><body><header><div><a href="/en/">Viðbúnaður.is</a><nav><a href="/en/vidbunadaraaetlun#stadan">Household plan</a><a href="/en/almannavarnir">Civil Protection booklets</a></nav></div></header><main>
+<h1>Shift handover for municipalities and institutions</h1><p class="intro">Use this sheet in a coordination meeting, exercise or shift handover. Record what has been confirmed, who confirmed it and what the next shift needs to do. This is an independent tool from Viðbúnaður.is. Emergency responders issue official instructions.</p>
+<section class="sheet"><h2>Current shift</h2><div class="grid"><label>Operating mode<select id="mode"><option value="exercise">Exercise</option><option value="incident">Live incident</option></select></label><label>Organisation or area<input maxlength="90" id="unit" placeholder="e.g. a municipality or service area"></label><label>Scenario<select id="scenario"><option value="Langvarandi rafmagnsrof">Prolonged power cut</option><option value="Rof á hitaveitu">District heating outage</option><option value="Vatnsmengun">Water contamination</option><option value="Eldgos eða loftmengun">Volcanic eruption or air pollution</option><option value="Óveður eða einangrun">Severe weather or isolation</option><option value="Rýming eða móttaka">Evacuation or reception of evacuees</option><option value="Önnur röskun">Other disruption</option></select></label><label>Next situation review, Iceland time<input type="datetime-local" id="next"></label></div><small>Use roles and service areas. Keep personal details, home supply locations and medical records off this sheet.</small></section>
+<section><h2>Essential services</h2><p>Select a status for each service. To confirm a status, record its source and the time you checked it. Carry unconfirmed items forward to the next shift.</p><div class="cards" id="services"></div></section>
+<section class="sheet" id="report"><h2>Handover to the next shift</h2><p class="count" id="counts"></p><div id="handover"></div></section>
+<section class="sheet"><h2>Save and hand over</h2><p>This sheet is saved in this browser. Review the situation report before handover. Print it or send the file using your organisation’s approved communication channel.</p><div class="actions"><button type="button" class="primary" id="print">Print situation report</button><button type="button" id="out">Download working file</button><button type="button" id="offline">Download offline sheet</button><button type="button" id="choose">Open working file</button><input hidden type="file" accept=".json,application/json" id="file"></div><div id="preview" hidden><p id="previewText"></p><button type="button" id="apply">Use this working file</button> <button type="button" id="cancel">Cancel</button></div><p id="msg" role="status" aria-live="polite"></p></section>
+<section><h2>Official information</h2><p>Confirmedið nýjustu fyrirmæli hjá viðkomandi aðila. Blaðið sækir engar lifandi viðvaranir. Í neyð skal hringja í <a href="tel:112">112</a>.</p><nav class="actions"><a href="https://www.almannavarnir.is/">Icelandic Civil Protection</a><a href="https://en.vedur.is/">Icelandic Meteorological Office</a><a href="https://verumvidbuin.is/">Be prepared</a></nav></section></main>
+<script id="record" type="application/json">null</script><script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), services=[
+ ['heat','Heating and shelter','Has heated accommodation been confirmed and who will open it?'],
+ ['water','Drinking water','Who can confirm water quality or identify a safe distribution point?'],
+ ['power','Power and backup supply','Which services have power and when will the remaining supply be reviewed?'],
+ ['access','Accessibility and support','Which role is responsible for accessible information and assistance?'],
+ ['food','Food and distribution','What distribution has been confirmed and what does the next shift still need?'],
+ ['comms','Communications and public information','Which communication channel works if internet or phone service fails?'],
+ ['air','Air quality and transport','Who is monitoring official warnings and travel conditions?']];
+const scenarioNames={"Langvarandi rafmagnsrof":"Prolonged power cut","Rof á hitaveitu":"District heating outage","Vatnsmengun":"Water contamination","Eldgos eða loftmengun":"Volcanic eruption or air pollution","Óveður eða einangrun":"Severe weather or isolation","Rýming eða móttaka":"Evacuation or reception of evacuees","Önnur röskun":"Other disruption"};
+const statuses={unknown:'Unconfirmed',gap:'Action needed',ok:'Confirmed'}, scenarios=Array.from($('scenario').options,x=>x.value);
+const fmt='vidbunadur-stodublad', fields=['unit','next','scenario','mode'], key='vidbunadur.stofnun.v1';
+const str=(x,max)=>typeof x==='string'&&x.length<=max;
+const date=x=>x===''||(/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(x)&&Number.isFinite(Date.parse(x+'Z'))&&new Date(x+'Z').toISOString().slice(0,16)===x);
+const now=()=>new Date().toISOString().slice(0,16);
+function blank(){return {format:fmt,v:1,unit:'',next:'',scenario:scenarios[0],mode:'exercise',items:Object.fromEntries(services.map(([id])=>[id,{state:'unknown',source:'',at:'',action:'',role:''}]))};}
+function normalize(x){
+ if(!x||x.v!==1||x.format!==fmt||!str(x.unit,90)||!date(x.next)||!scenarios.includes(x.scenario)||!['exercise','incident'].includes(x.mode)||!x.items||typeof x.items!=='object')throw Error();
+ const out=blank();for(const f of fields)out[f]=x[f];
+ for(const [id] of services){const r=x.items[id];if(!r||!Object.hasOwn(statuses,r.state)||!str(r.source,140)||!str(r.role,90)||!str(r.action,300)||!str(r.at,16)||!date(r.at))throw Error();out.items[id]={state:r.state,source:r.source,at:r.at,action:r.action,role:r.role};}return out;
+}
+let s=blank(),candidate=null,isolated=location.protocol==='file:'||location.protocol==='blob:',memoryOnly=false;
+try{const raw=isolated?$('record').textContent:localStorage.getItem(key);if(raw&&raw!=='null')s=normalize(JSON.parse(raw));}catch{memoryOnly=true;$('msg').textContent='The saved file could not be opened. Changes are held in memory only. Download a working copy to keep them.';}
+const actual=r=>r.state==='ok'&&(!r.source.trim()||!r.at)?'unknown':r.state;
+function summary(){
+ const counts={unknown:0,gap:0,ok:0};
+ const parts=services.map(([id,title])=>{const r=s.items[id],status=actual(r);counts[status]++;return title+' — '+statuses[status]+(r.state==='ok'&&status==='unknown'?' (source or time missing)':'')+'\nSource: '+(r.source||'not recorded')+' · Checked: '+(r.at.replace('T',' ')||'not recorded')+'\nNext action: '+(r.action||'not recorded')+' · Responsible role: '+(r.role||'unassigned');});
+ $('counts').textContent=counts.ok+' confirmed · '+counts.gap+' need action · '+counts.unknown+' unconfirmed';
+ $('handover').textContent=(s.mode==='exercise'?'EXERCISE':'LIVE INCIDENT WORKSHEET')+' · '+(s.unit||'Organisation not recorded')+'\n'+scenarioNames[s.scenario]+'\nNext review: '+(s.next.replace('T',' ')||'not set')+' (UTC)\n\n'+parts.join('\n\n');for(const [id] of services)$(id).dataset.state=actual(s.items[id]);
+}
+function persist(){summary();if(isolated||memoryOnly)return;try{localStorage.setItem(key,JSON.stringify(s));}catch{memoryOnly=true;$('msg').textContent='This browser could not save your changes. Download the working file before closing.';}}
+function render(){
+ fields.forEach(f=>$(f).value=s[f]);const host=$('services');host.replaceChildren();
+ for(const [id,title,question] of services){const item=s.items[id],card=document.createElement('article');card.id=id;card.className='card';const h=document.createElement('h3');h.textContent=title;const hint=document.createElement('small');hint.textContent=question;card.append(h,hint);
+ for(const [k,label] of [['state','Status'],['source','Source / service provider'],['at','Checked at, Iceland time'],['action','Next action'],['role','Responsible role']]){const l=document.createElement('label');l.textContent=label;const input=document.createElement(k==='state'?'select':k==='action'?'textarea':'input');if(k==='state'){for(const [v,t] of Object.entries(statuses)){const o=document.createElement('option');o.value=v;o.textContent=t;input.add(o);}}else if(k==='at')input.type='datetime-local';else input.maxLength=k==='action'?300:k==='source'?140:90;
+ input.value=item[k];input.addEventListener('input',()=>{item[k]=input.value;persist();});l.append(input);card.append(l);}host.append(card);}
+ summary();
+}
+fields.forEach(f=>$(f).addEventListener('input',()=>{s[f]=$(f).value;persist();}));
+function save(name,txt,type){const u=URL.createObjectURL(new Blob([txt],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+$('print').onclick=()=>window.print();
+$('out').onclick=()=>save('stodublad-'+now().slice(0,10)+'.json',JSON.stringify(s,null,2),'application/json');
+$('offline').onclick=()=>{const root=document.documentElement.cloneNode(true);root.querySelector('#record').textContent=JSON.stringify(s).replace(/</g,'\\u003c');root.querySelector('#services').replaceChildren();root.querySelector('#handover').textContent='';root.querySelector('#preview').hidden=true;root.querySelector('#msg').textContent='';save('stodublad-an-nets.html','<!doctype html>\n'+root.outerHTML,'text/html;charset=utf-8');};
+$('choose').onclick=()=>$('file').click();
+$('file').onchange=async e=>{candidate=null;$('preview').hidden=true;const file=e.target.files[0];if(!file)return;try{if(file.size>50000)throw Error();candidate=normalize(JSON.parse(await file.text()));$('previewText').textContent='Open '+(candidate.unit||'unnamed organisation')+' · '+scenarioNames[candidate.scenario]+'? This will replace the current worksheet.';$('preview').hidden=false;}catch{$('msg').textContent='This file is not a valid situation sheet. Your current sheet is still open.';}e.target.value='';};
+$('cancel').onclick=()=>{candidate=null;$('preview').hidden=true;};$('apply').onclick=()=>{if(!candidate)return;s=candidate;candidate=null;$('preview').hidden=true;render();persist();$('msg').textContent='Working file opened.';};
+render();if(isolated)$('msg').textContent='Offline copy. Download an updated working file before closing.';
+})();
+</script></body></html>
