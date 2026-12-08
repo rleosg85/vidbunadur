@@ -1,6 +1,17 @@
 (() => {
   'use strict';
   if (location.protocol !== 'https:' || location.hostname !== 'xn--vibnaur-xzad1h.is') return;
+  const vidPlaceGroups=[
+  [],
+  ['Reykjavík','Kópavogur','Hafnarfjörður','Garðabær','Mosfellsbær','Seltjarnarnes'],
+  ['Reykjanesbær','Keflavík','Njarðvík','Grindavík','Sandgerði','Garður','Vogar'],
+  ['Akranes','Borgarnes','Stykkishólmur','Grundarfjörður','Ólafsvík'],
+  ['Ísafjörður','Bolungarvík','Patreksfjörður','Hólmavík'],
+  ['Sauðárkrókur','Blönduós','Hvammstangi','Skagaströnd'],
+  ['Akureyri','Húsavík','Dalvík','Siglufjörður','Ólafsfjörður','Þórshöfn'],
+  ['Egilsstaðir','Seyðisfjörður','Neskaupstaður','Eskifjörður','Reyðarfjörður','Vopnafjörður'],
+  ['Selfoss','Hveragerði','Þorlákshöfn','Vestmannaeyjar','Hella','Hvolsvöllur','Vík','Höfn']
+];
   const pages = {'/':'w_home','/forsida':'w_home','/vidbunadaraaetlun':'w_home','/almannavarnir':'w_official','/reiknivel':'w_calc','/gatlistar':'w_lists','/gatlistar/3-dagar':'w_3days','/gatlistar/taskan':'w_bag','/gatlistar/billinn':'w_car','/gatlistar/yfirferd':'w_review','/kerfi/aaetlanir':'s_guide','/kerfi/heimili':'s_home'};
   const path=location.pathname.replace(/\/$/,'')||'/', page=pages[path], privacy=path==='/maelingar';
   if (!page&&!privacy) return;
@@ -95,9 +106,45 @@
   const box=document.createElement('aside');
   box.setAttribute('aria-label','Ítarlegar notkunarmælingar');
   box.style.cssText=privacy?'margin:1.5rem 0':'position:fixed;z-index:9999;bottom:12px;right:12px;max-width:min(29rem,calc(100% - 24px));padding:12px 16px;border:1px solid #849d90;background:#fff;color:#142e27;border-radius:10px;box-shadow:0 4px 24px #152f2826;font:15px/1.4 system-ui';
+  const areaNote='vid-area-answered-v1';
+  let regionSelect, townSelect, areaStatus, sendingArea=false;
+  function recentAnswer(){try{return Date.now()-Number(localStorage.getItem(areaNote)||0)<90*86400000;}catch{return true;}}
+  function addAreaForm(){
+    if(locked()||recentAnswer())return;
+    const details=document.createElement('details'), summary=document.createElement('summary');
+    summary.textContent='Tilgreina landshluta á Íslandi (valfrjálst)';
+    details.append(summary);
+    const note=document.createElement('p');note.textContent='Þú getur hjálpað okkur að sjá hvaða landshlutum vefurinn nær til. Svarið birtist í sérstakri talningu. Þú velur hvort þú tilgreinir líka byggðarlag.';details.append(note);
+    const region=document.createElement('select'),town=document.createElement('select');
+    function field(title,input){const label=document.createElement('label');label.style.cssText='display:block;margin:.5rem 0';label.append(document.createTextNode(title+' '),input);details.append(label);}
+    function option(label,value){const o=document.createElement('option');o.textContent=label;o.value=value;return o;}
+    const names=['Veldu landshluta','Höfuðborgarsvæðið','Suðurnes','Vesturland','Vestfirðir','Norðurland vestra','Norðurland eystra','Austurland','Suðurland'];
+    names.forEach((name,i)=>region.append(option(name,i)));
+    function update(){town.replaceChildren(option('Aðeins landshluti',''));for(const name of vidPlaceGroups[Number(region.value)]||[])town.append(option(name,name));town.disabled=!Number(region.value);}
+    region.onchange=update;update();field('Landshluti',region);field('Byggðarlag',town);
+    regionSelect=region;townSelect=town;
+    if(privacy&&pref()==='yes'){
+      const b=document.createElement('button');b.type='button';b.textContent='Senda svæðissvar';b.onclick=()=>{const a=selectedArea();if(a)void submitArea(a);};details.append(b);
+    }
+    areaStatus=document.createElement('span');areaStatus.setAttribute('role','status');details.append(areaStatus);
+    box.append(details);
+  }
+  function selectedArea(){return regionSelect&&Number(regionSelect.value)>0?{type:'area',region:Number(regionSelect.value),town:townSelect.value}:null;}
+  async function submitArea(area){
+    if(!area||sendingArea||recentAnswer()||pref()!=='yes'||!navigator.onLine)return;
+    sendingArea=true;
+    try{
+      const r=await fetch('/maelingar/umfang',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(area),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,cache:'no-store'});
+      if(!r.ok)throw Error();
+      localStorage.setItem(areaNote,String(Date.now()));if(areaStatus)areaStatus.textContent='Svæðissvar móttekið.';
+    }catch{if(areaStatus)areaStatus.textContent='Ekki tókst að senda. Þú getur reynt aftur.';}
+    finally{sendingArea=false;}
+  }
   function choice(allow){
+    const area=allow?selectedArea():null;
     try{localStorage.setItem(opt,allow?'yes':'no');if(!allow)localStorage.removeItem(key);}catch{return;}
     if(!allow){active=running=opening=false;pending.clear();}else start();
+    if(area)void submitArea(area);
     render();
   }
   function render(){
@@ -107,7 +154,8 @@
     const p=document.createElement('p');
     p.style.margin='0 0 .6rem';
     p.textContent=privacy?'Ítarleg mæling er '+(state==='yes'?'virk.':'óvirk.'):'Má telja þennan vafra og mæla hvaðan heimsóknin kemur og hve lengi síður eru virkar?';
-    box.append(p);
+    box.append(p);regionSelect=townSelect=null;
+    if(!locked()&&localStorage.getItem(base)!=='1')addAreaForm();
     if(!locked()&&localStorage.getItem(base)!=='1'){
       for(const [label,allow] of [['Leyfa ítarlega mælingu',true],['Hafna ítarlegri mælingu',false]]){
         const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='padding:.45rem .65rem;margin:0 .35rem .25rem 0;border:1px solid #608071;border-radius:5px;background:white;color:#163f31;cursor:pointer;font:inherit';b.onclick=()=>choice(allow);box.append(b);

@@ -23,7 +23,10 @@ assert.equal(geo({cf:{country:'IS',regionCode:'4'},headers:new Headers()}).regio
 await send({...visit,b:46},{country:'PL',city:'Warszawa'});await send({...visit,b:65535},{});await send({...visit,b:46,visit:false,source:'none'});
 await send({type:'time',page:'w_home',times:[['heat',10],['water',5],['',12]]});
 db.prepare("INSERT INTO vid_audience_daily VALUES(?,?,?,?)").run(yesterday,'bits','1',2**15);
-const d=await report(DB,yesterday,today);assert.equal(d.estimate,3);assert.equal(d.groups.get('visits').get('all'),7);
+assert.equal((await send({type:'area',region:6,town:'Reykjavík'})).status,400);
+assert.equal((await send({type:'area',region:6,town:'Akureyri'})).status,204);
+assert.equal((await send({type:'area',region:1,town:''})).status,204);
+const d=await report(DB,yesterday,today);assert.equal(d.groups.get('survey_region').get('6'),1);assert.equal(d.groups.get('survey_town').get('Akureyri'),1);assert.equal(d.estimate,3);assert.equal(d.groups.get('visits').get('all'),7);
 assert.equal(d.groups.get('source').get('google'),7);assert.equal(d.groups.get('country').get('ZZ'),1);
 assert.equal(d.groups.get('region').get('6'),5);assert.equal(d.groups.get('seconds').get('w_home'),27);
 assert.equal(d.groups.get('section').get('water'),5);

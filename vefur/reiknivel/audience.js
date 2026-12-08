@@ -1,6 +1,17 @@
 const vidSources={direct:'Beint eða tilvísun vantar',internal:'Innan Viðbúnaðar.is',google:'Google',bing:'Bing',duckduckgo:'DuckDuckGo',facebook:'Facebook',instagram:'Instagram',linkedin:'LinkedIn',youtube:'YouTube',email:'Tölvupóstur / fréttabréf',qr:'QR-kóði',campaign:'Önnur merkt herferð',ruv:'RÚV',mbl:'mbl.is',visir:'Vísir',alm:'Almannavarnir',island:'Ísland.is',chatgpt:'ChatGPT',other_is:'Aðrir íslenskir vefir',other:'Aðrir vefir'};
 const vidSections={heat:'Hitaáætlun',water:'Vatnsgæði',air:'Loftgæði',hazards:'Áhættur á Íslandi',energy:'Varaafl og orka',winter:'Vetrarrof',official:'Gögn Almannavarna',plan:'Áætlun heimilisins',outage:'Þegar kerfi rofna',framework:'Tengd kerfi',tools:'Gögn og verkfæri',app_heim:'Yfirlit heimilis',app_gat:'Gátlistar',app_bok:'Handbók',app_til:'Birgðir',app_listinn:'Listinn',app_yfirlit:'Yfirlit',app_rof:'Rof',app_netid:'Samstarf',app_vetur:'Vetur',app_meira:'Fleira',app_byrja:'Uppsetning'};
 const vidRegions=['Óþekktur landshluti','Höfuðborgarsvæðið','Suðurnes','Vesturland','Vestfirðir','Norðurland vestra','Norðurland eystra','Austurland','Suðurland'];
+const vidPlaceGroups=[
+  [],
+  ['Reykjavík','Kópavogur','Hafnarfjörður','Garðabær','Mosfellsbær','Seltjarnarnes'],
+  ['Reykjanesbær','Keflavík','Njarðvík','Grindavík','Sandgerði','Garður','Vogar'],
+  ['Akranes','Borgarnes','Stykkishólmur','Grundarfjörður','Ólafsvík'],
+  ['Ísafjörður','Bolungarvík','Patreksfjörður','Hólmavík'],
+  ['Sauðárkrókur','Blönduós','Hvammstangi','Skagaströnd'],
+  ['Akureyri','Húsavík','Dalvík','Siglufjörður','Ólafsfjörður','Þórshöfn'],
+  ['Egilsstaðir','Seyðisfjörður','Neskaupstaður','Eskifjörður','Reyðarfjörður','Vopnafjörður'],
+  ['Selfoss','Hveragerði','Þorlákshöfn','Vestmannaeyjar','Hella','Hvolsvöllur','Vík','Höfn']
+];
 const vidTownRegion={reykjavik:1,kopavogur:1,hafnarfjordur:1,gardabaer:1,mosfellsbaer:1,seltjarnarnes:1,keflavik:2,reykjanesbaer:2,njardvik:2,grindavik:2,akranes:3,borgarnes:3,stykkisholmur:3,isafjordur:4,bolungarvik:4,saudarkrokur:5,blonduos:5,hvammstangi:5,akureyri:6,husavik:6,dalvik:6,siglufjordur:6,egilsstadir:7,seydisfjordur:7,neskaupstadur:7,eskifjordur:7,selfoss:8,hveragerdi:8,vestmannaeyjar:8,hofn:8};
 function vidAudienceGeo(req){
   const cf=req.cf||{},cc=String(cf.country||req.headers.get('cf-ipcountry')||'').toUpperCase();
@@ -14,7 +25,9 @@ function vidAudienceGeo(req){
 }
 function vidAudiencePayload(d){
   const exact=keys=>Object.keys(d).length===keys.length&&keys.every(k=>Object.hasOwn(d,k));
-  if(!d||typeof d!=='object'||!vidStatViews.has(d.page))return false;
+  if(!d||typeof d!=='object')return false;
+  if(d.type==='area')return exact(['type','region','town'])&&Number.isInteger(d.region)&&d.region>=1&&d.region<=8&&(d.town===''||vidPlaceGroups[d.region].includes(d.town));
+  if(!vidStatViews.has(d.page))return false;
   if(d.type==='view')return exact(['type','page','b','visit','source','open'])&&Number.isInteger(d.b)&&d.b>=0&&d.b<65536&&typeof d.visit==='boolean'&&typeof d.open==='boolean'&&typeof d.source==='string'&&(d.visit?Object.hasOwn(vidSources,d.source):d.source==='none');
   if(d.type!=='time'||!exact(['type','page','times'])||!Array.isArray(d.times)||!d.times.length||d.times.length>16)return false;
   const seen=new Set();let total=0;
@@ -43,7 +56,8 @@ async function vidAudienceCollect(req,env,url){
       const merge=kind==='bits'?'amount | excluded.amount':'amount + excluded.amount';
       batch.push(env.DB.prepare('INSERT INTO vid_audience_daily (day,kind,bucket,amount) VALUES(?,?,?,?) ON CONFLICT(day,kind,bucket) DO UPDATE SET amount='+merge).bind(day,kind,String(bucket),n));
     }
-    if(data.type==='view'){
+    if(data.type==='area'){add('survey_region',data.region);if(data.town)add('survey_town',data.town);}
+    else if(data.type==='view'){
       add('bits',Math.floor(data.b/30),2**(data.b%30));
       if(data.open)add('opens',data.page);
       if(data.visit){const geo=vidAudienceGeo(req);
@@ -87,6 +101,9 @@ function vidAudienceReport(data,basicViews){
   table('Ísland eftir landshlutum',['Landshluti','Heimsóknir'],pair('region',s=>vidRegions[Number(s)]))+
   '<p>Staðsetning er nálgun út frá tengingu. Farsímakerfi og VPN geta vísað á annan stað. Óþekkt land eða landshluti merkir að staðsetningargögn vantaði. Byggðarlag birtist þegar minnst fimm heimsóknir mælast þar á völdu tímabili.</p>'+
   table('Byggðarlög á Íslandi',['Byggðarlag','Heimsóknir'],cityRows(true))+table('Borgir og bæir erlendis',['Staður og land','Heimsóknir'],cityRows(false))+
+  table('Landshlutar sem gestir tilgreina sjálfir',['Landshluti','Fjöldi svara'],pair('survey_region',s=>vidRegions[Number(s)]))+
+  table('Byggðarlög sem gestir tilgreina sjálfir',['Byggðarlag','Fjöldi svara'],rows('survey_town').filter(([,n])=>n>=5).map(([s,n])=>[s,fmt(n)]))+
+  '<p>Svæðissvar er valfrjálst og talið sérstaklega. Byggðarlag birtist frá fimm svörum. Svörin gefa vísbendingu um dreifingu þeirra sem svöruðu.</p>'+
   table('Hvar hefst heimsóknin?',['Fyrsta mælda síða','Heimsóknir'],pair('landing',s=>vidStatLabels[s]))+
   table('Mest skoðuðu síður',['Síða','Flettingar','Virkur tími alls','Meðaltal á flettingu'],byPage)+
   table('Síður eftir virkum tíma',['Síða','Virkur tími'],rows('seconds').map(([s,n])=>[vidStatLabels[s],time(n)]))+
