@@ -59,6 +59,7 @@ const hidden=browser('/',{visibility:'hidden'});assert.deepEqual(hidden.out,[]);
 const calc=browser('/reiknivel?pakki=private');calc.click({id:'choosePack'});calc.click({id:'choosePack'});calc.click({id:'anything'});assert.deepEqual(calc.out,['w_calc','w_pack']);
 const app=browser('/kerfi/heimili#private');for(const act of ['sustart','sudone','suset'])app.click({'data-act':act});assert.deepEqual(app.out,['s_home','s_setup_start','s_setup_finish']);
 const docs=browser('/almannavarnir');docs.click({tagName:'A',href:'https://verumvidbuin.is/example.pdf#private'});assert.deepEqual(docs.out,['w_official','w_pdf']);
+const topics=browser('/');for(const href of ['/#hitaaaetlun','/#vatnsgaedi','/#loftgaedi','/#private_person','/kerfi/heimili'])topics.click({tagName:'A',href});assert.deepEqual(topics.out,['w_home','w_heat','w_water','w_air','w_open_system']);
 const prefs=browser('/maelingar');prefs.button.onclick();assert.ok(prefs.prefs.size);prefs.button.onclick();assert.equal(prefs.prefs.size,0);assert.deepEqual(prefs.out,[]);
 console.log('Statistics passed: aggregate SQLite, access control, report windows/CSV, opt-out, offline, browser signals and instrumented actions.');
 

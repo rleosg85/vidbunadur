@@ -61,6 +61,12 @@
     if (el.id === 'download') count(prefix + 'offline');
     if (el.tagName !== 'A') return;
     const link = new URL(el.href, location.origin);
+    if (link.origin === location.origin && ['w_home','s_guide'].includes(page)) {
+      const topics = {'#hitaaaetlun':'heat','#vatnsgaedi':'water','#loftgaedi':'air','#ahaettur':'hazards','#vetrarrof':'winter','#orka':'energy'};
+      const section = own(topics, link.hash);
+      if (section && ['/', '/forsida', '/vidbunadaraaetlun', '/kerfi/aaetlanir'].includes(link.pathname)) count(prefix + section);
+      if (page === 'w_home' && ['/kerfi','/kerfi/heimili','/kerfi/aaetlanir'].includes(link.pathname)) count('w_open_system');
+    }
     if (link.hostname === 'verumvidbuin.is') {
       count(prefix + (/\.pdf$/i.test(link.pathname) ? 'pdf' : 'source'));
     } else if (link.hostname === 'player.vimeo.com' && el.closest('#almannavarnir, .vv')) {

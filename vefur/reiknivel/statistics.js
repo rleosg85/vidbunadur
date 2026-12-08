@@ -10,6 +10,10 @@ const vidStatLabels = {
   s_offline:'Velja ótengda útgáfu', s_print:'Velja prentun', s_export:'Sækja CSV',
   s_pdf:'Opna bækling Almannavarna', s_source:'Fara á vef Almannavarna', s_video:'Opna myndband Almannavarna'
 };
+for (const [key,label] of Object.entries({heat:'hitaáætlun',water:'vatnsgæði',air:'loftgæði',hazards:'áhættur á Íslandi',winter:'vetrarrof',energy:'varaafl og orku'})) {
+  for (const prefix of ['w_','s_']) vidStatLabels[prefix + key]='Velja kaflann um '+label;
+}
+vidStatLabels.w_open_system='Fylgja tengli úr leiðarvísi í kerfið';
 const vidStatViews = new Set(['w_home','w_calc','w_official','w_lists','w_3days','w_bag','w_car','w_review','s_guide','s_home']);
 const vidStatScript = '<script defer src="/maelingar/teljari.js"></script>';
 const vidStatFooter = '<aside aria-label="Um mælingar" style="margin:1rem auto;padding:.5rem 1rem;max-width:70rem;font:normal .875rem system-ui"><a href="/maelingar">Um notkunarmælingar</a></aside>';
